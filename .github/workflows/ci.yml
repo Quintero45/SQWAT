@@ -1,0 +1,33 @@
+# CI de SQWAT (tarea 1.2). Aún no hay repositorio remoto: este archivo queda listo
+# para cuando conectes GitHub. Corre en cada push/PR: analizar, formatear, testear y compilar.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.7'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter analyze
+      - run: dart format --output=none --set-exit-if-changed lib test
+      # Los goldens se generan en Windows; los píxeles cambian entre sistemas, así que en Linux se excluyen.
+      - run: flutter test --exclude-tags golden
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqwat-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk

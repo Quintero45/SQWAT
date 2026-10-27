@@ -1,0 +1,22 @@
+{
+  "@@locale": "es",
+  "appTitle": "SQWAT",
+  "tagline": "Baja hondo, sube fuerte.",
+  "welcomeTagline": "Registra. Supera. Repite.",
+  "tabToday": "Hoy",
+  "tabWorkouts": "Entrenos",
+  "tabProgress": "Progreso",
+  "tabAchievements": "Logros",
+  "tabProfile": "Perfil",
+  "startSet": "EMPEZAR SERIE",
+  "start": "EMPEZAR",
+  "skip": "Saltar",
+  "onboardingTitle": "BIENVENIDO A SQWAT",
+  "onboardingFinish": "EMPEZAR",
+  "placeholderSoon": "Esta pantalla llega en el próximo bloque de la fase 1.",
+  "exercisesLoaded": "{count} ejercicios en tu biblioteca",
+  "@exercisesLoaded": {"placeholders": {"count": {"type": "int"}}},
+  "emptyRoutinesTitle": "AÚN NO HAY RUTINAS",
+  "emptyRoutinesBody": "Crea tu primera rutina o usa una plantilla.",
+  "createRoutine": "CREAR RUTINA"
+}
