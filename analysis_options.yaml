@@ -35,3 +35,6 @@ linter:
     - unnecessary_lambdas
     - unnecessary_parenthesis
     - use_super_parameters
+
+formatter:
+  page_width: 100

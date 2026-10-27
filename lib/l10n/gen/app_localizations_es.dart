@@ -48,8 +48,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingFinish => 'EMPEZAR';
 
   @override
-  String get placeholderSoon =>
-      'Esta pantalla llega en el próximo bloque de la fase 1.';
+  String get placeholderSoon => 'Esta pantalla llega en el próximo bloque de la fase 1.';
 
   @override
   String exercisesLoaded(int count) {
