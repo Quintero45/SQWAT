@@ -1,0 +1,67 @@
+import 'package:drift/drift.dart';
+
+/// user_profile: una sola fila con id 'me'.
+@DataClassName('UserProfile')
+class UserProfileTable extends Table {
+  @override
+  String get tableName => 'user_profile';
+
+  TextColumn get id => text().withDefault(const Constant('me'))();
+  TextColumn get name => text().nullable()();
+
+  /// fuerza · musculo · constancia · grasa
+  TextColumn get goal => text().withDefault(const Constant('constancia'))();
+
+  /// principiante · intermedio · avanzado
+  TextColumn get level => text().withDefault(const Constant('principiante'))();
+  IntColumn get daysPerWeek => integer().withDefault(const Constant(3))();
+
+  /// kg · lb (se GUARDA siempre en kg; esto es solo cómo se muestra).
+  TextColumn get units => text().withDefault(const Constant('kg'))();
+  RealColumn get bodyweightKg => real().nullable()();
+  BoolColumn get onboardingDone => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// settings: una sola fila con los valores por defecto del usuario.
+@DataClassName('AppSettings')
+class SettingsTable extends Table {
+  @override
+  String get tableName => 'settings';
+
+  TextColumn get id => text().withDefault(const Constant('me'))();
+  IntColumn get defaultSets => integer().withDefault(const Constant(3))();
+  IntColumn get defaultReps => integer().withDefault(const Constant(10))();
+  IntColumn get defaultRestSec => integer().withDefault(const Constant(90))();
+  RealColumn get barKg => real().withDefault(const Constant(20))();
+  TextColumn get platesJson => text().withDefault(
+    const Constant(
+      '[{"kg":25,"count":2},{"kg":20,"count":2},{"kg":15,"count":2},'
+      '{"kg":10,"count":2},{"kg":5,"count":2},{"kg":2.5,"count":2},{"kg":1.25,"count":2}]',
+    ),
+  )();
+  TextColumn get theme => text().withDefault(const Constant('dark'))();
+  TextColumn get locale => text().nullable()();
+  IntColumn get streakFreezesMonth => integer().withDefault(const Constant(1))();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// app_meta: clave/valor interno (p. ej. `seed_version`). No lo ve el usuario.
+@DataClassName('AppMetaEntry')
+class AppMetaTable extends Table {
+  @override
+  String get tableName => 'app_meta';
+
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
