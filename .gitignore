@@ -57,3 +57,5 @@ android/key.properties
 coverage/
 test/**/failures/
 *.sqlite
+
+/dist/
