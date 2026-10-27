@@ -1,0 +1,1454 @@
+{
+ "seedVersion": 1,
+ "exercises": [
+  {
+   "id": "squat_back",
+   "nameEs": "Sentadilla trasera",
+   "nameEn": "Back squat",
+   "slug": "sentadilla trasera squat back",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra",
+    "rack"
+   ],
+   "difficulty": 3,
+   "muscles": [
+    {
+     "muscle": "cuadriceps",
+     "role": "primary",
+     "pct": 45
+    },
+    {
+     "muscle": "gluteos",
+     "role": "primary",
+     "pct": 30
+    },
+    {
+     "muscle": "aductores",
+     "role": "secondary",
+     "pct": 10
+    },
+    {
+     "muscle": "lumbar",
+     "role": "secondary",
+     "pct": 10
+    },
+    {
+     "muscle": "abdomen",
+     "role": "secondary",
+     "pct": 5
+    }
+   ],
+   "content": {
+    "description": "La sentadilla trasera es el ejercicio rey del tren inferior: bajas con la barra apoyada en la parte alta de la espalda hasta romper el paralelo y subes empujando el suelo.",
+    "purpose": "Construye fuerza y músculo en cuádriceps y glúteos, y mejora la estabilidad del tronco para todo lo demás.",
+    "steps": [
+     "Barra sobre los trapecios, manos un poco más anchas que los hombros.",
+     "Pies al ancho de hombros, puntas ligeramente hacia afuera.",
+     "Respira hondo y aprieta el abdomen antes de bajar.",
+     "Baja llevando la cadera atrás y abajo, rodillas en la línea de los pies.",
+     "Rompe el paralelo: la cadera queda por debajo de la rodilla.",
+     "Sube empujando el suelo, pecho arriba, y suelta el aire arriba."
+    ],
+    "benefits": [
+     "Más fuerza en piernas y glúteos",
+     "Tronco más estable",
+     "Transfiere a correr, saltar y la vida diaria",
+     "Gran estímulo para ganar músculo"
+    ],
+    "mistakes": [
+     {
+      "title": "Rodillas hacia adentro",
+      "highlight": [
+       "rodillas"
+      ],
+      "callout": "Empuja las rodillas hacia afuera, en la línea de los pies."
+     },
+     {
+      "title": "Talones despegados",
+      "highlight": [
+       "pies"
+      ],
+      "callout": "Todo el pie apoyado; el peso en el medio del pie."
+     },
+     {
+      "title": "Espalda redondeada abajo",
+      "highlight": [
+       "lumbar"
+      ],
+      "callout": "Baja solo hasta donde mantengas la espalda neutra."
+     }
+    ]
+   }
+  },
+  {
+   "id": "squat_front",
+   "nameEs": "Sentadilla frontal",
+   "nameEn": "Front squat",
+   "slug": "sentadilla frontal squat front",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra",
+    "rack"
+   ],
+   "difficulty": 4,
+   "muscles": [
+    {
+     "muscle": "cuadriceps",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "gluteos",
+     "role": "secondary",
+     "pct": 20
+    },
+    {
+     "muscle": "abdomen",
+     "role": "secondary",
+     "pct": 20
+    }
+   ]
+  },
+  {
+   "id": "squat_goblet",
+   "nameEs": "Sentadilla goblet",
+   "nameEn": "Goblet squat",
+   "slug": "sentadilla goblet squat goblet",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "cuadriceps",
+     "role": "primary",
+     "pct": 55
+    },
+    {
+     "muscle": "gluteos",
+     "role": "secondary",
+     "pct": 30
+    },
+    {
+     "muscle": "abdomen",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "leg_press",
+   "nameEs": "Prensa de piernas",
+   "nameEn": "Leg press",
+   "slug": "prensa de piernas leg press",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "maquina"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "cuadriceps",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "gluteos",
+     "role": "secondary",
+     "pct": 30
+    },
+    {
+     "muscle": "aductores",
+     "role": "secondary",
+     "pct": 10
+    }
+   ]
+  },
+  {
+   "id": "lunge_db",
+   "nameEs": "Zancadas con mancuernas",
+   "nameEn": "Dumbbell lunge",
+   "slug": "zancadas con mancuernas lunge db",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "cuadriceps",
+     "role": "primary",
+     "pct": 45
+    },
+    {
+     "muscle": "gluteos",
+     "role": "primary",
+     "pct": 40
+    },
+    {
+     "muscle": "aductores",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "split_squat_bulgarian",
+   "nameEs": "Sentadilla búlgara",
+   "nameEn": "Bulgarian split squat",
+   "slug": "sentadilla bulgara split squat bulgarian",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna",
+    "banco"
+   ],
+   "difficulty": 3,
+   "muscles": [
+    {
+     "muscle": "cuadriceps",
+     "role": "primary",
+     "pct": 50
+    },
+    {
+     "muscle": "gluteos",
+     "role": "primary",
+     "pct": 40
+    },
+    {
+     "muscle": "aductores",
+     "role": "secondary",
+     "pct": 10
+    }
+   ]
+  },
+  {
+   "id": "leg_extension",
+   "nameEs": "Extensión de cuádriceps",
+   "nameEn": "Leg extension",
+   "slug": "extension de cuadriceps leg extension",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "maquina"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "cuadriceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "leg_curl",
+   "nameEs": "Curl femoral",
+   "nameEn": "Leg curl",
+   "slug": "curl femoral leg curl",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "maquina"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "isquios",
+     "role": "primary",
+     "pct": 90
+    },
+    {
+     "muscle": "pantorrillas",
+     "role": "secondary",
+     "pct": 10
+    }
+   ]
+  },
+  {
+   "id": "deadlift",
+   "nameEs": "Peso muerto",
+   "nameEn": "Deadlift",
+   "slug": "peso muerto deadlift",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra"
+   ],
+   "difficulty": 4,
+   "muscles": [
+    {
+     "muscle": "isquios",
+     "role": "primary",
+     "pct": 25
+    },
+    {
+     "muscle": "gluteos",
+     "role": "primary",
+     "pct": 25
+    },
+    {
+     "muscle": "lumbar",
+     "role": "primary",
+     "pct": 20
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 10
+    },
+    {
+     "muscle": "dorsales",
+     "role": "secondary",
+     "pct": 10
+    },
+    {
+     "muscle": "cuadriceps",
+     "role": "secondary",
+     "pct": 10
+    }
+   ],
+   "content": {
+    "description": "El peso muerto levanta la barra desde el suelo hasta quedar de pie, con la espalda neutra y empujando con las piernas.",
+    "purpose": "Fortalece toda la cadena posterior: isquios, glúteos, espalda baja y agarre. Es el ejercicio donde más peso moverás.",
+    "steps": [
+     "Barra sobre el medio del pie, pies al ancho de cadera.",
+     "Agárrala justo por fuera de las piernas.",
+     "Baja la cadera hasta que las espinillas toquen la barra.",
+     "Pecho arriba, espalda neutra, aprieta dorsales (\"rompe la barra\").",
+     "Empuja el suelo y lleva la barra pegada al cuerpo.",
+     "Termina de pie con la cadera extendida, sin echarte atrás."
+    ],
+    "benefits": [
+     "Fuerza total del cuerpo",
+     "Espalda baja más resistente",
+     "Mejor agarre",
+     "Postura más firme"
+    ],
+    "mistakes": [
+     {
+      "title": "Espalda redondeada",
+      "highlight": [
+       "lumbar"
+      ],
+      "callout": "Espalda neutra: si se redondea, baja el peso."
+     },
+     {
+      "title": "Barra lejos del cuerpo",
+      "highlight": [
+       "barra"
+      ],
+      "callout": "La barra roza las piernas todo el recorrido."
+     },
+     {
+      "title": "Hiperextender arriba",
+      "highlight": [
+       "lumbar"
+      ],
+      "callout": "Arriba quédate recto, no te eches hacia atrás."
+     }
+    ]
+   }
+  },
+  {
+   "id": "deadlift_romanian",
+   "nameEs": "Peso muerto rumano",
+   "nameEn": "Romanian deadlift",
+   "slug": "peso muerto rumano deadlift romanian",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra"
+   ],
+   "difficulty": 3,
+   "muscles": [
+    {
+     "muscle": "isquios",
+     "role": "primary",
+     "pct": 55
+    },
+    {
+     "muscle": "gluteos",
+     "role": "primary",
+     "pct": 30
+    },
+    {
+     "muscle": "lumbar",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "hip_thrust",
+   "nameEs": "Hip thrust",
+   "nameEn": "Hip thrust",
+   "slug": "hip thrust hip thrust",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra",
+    "banco"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "gluteos",
+     "role": "primary",
+     "pct": 75
+    },
+    {
+     "muscle": "isquios",
+     "role": "secondary",
+     "pct": 25
+    }
+   ]
+  },
+  {
+   "id": "calf_raise_standing",
+   "nameEs": "Elevación de talones de pie",
+   "nameEn": "Standing calf raise",
+   "slug": "elevacion de talones de pie calf raise standing",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "maquina"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "pantorrillas",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "bench_press",
+   "nameEs": "Press de banca",
+   "nameEn": "Bench press",
+   "slug": "press de banca bench press",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra",
+    "banco"
+   ],
+   "difficulty": 3,
+   "muscles": [
+    {
+     "muscle": "pecho",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "triceps",
+     "role": "secondary",
+     "pct": 25
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 15
+    }
+   ],
+   "content": {
+    "description": "El press de banca es el básico de empuje horizontal: acostado en el banco, bajas la barra al pecho con control y la empujas hasta estirar los brazos.",
+    "purpose": "Desarrolla fuerza y tamaño en pecho, tríceps y hombros delanteros.",
+    "steps": [
+     "Acuéstate con los ojos bajo la barra y los pies firmes en el suelo.",
+     "Junta las escápulas y saca un poco el pecho (arco leve).",
+     "Agarre algo más ancho que los hombros, muñecas rectas.",
+     "Baja la barra a la parte baja del pecho, codos a unos 45°.",
+     "Toca el pecho sin rebotar y empuja hacia arriba y un poco atrás."
+    ],
+    "benefits": [
+     "Más fuerza de empuje",
+     "Pecho y tríceps más grandes",
+     "Medible: progresión clara semana a semana"
+    ],
+    "mistakes": [
+     {
+      "title": "Codos muy abiertos",
+      "highlight": [
+       "codos",
+       "hombros"
+      ],
+      "callout": "Codos a 45°, no en cruz: protege tus hombros."
+     },
+     {
+      "title": "Rebotar la barra en el pecho",
+      "highlight": [
+       "pecho"
+      ],
+      "callout": "Pausa suave: controla la bajada."
+     },
+     {
+      "title": "Glúteos levantados",
+      "highlight": [
+       "gluteos"
+      ],
+      "callout": "Glúteos en el banco todo el movimiento."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bench_press_incline_db",
+   "nameEs": "Press inclinado con mancuernas",
+   "nameEn": "Incline dumbbell press",
+   "slug": "press inclinado con mancuernas bench press incline db",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna",
+    "banco"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "pecho",
+     "role": "primary",
+     "pct": 55
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 30
+    },
+    {
+     "muscle": "triceps",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "bench_press_db",
+   "nameEs": "Press de banca con mancuernas",
+   "nameEn": "Dumbbell bench press",
+   "slug": "press de banca con mancuernas bench press db",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna",
+    "banco"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "pecho",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "triceps",
+     "role": "secondary",
+     "pct": 25
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "chest_fly_cable",
+   "nameEs": "Aperturas en polea",
+   "nameEn": "Cable fly",
+   "slug": "aperturas en polea chest fly cable",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "polea"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "pecho",
+     "role": "primary",
+     "pct": 85
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "push_up",
+   "nameEs": "Flexiones",
+   "nameEn": "Push-up",
+   "slug": "flexiones push up",
+   "type": "compuesto",
+   "logType": "reps",
+   "equipment": [
+    "peso_corporal"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "pecho",
+     "role": "primary",
+     "pct": 55
+    },
+    {
+     "muscle": "triceps",
+     "role": "secondary",
+     "pct": 30
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "dips",
+   "nameEs": "Fondos en paralelas",
+   "nameEn": "Dips",
+   "slug": "fondos en paralelas dips",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "paralelas"
+   ],
+   "difficulty": 3,
+   "muscles": [
+    {
+     "muscle": "pecho",
+     "role": "primary",
+     "pct": 45
+    },
+    {
+     "muscle": "triceps",
+     "role": "primary",
+     "pct": 40
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "overhead_press",
+   "nameEs": "Press militar",
+   "nameEn": "Overhead press",
+   "slug": "press militar overhead press",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra"
+   ],
+   "difficulty": 3,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "triceps",
+     "role": "secondary",
+     "pct": 30
+    },
+    {
+     "muscle": "abdomen",
+     "role": "secondary",
+     "pct": 10
+    }
+   ]
+  },
+  {
+   "id": "shoulder_press_db",
+   "nameEs": "Press de hombros con mancuernas",
+   "nameEn": "Dumbbell shoulder press",
+   "slug": "press de hombros con mancuernas shoulder press db",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna",
+    "banco"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 65
+    },
+    {
+     "muscle": "triceps",
+     "role": "secondary",
+     "pct": 35
+    }
+   ]
+  },
+  {
+   "id": "lateral_raise",
+   "nameEs": "Elevaciones laterales",
+   "nameEn": "Lateral raise",
+   "slug": "elevaciones laterales lateral raise",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 90
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 10
+    }
+   ]
+  },
+  {
+   "id": "face_pull",
+   "nameEs": "Face pull",
+   "nameEn": "Face pull",
+   "slug": "face pull face pull",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "polea"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 40
+    }
+   ]
+  },
+  {
+   "id": "rear_delt_fly",
+   "nameEs": "Pájaros (deltoide posterior)",
+   "nameEn": "Rear delt fly",
+   "slug": "pajaros (deltoide posterior) rear delt fly",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 80
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 20
+    }
+   ]
+  },
+  {
+   "id": "pull_up",
+   "nameEs": "Dominadas",
+   "nameEn": "Pull-up",
+   "slug": "dominadas pull up",
+   "type": "compuesto",
+   "logType": "reps",
+   "equipment": [
+    "barra_fija"
+   ],
+   "difficulty": 4,
+   "muscles": [
+    {
+     "muscle": "dorsales",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "biceps",
+     "role": "secondary",
+     "pct": 25
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "lat_pulldown",
+   "nameEs": "Jalón al pecho",
+   "nameEn": "Lat pulldown",
+   "slug": "jalon al pecho lat pulldown",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "polea"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "dorsales",
+     "role": "primary",
+     "pct": 65
+    },
+    {
+     "muscle": "biceps",
+     "role": "secondary",
+     "pct": 25
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 10
+    }
+   ]
+  },
+  {
+   "id": "barbell_row",
+   "nameEs": "Remo con barra",
+   "nameEn": "Barbell row",
+   "slug": "remo con barra barbell row",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra"
+   ],
+   "difficulty": 3,
+   "muscles": [
+    {
+     "muscle": "dorsales",
+     "role": "primary",
+     "pct": 50
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 25
+    },
+    {
+     "muscle": "biceps",
+     "role": "secondary",
+     "pct": 15
+    },
+    {
+     "muscle": "lumbar",
+     "role": "secondary",
+     "pct": 10
+    }
+   ]
+  },
+  {
+   "id": "db_row",
+   "nameEs": "Remo con mancuerna",
+   "nameEn": "Dumbbell row",
+   "slug": "remo con mancuerna db row",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna",
+    "banco"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "dorsales",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "biceps",
+     "role": "secondary",
+     "pct": 25
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "seated_cable_row",
+   "nameEs": "Remo sentado en polea",
+   "nameEn": "Seated cable row",
+   "slug": "remo sentado en polea seated cable row",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "polea"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "dorsales",
+     "role": "primary",
+     "pct": 55
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 30
+    },
+    {
+     "muscle": "biceps",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "shrug",
+   "nameEs": "Encogimientos",
+   "nameEn": "Shrug",
+   "slug": "encogimientos shrug",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "trapecio",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "biceps_curl_bar",
+   "nameEs": "Curl de bíceps con barra",
+   "nameEn": "Barbell curl",
+   "slug": "curl de biceps con barra biceps curl bar",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "biceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "hammer_curl",
+   "nameEs": "Curl martillo",
+   "nameEn": "Hammer curl",
+   "slug": "curl martillo hammer curl",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "mancuerna"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "biceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "triceps_pushdown",
+   "nameEs": "Extensión de tríceps en polea",
+   "nameEn": "Triceps pushdown",
+   "slug": "extension de triceps en polea triceps pushdown",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "polea"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "triceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "skull_crusher",
+   "nameEs": "Press francés",
+   "nameEn": "Skull crusher",
+   "slug": "press frances skull crusher",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "barra",
+    "banco"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "triceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "plank",
+   "nameEs": "Plancha",
+   "nameEn": "Plank",
+   "slug": "plancha plank",
+   "type": "aislado",
+   "logType": "tiempo",
+   "equipment": [
+    "peso_corporal"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "abdomen",
+     "role": "primary",
+     "pct": 80
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 20
+    }
+   ]
+  },
+  {
+   "id": "crunch",
+   "nameEs": "Abdominales (crunch)",
+   "nameEn": "Crunch",
+   "slug": "abdominales (crunch) crunch",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "peso_corporal"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "abdomen",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "hanging_leg_raise",
+   "nameEs": "Elevación de piernas colgado",
+   "nameEn": "Hanging leg raise",
+   "slug": "elevacion de piernas colgado hanging leg raise",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "barra_fija"
+   ],
+   "difficulty": 3,
+   "muscles": [
+    {
+     "muscle": "abdomen",
+     "role": "primary",
+     "pct": 90
+    },
+    {
+     "muscle": "dorsales",
+     "role": "secondary",
+     "pct": 10
+    }
+   ]
+  },
+  {
+   "id": "back_extension",
+   "nameEs": "Hiperextensiones",
+   "nameEn": "Back extension",
+   "slug": "hiperextensiones back extension",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banco"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "lumbar",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "gluteos",
+     "role": "secondary",
+     "pct": 25
+    },
+    {
+     "muscle": "isquios",
+     "role": "secondary",
+     "pct": 15
+    }
+   ]
+  },
+  {
+   "id": "hip_adduction",
+   "nameEs": "Aductores en máquina",
+   "nameEn": "Hip adduction",
+   "slug": "aductores en maquina hip adduction",
+   "type": "aislado",
+   "logType": "peso_reps",
+   "equipment": [
+    "maquina"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "aductores",
+     "role": "primary",
+     "pct": 100
+    }
+   ]
+  },
+  {
+   "id": "kettlebell_swing",
+   "nameEs": "Swing con kettlebell",
+   "nameEn": "Kettlebell swing",
+   "slug": "swing con kettlebell kettlebell swing",
+   "type": "compuesto",
+   "logType": "peso_reps",
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "gluteos",
+     "role": "primary",
+     "pct": 50
+    },
+    {
+     "muscle": "isquios",
+     "role": "secondary",
+     "pct": 30
+    },
+    {
+     "muscle": "lumbar",
+     "role": "secondary",
+     "pct": 20
+    }
+   ]
+  },
+  {
+   "id": "farmer_walk",
+   "nameEs": "Paseo del granjero",
+   "nameEn": "Farmer's walk",
+   "slug": "paseo del granjero farmer walk",
+   "type": "compuesto",
+   "logType": "tiempo",
+   "equipment": [
+    "mancuerna"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "trapecio",
+     "role": "primary",
+     "pct": 50
+    },
+    {
+     "muscle": "abdomen",
+     "role": "secondary",
+     "pct": 30
+    },
+    {
+     "muscle": "pantorrillas",
+     "role": "secondary",
+     "pct": 20
+    }
+   ]
+  }
+ ],
+ "templates": [
+  {
+   "id": "tpl_full_body_3",
+   "nameEs": "Cuerpo completo 3 días",
+   "nameEn": "Full body 3 days",
+   "daysPerWeek": 3,
+   "goal": "constancia",
+   "routines": [
+    {
+     "name": "Cuerpo completo A",
+     "items": [
+      {
+       "exerciseId": "squat_back",
+       "sets": 3,
+       "reps": 8,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "bench_press",
+       "sets": 3,
+       "reps": 8,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "barbell_row",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 90
+      },
+      {
+       "exerciseId": "plank",
+       "sets": 3,
+       "reps": 1,
+       "restSec": 60
+      }
+     ]
+    },
+    {
+     "name": "Cuerpo completo B",
+     "items": [
+      {
+       "exerciseId": "deadlift",
+       "sets": 3,
+       "reps": 5,
+       "restSec": 150
+      },
+      {
+       "exerciseId": "overhead_press",
+       "sets": 3,
+       "reps": 8,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "lat_pulldown",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 90
+      },
+      {
+       "exerciseId": "lunge_db",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 90
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tpl_upper_lower_4",
+   "nameEs": "Torso / Pierna 4 días",
+   "nameEn": "Upper / Lower 4 days",
+   "daysPerWeek": 4,
+   "goal": "fuerza",
+   "routines": [
+    {
+     "name": "Torso",
+     "items": [
+      {
+       "exerciseId": "bench_press",
+       "sets": 4,
+       "reps": 6,
+       "restSec": 150
+      },
+      {
+       "exerciseId": "barbell_row",
+       "sets": 4,
+       "reps": 8,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "shoulder_press_db",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 90
+      },
+      {
+       "exerciseId": "lat_pulldown",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 90
+      },
+      {
+       "exerciseId": "triceps_pushdown",
+       "sets": 3,
+       "reps": 12,
+       "restSec": 60
+      }
+     ]
+    },
+    {
+     "name": "Pierna",
+     "items": [
+      {
+       "exerciseId": "squat_back",
+       "sets": 4,
+       "reps": 6,
+       "restSec": 150
+      },
+      {
+       "exerciseId": "deadlift_romanian",
+       "sets": 3,
+       "reps": 8,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "leg_press",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 90
+      },
+      {
+       "exerciseId": "leg_curl",
+       "sets": 3,
+       "reps": 12,
+       "restSec": 60
+      },
+      {
+       "exerciseId": "calf_raise_standing",
+       "sets": 3,
+       "reps": 15,
+       "restSec": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tpl_ppl_6",
+   "nameEs": "Empuje / Tirón / Pierna",
+   "nameEn": "Push / Pull / Legs",
+   "daysPerWeek": 6,
+   "goal": "musculo",
+   "routines": [
+    {
+     "name": "Empuje",
+     "items": [
+      {
+       "exerciseId": "bench_press",
+       "sets": 4,
+       "reps": 8,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "bench_press_incline_db",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 90
+      },
+      {
+       "exerciseId": "overhead_press",
+       "sets": 3,
+       "reps": 8,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "lateral_raise",
+       "sets": 3,
+       "reps": 15,
+       "restSec": 60
+      },
+      {
+       "exerciseId": "triceps_pushdown",
+       "sets": 3,
+       "reps": 12,
+       "restSec": 60
+      }
+     ]
+    },
+    {
+     "name": "Tirón",
+     "items": [
+      {
+       "exerciseId": "pull_up",
+       "sets": 4,
+       "reps": 8,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "barbell_row",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 90
+      },
+      {
+       "exerciseId": "face_pull",
+       "sets": 3,
+       "reps": 15,
+       "restSec": 60
+      },
+      {
+       "exerciseId": "biceps_curl_bar",
+       "sets": 3,
+       "reps": 12,
+       "restSec": 60
+      },
+      {
+       "exerciseId": "hammer_curl",
+       "sets": 3,
+       "reps": 12,
+       "restSec": 60
+      }
+     ]
+    },
+    {
+     "name": "Pierna",
+     "items": [
+      {
+       "exerciseId": "squat_back",
+       "sets": 4,
+       "reps": 8,
+       "restSec": 150
+      },
+      {
+       "exerciseId": "deadlift_romanian",
+       "sets": 3,
+       "reps": 10,
+       "restSec": 120
+      },
+      {
+       "exerciseId": "leg_press",
+       "sets": 3,
+       "reps": 12,
+       "restSec": 90
+      },
+      {
+       "exerciseId": "leg_curl",
+       "sets": 3,
+       "reps": 12,
+       "restSec": 60
+      },
+      {
+       "exerciseId": "calf_raise_standing",
+       "sets": 4,
+       "reps": 15,
+       "restSec": 60
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
