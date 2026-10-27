@@ -1,0 +1,143 @@
+{
+  "brand": {
+    "name": "SQWAT",
+    "tagline": {
+      "es": "Baja hondo, sube fuerte.",
+      "en": "Drop low. Stand tall.",
+      "welcome_es": "Registra. Supera. Repite."
+    },
+    "package": "app.sqwat"
+  },
+  "color": {
+    "primitive": {
+      "ink": {
+        "950": "#070B09",
+        "900": "#0C1410",
+        "800": "#121D17",
+        "700": "#1A2920",
+        "600": "#24382C",
+        "500": "#3A5444"
+      },
+      "moss": {
+        "900": "#0B2A1C",
+        "700": "#0F4D30",
+        "500": "#1C7A4C",
+        "300": "#4FB884"
+      },
+      "volt": {
+        "300": "#D6FF70",
+        "500": "#C6FF3D",
+        "600": "#B6FF00",
+        "700": "#8DBF1A"
+      },
+      "bone": {
+        "0": "#FFFFFF",
+        "50": "#F2F5EF",
+        "100": "#E6EBE3",
+        "200": "#D3DBD2",
+        "300": "#A9B5AC",
+        "500": "#6E7C72"
+      },
+      "sky": {
+        "500": "#5CE1E6"
+      },
+      "ember": {
+        "500": "#FF6B3D"
+      },
+      "red": {
+        "500": "#FF4D5E"
+      }
+    },
+    "semantic": {
+      "dark": {
+        "bg/base": "#070B09",
+        "bg/surface": "#0C1410",
+        "bg/elevated": "#121D17",
+        "bg/raised": "#1A2920",
+        "bg/brand": "#0B2A1C",
+        "border/subtle": "#24382C",
+        "border/strong": "#3A5444",
+        "text/primary": "#F2F5EF",
+        "text/secondary": "#A9B5AC",
+        "text/muted": "#6E7C72",
+        "text/on-accent": "#070B09",
+        "text/accent": "#C6FF3D",
+        "accent/primary": "#C6FF3D",
+        "accent/acid": "#B6FF00",
+        "accent/hover": "#D6FF70",
+        "accent/pressed": "#8DBF1A",
+        "status/danger": "#FF4D5E",
+        "status/success": "#4FB884"
+      },
+      "light": {
+        "bg/base": "#F2F5EF",
+        "bg/surface": "#FFFFFF",
+        "bg/elevated": "#E6EBE3",
+        "text/primary": "#070B09",
+        "text/secondary": "#3A5444",
+        "text/accent": "#0F4D30",
+        "accent/primary": "#0F4D30",
+        "text/on-accent": "#FFFFFF"
+      }
+    }
+  },
+  "font": {
+    "display": {
+      "family": "Barlow Condensed",
+      "weight": 900,
+      "style": "italic",
+      "letterSpacing": -0.02
+    },
+    "body": {
+      "family": "Manrope",
+      "weights": [
+        400,
+        600,
+        700,
+        800
+      ]
+    }
+  },
+  "type": {
+    "display/xl": 72,
+    "display/l": 56,
+    "display/m": 40,
+    "title": 24,
+    "body/l": 17,
+    "body/m": 15,
+    "label": 13,
+    "display/gym": 96,
+    "display/gym-s": 64
+  },
+  "space": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    56,
+    80
+  ],
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "pill": 999
+  },
+  "logo": {
+    "clearSpace": "width of the W's central V",
+    "minDigital": {
+      "symbol": 16,
+      "lockup": 96
+    },
+    "minPrint_mm": {
+      "symbol": 6,
+      "lockup": 25
+    }
+  }
+}
