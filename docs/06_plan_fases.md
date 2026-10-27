@@ -15,11 +15,13 @@
 
 | Fase | Objetivo | Funcionalidades | Esfuerzo | APK |
 |---|---|---|---|---|
-| 1 | MVP local: entrenar y registrar | F01, F02, F03 (núcleo), F04, F05 básica, F06 básico, F09 básico, F10, racha simple | 6–8 semanas (60–80 h) | `sqwat-0.1.0` |
+| 1 | MVP local: entrenar y registrar | F01, F02, F03 (núcleo), F04 (+ anterior/sugerencia, tipos de serie, RIR, descanso en bloqueo, PR al instante), F05 básica, F06 básico, F09 básico, F10, racha simple | 7–9 semanas (72–92 h) | `sqwat-0.1.0` |
 | 2 | Constancia y orden | F03 completo (planificador), F08, F07, F09 completo (copia, tema), F16 notificaciones | 4–5 semanas (40–50 h) | `sqwat-0.2.0` |
-| 3 | Entrenar mejor | F11 planes, F12 herramientas, F13 modo gimnasio, F05 fichas completas | 4–6 semanas (40–60 h) | `sqwat-0.3.0` |
+| 3 | Entrenar mejor | F11 planes, F12 herramientas, F13 modo gimnasio, F05 fichas completas, cambiar ejercicio en sesión, progresión automática fuera de planes, series por músculo con mapa corporal, importar Strong/Hevy | 6–8 semanas (60–80 h) | `sqwat-0.3.0` |
 | 4 | Compartir y recuperarse | F14 compartir, F15 recuperación, F16 widgets | 4–5 semanas (40–50 h) | `sqwat-0.4.0` |
 | 5 | Pulido y publicación | rendimiento, accesibilidad, EN, Play Store | 2–3 semanas (20–30 h) | `sqwat-1.0.0` (AAB + APK) |
+
+**Total estimado:** 23–30 semanas (232–302 h); antes 20–27 semanas (200–270 h). Cambio del 27 oct 2026 por el análisis de competencia (ADR-016, `08_analisis_competencia.md`).
 
 ---
 ## Fase 1 · MVP local
@@ -44,27 +46,32 @@
 | 1.13 | Lista/detalle de rutinas, plantillas 1 toque, borrar con DESHACER | Soft delete, snackbars, UX sin diálogos |
 | 1.14 | Planificador simple F03-06 (asignar rutina/descanso por día) | Modelado semanal, consultas por fecha |
 | 1.15 | Hoy F02 (estado según el día, EMPEZAR en 1 toque, continuar sesión) | Composición de streams, lógica de estado |
-| 1.16 | Logger F04-01 con series prellenadas, ✓, superserie, notas | Escrituras incrementales, transacciones |
-| 1.17 | Temporizador de descanso basado en `endsAt` + notificación local de fin | Ciclo de vida de la app, notificaciones |
-| 1.18 | Detección de PR (Epley) y resumen F04-02 | Lógica de dominio pura con tests unitarios |
-| 1.19 | Progreso F06: gráficas, PRs, calendario, historial | Agregados SQL, gráficas |
-| 1.20 | Racha simple en Hoy | Algoritmos sobre fechas, tests de borde |
-| 1.21 | Ajustes básicos F09-01, errores globales F10 | Manejo de errores, Result/sealed classes |
-| 1.22 | Test de integración: onboarding → crear rutina (5 toques) → entreno → PR | Tests end-to-end |
-| 1.23 | Build release firmado del APK | Firmado Android, keystore |
+| 1.16 | Logger F04-01: ✓ en 1 toque, superserie, notas, guardado incremental | Escrituras incrementales, transacciones |
+| 1.17 | **Sesión anterior en cada serie** + mejora sugerida prellenada (+2,5 kg o +1 rep si la vez anterior cumpliste las reps; si no, repetir) | Consultas "última sesión", reglas de dominio puras |
+| 1.18 | **Tipos de serie** (calentamiento C · normal · al fallo F · drop D) con 1 toque sobre el número de serie; calentamiento fuera de volumen y PR | Enums persistidos, estado por fila |
+| 1.19 | **RIR opcional** por serie (chips 0·1·2·3+, nunca obligatorio, oculto si no se usa) | UX opcional sin fricción, columnas nulas |
+| 1.20 | Temporizador de descanso basado en `endsAt` + **notificación persistente con cuenta atrás visible en pantalla de bloqueo** (cronómetro nativo, acciones +15 s / SALTAR) + aviso de fin | Ciclo de vida, notificaciones ongoing, permisos Android 13/14 |
+| 1.21 | **Detección automática de PR** al marcar ✓ (e1RM Epley, mejor kg, mejores reps a un peso) con feedback inmediato (vibración + chip PR en la fila) y resumen F04-02 | Lógica de dominio pura con tests unitarios |
+| 1.22 | Progreso F06: gráficas, PRs, calendario, historial | Agregados SQL, gráficas |
+| 1.23 | Racha simple en Hoy | Algoritmos sobre fechas, tests de borde |
+| 1.24 | Ajustes básicos F09-01, errores globales F10 | Manejo de errores, Result/sealed classes |
+| 1.25 | Test de integración: onboarding → crear rutina (5 toques) → entreno (anterior, tipo de serie, RIR) → PR | Tests end-to-end |
+| 1.26 | Build release firmado del APK | Firmado Android, keystore |
 
 **Tablas:** user_profile, settings, exercises, exercise_content, exercise_muscles, routines, routine_exercises, week_plan_days, templates, sessions, set_logs, personal_records.
-**Tests:** unit (Epley, PR, racha, defaults), BD en memoria (DAOs), widget (logger, constructor, selector), golden (componentes base), 1 integración end-to-end.
+**Tests:** unit (Epley, PR por tipo, sugerencia de mejora, tipos de serie excluidos de volumen, racha, defaults), BD en memoria (DAOs), widget (logger, constructor, selector), golden (componentes base), 1 integración end-to-end.
 **APK:** `sqwat-0.1.0.apk`. **Prueba en tu teléfono:**
 1. Onboarding completo y con "Saltar".
 2. Crear una rutina de 3 ejercicios y contar toques (esperado 7).
 3. Usar una plantilla.
-4. Hacer un entreno real en el gimnasio: series, descanso con pantalla bloqueada (debe sonar/vibrar), terminar.
+4. Hacer un entreno real en el gimnasio: series, descanso con pantalla bloqueada (la cuenta atrás se ve en la pantalla de bloqueo y suena/vibra al acabar), terminar.
+4b. En la segunda sesión: cada serie muestra la anterior y trae la mejora sugerida ya puesta; marcar una serie de calentamiento y una al fallo; poner RIR en una serie (y comprobar que no es obligatorio).
+4c. Superar un peso: el PR aparece en la fila al marcar ✓, no solo al final.
 5. Cerrar la app a mitad de entreno y volver ("Continuar").
 6. Ver progreso y PR al día siguiente.
 7. Modo avión todo el rato.
-**Riesgos:** alcance grande para una primera fase (mitigación: si se pasa de 8 semanas, se mueven F06-04/05 a la fase 2); notificación de descanso en Android 13/14 (permisos de notificación y alarmas exactas); rendimiento del logger con historial largo.
-**Definición de hecho:** todas las tareas cerradas con test; CI verde; APK instalado y probado por ti sin bloqueos; 0 crashes en tu prueba en el gimnasio; los datos sobreviven a reiniciar el teléfono; textos en ARB (es).
+**Riesgos:** alcance grande para una primera fase (mitigación: si se pasa de 9 semanas, se mueven F06-04/05 y luego RIR (1.19) a la fase 2); notificación de descanso en Android 13/14 (permisos de notificación y alarmas exactas); rendimiento del logger con historial largo.
+**Definición de hecho:** todas las tareas cerradas con test; CI verde; registrar una serie sigue costando 1 toque con anterior y sugerencia prellenadas; tipo de serie y RIR nunca bloquean el ✓; la cuenta atrás del descanso visible con el móvil bloqueado; PR avisado al marcar la serie; APK instalado y probado por ti sin bloqueos; 0 crashes en tu prueba en el gimnasio; los datos sobreviven a reiniciar el teléfono; textos en ARB (es).
 **Decisión que necesito de ti:**
 - (a) ¿Apruebas el alcance de la Fase 1 tal cual o mueves algo (p. ej. Progreso completo) a la Fase 2?
 - (b) ¿Mínimo Android a soportar? Propuesta: Android 7.0 (API 24).
@@ -85,7 +92,7 @@
 | 2.5 | Peso corporal y medidas con gráfica | Reutilizar componentes, media móvil |
 | 2.6 | Fotos de progreso en almacenamiento privado | Cámara, permisos, archivos |
 | 2.7 | NotificationService: canales, presets, horas de silencio, acciones | Notificaciones avanzadas Android |
-| 2.8 | Copia `.sqwat` exportar/importar + CSV | Serialización, zip, transacciones, versionado |
+| 2.8 | Copia `.sqwat` exportar/importar + **exportar CSV** (sesiones y series con tipo y RIR); se mantiene en Fase 2 porque los datos solo viven en el teléfono | Serialización, zip, transacciones, versionado |
 | 2.9 | Tema claro | Theming por modo |
 | 2.10 | Migración de esquema v1→v2 con test | Migraciones seguras |
 
@@ -98,6 +105,7 @@
 4. Desbloquear un logro.
 5. Exportar copia a Drive, borrar datos de la app e importar.
 6. Fotos y medidas.
+7. Exportar CSV y abrirlo en una hoja de cálculo (incluye tipo de serie y RIR).
 **Riesgos:** fiabilidad de notificaciones programadas (optimización de batería del fabricante); restauraciones con versiones distintas.
 **Definición de hecho:** actualización sin pérdida de datos; copia restaurada idéntica (test automatizado); notificaciones verificadas en tu teléfono durante una semana.
 **Decisión que necesito de ti:** ¿qué logros quieres en el catálogo inicial (propuesta en 01_PRD F08)? ¿Hora por defecto del recordatorio (propuesta 18:30)?
@@ -116,12 +124,16 @@
 | 3.4 | Modo gimnasio: layout grande, zurdo, wakelock, vibración | Diseño adaptable, APIs de plataforma |
 | 3.5 | Bloqueo táctil y sugerencia de discos dentro del modo | Gestos (long-press), overlays |
 | 3.6 | Lote de 10–20 fichas completas de ejercicios (contenido + ilustraciones) | Pipeline de contenido, assets |
+| 3.7 | **Cambiar ejercicio a mitad de sesión** (máquina ocupada): sugiere alternativas del mismo músculo y equipo; conserva las series ya hechas | Consultas por similitud, edición de sesión en curso |
+| 3.8 | **Progresión automática fuera de planes**: al cumplir las reps objetivo en todas las series, la rutina sube peso/reps sola (reutiliza el motor de 3.2; desactivable por ejercicio) | Reutilizar dominio, reglas configurables con defaults |
+| 3.9 | **Series por músculo con mapa corporal** (semana actual, colores por volumen; en Hoy y Progreso) | CustomPainter/SVG interactivo, agregados por músculo |
+| 3.10 | **Importar historial de Strong y Hevy (CSV)**: mapeo de ejercicios por nombre con revisión manual de los no reconocidos | Parsing CSV robusto, mapeo difuso, importaciones transaccionales |
 
-**Tablas:** plans, plan_weeks, plan_sessions, plan_enrollments, gym_mode_settings (+ contenido en exercise_content).
-**Tests:** unit (progresión, discos, calentamiento), widget (modo gimnasio en ambas manos), golden (pantalla gym).
-**APK:** `sqwat-0.3.0.apk`. **Prueba:** empezar un plan y entrenar 2 semanas viendo cómo sube el peso; usar el modo gimnasio en el soporte con la pantalla siempre encendida; bloqueo táctil en el bolsillo; comprobar los discos sugeridos en la barra real.
+**Tablas:** plans, plan_weeks, plan_sessions, plan_enrollments, gym_mode_settings, import_jobs (+ contenido en exercise_content; `auto_progress` en routine_exercises; `swapped_from_exercise_id` en set_logs).
+**Tests:** unit (progresión, progresión fuera de planes, discos, calentamiento, series por músculo), import con CSV reales de Strong y Hevy, widget (modo gimnasio en ambas manos), golden (pantalla gym).
+**APK:** `sqwat-0.3.0.apk`. **Prueba:** cambiar un ejercicio con la máquina ocupada; ver cómo la rutina sube sola tras cumplir las reps; revisar el mapa corporal de la semana; importar un CSV exportado de Strong o Hevy; empezar un plan y entrenar 2 semanas viendo cómo sube el peso; usar el modo gimnasio en el soporte con la pantalla siempre encendida; bloqueo táctil en el bolsillo; comprobar los discos sugeridos en la barra real.
 **Riesgos:** reglas de progresión discutibles (mitigación: conservadoras y editables); consumo de batería con pantalla encendida; tiempo de producir contenido de ejercicios.
-**Definición de hecho:** plan de 8 semanas simulado en tests sin errores; modo gimnasio usado en un entreno real completo; batería razonable (sin cifra objetivo hasta medir).
+**Definición de hecho:** plan de 8 semanas simulado en tests sin errores; cambiar ejercicio en sesión en ≤2 toques; tu historial de Strong/Hevy importado sin duplicados; mapa corporal coincide con las series registradas; modo gimnasio usado en un entreno real completo; batería razonable (sin cifra objetivo hasta medir).
 **Decisión que necesito de ti:** ¿qué planes seed incluir (propuesta: Full body 3 días, Upper/Lower 4 días, PPL 6 días)? ¿Qué 20 ejercicios priorizar para fichas completas?
 
 ---
@@ -164,5 +176,6 @@
 2. **Figma:** los componentes son grupos SVG importados, no componentes Figma con variantes ni estilos/variables. Pendiente convertirlos si se va a iterar el diseño o trabajar con más personas. La página "Pantallas v1" se reimporta desde `figma_import/rows/`.
 3. **Contenido:** más ejercicios con demostración (objetivo: todas las fichas de los ejercicios usados en plantillas y planes) y **programas guiados** (planes con explicación semana a semana). Requiere un proceso para producir ilustraciones y textos revisados.
 4. **Vídeo de demostración:** opcional; hoy se resuelve con ilustraciones locales.
-5. **Sincronización en la nube / cuenta:** fuera de alcance; la arquitectura de repositorios lo permite más adelante.
-6. **Revisión de contenido técnico** (técnica, recuperación) por un entrenador certificado antes de publicar.
+5. **Backlog (después de la Fase 5, desde el análisis de competencia):** superseries avanzadas y circuitos, Health Connect, Wear OS, notas por serie.
+6. **Sincronización en la nube / cuenta:** fuera de alcance; la arquitectura de repositorios lo permite más adelante.
+7. **Revisión de contenido técnico** (técnica, recuperación) por un entrenador certificado antes de publicar.

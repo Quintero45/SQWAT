@@ -62,13 +62,19 @@ Formato de criterios: *Dado / Cuando / Entonces* abreviado. Los códigos de pant
 - Quiero marcar una serie como hecha con un toque usando el peso de la última vez.
 - Quiero un temporizador que arranque solo y me avise al terminar aunque bloquee el móvil.
 - Quiero ver al terminar duración, volumen, series y si hice PR.
+- Quiero ver qué hice la última vez y que la app me proponga el siguiente paso sin pensar.
+- Quiero marcar calentamientos y series al fallo y, si quiero, cuánto me quedó en reserva (RIR).
+- Quiero cambiar un ejercicio si la máquina está ocupada (Fase 3).
 **Criterios**
-- Fila de serie muestra "Anterior: kg × reps"; ✓ registra `SetLog` y arranca descanso (`restSec` del ejercicio).
+- Fila de serie muestra "Anterior: kg × reps (RIR)" de la última sesión de ese ejercicio y llega **prellenada con la mejora sugerida**: si la vez anterior completaste las reps objetivo en todas las series → +2,5 kg (compuestos) / +1 rep (aislados, hasta rep_max); si no → repetir. Se puede corregir con los steppers; ✓ registra `SetLog` y arranca descanso (`restSec` del ejercicio).
+- **Tipo de serie:** tocar el número de serie alterna normal → C (calentamiento) → F (al fallo) → D (drop). Calentamiento no cuenta para volumen, PR ni sugerencia; drop se agrupa con la serie anterior sin descanso.
+- **RIR opcional:** chips 0 · 1 · 2 · 3+ junto a la fila tras marcar ✓; nunca obligatorio; ocultable en Ajustes (por defecto visible y vacío).
 - Steppers peso ±2,5 kg (±5 lb), reps ±1; mantener pulsado acelera.
-- El descanso sigue con app en segundo plano (notificación de fin, F16 tipo `restEnd`).
-- PR detectado al guardar serie (mayor kg×reps o 1RM estimado Epley) → marca PR en la fila y en el resumen.
+- El descanso sigue con app en segundo plano: **notificación persistente con cuenta atrás visible en la pantalla de bloqueo** (cronómetro nativo de Android, acciones +15 s y SALTAR) y aviso de fin con sonido/vibración (F16 tipo `restEnd`).
+- **PR automático al marcar ✓** (tipos: mejor e1RM Epley, mejor kg, más reps a un mismo peso; excluye calentamiento) → vibración corta + chip PR en la fila al instante, y lista en el resumen F04-02.
 - Terminar con series pendientes → F04-06; sin pendientes termina directo.
 - La sesión se guarda de forma incremental: si la app muere, al volver aparece "Continuar entreno".
+- **Fase 3:** cambiar ejercicio en sesión (alternativas mismo músculo/equipo, conserva series hechas); progresión automática fuera de planes (desactivable por ejercicio).
 **Estados:** sesión vacía (0 series) al terminar → se descarta sin guardar con snackbar; superserie A1/A2 alterna ejercicios y el descanso aplica tras A2.
 
 ## F05 · Biblioteca y detalle de ejercicios — MVP (básica) · v1.1 (contenido completo)
@@ -96,6 +102,7 @@ Formato de criterios: *Dado / Cuando / Entonces* abreviado. Los códigos de pant
 - Segmentado Semana/Mes/Año; gráfica de línea de mejor serie (1RM estimado) por ejercicio elegido.
 - Volumen semanal (kg) y sesiones; constancia = sesiones hechas / planificadas.
 - Historial ordenado por fecha, toque → detalle de sesión (solo lectura, editable en v1.1).
+- **Fase 3:** series por músculo de la semana con mapa corporal (también resumido en Hoy); importar historial de Strong/Hevy (CSV) desde Ajustes › Copia.
 **Estados:** < 2 sesiones → F06-02 con mensaje motivador; ejercicio sin datos → gráfica vacía punteada.
 
 ## F07 · Medidas corporales — v1.1

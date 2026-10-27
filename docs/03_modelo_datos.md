@@ -18,7 +18,7 @@ Convenciones: tablas en plural snake_case; `id TEXT` UUID v4 (permite fusionar c
 | onboarding_done | BOOL | |
 
 ### settings (1 fila)
-default_sets INT=3 · default_reps INT=10 · default_rest_sec INT=90 · bar_kg REAL=20 · plates_json TEXT (`[{kg:25,count:2},…]`) · theme TEXT=dark · locale TEXT NULL · streak_freezes_month INT=1.
+default_sets INT=3 · default_reps INT=10 · default_rest_sec INT=90 · bar_kg REAL=20 · plates_json TEXT (`[{kg:25,count:2},…]`) · theme TEXT=dark · locale TEXT NULL · streak_freezes_month INT=1 · show_rir BOOL=1 · suggest_progression BOOL=1.
 
 ### exercises
 
@@ -47,7 +47,7 @@ exercise_id FK · muscle TEXT (pecho·hombros·biceps·triceps·abdomen·dorsale
 id PK · name · color TEXT NULL · notes NULL · source_template_id NULL · created_at · updated_at · deleted_at NULL.
 
 ### routine_exercises
-id PK · routine_id FK→routines (CASCADE) · exercise_id FK→exercises · position INT · sets INT=3 · reps INT=10 · rep_min/rep_max INT NULL · weight_kg REAL NULL (NULL = usar último) · rest_sec INT=90 · superset_group INT NULL · notes NULL. Índice `(routine_id, position)`.
+id PK · routine_id FK→routines (CASCADE) · exercise_id FK→exercises · position INT · sets INT=3 · reps INT=10 · rep_min/rep_max INT NULL · weight_kg REAL NULL (NULL = usar último) · rest_sec INT=90 · superset_group INT NULL · notes NULL · **auto_progress BOOL=1** (Fase 3). Índice `(routine_id, position)`.
 
 ### week_plan_days
 weekday INT PK (1=lunes…7) · routine_id FK NULL · is_rest BOOL. (Un único planificador semanal; los planes escriben aquí.)
@@ -65,11 +65,12 @@ id PK · name_es/en · days_per_week · goal · payload_json (rutinas y ejercici
 id PK · routine_id NULL FK · plan_session_id NULL FK · started_at · ended_at NULL (NULL = en curso) · notes NULL · volume_kg REAL (cacheado al terminar) · gym_mode BOOL. Índice `started_at`.
 
 ### set_logs
-id PK · session_id FK (CASCADE) · exercise_id FK · set_index INT · kg REAL · reps INT · seconds INT NULL · rpe REAL NULL · is_warmup BOOL · is_pr BOOL · e1rm REAL (Epley cacheado) · rest_taken_sec INT NULL · superset_group NULL · done_at INT.
+id PK · session_id FK (CASCADE) · exercise_id FK · set_index INT · kg REAL · reps INT · seconds INT NULL · rpe REAL NULL · **set_type TEXT=normal** (normal·warmup·failure·drop; sustituye a `is_warmup`) · **rir INT NULL** (0–3, 3 = 3+; opcional) · is_pr BOOL · **swapped_from_exercise_id TEXT NULL** (Fase 3) · e1rm REAL (Epley cacheado) · rest_taken_sec INT NULL · superset_group NULL · done_at INT.
 Índices: `(exercise_id, done_at)` (anterior/PR/gráficas), `session_id`.
 
 ### personal_records (derivable; cache para rendimiento)
-exercise_id PK · best_e1rm REAL · best_kg REAL · best_reps INT · set_log_id FK · achieved_at.
+id PK · exercise_id FK · kind TEXT (e1rm·max_kg·reps_at_kg) · value REAL · kg REAL NULL (para reps_at_kg) · set_log_id FK · achieved_at. Único `(exercise_id, kind, kg)`. Se actualiza en la misma transacción que el `SetLog` (feedback al instante) y se puede reconstruir desde set_logs (excluye `set_type=warmup`).
+Sugerencia de la serie siguiente: **calculada** (no se guarda) desde la última sesión del ejercicio por `(exercise_id, done_at)`.
 
 ### body_weights · measurements · progress_photos
 - body_weights: id · date (INT día) UNIQUE · kg.
@@ -94,7 +95,7 @@ routines 1─N routine_exercises N─1 exercises 1─1 exercise_content
 exercises 1─N exercise_muscles
 week_plan_days N─1 routines          plans 1─N plan_weeks 1─N plan_sessions N─1 routines
 sessions 1─N set_logs N─1 exercises  sessions N─1 routines / plan_sessions
-personal_records 1─1 exercises
+personal_records N─1 exercises
 ```
 FK con `PRAGMA foreign_keys = ON`. Borrar ejercicio usado en historial = borrado suave (nunca CASCADE sobre set_logs).
 
@@ -114,5 +115,6 @@ FK con `PRAGMA foreign_keys = ON`. Borrar ejercicio usado en historial = borrado
 ## 5. Backup / export
 - **Exportar copia:** `sqwat_backup_YYYYMMDD.sqwat` = zip con `data.json` (`{format:1, schemaVersion, exportedAt, tables:{…}}`) y fotos opcionales. Se comparte por la hoja del sistema (Drive, correo, archivos).
 - **Importar:** validar formato y versión → BD temporal → migrar si es antigua → reemplazo en transacción (F10-05). Si falla, la BD actual queda intacta.
-- **CSV:** sesiones y series (`fecha, rutina, ejercicio, serie, kg, reps, rpe`) para hojas de cálculo.
+- **CSV (Fase 2):** sesiones y series (`fecha, rutina, ejercicio, serie, tipo, kg, reps, rir, rpe`) para hojas de cálculo.
+- **Importar Strong/Hevy (Fase 3):** CSV → tabla `import_jobs` (id · source TEXT strong·hevy · file_name · created_at · status · mapping_json) → sesiones y series marcadas con el `import_job_id`, deshacer por lote; ejercicios no reconocidos se mapean a mano o se crean como personalizados.
 - Recordatorio opcional de copia mensual (notificación tipo resumen).
