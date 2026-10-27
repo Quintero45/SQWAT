@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../features/onboarding/application/onboarding_controller.dart';
+import '../l10n/gen/app_localizations.dart';
+import 'router.dart';
+import 'theme/sqwat_theme.dart';
+
+/// El router vive en un provider: se crea una sola vez y escucha el onboarding.
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<bool?>(ref.read(onboardingControllerProvider));
+  ref.listen(onboardingControllerProvider, (_, next) => refresh.value = next);
+  final router = buildRouter(onboardingDone: () => refresh.value, refresh: refresh);
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});
+
+class SqwatApp extends ConsumerWidget {
+  const SqwatApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
+      onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
+      debugShowCheckedModeBanner: false,
+      theme: SqwatTheme.dark,
+      locale: const Locale('es'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      routerConfig: ref.watch(routerProvider),
+    );
+  }
+}

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-// Punto de entrada. En las siguientes tareas aquí se monta ProviderScope y el router.
+import 'app/app.dart';
+
 void main() {
-  runApp(
-    const MaterialApp(
-      home: Scaffold(body: Center(child: Text('SQWAT'))),
-    ),
-  );
+  runApp(const ProviderScope(child: SqwatApp()));
 }
