@@ -114,7 +114,8 @@ class _SqButtonState extends State<SqButton> {
         onTapCancel: () => _set(false),
         onTap: _enabled
             ? () {
-                SqFeedback.tap();
+                // CTA principal (Volt): clic + vibración; el resto solo vibra.
+                widget.variant == SqButtonVariant.primary ? SqFeedback.cta() : SqFeedback.tap();
                 widget.onPressed!();
               }
             : null,

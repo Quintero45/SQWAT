@@ -970,4 +970,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backHome => 'VOLVER A INICIO';
+
+  @override
+  String get testSound => 'Probar sonido';
+
+  @override
+  String get testVibration => 'Probar vibración';
+
+  @override
+  String get testAction => 'PROBAR';
 }

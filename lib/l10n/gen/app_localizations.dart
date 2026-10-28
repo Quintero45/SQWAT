@@ -1771,6 +1771,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'VOLVER A INICIO'**
   String get backHome;
+
+  /// No description provided for @testSound.
+  ///
+  /// In es, this message translates to:
+  /// **'Probar sonido'**
+  String get testSound;
+
+  /// No description provided for @testVibration.
+  ///
+  /// In es, this message translates to:
+  /// **'Probar vibración'**
+  String get testVibration;
+
+  /// No description provided for @testAction.
+  ///
+  /// In es, this message translates to:
+  /// **'PROBAR'**
+  String get testAction;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

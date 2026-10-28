@@ -1,7 +1,7 @@
 """Genera los sonidos originales de SQWAT (WAV mono 22,05 kHz, 16 bit). Sin samples de terceros.
 
 set_done: dos notas ascendentes · rest_done: triple pitido suave ·
-pr: fanfarria corta (arpegio mayor + acorde). Todos con fundido para no "clicar".
+tap: clic corto del CTA · pr: fanfarria corta (arpegio mayor + acorde). Todos con fundido para no "clicar".
 """
 import math, struct, wave, os
 
@@ -39,5 +39,6 @@ save('rest_done', tone(880, 0.09) + silence(0.07) + tone(880, 0.09) + silence(0.
 c, e, g, c2 = 523.25, 659.25, 783.99, 1046.5
 save('pr', tone(c, 0.09) + tone(e, 0.09) + tone(g, 0.09) +
      mix(tone(c2, 0.5, release=0.35), tone(g, 0.5, release=0.35), tone(e, 0.5, release=0.35)))
+save('tap', tone(1200, 0.035, 0.35, attack=0.002, release=0.025))  # CTA principal
 for f in sorted(os.listdir(OUT)):
     print(f, os.path.getsize(f'{OUT}/{f}'), 'bytes')

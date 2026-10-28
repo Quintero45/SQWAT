@@ -595,5 +595,8 @@
   "errorTitle": "ALGO FALLÓ",
   "errorBody": "No perdiste nada: tus series ya están guardadas. Prueba otra vez.",
   "retry": "REINTENTAR",
-  "backHome": "VOLVER A INICIO"
+  "backHome": "VOLVER A INICIO",
+  "testSound": "Probar sonido",
+  "testVibration": "Probar vibración",
+  "testAction": "PROBAR"
 }

@@ -84,6 +84,19 @@ class ProfilePage extends ConsumerWidget {
           onChanged: ref.read(feedbackSettingsProvider.notifier).setHaptics,
         ),
       ),
+      // Diagnóstico: suenan/vibran aunque el interruptor esté apagado.
+      SqSettingRow(
+        icon: SqIcons.rayo,
+        label: l.testSound,
+        trailing: value(l.testAction),
+        onTap: SqFeedback.testSound,
+      ),
+      SqSettingRow(
+        icon: SqIcons.mano,
+        label: l.testVibration,
+        trailing: value(l.testAction),
+        onTap: SqFeedback.testVibration,
+      ),
       SqSettingRow(
         icon: SqIcons.temporizador,
         label: l.defaultRest,

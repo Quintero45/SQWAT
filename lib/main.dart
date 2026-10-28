@@ -25,6 +25,7 @@ Future<void> main() async {
   await SeedLoader(db, () => rootBundle.loadString('assets/seed/seed_v1.json')).run();
   await loadFeedbackSettings(db);
   SqFeedback.player = AudioplayersSoundPlayer();
+  SqFeedback.vibrator = PackageVibrator();
   final SqNotifications notifications = Platform.isAndroid
       ? LocalNotifications()
       : NoopNotifications();
