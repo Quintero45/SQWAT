@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/app.dart';
 import 'package:sqwat/app/router.dart';
+import 'package:sqwat/core/db/app_database.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
+import 'package:sqwat/features/workout/data/workout_repository.dart';
 
 import '../helpers/app_harness.dart';
 import '../helpers/test_db.dart';
@@ -19,22 +21,26 @@ void main() {
   Future<void> shot(
     WidgetTester t,
     String name,
-    String? location, {
+    String? location0, {
     bool onboarded = true,
     bool withTemplate = false,
     Future<void> Function(WidgetTester t)? act,
+    Future<String> Function(AppDatabase db)? before,
   }) async {
+    var location = location0;
     final db = await seededDb(t, onboarded: onboarded);
-    final c = await pumpSqwat(t, db, size: const Size(390, 844));
+    if (before != null) await t.runAsync(() async => location = await before(db));
     if (withTemplate) {
+      // Antes de montar la app: con la UI viva, runAsync + transacción se cuelga.
       await t.runAsync(() async {
         final tpl = (await db.routinesDao.allTemplates()).first;
-        await c.read(routineRepositoryProvider).createFromTemplate(tpl.id);
+        await RoutineRepository(db).createFromTemplate(tpl.id);
       });
-      await settle(t);
     }
-    if (location != null) {
-      c.read(routerProvider).go(location);
+    final c = await pumpSqwat(t, db, size: const Size(390, 844));
+    final go = location;
+    if (go != null) {
+      c.read(routerProvider).go(go);
       await settle(t);
     }
     if (act != null) await act(t);
@@ -93,4 +99,25 @@ void main() {
   testWidgets('F06-01 progreso', skip: skip, (t) => shot(t, 'F06-01', Routes.progress));
   testWidgets('F08-01 logros', skip: skip, (t) => shot(t, 'F08-01', Routes.achievements));
   testWidgets('F09-01 perfil', skip: skip, (t) => shot(t, 'F09-01', Routes.profile));
+  Future<String> session(AppDatabase db, {bool finish = false}) async {
+    final w = WorkoutRepository(db, clock: () => DateTime(2026, 10, 20, 18));
+    final a = await w.start(null);
+    await w.logSet(sessionId: a, exerciseId: 'squat_back', setIndex: 0, kg: 100, reps: 5);
+    await w.finish(a);
+    final tpl = (await db.routinesDao.allTemplates()).first;
+    final r = await RoutineRepository(db).createFromTemplate(tpl.id);
+    final w2 = WorkoutRepository(db);
+    final b = await w2.start(r.first);
+    if (!finish) return Routes.workout(b);
+    await w2.logSet(sessionId: b, exerciseId: 'squat_back', setIndex: 0, kg: 105, reps: 5);
+    await w2.finish(b);
+    return Routes.summary(b);
+  }
+
+  testWidgets('F17-01 logger', skip: skip, (t) => shot(t, 'F17-01', null, before: session));
+  testWidgets(
+    'F17-07 resumen',
+    skip: skip,
+    (t) => shot(t, 'F17-07', null, before: (db) => session(db, finish: true)),
+  );
 }
