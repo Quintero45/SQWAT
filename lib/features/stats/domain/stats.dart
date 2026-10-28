@@ -9,22 +9,6 @@ DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 /// Lunes de la semana de [d].
 DateTime weekStart(DateTime d) => dayOf(d).subtract(Duration(days: d.weekday - 1));
 
-/// Racha en días: cuenta desde el primer entreno de la cadena actual hasta hoy.
-/// La cadena se rompe si pasan [maxGap] días seguidos o más SIN entrenar
-/// (descansar 1–2 días es parte del plan, no rompe la racha).
-int streakDays(Iterable<DateTime> sessions, DateTime today, {int maxGap = 3}) {
-  final days = sessions.map(dayOf).toSet().toList()..sort();
-  if (days.isEmpty) return 0;
-  final t = dayOf(today);
-  if (t.difference(days.last).inDays >= maxGap) return 0;
-  var start = days.last;
-  for (var i = days.length - 2; i >= 0; i--) {
-    if (start.difference(days[i]).inDays > maxGap) break;
-    start = days[i];
-  }
-  return t.difference(start).inDays + 1;
-}
-
 /// Una sesión terminada, reducida a lo que usan las estadísticas.
 class SessionStat {
   const SessionStat({required this.startedAt, required this.volumeKg, required this.sets});
@@ -109,18 +93,4 @@ List<Achievement> computeAchievements({
     a('double', 'DOBLE DÍA', 'Dos entrenos el mismo día.', 'repetir', doubleDay),
     a('pr10', '10 RÉCORDS', '10 marcas personales.', 'corazon', null, prCount >= 10),
   ];
-}
-
-/// Mejor racha histórica (para logros).
-int bestStreak(Iterable<DateTime> sessions, {int maxGap = 3}) {
-  final days = sessions.map(dayOf).toSet().toList()..sort();
-  if (days.isEmpty) return 0;
-  var best = 1;
-  var start = days.first;
-  for (var i = 1; i < days.length; i++) {
-    if (days[i].difference(days[i - 1]).inDays > maxGap) start = days[i];
-    final len = days[i].difference(start).inDays + 1;
-    if (len > best) best = len;
-  }
-  return best;
 }

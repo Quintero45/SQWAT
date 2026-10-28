@@ -25,12 +25,13 @@ void main() {
     bool onboarded = true,
     bool withTemplate = false,
     Future<void> Function(WidgetTester t)? act,
-    Future<String> Function(AppDatabase db)? before,
+    Future<String?> Function(AppDatabase db)? before,
     Size size = const Size(390, 844),
+    DateTime? now,
   }) async {
     var location = location0;
     final db = await seededDb(t, onboarded: onboarded);
-    if (before != null) await t.runAsync(() async => location = await before(db));
+    if (before != null) await t.runAsync(() async => location = (await before(db)) ?? location);
     if (withTemplate) {
       // Antes de montar la app: con la UI viva, runAsync + transacción se cuelga.
       await t.runAsync(() async {
@@ -38,7 +39,7 @@ void main() {
         await RoutineRepository(db).createFromTemplate(tpl.id);
       });
     }
-    final c = await pumpSqwat(t, db, size: size);
+    final c = await pumpSqwat(t, db, size: size, now: now);
     final go = location;
     if (go != null) {
       c.read(routerProvider).go(go);
@@ -157,4 +158,36 @@ void main() {
       before: (db) => session(db, finish: true),
     ),
   );
+
+  // ── Fase 2 ──
+  final now = DateTime(2026, 10, 27, 19); // martes
+  /// Plan L M J V S entreno, X D descanso; entrenos del 12 al 27 de octubre
+  /// salvo el jueves 15 (lo salva el comodín de octubre).
+  Future<String?> history(AppDatabase db) async {
+    final tpl = (await db.routinesDao.allTemplates()).first;
+    final rs = await RoutineRepository(db).createFromTemplate(tpl.id);
+    final repo = RoutineRepository(db);
+    for (final d in [1, 2, 4, 5, 6]) {
+      await repo.assignDay(d, routineId: rs.first);
+    }
+    for (final d in [3, 7]) {
+      await repo.assignDay(d, isRest: true);
+    }
+    var kg = 80.0;
+    for (var day = 12; day <= 27; day++) {
+      final at = DateTime(2026, 10, day, 18);
+      if (const [3, 7].contains(at.weekday) || day == 15) continue;
+      final w = WorkoutRepository(db, clock: () => at);
+      final s = await w.start(rs.first);
+      await w.logSet(sessionId: s, exerciseId: 'squat_back', setIndex: 0, kg: kg += 2.5, reps: 5);
+      await w.finish(s);
+    }
+    return null;
+  }
+
+  for (final (name, size) in const [('F08-02', Size(390, 844)), ('F08-02_360', Size(360, 780))]) {
+    testWidgets('$name racha', skip: skip, (t) async {
+      await shot(t, name, Routes.streak, size: size, now: now, before: history);
+    });
+  }
 }

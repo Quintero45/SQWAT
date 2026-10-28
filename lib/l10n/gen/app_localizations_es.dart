@@ -1049,4 +1049,45 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get timedTitle => 'Por tiempo';
+
+  @override
+  String get streakDetailTitle => 'Racha';
+
+  @override
+  String streakDaysBig(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'DÍAS|DE RACHA',
+      one: 'DÍA|DE RACHA',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakRecord(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n días', one: '1 día');
+    return 'Récord: $_temp0';
+  }
+
+  @override
+  String get last5Weeks => 'Últimas 5 semanas';
+
+  @override
+  String get rules => 'Reglas';
+
+  @override
+  String get ruleTrain => 'Entrenar o descansar en un día planificado suma.';
+
+  @override
+  String get ruleMiss => 'Saltarte un día de entreno la rompe.';
+
+  @override
+  String get ruleFreeze => '1 comodín por mes para salvarla.';
+
+  @override
+  String get freezeAvailable => 'Comodín de este mes: disponible. Se usa solo si fallas un día.';
+
+  @override
+  String get freezeUsed => 'Comodín de este mes: ya usado.';
 }

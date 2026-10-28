@@ -8,6 +8,7 @@ import 'package:sqwat/app/app.dart';
 import 'package:sqwat/core/db/app_database.dart';
 import 'package:sqwat/core/db/db_providers.dart';
 import 'package:sqwat/core/db/seed/seed_loader.dart';
+import 'package:sqwat/core/utils/clock.dart';
 
 import 'test_db.dart';
 
@@ -33,9 +34,15 @@ Future<ProviderContainer> pumpSqwat(
   AppDatabase db, {
   String? location,
   Size size = const Size(400, 860),
+  DateTime? now,
 }) async {
   await tester.binding.setSurfaceSize(size);
-  final container = ProviderContainer(overrides: [databaseProvider.overrideWithValue(db)]);
+  final container = ProviderContainer(
+    overrides: [
+      databaseProvider.overrideWithValue(db),
+      if (now != null) clockProvider.overrideWithValue(() => now),
+    ],
+  );
   await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const SqwatApp()));
   await settle(tester);
   if (location != null) {

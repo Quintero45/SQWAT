@@ -1897,6 +1897,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Por tiempo'**
   String get timedTitle;
+
+  /// No description provided for @streakDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha'**
+  String get streakDetailTitle;
+
+  /// No description provided for @streakDaysBig.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{DÍA|DE RACHA} other{DÍAS|DE RACHA}}'**
+  String streakDaysBig(int n);
+
+  /// No description provided for @streakRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'Récord: {n, plural, =1{1 día} other{{n} días}}'**
+  String streakRecord(int n);
+
+  /// No description provided for @last5Weeks.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimas 5 semanas'**
+  String get last5Weeks;
+
+  /// No description provided for @rules.
+  ///
+  /// In es, this message translates to:
+  /// **'Reglas'**
+  String get rules;
+
+  /// No description provided for @ruleTrain.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenar o descansar en un día planificado suma.'**
+  String get ruleTrain;
+
+  /// No description provided for @ruleMiss.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltarte un día de entreno la rompe.'**
+  String get ruleMiss;
+
+  /// No description provided for @ruleFreeze.
+  ///
+  /// In es, this message translates to:
+  /// **'1 comodín por mes para salvarla.'**
+  String get ruleFreeze;
+
+  /// No description provided for @freezeAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Comodín de este mes: disponible. Se usa solo si fallas un día.'**
+  String get freezeAvailable;
+
+  /// No description provided for @freezeUsed.
+  ///
+  /// In es, this message translates to:
+  /// **'Comodín de este mes: ya usado.'**
+  String get freezeUsed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

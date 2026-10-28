@@ -3,30 +3,11 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/core/db/seed/seed_loader.dart';
 import 'package:sqwat/features/stats/data/stats_repository.dart';
-import 'package:sqwat/features/stats/domain/stats.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 
 import '../../helpers/test_db.dart';
 
 void main() {
-  group('racha (bordes)', () {
-    test('varias sesiones el mismo día cuentan 1 día', () {
-      final t = DateTime(2026, 10, 27, 20);
-      expect(streakDays([DateTime(2026, 10, 27, 7), DateTime(2026, 10, 27, 19)], t), 1);
-    });
-    test('cruza cambio de mes y de año', () {
-      expect(streakDays([DateTime(2026, 10, 31), DateTime(2026, 11, 2)], DateTime(2026, 11, 2)), 3);
-      expect(streakDays([DateTime(2026, 12, 31), DateTime(2027)], DateTime(2027, 1, 2)), 3);
-    });
-    test('justo 2 días de descanso sigue viva; hoy sin entrenar también', () {
-      expect(streakDays([DateTime(2026, 10, 25)], DateTime(2026, 10, 27)), 3);
-    });
-    test('mejor racha con un hueco largo en medio', () {
-      final s = [DateTime(2026), DateTime(2026, 1, 3), DateTime(2026, 3)];
-      expect(bestStreak(s), 3);
-    });
-  });
-
   test('Progreso: sesiones, volumen y mejores marcas desde la BD (1.22)', () async {
     final db = newTestDatabase();
     addTearDown(db.close);

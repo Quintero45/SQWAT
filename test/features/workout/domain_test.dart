@@ -86,24 +86,6 @@ void main() {
     });
   });
 
-  group('racha', () {
-    final today = DateTime(2026, 10, 27);
-    test('sin sesiones = 0', () => expect(streakDays(const [], today), 0));
-    test('descansos de 1–2 días no rompen', () {
-      final s = [DateTime(2026, 10, 20), DateTime(2026, 10, 22), DateTime(2026, 10, 25)];
-      expect(streakDays(s, today), 8);
-    });
-    test('3 días sin entrenar la rompen', () {
-      expect(streakDays([DateTime(2026, 10, 24)], today), 0);
-      final s = [DateTime(2026, 10, 10), DateTime(2026, 10, 26)];
-      expect(streakDays(s, today), 2);
-    });
-    test('mejor racha histórica', () {
-      final s = [for (var d = 1; d <= 8; d++) DateTime(2026, 9, d), DateTime(2026, 10)];
-      expect(bestStreak(s), 8);
-    });
-  });
-
   test('logros: club 100 y primera sesión', () {
     final a = computeAchievements(
       sessions: [SessionStat(startedAt: DateTime(2026, 10, 1, 6), volumeKg: 11000, sets: 20)],

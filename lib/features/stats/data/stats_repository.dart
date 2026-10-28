@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/utils/clock.dart';
+import '../../streak/domain/streak.dart';
 import '../domain/stats.dart';
 
 /// Rango del selector de Progreso (F06-01).
@@ -22,6 +24,7 @@ class StatsSnapshot {
     required this.firstPrAt,
     required this.bestLifts,
     required this.dailyVolume,
+    this.streakResult,
   });
 
   final List<SessionStat> sessions;
@@ -39,6 +42,9 @@ class StatsSnapshot {
 
   /// Volumen por día de esta semana (lunes…domingo).
   final List<double> dailyVolume;
+
+  /// Racha completa (días, comodín) para F08-02. NULL en estados de carga.
+  final StreakResult? streakResult;
 
   int get sessionCount => sessions.length;
 
@@ -64,7 +70,14 @@ class StatsRepository {
   Stream<StatsSnapshot> watch() => _db
       .customSelect(
         'SELECT COUNT(*) c FROM sessions WHERE ended_at IS NOT NULL',
-        readsFrom: {_db.sessions, _db.setLogs, _db.personalRecords},
+        readsFrom: {
+          _db.sessions,
+          _db.setLogs,
+          _db.personalRecords,
+          _db.weekPlanDays,
+          _db.streakFreezes,
+          _db.achievements,
+        },
       )
       .watch()
       .asyncMap((_) => load());
@@ -137,10 +150,12 @@ class StatsRepository {
       lastPr = (name: last.read<String>('name_es'), kg: kg, delta: p == null ? null : kg - p);
     }
     final f = prAgg.data['f'];
+    final streak = await _streak(days, now);
     return StatsSnapshot(
       sessions: sessions,
-      streak: streakDays(days, now),
-      bestStreak: bestStreak(days),
+      streak: streak.current,
+      bestStreak: streak.best,
+      streakResult: streak,
       trainedThisWeek: {
         for (final s in sessions.where((s) => !s.startedAt.isBefore(ws))) s.startedAt.weekday,
       },
@@ -193,11 +208,44 @@ class StatsRepository {
     return r == null ? null : (id: r.read<String>('exercise_id'), name: r.read<String>('name_es'));
   }
 
+  /// Racha con el plan semanal y los comodines (2.4). Guarda los comodines que
+  /// el cálculo gaste (idempotente: la PK por mes impide gastar dos).
+  Future<StreakResult> _streak(Iterable<DateTime> sessionStarts, DateTime now) async {
+    final plan = {
+      for (final d in await _db.select(_db.weekPlanDays).get())
+        d.weekday: d.routineId != null
+            ? PlanKind.train
+            : d.isRest
+            ? PlanKind.rest
+            : PlanKind.none,
+    };
+    final used = {
+      for (final f in await _db.select(_db.streakFreezes).get()) f.month: DayKey.parse(f.date),
+    };
+    final settings = await _db.profileDao.getSettings();
+    final r = computeStreak(
+      trainedDays: sessionStarts.map(DayKey.of).toSet(),
+      plan: plan,
+      usedFreezes: used,
+      today: DayKey.of(now),
+      freezesPerMonth: settings.streakFreezesMonth,
+    );
+    for (final e in r.newFreezes.entries) {
+      await _db
+          .into(_db.streakFreezes)
+          .insert(
+            StreakFreezesCompanion.insert(month: e.key, date: e.value),
+            mode: InsertMode.insertOrIgnore,
+          );
+    }
+    return r;
+  }
+
   DateTime now() => _now();
 }
 
 final statsRepositoryProvider = Provider<StatsRepository>(
-  (ref) => StatsRepository(ref.watch(databaseProvider)),
+  (ref) => StatsRepository(ref.watch(databaseProvider), clock: ref.watch(clockProvider)),
 );
 
 final statsProvider = StreamProvider<StatsSnapshot>(

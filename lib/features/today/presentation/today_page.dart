@@ -76,12 +76,15 @@ class TodayPage extends ConsumerWidget {
                 style: context.sqType.displayXl.copyWith(fontSize: 52, height: 0.95),
               ),
               const SizedBox(height: 14),
-              SqStreakCard(
-                days: stats?.streak ?? 0,
-                trainedWeekdays: stats?.trainedThisWeek ?? const {},
-                title: l.streakTitle(stats?.streak ?? 0),
-                subtitle: l.streakSub,
-                weekdayLetters: const ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
+              SqPressable(
+                onTap: () => context.push(Routes.streak),
+                child: SqStreakCard(
+                  days: stats?.streak ?? 0,
+                  trainedWeekdays: stats?.trainedThisWeek ?? const {},
+                  title: l.streakTitle(stats?.streak ?? 0),
+                  subtitle: l.streakSub,
+                  weekdayLetters: const ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
+                ),
               ),
               const SizedBox(height: 20),
               _TodayCard(

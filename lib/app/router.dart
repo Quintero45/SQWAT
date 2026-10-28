@@ -9,6 +9,7 @@ import '../features/progress/presentation/progress_page.dart';
 import '../features/routines/presentation/routine_builder_page.dart';
 import '../features/routines/presentation/routine_detail_page.dart';
 import '../features/routines/presentation/workouts_page.dart';
+import '../features/streak/presentation/streak_page.dart';
 import '../features/today/presentation/today_page.dart';
 import '../features/workout/presentation/summary_page.dart';
 import '../features/workout/presentation/workout_page.dart';
@@ -23,6 +24,7 @@ abstract final class Routes {
   static const progress = '/progreso';
   static const achievements = '/logros';
   static const profile = '/perfil';
+  static const streak = '/logros/racha';
 
   // Subrutas de Entrenos (se abren encima, sin barra inferior).
   static const newRoutine = '/entrenos/rutina/nueva';
@@ -115,7 +117,21 @@ GoRouter buildRouter({
             ],
           ),
           _branch(Routes.progress, const ProgressPage()),
-          _branch(Routes.achievements, const AchievementsPage()),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.achievements,
+                builder: (_, _) => const AchievementsPage(),
+                routes: [
+                  GoRoute(
+                    path: 'racha',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const StreakPage(),
+                  ),
+                ],
+              ),
+            ],
+          ),
           _branch(Routes.profile, const ProfilePage()),
         ],
       ),
