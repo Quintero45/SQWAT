@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -59,12 +58,19 @@ class SummaryPage extends ConsumerWidget {
                     style: context.sqType.kicker.copyWith(color: c.textOnAccent),
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    (pr == null ? l.sessionDoneTitle : l.newPrTitle).replaceAll('|', '\n'),
-                    style: context.sqType.displayXl.copyWith(
-                      fontSize: 60,
-                      height: 0.92,
-                      color: c.textOnAccent,
+                  // Una palabra por línea como en Figma: se encoge antes que partirse
+                  // (en 360 dp "COMPLETA" partía y pisaba la W).
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      (pr == null ? l.sessionDoneTitle : l.newPrTitle).replaceAll('|', '\n'),
+                      softWrap: false,
+                      style: context.sqType.displayXl.copyWith(
+                        fontSize: 60,
+                        height: 0.92,
+                        color: c.textOnAccent,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -185,19 +191,8 @@ class SummaryPage extends ConsumerWidget {
                           label: l.share,
                           icon: SqIcons.compartir,
                           variant: SqButtonVariant.secondary,
-                          onPressed: () async {
-                            await Clipboard.setData(
-                              ClipboardData(
-                                text: l.shareText(
-                                  sum.routineName ?? 'SQWAT',
-                                  minutes,
-                                  fmtKg(sum.volumeKg),
-                                  sum.sets,
-                                ),
-                              ),
-                            );
-                            if (context.mounted) showSqToast(context, l.copied);
-                          },
+                          // Compartir llega en una fase posterior: aviso en vez de un toque muerto.
+                          onPressed: () => showSqToast(context, l.comingSoon),
                         ),
                       ),
                       Expanded(

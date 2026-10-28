@@ -163,11 +163,15 @@ class SqStatCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label.toUpperCase(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.sqType.caps.copyWith(color: mu),
+          // Se encoge en vez de cortar ("DURACI…") en 360 dp o con texto grande.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              label.toUpperCase(),
+              maxLines: 1,
+              style: context.sqType.caps.copyWith(color: mu),
+            ),
           ),
           const Spacer(),
           FittedBox(

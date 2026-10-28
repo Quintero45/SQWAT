@@ -744,8 +744,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String streakLine(Object days) {
-    return 'Racha de $days días. Sigue así.';
+  String streakLine(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Racha de $days días. Sigue así.',
+      one: 'Racha de 1 día. Sigue así.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -774,8 +780,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String streakTitle(Object days) {
-    return '$days DÍAS';
+  String streakTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days DÍAS',
+      one: '1 DÍA',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -979,4 +991,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get testAction => 'PROBAR';
+
+  @override
+  String get comingSoon => 'Próximamente';
 }

@@ -451,10 +451,12 @@
       "sets": {}
     }
   },
-  "streakLine": "Racha de {days} días. Sigue así.",
+  "streakLine": "{days, plural, =1{Racha de 1 día. Sigue así.} other{Racha de {days} días. Sigue así.}}",
   "@streakLine": {
     "placeholders": {
-      "days": {}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "volumeLabel": "Volumen",
@@ -474,10 +476,12 @@
       "name": {}
     }
   },
-  "streakTitle": "{days} DÍAS",
+  "streakTitle": "{days, plural, =1{1 DÍA} other{{days} DÍAS}}",
   "@streakTitle": {
     "placeholders": {
-      "days": {}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "streakSub": "Racha activa. No la sueltes.",
@@ -598,5 +602,6 @@
   "backHome": "VOLVER A INICIO",
   "testSound": "Probar sonido",
   "testVibration": "Probar vibración",
-  "testAction": "PROBAR"
+  "testAction": "PROBAR",
+  "comingSoon": "Próximamente"
 }

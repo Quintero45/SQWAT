@@ -1379,8 +1379,8 @@ abstract class AppLocalizations {
   /// No description provided for @streakLine.
   ///
   /// In es, this message translates to:
-  /// **'Racha de {days} días. Sigue así.'**
-  String streakLine(Object days);
+  /// **'{days, plural, =1{Racha de 1 día. Sigue así.} other{Racha de {days} días. Sigue así.}}'**
+  String streakLine(int days);
 
   /// No description provided for @volumeLabel.
   ///
@@ -1427,8 +1427,8 @@ abstract class AppLocalizations {
   /// No description provided for @streakTitle.
   ///
   /// In es, this message translates to:
-  /// **'{days} DÍAS'**
-  String streakTitle(Object days);
+  /// **'{days, plural, =1{1 DÍA} other{{days} DÍAS}}'**
+  String streakTitle(int days);
 
   /// No description provided for @streakSub.
   ///
@@ -1789,6 +1789,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'PROBAR'**
   String get testAction;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximamente'**
+  String get comingSoon;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

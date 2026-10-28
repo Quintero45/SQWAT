@@ -26,6 +26,7 @@ void main() {
     bool withTemplate = false,
     Future<void> Function(WidgetTester t)? act,
     Future<String> Function(AppDatabase db)? before,
+    Size size = const Size(390, 844),
   }) async {
     var location = location0;
     final db = await seededDb(t, onboarded: onboarded);
@@ -37,7 +38,7 @@ void main() {
         await RoutineRepository(db).createFromTemplate(tpl.id);
       });
     }
-    final c = await pumpSqwat(t, db, size: const Size(390, 844));
+    final c = await pumpSqwat(t, db, size: size);
     final go = location;
     if (go != null) {
       c.read(routerProvider).go(go);
@@ -119,5 +120,16 @@ void main() {
     'F17-07 resumen',
     skip: skip,
     (t) => shot(t, 'F17-07', null, before: (db) => session(db, finish: true)),
+  );
+  testWidgets(
+    'F17-07 resumen a 360 dp',
+    skip: skip,
+    (t) => shot(
+      t,
+      'F17-07_360',
+      null,
+      size: const Size(360, 780),
+      before: (db) => session(db, finish: true),
+    ),
   );
 }

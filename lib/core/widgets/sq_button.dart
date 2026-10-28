@@ -92,11 +92,13 @@ class _SqButtonState extends State<SqButton> {
                 const SizedBox(width: SqSpace.s),
               ],
               Flexible(
-                child: Text(
-                  widget.label.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.sqType.button.copyWith(color: fg, fontSize: small ? 17 : 20),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    widget.label.toUpperCase(),
+                    maxLines: 1,
+                    style: context.sqType.button.copyWith(color: fg, fontSize: small ? 17 : 20),
+                  ),
                 ),
               ),
             ],
