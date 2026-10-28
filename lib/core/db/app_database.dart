@@ -6,6 +6,7 @@ import 'daos/profile_dao.dart';
 import 'daos/routines_dao.dart';
 import 'daos/sessions_dao.dart';
 import 'tables/exercise_tables.dart';
+import 'tables/phase2_tables.dart';
 import 'tables/profile_tables.dart';
 import 'tables/routine_tables.dart';
 import 'tables/session_tables.dart';
@@ -36,6 +37,12 @@ part 'app_database.g.dart';
     Sessions,
     SetLogs,
     PersonalRecords,
+    Achievements,
+    StreakFreezes,
+    BodyWeights,
+    Measurements,
+    ProgressPhotos,
+    NotificationPrefsTable,
   ],
   daos: [ProfileDao, ExercisesDao, RoutinesDao, SessionsDao],
 )
@@ -43,7 +50,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -52,6 +59,7 @@ class AppDatabase extends _$AppDatabase {
       // Filas únicas con valores por defecto.
       await into(userProfileTable).insert(UserProfileTableCompanion.insert());
       await into(settingsTable).insert(SettingsTableCompanion.insert());
+      await into(notificationPrefsTable).insert(NotificationPrefsTableCompanion.insert());
       for (var d = 1; d <= 7; d++) {
         await into(weekPlanDays).insert(WeekPlanDaysCompanion.insert(weekday: Value(d)));
       }
@@ -83,6 +91,31 @@ class AppDatabase extends _$AppDatabase {
       if (from < 3 && to >= 3) {
         // Fichas completas: respiración. El seed v2 rellena el contenido.
         await m.addColumn(exerciseContents, exerciseContents.breathingEs);
+      }
+      if (from < 4 && to >= 4) {
+        // Fase 2: tablas nuevas + ajustes de tema y copia. Nada existente se toca.
+        for (final TableInfo<Table, Object?> t in [
+          achievements,
+          streakFreezes,
+          bodyWeights,
+          measurements,
+          progressPhotos,
+          notificationPrefsTable,
+        ]) {
+          await m.createTable(t);
+        }
+        await m.createIndex(idxMeasurementsPartDate);
+        for (final c in [
+          settingsTable.accent,
+          settingsTable.followSystemTheme,
+          settingsTable.autoBackup,
+          settingsTable.lastBackupAt,
+          settingsTable.lastBackupName,
+          settingsTable.lastBackupBytes,
+        ]) {
+          await m.addColumn(settingsTable, c);
+        }
+        await into(notificationPrefsTable).insert(NotificationPrefsTableCompanion.insert());
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

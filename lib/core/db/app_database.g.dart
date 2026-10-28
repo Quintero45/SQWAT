@@ -686,6 +686,69 @@ class $SettingsTableTable extends SettingsTable with TableInfo<$SettingsTableTab
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _accentMeta = const VerificationMeta('accent');
+  @override
+  late final GeneratedColumn<String> accent = GeneratedColumn<String>(
+    'accent',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('volt'),
+  );
+  static const VerificationMeta _followSystemThemeMeta = const VerificationMeta(
+    'followSystemTheme',
+  );
+  @override
+  late final GeneratedColumn<bool> followSystemTheme = GeneratedColumn<bool>(
+    'follow_system_theme',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("follow_system_theme" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _autoBackupMeta = const VerificationMeta('autoBackup');
+  @override
+  late final GeneratedColumn<bool> autoBackup = GeneratedColumn<bool>(
+    'auto_backup',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("auto_backup" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _lastBackupAtMeta = const VerificationMeta('lastBackupAt');
+  @override
+  late final GeneratedColumn<DateTime> lastBackupAt = GeneratedColumn<DateTime>(
+    'last_backup_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastBackupNameMeta = const VerificationMeta('lastBackupName');
+  @override
+  late final GeneratedColumn<String> lastBackupName = GeneratedColumn<String>(
+    'last_backup_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastBackupBytesMeta = const VerificationMeta('lastBackupBytes');
+  @override
+  late final GeneratedColumn<int> lastBackupBytes = GeneratedColumn<int>(
+    'last_backup_bytes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
@@ -709,6 +772,12 @@ class $SettingsTableTable extends SettingsTable with TableInfo<$SettingsTableTab
     streakFreezesMonth,
     showRir,
     suggestProgression,
+    accent,
+    followSystemTheme,
+    autoBackup,
+    lastBackupAt,
+    lastBackupName,
+    lastBackupBytes,
     updatedAt,
   ];
   @override
@@ -780,6 +849,42 @@ class $SettingsTableTable extends SettingsTable with TableInfo<$SettingsTableTab
         ),
       );
     }
+    if (data.containsKey('accent')) {
+      context.handle(_accentMeta, accent.isAcceptableOrUnknown(data['accent']!, _accentMeta));
+    }
+    if (data.containsKey('follow_system_theme')) {
+      context.handle(
+        _followSystemThemeMeta,
+        followSystemTheme.isAcceptableOrUnknown(
+          data['follow_system_theme']!,
+          _followSystemThemeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('auto_backup')) {
+      context.handle(
+        _autoBackupMeta,
+        autoBackup.isAcceptableOrUnknown(data['auto_backup']!, _autoBackupMeta),
+      );
+    }
+    if (data.containsKey('last_backup_at')) {
+      context.handle(
+        _lastBackupAtMeta,
+        lastBackupAt.isAcceptableOrUnknown(data['last_backup_at']!, _lastBackupAtMeta),
+      );
+    }
+    if (data.containsKey('last_backup_name')) {
+      context.handle(
+        _lastBackupNameMeta,
+        lastBackupName.isAcceptableOrUnknown(data['last_backup_name']!, _lastBackupNameMeta),
+      );
+    }
+    if (data.containsKey('last_backup_bytes')) {
+      context.handle(
+        _lastBackupBytesMeta,
+        lastBackupBytes.isAcceptableOrUnknown(data['last_backup_bytes']!, _lastBackupBytesMeta),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -836,6 +941,30 @@ class $SettingsTableTable extends SettingsTable with TableInfo<$SettingsTableTab
         DriftSqlType.bool,
         data['${effectivePrefix}suggest_progression'],
       )!,
+      accent: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}accent'],
+      )!,
+      followSystemTheme: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}follow_system_theme'],
+      )!,
+      autoBackup: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}auto_backup'],
+      )!,
+      lastBackupAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_backup_at'],
+      ),
+      lastBackupName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_backup_name'],
+      ),
+      lastBackupBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_backup_bytes'],
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -865,6 +994,16 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
 
   /// v2: prellenar la serie con la mejora sugerida (+2,5 kg o +1 rep).
   final bool suggestProgression;
+
+  /// v4: color de acento (volt · lime · cyan · coral) y seguir el tema del sistema.
+  final String accent;
+  final bool followSystemTheme;
+
+  /// v4: copia automática semanal (domingos 22:00) y datos de la última copia.
+  final bool autoBackup;
+  final DateTime? lastBackupAt;
+  final String? lastBackupName;
+  final int? lastBackupBytes;
   final DateTime updatedAt;
   const AppSettings({
     required this.id,
@@ -878,6 +1017,12 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     required this.streakFreezesMonth,
     required this.showRir,
     required this.suggestProgression,
+    required this.accent,
+    required this.followSystemTheme,
+    required this.autoBackup,
+    this.lastBackupAt,
+    this.lastBackupName,
+    this.lastBackupBytes,
     required this.updatedAt,
   });
   @override
@@ -896,6 +1041,18 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     map['streak_freezes_month'] = Variable<int>(streakFreezesMonth);
     map['show_rir'] = Variable<bool>(showRir);
     map['suggest_progression'] = Variable<bool>(suggestProgression);
+    map['accent'] = Variable<String>(accent);
+    map['follow_system_theme'] = Variable<bool>(followSystemTheme);
+    map['auto_backup'] = Variable<bool>(autoBackup);
+    if (!nullToAbsent || lastBackupAt != null) {
+      map['last_backup_at'] = Variable<DateTime>(lastBackupAt);
+    }
+    if (!nullToAbsent || lastBackupName != null) {
+      map['last_backup_name'] = Variable<String>(lastBackupName);
+    }
+    if (!nullToAbsent || lastBackupBytes != null) {
+      map['last_backup_bytes'] = Variable<int>(lastBackupBytes);
+    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -913,6 +1070,18 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       streakFreezesMonth: Value(streakFreezesMonth),
       showRir: Value(showRir),
       suggestProgression: Value(suggestProgression),
+      accent: Value(accent),
+      followSystemTheme: Value(followSystemTheme),
+      autoBackup: Value(autoBackup),
+      lastBackupAt: lastBackupAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastBackupAt),
+      lastBackupName: lastBackupName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastBackupName),
+      lastBackupBytes: lastBackupBytes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastBackupBytes),
       updatedAt: Value(updatedAt),
     );
   }
@@ -931,6 +1100,12 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       streakFreezesMonth: serializer.fromJson<int>(json['streakFreezesMonth']),
       showRir: serializer.fromJson<bool>(json['showRir']),
       suggestProgression: serializer.fromJson<bool>(json['suggestProgression']),
+      accent: serializer.fromJson<String>(json['accent']),
+      followSystemTheme: serializer.fromJson<bool>(json['followSystemTheme']),
+      autoBackup: serializer.fromJson<bool>(json['autoBackup']),
+      lastBackupAt: serializer.fromJson<DateTime?>(json['lastBackupAt']),
+      lastBackupName: serializer.fromJson<String?>(json['lastBackupName']),
+      lastBackupBytes: serializer.fromJson<int?>(json['lastBackupBytes']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -949,6 +1124,12 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       'streakFreezesMonth': serializer.toJson<int>(streakFreezesMonth),
       'showRir': serializer.toJson<bool>(showRir),
       'suggestProgression': serializer.toJson<bool>(suggestProgression),
+      'accent': serializer.toJson<String>(accent),
+      'followSystemTheme': serializer.toJson<bool>(followSystemTheme),
+      'autoBackup': serializer.toJson<bool>(autoBackup),
+      'lastBackupAt': serializer.toJson<DateTime?>(lastBackupAt),
+      'lastBackupName': serializer.toJson<String?>(lastBackupName),
+      'lastBackupBytes': serializer.toJson<int?>(lastBackupBytes),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -965,6 +1146,12 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     int? streakFreezesMonth,
     bool? showRir,
     bool? suggestProgression,
+    String? accent,
+    bool? followSystemTheme,
+    bool? autoBackup,
+    Value<DateTime?> lastBackupAt = const Value.absent(),
+    Value<String?> lastBackupName = const Value.absent(),
+    Value<int?> lastBackupBytes = const Value.absent(),
     DateTime? updatedAt,
   }) => AppSettings(
     id: id ?? this.id,
@@ -978,6 +1165,12 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     streakFreezesMonth: streakFreezesMonth ?? this.streakFreezesMonth,
     showRir: showRir ?? this.showRir,
     suggestProgression: suggestProgression ?? this.suggestProgression,
+    accent: accent ?? this.accent,
+    followSystemTheme: followSystemTheme ?? this.followSystemTheme,
+    autoBackup: autoBackup ?? this.autoBackup,
+    lastBackupAt: lastBackupAt.present ? lastBackupAt.value : this.lastBackupAt,
+    lastBackupName: lastBackupName.present ? lastBackupName.value : this.lastBackupName,
+    lastBackupBytes: lastBackupBytes.present ? lastBackupBytes.value : this.lastBackupBytes,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   AppSettings copyWithCompanion(SettingsTableCompanion data) {
@@ -997,6 +1190,16 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       suggestProgression: data.suggestProgression.present
           ? data.suggestProgression.value
           : this.suggestProgression,
+      accent: data.accent.present ? data.accent.value : this.accent,
+      followSystemTheme: data.followSystemTheme.present
+          ? data.followSystemTheme.value
+          : this.followSystemTheme,
+      autoBackup: data.autoBackup.present ? data.autoBackup.value : this.autoBackup,
+      lastBackupAt: data.lastBackupAt.present ? data.lastBackupAt.value : this.lastBackupAt,
+      lastBackupName: data.lastBackupName.present ? data.lastBackupName.value : this.lastBackupName,
+      lastBackupBytes: data.lastBackupBytes.present
+          ? data.lastBackupBytes.value
+          : this.lastBackupBytes,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -1015,6 +1218,12 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
           ..write('streakFreezesMonth: $streakFreezesMonth, ')
           ..write('showRir: $showRir, ')
           ..write('suggestProgression: $suggestProgression, ')
+          ..write('accent: $accent, ')
+          ..write('followSystemTheme: $followSystemTheme, ')
+          ..write('autoBackup: $autoBackup, ')
+          ..write('lastBackupAt: $lastBackupAt, ')
+          ..write('lastBackupName: $lastBackupName, ')
+          ..write('lastBackupBytes: $lastBackupBytes, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -1033,6 +1242,12 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     streakFreezesMonth,
     showRir,
     suggestProgression,
+    accent,
+    followSystemTheme,
+    autoBackup,
+    lastBackupAt,
+    lastBackupName,
+    lastBackupBytes,
     updatedAt,
   );
   @override
@@ -1050,6 +1265,12 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
           other.streakFreezesMonth == this.streakFreezesMonth &&
           other.showRir == this.showRir &&
           other.suggestProgression == this.suggestProgression &&
+          other.accent == this.accent &&
+          other.followSystemTheme == this.followSystemTheme &&
+          other.autoBackup == this.autoBackup &&
+          other.lastBackupAt == this.lastBackupAt &&
+          other.lastBackupName == this.lastBackupName &&
+          other.lastBackupBytes == this.lastBackupBytes &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -1065,6 +1286,12 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
   final Value<int> streakFreezesMonth;
   final Value<bool> showRir;
   final Value<bool> suggestProgression;
+  final Value<String> accent;
+  final Value<bool> followSystemTheme;
+  final Value<bool> autoBackup;
+  final Value<DateTime?> lastBackupAt;
+  final Value<String?> lastBackupName;
+  final Value<int?> lastBackupBytes;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const SettingsTableCompanion({
@@ -1079,6 +1306,12 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     this.streakFreezesMonth = const Value.absent(),
     this.showRir = const Value.absent(),
     this.suggestProgression = const Value.absent(),
+    this.accent = const Value.absent(),
+    this.followSystemTheme = const Value.absent(),
+    this.autoBackup = const Value.absent(),
+    this.lastBackupAt = const Value.absent(),
+    this.lastBackupName = const Value.absent(),
+    this.lastBackupBytes = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1094,6 +1327,12 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     this.streakFreezesMonth = const Value.absent(),
     this.showRir = const Value.absent(),
     this.suggestProgression = const Value.absent(),
+    this.accent = const Value.absent(),
+    this.followSystemTheme = const Value.absent(),
+    this.autoBackup = const Value.absent(),
+    this.lastBackupAt = const Value.absent(),
+    this.lastBackupName = const Value.absent(),
+    this.lastBackupBytes = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1109,6 +1348,12 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     Expression<int>? streakFreezesMonth,
     Expression<bool>? showRir,
     Expression<bool>? suggestProgression,
+    Expression<String>? accent,
+    Expression<bool>? followSystemTheme,
+    Expression<bool>? autoBackup,
+    Expression<DateTime>? lastBackupAt,
+    Expression<String>? lastBackupName,
+    Expression<int>? lastBackupBytes,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -1124,6 +1369,12 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
       if (streakFreezesMonth != null) 'streak_freezes_month': streakFreezesMonth,
       if (showRir != null) 'show_rir': showRir,
       if (suggestProgression != null) 'suggest_progression': suggestProgression,
+      if (accent != null) 'accent': accent,
+      if (followSystemTheme != null) 'follow_system_theme': followSystemTheme,
+      if (autoBackup != null) 'auto_backup': autoBackup,
+      if (lastBackupAt != null) 'last_backup_at': lastBackupAt,
+      if (lastBackupName != null) 'last_backup_name': lastBackupName,
+      if (lastBackupBytes != null) 'last_backup_bytes': lastBackupBytes,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1141,6 +1392,12 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     Value<int>? streakFreezesMonth,
     Value<bool>? showRir,
     Value<bool>? suggestProgression,
+    Value<String>? accent,
+    Value<bool>? followSystemTheme,
+    Value<bool>? autoBackup,
+    Value<DateTime?>? lastBackupAt,
+    Value<String?>? lastBackupName,
+    Value<int?>? lastBackupBytes,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -1156,6 +1413,12 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
       streakFreezesMonth: streakFreezesMonth ?? this.streakFreezesMonth,
       showRir: showRir ?? this.showRir,
       suggestProgression: suggestProgression ?? this.suggestProgression,
+      accent: accent ?? this.accent,
+      followSystemTheme: followSystemTheme ?? this.followSystemTheme,
+      autoBackup: autoBackup ?? this.autoBackup,
+      lastBackupAt: lastBackupAt ?? this.lastBackupAt,
+      lastBackupName: lastBackupName ?? this.lastBackupName,
+      lastBackupBytes: lastBackupBytes ?? this.lastBackupBytes,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1197,6 +1460,24 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     if (suggestProgression.present) {
       map['suggest_progression'] = Variable<bool>(suggestProgression.value);
     }
+    if (accent.present) {
+      map['accent'] = Variable<String>(accent.value);
+    }
+    if (followSystemTheme.present) {
+      map['follow_system_theme'] = Variable<bool>(followSystemTheme.value);
+    }
+    if (autoBackup.present) {
+      map['auto_backup'] = Variable<bool>(autoBackup.value);
+    }
+    if (lastBackupAt.present) {
+      map['last_backup_at'] = Variable<DateTime>(lastBackupAt.value);
+    }
+    if (lastBackupName.present) {
+      map['last_backup_name'] = Variable<String>(lastBackupName.value);
+    }
+    if (lastBackupBytes.present) {
+      map['last_backup_bytes'] = Variable<int>(lastBackupBytes.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -1220,6 +1501,12 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
           ..write('streakFreezesMonth: $streakFreezesMonth, ')
           ..write('showRir: $showRir, ')
           ..write('suggestProgression: $suggestProgression, ')
+          ..write('accent: $accent, ')
+          ..write('followSystemTheme: $followSystemTheme, ')
+          ..write('autoBackup: $autoBackup, ')
+          ..write('lastBackupAt: $lastBackupAt, ')
+          ..write('lastBackupName: $lastBackupName, ')
+          ..write('lastBackupBytes: $lastBackupBytes, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -6458,6 +6745,1655 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
   }
 }
 
+class $AchievementsTable extends Achievements with TableInfo<$AchievementsTable, AchievementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AchievementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unlockedAtMeta = const VerificationMeta('unlockedAt');
+  @override
+  late final GeneratedColumn<DateTime> unlockedAt = GeneratedColumn<DateTime>(
+    'unlocked_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seenMeta = const VerificationMeta('seen');
+  @override
+  late final GeneratedColumn<bool> seen = GeneratedColumn<bool>(
+    'seen',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("seen" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, unlockedAt, seen];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'achievements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AchievementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('unlocked_at')) {
+      context.handle(
+        _unlockedAtMeta,
+        unlockedAt.isAcceptableOrUnknown(data['unlocked_at']!, _unlockedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unlockedAtMeta);
+    }
+    if (data.containsKey('seen')) {
+      context.handle(_seenMeta, seen.isAcceptableOrUnknown(data['seen']!, _seenMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AchievementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AchievementRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      unlockedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}unlocked_at'],
+      )!,
+      seen: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}seen'])!,
+    );
+  }
+
+  @override
+  $AchievementsTable createAlias(String alias) {
+    return $AchievementsTable(attachedDatabase, alias);
+  }
+}
+
+class AchievementRow extends DataClass implements Insertable<AchievementRow> {
+  final String id;
+  final DateTime unlockedAt;
+
+  /// false hasta que se ha mostrado el modal F08-03 (una vez por logro).
+  final bool seen;
+  const AchievementRow({required this.id, required this.unlockedAt, required this.seen});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['unlocked_at'] = Variable<DateTime>(unlockedAt);
+    map['seen'] = Variable<bool>(seen);
+    return map;
+  }
+
+  AchievementsCompanion toCompanion(bool nullToAbsent) {
+    return AchievementsCompanion(id: Value(id), unlockedAt: Value(unlockedAt), seen: Value(seen));
+  }
+
+  factory AchievementRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AchievementRow(
+      id: serializer.fromJson<String>(json['id']),
+      unlockedAt: serializer.fromJson<DateTime>(json['unlockedAt']),
+      seen: serializer.fromJson<bool>(json['seen']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'unlockedAt': serializer.toJson<DateTime>(unlockedAt),
+      'seen': serializer.toJson<bool>(seen),
+    };
+  }
+
+  AchievementRow copyWith({String? id, DateTime? unlockedAt, bool? seen}) => AchievementRow(
+    id: id ?? this.id,
+    unlockedAt: unlockedAt ?? this.unlockedAt,
+    seen: seen ?? this.seen,
+  );
+  AchievementRow copyWithCompanion(AchievementsCompanion data) {
+    return AchievementRow(
+      id: data.id.present ? data.id.value : this.id,
+      unlockedAt: data.unlockedAt.present ? data.unlockedAt.value : this.unlockedAt,
+      seen: data.seen.present ? data.seen.value : this.seen,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AchievementRow(')
+          ..write('id: $id, ')
+          ..write('unlockedAt: $unlockedAt, ')
+          ..write('seen: $seen')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, unlockedAt, seen);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AchievementRow &&
+          other.id == this.id &&
+          other.unlockedAt == this.unlockedAt &&
+          other.seen == this.seen);
+}
+
+class AchievementsCompanion extends UpdateCompanion<AchievementRow> {
+  final Value<String> id;
+  final Value<DateTime> unlockedAt;
+  final Value<bool> seen;
+  final Value<int> rowid;
+  const AchievementsCompanion({
+    this.id = const Value.absent(),
+    this.unlockedAt = const Value.absent(),
+    this.seen = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AchievementsCompanion.insert({
+    required String id,
+    required DateTime unlockedAt,
+    this.seen = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       unlockedAt = Value(unlockedAt);
+  static Insertable<AchievementRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? unlockedAt,
+    Expression<bool>? seen,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (unlockedAt != null) 'unlocked_at': unlockedAt,
+      if (seen != null) 'seen': seen,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AchievementsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? unlockedAt,
+    Value<bool>? seen,
+    Value<int>? rowid,
+  }) {
+    return AchievementsCompanion(
+      id: id ?? this.id,
+      unlockedAt: unlockedAt ?? this.unlockedAt,
+      seen: seen ?? this.seen,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (unlockedAt.present) {
+      map['unlocked_at'] = Variable<DateTime>(unlockedAt.value);
+    }
+    if (seen.present) {
+      map['seen'] = Variable<bool>(seen.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AchievementsCompanion(')
+          ..write('id: $id, ')
+          ..write('unlockedAt: $unlockedAt, ')
+          ..write('seen: $seen, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StreakFreezesTable extends StreakFreezes with TableInfo<$StreakFreezesTable, StreakFreeze> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StreakFreezesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _monthMeta = const VerificationMeta('month');
+  @override
+  late final GeneratedColumn<String> month = GeneratedColumn<String>(
+    'month',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [month, date];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'streak_freezes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StreakFreeze> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('month')) {
+      context.handle(_monthMeta, month.isAcceptableOrUnknown(data['month']!, _monthMeta));
+    } else if (isInserting) {
+      context.missing(_monthMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {month};
+  @override
+  StreakFreeze map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StreakFreeze(
+      month: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}month'],
+      )!,
+      date: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}date'])!,
+    );
+  }
+
+  @override
+  $StreakFreezesTable createAlias(String alias) {
+    return $StreakFreezesTable(attachedDatabase, alias);
+  }
+}
+
+class StreakFreeze extends DataClass implements Insertable<StreakFreeze> {
+  final String month;
+
+  /// Día que salvó ('aaaa-mm-dd').
+  final String date;
+  const StreakFreeze({required this.month, required this.date});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['month'] = Variable<String>(month);
+    map['date'] = Variable<String>(date);
+    return map;
+  }
+
+  StreakFreezesCompanion toCompanion(bool nullToAbsent) {
+    return StreakFreezesCompanion(month: Value(month), date: Value(date));
+  }
+
+  factory StreakFreeze.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StreakFreeze(
+      month: serializer.fromJson<String>(json['month']),
+      date: serializer.fromJson<String>(json['date']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'month': serializer.toJson<String>(month),
+      'date': serializer.toJson<String>(date),
+    };
+  }
+
+  StreakFreeze copyWith({String? month, String? date}) =>
+      StreakFreeze(month: month ?? this.month, date: date ?? this.date);
+  StreakFreeze copyWithCompanion(StreakFreezesCompanion data) {
+    return StreakFreeze(
+      month: data.month.present ? data.month.value : this.month,
+      date: data.date.present ? data.date.value : this.date,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StreakFreeze(')
+          ..write('month: $month, ')
+          ..write('date: $date')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(month, date);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StreakFreeze && other.month == this.month && other.date == this.date);
+}
+
+class StreakFreezesCompanion extends UpdateCompanion<StreakFreeze> {
+  final Value<String> month;
+  final Value<String> date;
+  final Value<int> rowid;
+  const StreakFreezesCompanion({
+    this.month = const Value.absent(),
+    this.date = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StreakFreezesCompanion.insert({
+    required String month,
+    required String date,
+    this.rowid = const Value.absent(),
+  }) : month = Value(month),
+       date = Value(date);
+  static Insertable<StreakFreeze> custom({
+    Expression<String>? month,
+    Expression<String>? date,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (month != null) 'month': month,
+      if (date != null) 'date': date,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StreakFreezesCompanion copyWith({Value<String>? month, Value<String>? date, Value<int>? rowid}) {
+    return StreakFreezesCompanion(
+      month: month ?? this.month,
+      date: date ?? this.date,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (month.present) {
+      map['month'] = Variable<String>(month.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StreakFreezesCompanion(')
+          ..write('month: $month, ')
+          ..write('date: $date, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BodyWeightsTable extends BodyWeights with TableInfo<$BodyWeightsTable, BodyWeight> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BodyWeightsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kgMeta = const VerificationMeta('kg');
+  @override
+  late final GeneratedColumn<double> kg = GeneratedColumn<double>(
+    'kg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [date, kg];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'body_weights';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BodyWeight> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('date')) {
+      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('kg')) {
+      context.handle(_kgMeta, kg.isAcceptableOrUnknown(data['kg']!, _kgMeta));
+    } else if (isInserting) {
+      context.missing(_kgMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {date};
+  @override
+  BodyWeight map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BodyWeight(
+      date: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}date'])!,
+      kg: attachedDatabase.typeMapping.read(DriftSqlType.double, data['${effectivePrefix}kg'])!,
+    );
+  }
+
+  @override
+  $BodyWeightsTable createAlias(String alias) {
+    return $BodyWeightsTable(attachedDatabase, alias);
+  }
+}
+
+class BodyWeight extends DataClass implements Insertable<BodyWeight> {
+  final String date;
+  final double kg;
+  const BodyWeight({required this.date, required this.kg});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['date'] = Variable<String>(date);
+    map['kg'] = Variable<double>(kg);
+    return map;
+  }
+
+  BodyWeightsCompanion toCompanion(bool nullToAbsent) {
+    return BodyWeightsCompanion(date: Value(date), kg: Value(kg));
+  }
+
+  factory BodyWeight.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BodyWeight(
+      date: serializer.fromJson<String>(json['date']),
+      kg: serializer.fromJson<double>(json['kg']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'date': serializer.toJson<String>(date),
+      'kg': serializer.toJson<double>(kg),
+    };
+  }
+
+  BodyWeight copyWith({String? date, double? kg}) =>
+      BodyWeight(date: date ?? this.date, kg: kg ?? this.kg);
+  BodyWeight copyWithCompanion(BodyWeightsCompanion data) {
+    return BodyWeight(
+      date: data.date.present ? data.date.value : this.date,
+      kg: data.kg.present ? data.kg.value : this.kg,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BodyWeight(')
+          ..write('date: $date, ')
+          ..write('kg: $kg')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(date, kg);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BodyWeight && other.date == this.date && other.kg == this.kg);
+}
+
+class BodyWeightsCompanion extends UpdateCompanion<BodyWeight> {
+  final Value<String> date;
+  final Value<double> kg;
+  final Value<int> rowid;
+  const BodyWeightsCompanion({
+    this.date = const Value.absent(),
+    this.kg = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BodyWeightsCompanion.insert({
+    required String date,
+    required double kg,
+    this.rowid = const Value.absent(),
+  }) : date = Value(date),
+       kg = Value(kg);
+  static Insertable<BodyWeight> custom({
+    Expression<String>? date,
+    Expression<double>? kg,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (date != null) 'date': date,
+      if (kg != null) 'kg': kg,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BodyWeightsCompanion copyWith({Value<String>? date, Value<double>? kg, Value<int>? rowid}) {
+    return BodyWeightsCompanion(
+      date: date ?? this.date,
+      kg: kg ?? this.kg,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (kg.present) {
+      map['kg'] = Variable<double>(kg.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BodyWeightsCompanion(')
+          ..write('date: $date, ')
+          ..write('kg: $kg, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MeasurementsTable extends Measurements with TableInfo<$MeasurementsTable, Measurement> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MeasurementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _partMeta = const VerificationMeta('part');
+  @override
+  late final GeneratedColumn<String> part = GeneratedColumn<String>(
+    'part',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cmMeta = const VerificationMeta('cm');
+  @override
+  late final GeneratedColumn<double> cm = GeneratedColumn<double>(
+    'cm',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [date, part, cm];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'measurements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Measurement> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('date')) {
+      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('part')) {
+      context.handle(_partMeta, part.isAcceptableOrUnknown(data['part']!, _partMeta));
+    } else if (isInserting) {
+      context.missing(_partMeta);
+    }
+    if (data.containsKey('cm')) {
+      context.handle(_cmMeta, cm.isAcceptableOrUnknown(data['cm']!, _cmMeta));
+    } else if (isInserting) {
+      context.missing(_cmMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {part, date};
+  @override
+  Measurement map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Measurement(
+      date: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}date'])!,
+      part: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}part'])!,
+      cm: attachedDatabase.typeMapping.read(DriftSqlType.double, data['${effectivePrefix}cm'])!,
+    );
+  }
+
+  @override
+  $MeasurementsTable createAlias(String alias) {
+    return $MeasurementsTable(attachedDatabase, alias);
+  }
+}
+
+class Measurement extends DataClass implements Insertable<Measurement> {
+  final String date;
+  final String part;
+  final double cm;
+  const Measurement({required this.date, required this.part, required this.cm});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['date'] = Variable<String>(date);
+    map['part'] = Variable<String>(part);
+    map['cm'] = Variable<double>(cm);
+    return map;
+  }
+
+  MeasurementsCompanion toCompanion(bool nullToAbsent) {
+    return MeasurementsCompanion(date: Value(date), part: Value(part), cm: Value(cm));
+  }
+
+  factory Measurement.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Measurement(
+      date: serializer.fromJson<String>(json['date']),
+      part: serializer.fromJson<String>(json['part']),
+      cm: serializer.fromJson<double>(json['cm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'date': serializer.toJson<String>(date),
+      'part': serializer.toJson<String>(part),
+      'cm': serializer.toJson<double>(cm),
+    };
+  }
+
+  Measurement copyWith({String? date, String? part, double? cm}) =>
+      Measurement(date: date ?? this.date, part: part ?? this.part, cm: cm ?? this.cm);
+  Measurement copyWithCompanion(MeasurementsCompanion data) {
+    return Measurement(
+      date: data.date.present ? data.date.value : this.date,
+      part: data.part.present ? data.part.value : this.part,
+      cm: data.cm.present ? data.cm.value : this.cm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Measurement(')
+          ..write('date: $date, ')
+          ..write('part: $part, ')
+          ..write('cm: $cm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(date, part, cm);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Measurement &&
+          other.date == this.date &&
+          other.part == this.part &&
+          other.cm == this.cm);
+}
+
+class MeasurementsCompanion extends UpdateCompanion<Measurement> {
+  final Value<String> date;
+  final Value<String> part;
+  final Value<double> cm;
+  final Value<int> rowid;
+  const MeasurementsCompanion({
+    this.date = const Value.absent(),
+    this.part = const Value.absent(),
+    this.cm = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MeasurementsCompanion.insert({
+    required String date,
+    required String part,
+    required double cm,
+    this.rowid = const Value.absent(),
+  }) : date = Value(date),
+       part = Value(part),
+       cm = Value(cm);
+  static Insertable<Measurement> custom({
+    Expression<String>? date,
+    Expression<String>? part,
+    Expression<double>? cm,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (date != null) 'date': date,
+      if (part != null) 'part': part,
+      if (cm != null) 'cm': cm,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MeasurementsCompanion copyWith({
+    Value<String>? date,
+    Value<String>? part,
+    Value<double>? cm,
+    Value<int>? rowid,
+  }) {
+    return MeasurementsCompanion(
+      date: date ?? this.date,
+      part: part ?? this.part,
+      cm: cm ?? this.cm,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (part.present) {
+      map['part'] = Variable<String>(part.value);
+    }
+    if (cm.present) {
+      map['cm'] = Variable<double>(cm.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeasurementsCompanion(')
+          ..write('date: $date, ')
+          ..write('part: $part, ')
+          ..write('cm: $cm, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProgressPhotosTable extends ProgressPhotos
+    with TableInfo<$ProgressPhotosTable, ProgressPhoto> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProgressPhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileNameMeta = const VerificationMeta('fileName');
+  @override
+  late final GeneratedColumn<String> fileName = GeneratedColumn<String>(
+    'file_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _poseMeta = const VerificationMeta('pose');
+  @override
+  late final GeneratedColumn<String> pose = GeneratedColumn<String>(
+    'pose',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, fileName, pose, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'progress_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProgressPhoto> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('file_name')) {
+      context.handle(
+        _fileNameMeta,
+        fileName.isAcceptableOrUnknown(data['file_name']!, _fileNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileNameMeta);
+    }
+    if (data.containsKey('pose')) {
+      context.handle(_poseMeta, pose.isAcceptableOrUnknown(data['pose']!, _poseMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProgressPhoto map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProgressPhoto(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      date: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}date'])!,
+      fileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_name'],
+      )!,
+      pose: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}pose']),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ProgressPhotosTable createAlias(String alias) {
+    return $ProgressPhotosTable(attachedDatabase, alias);
+  }
+}
+
+class ProgressPhoto extends DataClass implements Insertable<ProgressPhoto> {
+  final String id;
+  final String date;
+  final String fileName;
+  final String? pose;
+  final DateTime createdAt;
+  const ProgressPhoto({
+    required this.id,
+    required this.date,
+    required this.fileName,
+    this.pose,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['date'] = Variable<String>(date);
+    map['file_name'] = Variable<String>(fileName);
+    if (!nullToAbsent || pose != null) {
+      map['pose'] = Variable<String>(pose);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  ProgressPhotosCompanion toCompanion(bool nullToAbsent) {
+    return ProgressPhotosCompanion(
+      id: Value(id),
+      date: Value(date),
+      fileName: Value(fileName),
+      pose: pose == null && nullToAbsent ? const Value.absent() : Value(pose),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ProgressPhoto.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProgressPhoto(
+      id: serializer.fromJson<String>(json['id']),
+      date: serializer.fromJson<String>(json['date']),
+      fileName: serializer.fromJson<String>(json['fileName']),
+      pose: serializer.fromJson<String?>(json['pose']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'date': serializer.toJson<String>(date),
+      'fileName': serializer.toJson<String>(fileName),
+      'pose': serializer.toJson<String?>(pose),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  ProgressPhoto copyWith({
+    String? id,
+    String? date,
+    String? fileName,
+    Value<String?> pose = const Value.absent(),
+    DateTime? createdAt,
+  }) => ProgressPhoto(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    fileName: fileName ?? this.fileName,
+    pose: pose.present ? pose.value : this.pose,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ProgressPhoto copyWithCompanion(ProgressPhotosCompanion data) {
+    return ProgressPhoto(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      fileName: data.fileName.present ? data.fileName.value : this.fileName,
+      pose: data.pose.present ? data.pose.value : this.pose,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProgressPhoto(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('fileName: $fileName, ')
+          ..write('pose: $pose, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, fileName, pose, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProgressPhoto &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.fileName == this.fileName &&
+          other.pose == this.pose &&
+          other.createdAt == this.createdAt);
+}
+
+class ProgressPhotosCompanion extends UpdateCompanion<ProgressPhoto> {
+  final Value<String> id;
+  final Value<String> date;
+  final Value<String> fileName;
+  final Value<String?> pose;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const ProgressPhotosCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.fileName = const Value.absent(),
+    this.pose = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProgressPhotosCompanion.insert({
+    required String id,
+    required String date,
+    required String fileName,
+    this.pose = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       date = Value(date),
+       fileName = Value(fileName);
+  static Insertable<ProgressPhoto> custom({
+    Expression<String>? id,
+    Expression<String>? date,
+    Expression<String>? fileName,
+    Expression<String>? pose,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (fileName != null) 'file_name': fileName,
+      if (pose != null) 'pose': pose,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProgressPhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? date,
+    Value<String>? fileName,
+    Value<String?>? pose,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return ProgressPhotosCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      fileName: fileName ?? this.fileName,
+      pose: pose ?? this.pose,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (fileName.present) {
+      map['file_name'] = Variable<String>(fileName.value);
+    }
+    if (pose.present) {
+      map['pose'] = Variable<String>(pose.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProgressPhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('fileName: $fileName, ')
+          ..write('pose: $pose, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $NotificationPrefsTableTable extends NotificationPrefsTable
+    with TableInfo<$NotificationPrefsTableTable, NotificationPrefs> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NotificationPrefsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('me'),
+  );
+  static const VerificationMeta _presetMeta = const VerificationMeta('preset');
+  @override
+  late final GeneratedColumn<String> preset = GeneratedColumn<String>(
+    'preset',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('normal'),
+  );
+  static const VerificationMeta _typesJsonMeta = const VerificationMeta('typesJson');
+  @override
+  late final GeneratedColumn<String> typesJson = GeneratedColumn<String>(
+    'types_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('["reminder","rest","streak","pr"]'),
+  );
+  static const VerificationMeta _reminderDaysJsonMeta = const VerificationMeta('reminderDaysJson');
+  @override
+  late final GeneratedColumn<String> reminderDaysJson = GeneratedColumn<String>(
+    'reminder_days_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _reminderTimeMeta = const VerificationMeta('reminderTime');
+  @override
+  late final GeneratedColumn<String> reminderTime = GeneratedColumn<String>(
+    'reminder_time',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('18:30'),
+  );
+  static const VerificationMeta _quietEnabledMeta = const VerificationMeta('quietEnabled');
+  @override
+  late final GeneratedColumn<bool> quietEnabled = GeneratedColumn<bool>(
+    'quiet_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("quiet_enabled" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _quietStartMeta = const VerificationMeta('quietStart');
+  @override
+  late final GeneratedColumn<String> quietStart = GeneratedColumn<String>(
+    'quiet_start',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('22:30'),
+  );
+  static const VerificationMeta _quietEndMeta = const VerificationMeta('quietEnd');
+  @override
+  late final GeneratedColumn<String> quietEnd = GeneratedColumn<String>(
+    'quiet_end',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('07:00'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    preset,
+    typesJson,
+    reminderDaysJson,
+    reminderTime,
+    quietEnabled,
+    quietStart,
+    quietEnd,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'notification_prefs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NotificationPrefs> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('preset')) {
+      context.handle(_presetMeta, preset.isAcceptableOrUnknown(data['preset']!, _presetMeta));
+    }
+    if (data.containsKey('types_json')) {
+      context.handle(
+        _typesJsonMeta,
+        typesJson.isAcceptableOrUnknown(data['types_json']!, _typesJsonMeta),
+      );
+    }
+    if (data.containsKey('reminder_days_json')) {
+      context.handle(
+        _reminderDaysJsonMeta,
+        reminderDaysJson.isAcceptableOrUnknown(data['reminder_days_json']!, _reminderDaysJsonMeta),
+      );
+    }
+    if (data.containsKey('reminder_time')) {
+      context.handle(
+        _reminderTimeMeta,
+        reminderTime.isAcceptableOrUnknown(data['reminder_time']!, _reminderTimeMeta),
+      );
+    }
+    if (data.containsKey('quiet_enabled')) {
+      context.handle(
+        _quietEnabledMeta,
+        quietEnabled.isAcceptableOrUnknown(data['quiet_enabled']!, _quietEnabledMeta),
+      );
+    }
+    if (data.containsKey('quiet_start')) {
+      context.handle(
+        _quietStartMeta,
+        quietStart.isAcceptableOrUnknown(data['quiet_start']!, _quietStartMeta),
+      );
+    }
+    if (data.containsKey('quiet_end')) {
+      context.handle(
+        _quietEndMeta,
+        quietEnd.isAcceptableOrUnknown(data['quiet_end']!, _quietEndMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  NotificationPrefs map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NotificationPrefs(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      preset: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}preset'],
+      )!,
+      typesJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}types_json'],
+      )!,
+      reminderDaysJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reminder_days_json'],
+      )!,
+      reminderTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reminder_time'],
+      )!,
+      quietEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}quiet_enabled'],
+      )!,
+      quietStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quiet_start'],
+      )!,
+      quietEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quiet_end'],
+      )!,
+    );
+  }
+
+  @override
+  $NotificationPrefsTableTable createAlias(String alias) {
+    return $NotificationPrefsTableTable(attachedDatabase, alias);
+  }
+}
+
+class NotificationPrefs extends DataClass implements Insertable<NotificationPrefs> {
+  final String id;
+
+  /// few · normal · all · custom
+  final String preset;
+
+  /// Tipos activos: reminder, rest, streak, pr, weekly, recovery.
+  final String typesJson;
+
+  /// Días del recordatorio (1 = lunes). Vacío = los días con rutina en el plan.
+  final String reminderDaysJson;
+  final String reminderTime;
+  final bool quietEnabled;
+  final String quietStart;
+  final String quietEnd;
+  const NotificationPrefs({
+    required this.id,
+    required this.preset,
+    required this.typesJson,
+    required this.reminderDaysJson,
+    required this.reminderTime,
+    required this.quietEnabled,
+    required this.quietStart,
+    required this.quietEnd,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['preset'] = Variable<String>(preset);
+    map['types_json'] = Variable<String>(typesJson);
+    map['reminder_days_json'] = Variable<String>(reminderDaysJson);
+    map['reminder_time'] = Variable<String>(reminderTime);
+    map['quiet_enabled'] = Variable<bool>(quietEnabled);
+    map['quiet_start'] = Variable<String>(quietStart);
+    map['quiet_end'] = Variable<String>(quietEnd);
+    return map;
+  }
+
+  NotificationPrefsTableCompanion toCompanion(bool nullToAbsent) {
+    return NotificationPrefsTableCompanion(
+      id: Value(id),
+      preset: Value(preset),
+      typesJson: Value(typesJson),
+      reminderDaysJson: Value(reminderDaysJson),
+      reminderTime: Value(reminderTime),
+      quietEnabled: Value(quietEnabled),
+      quietStart: Value(quietStart),
+      quietEnd: Value(quietEnd),
+    );
+  }
+
+  factory NotificationPrefs.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NotificationPrefs(
+      id: serializer.fromJson<String>(json['id']),
+      preset: serializer.fromJson<String>(json['preset']),
+      typesJson: serializer.fromJson<String>(json['typesJson']),
+      reminderDaysJson: serializer.fromJson<String>(json['reminderDaysJson']),
+      reminderTime: serializer.fromJson<String>(json['reminderTime']),
+      quietEnabled: serializer.fromJson<bool>(json['quietEnabled']),
+      quietStart: serializer.fromJson<String>(json['quietStart']),
+      quietEnd: serializer.fromJson<String>(json['quietEnd']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'preset': serializer.toJson<String>(preset),
+      'typesJson': serializer.toJson<String>(typesJson),
+      'reminderDaysJson': serializer.toJson<String>(reminderDaysJson),
+      'reminderTime': serializer.toJson<String>(reminderTime),
+      'quietEnabled': serializer.toJson<bool>(quietEnabled),
+      'quietStart': serializer.toJson<String>(quietStart),
+      'quietEnd': serializer.toJson<String>(quietEnd),
+    };
+  }
+
+  NotificationPrefs copyWith({
+    String? id,
+    String? preset,
+    String? typesJson,
+    String? reminderDaysJson,
+    String? reminderTime,
+    bool? quietEnabled,
+    String? quietStart,
+    String? quietEnd,
+  }) => NotificationPrefs(
+    id: id ?? this.id,
+    preset: preset ?? this.preset,
+    typesJson: typesJson ?? this.typesJson,
+    reminderDaysJson: reminderDaysJson ?? this.reminderDaysJson,
+    reminderTime: reminderTime ?? this.reminderTime,
+    quietEnabled: quietEnabled ?? this.quietEnabled,
+    quietStart: quietStart ?? this.quietStart,
+    quietEnd: quietEnd ?? this.quietEnd,
+  );
+  NotificationPrefs copyWithCompanion(NotificationPrefsTableCompanion data) {
+    return NotificationPrefs(
+      id: data.id.present ? data.id.value : this.id,
+      preset: data.preset.present ? data.preset.value : this.preset,
+      typesJson: data.typesJson.present ? data.typesJson.value : this.typesJson,
+      reminderDaysJson: data.reminderDaysJson.present
+          ? data.reminderDaysJson.value
+          : this.reminderDaysJson,
+      reminderTime: data.reminderTime.present ? data.reminderTime.value : this.reminderTime,
+      quietEnabled: data.quietEnabled.present ? data.quietEnabled.value : this.quietEnabled,
+      quietStart: data.quietStart.present ? data.quietStart.value : this.quietStart,
+      quietEnd: data.quietEnd.present ? data.quietEnd.value : this.quietEnd,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NotificationPrefs(')
+          ..write('id: $id, ')
+          ..write('preset: $preset, ')
+          ..write('typesJson: $typesJson, ')
+          ..write('reminderDaysJson: $reminderDaysJson, ')
+          ..write('reminderTime: $reminderTime, ')
+          ..write('quietEnabled: $quietEnabled, ')
+          ..write('quietStart: $quietStart, ')
+          ..write('quietEnd: $quietEnd')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    preset,
+    typesJson,
+    reminderDaysJson,
+    reminderTime,
+    quietEnabled,
+    quietStart,
+    quietEnd,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NotificationPrefs &&
+          other.id == this.id &&
+          other.preset == this.preset &&
+          other.typesJson == this.typesJson &&
+          other.reminderDaysJson == this.reminderDaysJson &&
+          other.reminderTime == this.reminderTime &&
+          other.quietEnabled == this.quietEnabled &&
+          other.quietStart == this.quietStart &&
+          other.quietEnd == this.quietEnd);
+}
+
+class NotificationPrefsTableCompanion extends UpdateCompanion<NotificationPrefs> {
+  final Value<String> id;
+  final Value<String> preset;
+  final Value<String> typesJson;
+  final Value<String> reminderDaysJson;
+  final Value<String> reminderTime;
+  final Value<bool> quietEnabled;
+  final Value<String> quietStart;
+  final Value<String> quietEnd;
+  final Value<int> rowid;
+  const NotificationPrefsTableCompanion({
+    this.id = const Value.absent(),
+    this.preset = const Value.absent(),
+    this.typesJson = const Value.absent(),
+    this.reminderDaysJson = const Value.absent(),
+    this.reminderTime = const Value.absent(),
+    this.quietEnabled = const Value.absent(),
+    this.quietStart = const Value.absent(),
+    this.quietEnd = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NotificationPrefsTableCompanion.insert({
+    this.id = const Value.absent(),
+    this.preset = const Value.absent(),
+    this.typesJson = const Value.absent(),
+    this.reminderDaysJson = const Value.absent(),
+    this.reminderTime = const Value.absent(),
+    this.quietEnabled = const Value.absent(),
+    this.quietStart = const Value.absent(),
+    this.quietEnd = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  static Insertable<NotificationPrefs> custom({
+    Expression<String>? id,
+    Expression<String>? preset,
+    Expression<String>? typesJson,
+    Expression<String>? reminderDaysJson,
+    Expression<String>? reminderTime,
+    Expression<bool>? quietEnabled,
+    Expression<String>? quietStart,
+    Expression<String>? quietEnd,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (preset != null) 'preset': preset,
+      if (typesJson != null) 'types_json': typesJson,
+      if (reminderDaysJson != null) 'reminder_days_json': reminderDaysJson,
+      if (reminderTime != null) 'reminder_time': reminderTime,
+      if (quietEnabled != null) 'quiet_enabled': quietEnabled,
+      if (quietStart != null) 'quiet_start': quietStart,
+      if (quietEnd != null) 'quiet_end': quietEnd,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NotificationPrefsTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? preset,
+    Value<String>? typesJson,
+    Value<String>? reminderDaysJson,
+    Value<String>? reminderTime,
+    Value<bool>? quietEnabled,
+    Value<String>? quietStart,
+    Value<String>? quietEnd,
+    Value<int>? rowid,
+  }) {
+    return NotificationPrefsTableCompanion(
+      id: id ?? this.id,
+      preset: preset ?? this.preset,
+      typesJson: typesJson ?? this.typesJson,
+      reminderDaysJson: reminderDaysJson ?? this.reminderDaysJson,
+      reminderTime: reminderTime ?? this.reminderTime,
+      quietEnabled: quietEnabled ?? this.quietEnabled,
+      quietStart: quietStart ?? this.quietStart,
+      quietEnd: quietEnd ?? this.quietEnd,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (preset.present) {
+      map['preset'] = Variable<String>(preset.value);
+    }
+    if (typesJson.present) {
+      map['types_json'] = Variable<String>(typesJson.value);
+    }
+    if (reminderDaysJson.present) {
+      map['reminder_days_json'] = Variable<String>(reminderDaysJson.value);
+    }
+    if (reminderTime.present) {
+      map['reminder_time'] = Variable<String>(reminderTime.value);
+    }
+    if (quietEnabled.present) {
+      map['quiet_enabled'] = Variable<bool>(quietEnabled.value);
+    }
+    if (quietStart.present) {
+      map['quiet_start'] = Variable<String>(quietStart.value);
+    }
+    if (quietEnd.present) {
+      map['quiet_end'] = Variable<String>(quietEnd.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NotificationPrefsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('preset: $preset, ')
+          ..write('typesJson: $typesJson, ')
+          ..write('reminderDaysJson: $reminderDaysJson, ')
+          ..write('reminderTime: $reminderTime, ')
+          ..write('quietEnabled: $quietEnabled, ')
+          ..write('quietStart: $quietStart, ')
+          ..write('quietEnd: $quietEnd, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6474,6 +8410,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SessionsTable sessions = $SessionsTable(this);
   late final $SetLogsTable setLogs = $SetLogsTable(this);
   late final $PersonalRecordsTable personalRecords = $PersonalRecordsTable(this);
+  late final $AchievementsTable achievements = $AchievementsTable(this);
+  late final $StreakFreezesTable streakFreezes = $StreakFreezesTable(this);
+  late final $BodyWeightsTable bodyWeights = $BodyWeightsTable(this);
+  late final $MeasurementsTable measurements = $MeasurementsTable(this);
+  late final $ProgressPhotosTable progressPhotos = $ProgressPhotosTable(this);
+  late final $NotificationPrefsTableTable notificationPrefsTable = $NotificationPrefsTableTable(
+    this,
+  );
   late final Index idxExercisesFavorite = Index(
     'idx_exercises_favorite',
     'CREATE INDEX idx_exercises_favorite ON exercises (is_favorite)',
@@ -6498,6 +8442,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_set_logs_session',
     'CREATE INDEX idx_set_logs_session ON set_logs (session_id)',
   );
+  late final Index idxMeasurementsPartDate = Index(
+    'idx_measurements_part_date',
+    'CREATE INDEX idx_measurements_part_date ON measurements (part, date)',
+  );
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final ExercisesDao exercisesDao = ExercisesDao(this as AppDatabase);
   late final RoutinesDao routinesDao = RoutinesDao(this as AppDatabase);
@@ -6520,12 +8468,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     sessions,
     setLogs,
     personalRecords,
+    achievements,
+    streakFreezes,
+    bodyWeights,
+    measurements,
+    progressPhotos,
+    notificationPrefsTable,
     idxExercisesFavorite,
     idxExerciseMusclesMuscle,
     idxRoutineExercisesPos,
     idxSessionsStarted,
     idxSetLogsExerciseDone,
     idxSetLogsSession,
+    idxMeasurementsPartDate,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6823,6 +8778,12 @@ typedef $$SettingsTableTableCreateCompanionBuilder =
       Value<int> streakFreezesMonth,
       Value<bool> showRir,
       Value<bool> suggestProgression,
+      Value<String> accent,
+      Value<bool> followSystemTheme,
+      Value<bool> autoBackup,
+      Value<DateTime?> lastBackupAt,
+      Value<String?> lastBackupName,
+      Value<int?> lastBackupBytes,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -6839,6 +8800,12 @@ typedef $$SettingsTableTableUpdateCompanionBuilder =
       Value<int> streakFreezesMonth,
       Value<bool> showRir,
       Value<bool> suggestProgression,
+      Value<String> accent,
+      Value<bool> followSystemTheme,
+      Value<bool> autoBackup,
+      Value<DateTime?> lastBackupAt,
+      Value<String?> lastBackupName,
+      Value<int?> lastBackupBytes,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -6885,6 +8852,28 @@ class $$SettingsTableTableFilterComposer extends Composer<_$AppDatabase, $Settin
 
   ColumnFilters<bool> get suggestProgression => $composableBuilder(
     column: $table.suggestProgression,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accent =>
+      $composableBuilder(column: $table.accent, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get followSystemTheme => $composableBuilder(
+    column: $table.followSystemTheme,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get autoBackup =>
+      $composableBuilder(column: $table.autoBackup, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get lastBackupAt =>
+      $composableBuilder(column: $table.lastBackupAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get lastBackupName =>
+      $composableBuilder(column: $table.lastBackupName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get lastBackupBytes => $composableBuilder(
+    column: $table.lastBackupBytes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6939,6 +8928,30 @@ class $$SettingsTableTableOrderingComposer extends Composer<_$AppDatabase, $Sett
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get accent =>
+      $composableBuilder(column: $table.accent, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get followSystemTheme => $composableBuilder(
+    column: $table.followSystemTheme,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get autoBackup =>
+      $composableBuilder(column: $table.autoBackup, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get lastBackupAt =>
+      $composableBuilder(column: $table.lastBackupAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get lastBackupName => $composableBuilder(
+    column: $table.lastBackupName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastBackupBytes => $composableBuilder(
+    column: $table.lastBackupBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 }
@@ -6984,6 +8997,24 @@ class $$SettingsTableTableAnnotationComposer extends Composer<_$AppDatabase, $Se
   GeneratedColumn<bool> get suggestProgression =>
       $composableBuilder(column: $table.suggestProgression, builder: (column) => column);
 
+  GeneratedColumn<String> get accent =>
+      $composableBuilder(column: $table.accent, builder: (column) => column);
+
+  GeneratedColumn<bool> get followSystemTheme =>
+      $composableBuilder(column: $table.followSystemTheme, builder: (column) => column);
+
+  GeneratedColumn<bool> get autoBackup =>
+      $composableBuilder(column: $table.autoBackup, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastBackupAt =>
+      $composableBuilder(column: $table.lastBackupAt, builder: (column) => column);
+
+  GeneratedColumn<String> get lastBackupName =>
+      $composableBuilder(column: $table.lastBackupName, builder: (column) => column);
+
+  GeneratedColumn<int> get lastBackupBytes =>
+      $composableBuilder(column: $table.lastBackupBytes, builder: (column) => column);
+
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
@@ -7026,6 +9057,12 @@ class $$SettingsTableTableTableManager
                 Value<int> streakFreezesMonth = const Value.absent(),
                 Value<bool> showRir = const Value.absent(),
                 Value<bool> suggestProgression = const Value.absent(),
+                Value<String> accent = const Value.absent(),
+                Value<bool> followSystemTheme = const Value.absent(),
+                Value<bool> autoBackup = const Value.absent(),
+                Value<DateTime?> lastBackupAt = const Value.absent(),
+                Value<String?> lastBackupName = const Value.absent(),
+                Value<int?> lastBackupBytes = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SettingsTableCompanion(
@@ -7040,6 +9077,12 @@ class $$SettingsTableTableTableManager
                 streakFreezesMonth: streakFreezesMonth,
                 showRir: showRir,
                 suggestProgression: suggestProgression,
+                accent: accent,
+                followSystemTheme: followSystemTheme,
+                autoBackup: autoBackup,
+                lastBackupAt: lastBackupAt,
+                lastBackupName: lastBackupName,
+                lastBackupBytes: lastBackupBytes,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -7056,6 +9099,12 @@ class $$SettingsTableTableTableManager
                 Value<int> streakFreezesMonth = const Value.absent(),
                 Value<bool> showRir = const Value.absent(),
                 Value<bool> suggestProgression = const Value.absent(),
+                Value<String> accent = const Value.absent(),
+                Value<bool> followSystemTheme = const Value.absent(),
+                Value<bool> autoBackup = const Value.absent(),
+                Value<DateTime?> lastBackupAt = const Value.absent(),
+                Value<String?> lastBackupName = const Value.absent(),
+                Value<int?> lastBackupBytes = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SettingsTableCompanion.insert(
@@ -7070,6 +9119,12 @@ class $$SettingsTableTableTableManager
                 streakFreezesMonth: streakFreezesMonth,
                 showRir: showRir,
                 suggestProgression: suggestProgression,
+                accent: accent,
+                followSystemTheme: followSystemTheme,
+                autoBackup: autoBackup,
+                lastBackupAt: lastBackupAt,
+                lastBackupName: lastBackupName,
+                lastBackupBytes: lastBackupBytes,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -11167,6 +13222,885 @@ typedef $$PersonalRecordsTableProcessedTableManager =
       PersonalRecord,
       PrefetchHooks Function({bool exerciseId, bool setLogId})
     >;
+typedef $$AchievementsTableCreateCompanionBuilder =
+    AchievementsCompanion Function({
+      required String id,
+      required DateTime unlockedAt,
+      Value<bool> seen,
+      Value<int> rowid,
+    });
+typedef $$AchievementsTableUpdateCompanionBuilder =
+    AchievementsCompanion Function({
+      Value<String> id,
+      Value<DateTime> unlockedAt,
+      Value<bool> seen,
+      Value<int> rowid,
+    });
+
+class $$AchievementsTableFilterComposer extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get unlockedAt =>
+      $composableBuilder(column: $table.unlockedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get seen =>
+      $composableBuilder(column: $table.seen, builder: (column) => ColumnFilters(column));
+}
+
+class $$AchievementsTableOrderingComposer extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get unlockedAt =>
+      $composableBuilder(column: $table.unlockedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get seen =>
+      $composableBuilder(column: $table.seen, builder: (column) => ColumnOrderings(column));
+}
+
+class $$AchievementsTableAnnotationComposer extends Composer<_$AppDatabase, $AchievementsTable> {
+  $$AchievementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get unlockedAt =>
+      $composableBuilder(column: $table.unlockedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get seen =>
+      $composableBuilder(column: $table.seen, builder: (column) => column);
+}
+
+class $$AchievementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AchievementsTable,
+          AchievementRow,
+          $$AchievementsTableFilterComposer,
+          $$AchievementsTableOrderingComposer,
+          $$AchievementsTableAnnotationComposer,
+          $$AchievementsTableCreateCompanionBuilder,
+          $$AchievementsTableUpdateCompanionBuilder,
+          (AchievementRow, BaseReferences<_$AppDatabase, $AchievementsTable, AchievementRow>),
+          AchievementRow,
+          PrefetchHooks Function()
+        > {
+  $$AchievementsTableTableManager(_$AppDatabase db, $AchievementsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$AchievementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$AchievementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AchievementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> unlockedAt = const Value.absent(),
+                Value<bool> seen = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AchievementsCompanion(id: id, unlockedAt: unlockedAt, seen: seen, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime unlockedAt,
+                Value<bool> seen = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AchievementsCompanion.insert(
+                id: id,
+                unlockedAt: unlockedAt,
+                seen: seen,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AchievementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AchievementsTable,
+      AchievementRow,
+      $$AchievementsTableFilterComposer,
+      $$AchievementsTableOrderingComposer,
+      $$AchievementsTableAnnotationComposer,
+      $$AchievementsTableCreateCompanionBuilder,
+      $$AchievementsTableUpdateCompanionBuilder,
+      (AchievementRow, BaseReferences<_$AppDatabase, $AchievementsTable, AchievementRow>),
+      AchievementRow,
+      PrefetchHooks Function()
+    >;
+typedef $$StreakFreezesTableCreateCompanionBuilder =
+    StreakFreezesCompanion Function({
+      required String month,
+      required String date,
+      Value<int> rowid,
+    });
+typedef $$StreakFreezesTableUpdateCompanionBuilder =
+    StreakFreezesCompanion Function({Value<String> month, Value<String> date, Value<int> rowid});
+
+class $$StreakFreezesTableFilterComposer extends Composer<_$AppDatabase, $StreakFreezesTable> {
+  $$StreakFreezesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get month =>
+      $composableBuilder(column: $table.month, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+}
+
+class $$StreakFreezesTableOrderingComposer extends Composer<_$AppDatabase, $StreakFreezesTable> {
+  $$StreakFreezesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get month =>
+      $composableBuilder(column: $table.month, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+}
+
+class $$StreakFreezesTableAnnotationComposer extends Composer<_$AppDatabase, $StreakFreezesTable> {
+  $$StreakFreezesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get month =>
+      $composableBuilder(column: $table.month, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+}
+
+class $$StreakFreezesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StreakFreezesTable,
+          StreakFreeze,
+          $$StreakFreezesTableFilterComposer,
+          $$StreakFreezesTableOrderingComposer,
+          $$StreakFreezesTableAnnotationComposer,
+          $$StreakFreezesTableCreateCompanionBuilder,
+          $$StreakFreezesTableUpdateCompanionBuilder,
+          (StreakFreeze, BaseReferences<_$AppDatabase, $StreakFreezesTable, StreakFreeze>),
+          StreakFreeze,
+          PrefetchHooks Function()
+        > {
+  $$StreakFreezesTableTableManager(_$AppDatabase db, $StreakFreezesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$StreakFreezesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StreakFreezesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StreakFreezesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> month = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StreakFreezesCompanion(month: month, date: date, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String month,
+                required String date,
+                Value<int> rowid = const Value.absent(),
+              }) => StreakFreezesCompanion.insert(month: month, date: date, rowid: rowid),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StreakFreezesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StreakFreezesTable,
+      StreakFreeze,
+      $$StreakFreezesTableFilterComposer,
+      $$StreakFreezesTableOrderingComposer,
+      $$StreakFreezesTableAnnotationComposer,
+      $$StreakFreezesTableCreateCompanionBuilder,
+      $$StreakFreezesTableUpdateCompanionBuilder,
+      (StreakFreeze, BaseReferences<_$AppDatabase, $StreakFreezesTable, StreakFreeze>),
+      StreakFreeze,
+      PrefetchHooks Function()
+    >;
+typedef $$BodyWeightsTableCreateCompanionBuilder =
+    BodyWeightsCompanion Function({required String date, required double kg, Value<int> rowid});
+typedef $$BodyWeightsTableUpdateCompanionBuilder =
+    BodyWeightsCompanion Function({Value<String> date, Value<double> kg, Value<int> rowid});
+
+class $$BodyWeightsTableFilterComposer extends Composer<_$AppDatabase, $BodyWeightsTable> {
+  $$BodyWeightsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get kg =>
+      $composableBuilder(column: $table.kg, builder: (column) => ColumnFilters(column));
+}
+
+class $$BodyWeightsTableOrderingComposer extends Composer<_$AppDatabase, $BodyWeightsTable> {
+  $$BodyWeightsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get kg =>
+      $composableBuilder(column: $table.kg, builder: (column) => ColumnOrderings(column));
+}
+
+class $$BodyWeightsTableAnnotationComposer extends Composer<_$AppDatabase, $BodyWeightsTable> {
+  $$BodyWeightsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<double> get kg =>
+      $composableBuilder(column: $table.kg, builder: (column) => column);
+}
+
+class $$BodyWeightsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BodyWeightsTable,
+          BodyWeight,
+          $$BodyWeightsTableFilterComposer,
+          $$BodyWeightsTableOrderingComposer,
+          $$BodyWeightsTableAnnotationComposer,
+          $$BodyWeightsTableCreateCompanionBuilder,
+          $$BodyWeightsTableUpdateCompanionBuilder,
+          (BodyWeight, BaseReferences<_$AppDatabase, $BodyWeightsTable, BodyWeight>),
+          BodyWeight,
+          PrefetchHooks Function()
+        > {
+  $$BodyWeightsTableTableManager(_$AppDatabase db, $BodyWeightsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$BodyWeightsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$BodyWeightsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BodyWeightsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> date = const Value.absent(),
+                Value<double> kg = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BodyWeightsCompanion(date: date, kg: kg, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String date,
+                required double kg,
+                Value<int> rowid = const Value.absent(),
+              }) => BodyWeightsCompanion.insert(date: date, kg: kg, rowid: rowid),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BodyWeightsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BodyWeightsTable,
+      BodyWeight,
+      $$BodyWeightsTableFilterComposer,
+      $$BodyWeightsTableOrderingComposer,
+      $$BodyWeightsTableAnnotationComposer,
+      $$BodyWeightsTableCreateCompanionBuilder,
+      $$BodyWeightsTableUpdateCompanionBuilder,
+      (BodyWeight, BaseReferences<_$AppDatabase, $BodyWeightsTable, BodyWeight>),
+      BodyWeight,
+      PrefetchHooks Function()
+    >;
+typedef $$MeasurementsTableCreateCompanionBuilder =
+    MeasurementsCompanion Function({
+      required String date,
+      required String part,
+      required double cm,
+      Value<int> rowid,
+    });
+typedef $$MeasurementsTableUpdateCompanionBuilder =
+    MeasurementsCompanion Function({
+      Value<String> date,
+      Value<String> part,
+      Value<double> cm,
+      Value<int> rowid,
+    });
+
+class $$MeasurementsTableFilterComposer extends Composer<_$AppDatabase, $MeasurementsTable> {
+  $$MeasurementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get part =>
+      $composableBuilder(column: $table.part, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get cm =>
+      $composableBuilder(column: $table.cm, builder: (column) => ColumnFilters(column));
+}
+
+class $$MeasurementsTableOrderingComposer extends Composer<_$AppDatabase, $MeasurementsTable> {
+  $$MeasurementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get part =>
+      $composableBuilder(column: $table.part, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get cm =>
+      $composableBuilder(column: $table.cm, builder: (column) => ColumnOrderings(column));
+}
+
+class $$MeasurementsTableAnnotationComposer extends Composer<_$AppDatabase, $MeasurementsTable> {
+  $$MeasurementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get part =>
+      $composableBuilder(column: $table.part, builder: (column) => column);
+
+  GeneratedColumn<double> get cm =>
+      $composableBuilder(column: $table.cm, builder: (column) => column);
+}
+
+class $$MeasurementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MeasurementsTable,
+          Measurement,
+          $$MeasurementsTableFilterComposer,
+          $$MeasurementsTableOrderingComposer,
+          $$MeasurementsTableAnnotationComposer,
+          $$MeasurementsTableCreateCompanionBuilder,
+          $$MeasurementsTableUpdateCompanionBuilder,
+          (Measurement, BaseReferences<_$AppDatabase, $MeasurementsTable, Measurement>),
+          Measurement,
+          PrefetchHooks Function()
+        > {
+  $$MeasurementsTableTableManager(_$AppDatabase db, $MeasurementsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$MeasurementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MeasurementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MeasurementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> date = const Value.absent(),
+                Value<String> part = const Value.absent(),
+                Value<double> cm = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MeasurementsCompanion(date: date, part: part, cm: cm, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String date,
+                required String part,
+                required double cm,
+                Value<int> rowid = const Value.absent(),
+              }) => MeasurementsCompanion.insert(date: date, part: part, cm: cm, rowid: rowid),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MeasurementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MeasurementsTable,
+      Measurement,
+      $$MeasurementsTableFilterComposer,
+      $$MeasurementsTableOrderingComposer,
+      $$MeasurementsTableAnnotationComposer,
+      $$MeasurementsTableCreateCompanionBuilder,
+      $$MeasurementsTableUpdateCompanionBuilder,
+      (Measurement, BaseReferences<_$AppDatabase, $MeasurementsTable, Measurement>),
+      Measurement,
+      PrefetchHooks Function()
+    >;
+typedef $$ProgressPhotosTableCreateCompanionBuilder =
+    ProgressPhotosCompanion Function({
+      required String id,
+      required String date,
+      required String fileName,
+      Value<String?> pose,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+typedef $$ProgressPhotosTableUpdateCompanionBuilder =
+    ProgressPhotosCompanion Function({
+      Value<String> id,
+      Value<String> date,
+      Value<String> fileName,
+      Value<String?> pose,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$ProgressPhotosTableFilterComposer extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get pose =>
+      $composableBuilder(column: $table.pose, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$ProgressPhotosTableOrderingComposer extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get pose =>
+      $composableBuilder(column: $table.pose, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$ProgressPhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProgressPhotosTable> {
+  $$ProgressPhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => column);
+
+  GeneratedColumn<String> get pose =>
+      $composableBuilder(column: $table.pose, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$ProgressPhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProgressPhotosTable,
+          ProgressPhoto,
+          $$ProgressPhotosTableFilterComposer,
+          $$ProgressPhotosTableOrderingComposer,
+          $$ProgressPhotosTableAnnotationComposer,
+          $$ProgressPhotosTableCreateCompanionBuilder,
+          $$ProgressPhotosTableUpdateCompanionBuilder,
+          (ProgressPhoto, BaseReferences<_$AppDatabase, $ProgressPhotosTable, ProgressPhoto>),
+          ProgressPhoto,
+          PrefetchHooks Function()
+        > {
+  $$ProgressPhotosTableTableManager(_$AppDatabase db, $ProgressPhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProgressPhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProgressPhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProgressPhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<String> fileName = const Value.absent(),
+                Value<String?> pose = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProgressPhotosCompanion(
+                id: id,
+                date: date,
+                fileName: fileName,
+                pose: pose,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String date,
+                required String fileName,
+                Value<String?> pose = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProgressPhotosCompanion.insert(
+                id: id,
+                date: date,
+                fileName: fileName,
+                pose: pose,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProgressPhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProgressPhotosTable,
+      ProgressPhoto,
+      $$ProgressPhotosTableFilterComposer,
+      $$ProgressPhotosTableOrderingComposer,
+      $$ProgressPhotosTableAnnotationComposer,
+      $$ProgressPhotosTableCreateCompanionBuilder,
+      $$ProgressPhotosTableUpdateCompanionBuilder,
+      (ProgressPhoto, BaseReferences<_$AppDatabase, $ProgressPhotosTable, ProgressPhoto>),
+      ProgressPhoto,
+      PrefetchHooks Function()
+    >;
+typedef $$NotificationPrefsTableTableCreateCompanionBuilder =
+    NotificationPrefsTableCompanion Function({
+      Value<String> id,
+      Value<String> preset,
+      Value<String> typesJson,
+      Value<String> reminderDaysJson,
+      Value<String> reminderTime,
+      Value<bool> quietEnabled,
+      Value<String> quietStart,
+      Value<String> quietEnd,
+      Value<int> rowid,
+    });
+typedef $$NotificationPrefsTableTableUpdateCompanionBuilder =
+    NotificationPrefsTableCompanion Function({
+      Value<String> id,
+      Value<String> preset,
+      Value<String> typesJson,
+      Value<String> reminderDaysJson,
+      Value<String> reminderTime,
+      Value<bool> quietEnabled,
+      Value<String> quietStart,
+      Value<String> quietEnd,
+      Value<int> rowid,
+    });
+
+class $$NotificationPrefsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $NotificationPrefsTableTable> {
+  $$NotificationPrefsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get preset =>
+      $composableBuilder(column: $table.preset, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get typesJson =>
+      $composableBuilder(column: $table.typesJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get reminderDaysJson => $composableBuilder(
+    column: $table.reminderDaysJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reminderTime =>
+      $composableBuilder(column: $table.reminderTime, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get quietEnabled =>
+      $composableBuilder(column: $table.quietEnabled, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get quietStart =>
+      $composableBuilder(column: $table.quietStart, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get quietEnd =>
+      $composableBuilder(column: $table.quietEnd, builder: (column) => ColumnFilters(column));
+}
+
+class $$NotificationPrefsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $NotificationPrefsTableTable> {
+  $$NotificationPrefsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get preset =>
+      $composableBuilder(column: $table.preset, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get typesJson =>
+      $composableBuilder(column: $table.typesJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get reminderDaysJson => $composableBuilder(
+    column: $table.reminderDaysJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reminderTime =>
+      $composableBuilder(column: $table.reminderTime, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get quietEnabled =>
+      $composableBuilder(column: $table.quietEnabled, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get quietStart =>
+      $composableBuilder(column: $table.quietStart, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get quietEnd =>
+      $composableBuilder(column: $table.quietEnd, builder: (column) => ColumnOrderings(column));
+}
+
+class $$NotificationPrefsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NotificationPrefsTableTable> {
+  $$NotificationPrefsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get preset =>
+      $composableBuilder(column: $table.preset, builder: (column) => column);
+
+  GeneratedColumn<String> get typesJson =>
+      $composableBuilder(column: $table.typesJson, builder: (column) => column);
+
+  GeneratedColumn<String> get reminderDaysJson =>
+      $composableBuilder(column: $table.reminderDaysJson, builder: (column) => column);
+
+  GeneratedColumn<String> get reminderTime =>
+      $composableBuilder(column: $table.reminderTime, builder: (column) => column);
+
+  GeneratedColumn<bool> get quietEnabled =>
+      $composableBuilder(column: $table.quietEnabled, builder: (column) => column);
+
+  GeneratedColumn<String> get quietStart =>
+      $composableBuilder(column: $table.quietStart, builder: (column) => column);
+
+  GeneratedColumn<String> get quietEnd =>
+      $composableBuilder(column: $table.quietEnd, builder: (column) => column);
+}
+
+class $$NotificationPrefsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $NotificationPrefsTableTable,
+          NotificationPrefs,
+          $$NotificationPrefsTableTableFilterComposer,
+          $$NotificationPrefsTableTableOrderingComposer,
+          $$NotificationPrefsTableTableAnnotationComposer,
+          $$NotificationPrefsTableTableCreateCompanionBuilder,
+          $$NotificationPrefsTableTableUpdateCompanionBuilder,
+          (
+            NotificationPrefs,
+            BaseReferences<_$AppDatabase, $NotificationPrefsTableTable, NotificationPrefs>,
+          ),
+          NotificationPrefs,
+          PrefetchHooks Function()
+        > {
+  $$NotificationPrefsTableTableTableManager(_$AppDatabase db, $NotificationPrefsTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NotificationPrefsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NotificationPrefsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NotificationPrefsTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> preset = const Value.absent(),
+                Value<String> typesJson = const Value.absent(),
+                Value<String> reminderDaysJson = const Value.absent(),
+                Value<String> reminderTime = const Value.absent(),
+                Value<bool> quietEnabled = const Value.absent(),
+                Value<String> quietStart = const Value.absent(),
+                Value<String> quietEnd = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NotificationPrefsTableCompanion(
+                id: id,
+                preset: preset,
+                typesJson: typesJson,
+                reminderDaysJson: reminderDaysJson,
+                reminderTime: reminderTime,
+                quietEnabled: quietEnabled,
+                quietStart: quietStart,
+                quietEnd: quietEnd,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> preset = const Value.absent(),
+                Value<String> typesJson = const Value.absent(),
+                Value<String> reminderDaysJson = const Value.absent(),
+                Value<String> reminderTime = const Value.absent(),
+                Value<bool> quietEnabled = const Value.absent(),
+                Value<String> quietStart = const Value.absent(),
+                Value<String> quietEnd = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NotificationPrefsTableCompanion.insert(
+                id: id,
+                preset: preset,
+                typesJson: typesJson,
+                reminderDaysJson: reminderDaysJson,
+                reminderTime: reminderTime,
+                quietEnabled: quietEnabled,
+                quietStart: quietStart,
+                quietEnd: quietEnd,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$NotificationPrefsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $NotificationPrefsTableTable,
+      NotificationPrefs,
+      $$NotificationPrefsTableTableFilterComposer,
+      $$NotificationPrefsTableTableOrderingComposer,
+      $$NotificationPrefsTableTableAnnotationComposer,
+      $$NotificationPrefsTableTableCreateCompanionBuilder,
+      $$NotificationPrefsTableTableUpdateCompanionBuilder,
+      (
+        NotificationPrefs,
+        BaseReferences<_$AppDatabase, $NotificationPrefsTableTable, NotificationPrefs>,
+      ),
+      NotificationPrefs,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -11192,4 +14126,16 @@ class $AppDatabaseManager {
   $$SetLogsTableTableManager get setLogs => $$SetLogsTableTableManager(_db, _db.setLogs);
   $$PersonalRecordsTableTableManager get personalRecords =>
       $$PersonalRecordsTableTableManager(_db, _db.personalRecords);
+  $$AchievementsTableTableManager get achievements =>
+      $$AchievementsTableTableManager(_db, _db.achievements);
+  $$StreakFreezesTableTableManager get streakFreezes =>
+      $$StreakFreezesTableTableManager(_db, _db.streakFreezes);
+  $$BodyWeightsTableTableManager get bodyWeights =>
+      $$BodyWeightsTableTableManager(_db, _db.bodyWeights);
+  $$MeasurementsTableTableManager get measurements =>
+      $$MeasurementsTableTableManager(_db, _db.measurements);
+  $$ProgressPhotosTableTableManager get progressPhotos =>
+      $$ProgressPhotosTableTableManager(_db, _db.progressPhotos);
+  $$NotificationPrefsTableTableTableManager get notificationPrefsTable =>
+      $$NotificationPrefsTableTableTableManager(_db, _db.notificationPrefsTable);
 }

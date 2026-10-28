@@ -53,6 +53,16 @@ class SettingsTable extends Table {
 
   /// v2: prellenar la serie con la mejora sugerida (+2,5 kg o +1 rep).
   BoolColumn get suggestProgression => boolean().withDefault(const Constant(true))();
+
+  /// v4: color de acento (volt · lime · cyan · coral) y seguir el tema del sistema.
+  TextColumn get accent => text().withDefault(const Constant('volt'))();
+  BoolColumn get followSystemTheme => boolean().withDefault(const Constant(false))();
+
+  /// v4: copia automática semanal (domingos 22:00) y datos de la última copia.
+  BoolColumn get autoBackup => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get lastBackupAt => dateTime().nullable()();
+  TextColumn get lastBackupName => text().nullable()();
+  IntColumn get lastBackupBytes => integer().nullable()();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
