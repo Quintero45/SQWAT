@@ -6,11 +6,12 @@ import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../workout/presentation/start_workout.dart';
 import '../data/routine_repository.dart';
 import 'routine_actions.dart';
 
 /// Detalle de rutina F03-03 con menú F03-14 (editar, eliminar con DESHACER).
-/// "Empezar" llega con el logger (tarea 1.16).
+/// "Empezar" abre el logger (tarea 1.21).
 class RoutineDetailPage extends ConsumerWidget {
   const RoutineDetailPage({required this.routineId, super.key});
 
@@ -127,6 +128,16 @@ class RoutineDetailPage extends ConsumerWidget {
             ),
           const SizedBox(height: SqSpace.huge),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(SqSpace.screen, 8, SqSpace.screen, 12),
+          child: SqButton(
+            label: l.startWorkout,
+            icon: SqIcons.reproducir,
+            onPressed: items.isEmpty ? null : () => startWorkout(context, ref, routineId),
+          ),
+        ),
       ),
     );
   }

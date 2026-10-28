@@ -65,10 +65,7 @@ void main() {
       PrRecord(kind: PrKind.repsAtKg, value: 5, kg: 80),
     ];
     test('sin historial no hay récord (primera vez)', () {
-      expect(
-        PrDetector.detect(kg: 100, reps: 5, type: SetType.normal, current: const []),
-        isEmpty,
-      );
+      expect(PrDetector.detect(kg: 100, reps: 5, type: SetType.normal, current: const []), isEmpty);
     });
     test('e1RM, máximo y reps con ese peso', () {
       final hits = PrDetector.detect(kg: 80, reps: 8, type: SetType.normal, current: current);
@@ -77,10 +74,7 @@ void main() {
       expect(max.map((h) => h.kind), [PrKind.maxKg]);
     });
     test('calentamiento nunca es récord', () {
-      expect(
-        PrDetector.detect(kg: 200, reps: 10, type: SetType.warmup, current: current),
-        isEmpty,
-      );
+      expect(PrDetector.detect(kg: 200, reps: 10, type: SetType.warmup, current: current), isEmpty);
       expect(
         PrDetector.updated(kg: 200, reps: 10, type: SetType.warmup, current: const []),
         isEmpty,
@@ -105,7 +99,7 @@ void main() {
       expect(streakDays(s, today), 2);
     });
     test('mejor racha histórica', () {
-      final s = [for (var d = 1; d <= 8; d++) DateTime(2026, 9, d), DateTime(2026, 10, 1)];
+      final s = [for (var d = 1; d <= 8; d++) DateTime(2026, 9, d), DateTime(2026, 10)];
       expect(bestStreak(s), 8);
     });
   });
@@ -114,7 +108,7 @@ void main() {
     final a = computeAchievements(
       sessions: [SessionStat(startedAt: DateTime(2026, 10, 1, 6), volumeKg: 11000, sets: 20)],
       prCount: 1,
-      firstPrAt: DateTime(2026, 10, 1),
+      firstPrAt: DateTime(2026, 10),
       maxLiftKg: 100,
       bestStreak: 1,
     );

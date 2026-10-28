@@ -94,7 +94,7 @@ class _RoutineBuilderPageState extends ConsumerState<RoutineBuilderPage> {
                       padding: const EdgeInsets.only(top: SqSpace.s, bottom: SqSpace.xl),
                       child: SqButton(
                         label: l.addExercises,
-                        icon: Icons.add,
+                        icon: SqIcons.mas,
                         variant: SqButtonVariant.secondary,
                         onPressed: () async {
                           final picked = await showExercisePicker(context);

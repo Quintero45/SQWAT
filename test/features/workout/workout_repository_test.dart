@@ -139,19 +139,16 @@ void main() {
 
     Future<String> routineWith(List<String> ids, {bool superset = false}) async {
       final id = 'r${ids.join()}$superset';
-      await db.routinesDao.insertRoutineWithItems(
-        RoutinesCompanion.insert(id: id, name: 'Test'),
-        [
-          for (final (i, e) in ids.indexed)
-            RoutineExercisesCompanion.insert(
-              id: '$id-$i',
-              routineId: id,
-              exerciseId: e,
-              position: i,
-              supersetGroup: Value(superset ? 1 : null),
-            ),
-        ],
-      );
+      await db.routinesDao.insertRoutineWithItems(RoutinesCompanion.insert(id: id, name: 'Test'), [
+        for (final (i, e) in ids.indexed)
+          RoutineExercisesCompanion.insert(
+            id: '$id-$i',
+            routineId: id,
+            exerciseId: e,
+            position: i,
+            supersetGroup: Value(superset ? 1 : null),
+          ),
+      ]);
       return id;
     }
 

@@ -88,7 +88,6 @@ class _PickerState extends ConsumerState<_Picker> {
               child: list.isEmpty
                   ? SingleChildScrollView(
                       child: SqEmptyState(
-                        icon: Icons.search_off,
                         title: l.noResultsTitle,
                         body: l.noResultsBody,
                         actionLabel: _filter.query.trim().isEmpty
