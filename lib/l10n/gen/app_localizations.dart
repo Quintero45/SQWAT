@@ -1795,6 +1795,108 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Próximamente'**
   String get comingSoon;
+
+  /// No description provided for @tabDemo.
+  ///
+  /// In es, this message translates to:
+  /// **'Demo'**
+  String get tabDemo;
+
+  /// No description provided for @tabTech.
+  ///
+  /// In es, this message translates to:
+  /// **'Técnica'**
+  String get tabTech;
+
+  /// No description provided for @demoHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Bucle activo · toca un fotograma para ir a ese paso'**
+  String get demoHint;
+
+  /// No description provided for @demoHintOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Bucle apagado · toca un fotograma para ir a ese paso'**
+  String get demoHintOff;
+
+  /// No description provided for @mapLegendPrimary.
+  ///
+  /// In es, this message translates to:
+  /// **'Principal'**
+  String get mapLegendPrimary;
+
+  /// No description provided for @mapLegendSecondary.
+  ///
+  /// In es, this message translates to:
+  /// **'Secundario'**
+  String get mapLegendSecondary;
+
+  /// No description provided for @mapLegendNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No trabaja'**
+  String get mapLegendNone;
+
+  /// No description provided for @mapFront.
+  ///
+  /// In es, this message translates to:
+  /// **'FRENTE'**
+  String get mapFront;
+
+  /// No description provided for @mapBack.
+  ///
+  /// In es, this message translates to:
+  /// **'ESPALDA'**
+  String get mapBack;
+
+  /// No description provided for @breathing.
+  ///
+  /// In es, this message translates to:
+  /// **'Respiración'**
+  String get breathing;
+
+  /// No description provided for @mistakeWhy.
+  ///
+  /// In es, this message translates to:
+  /// **'Por qué: {why}'**
+  String mistakeWhy(Object why);
+
+  /// No description provided for @play.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproducir'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausar'**
+  String get pause;
+
+  /// No description provided for @loopToggle.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetir en bucle'**
+  String get loopToggle;
+
+  /// No description provided for @demoSpeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Velocidad {x}'**
+  String demoSpeed(Object x);
+
+  /// No description provided for @timedNote.
+  ///
+  /// In es, this message translates to:
+  /// **'En este ejercicio las repeticiones son segundos.'**
+  String get timedNote;
+
+  /// No description provided for @timedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Por tiempo'**
+  String get timedTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

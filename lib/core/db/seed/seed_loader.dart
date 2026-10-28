@@ -83,6 +83,8 @@ class SeedLoader {
               stepsJson: strings(content['steps']),
               benefitsJson: strings(content['benefits']),
               mistakesJson: jsonEncode(content['mistakes']),
+              demoFramesJson: Value(jsonEncode(content['frames'] ?? const [])),
+              breathingEs: Value(content['breathing'] as String?),
             ),
     );
   }

@@ -48,7 +48,12 @@ class ExerciseContents extends Table {
 
   /// JSON: `[{title, highlight:[parte], callout}]`. Se decodifica en el repositorio.
   TextColumn get mistakesJson => text()();
+
+  /// JSON: `[{index, caption, asset}]` (4 fotogramas de la demo, F05-06).
   TextColumn get demoFramesJson => text().withDefault(const Constant('[]'))();
+
+  /// Consejo de respiración (v3).
+  TextColumn get breathingEs => text().nullable()();
   TextColumn get videoUrl => text().nullable()();
 
   @override

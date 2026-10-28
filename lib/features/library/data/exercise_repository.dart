@@ -9,7 +9,10 @@ import '../../../core/db/db_providers.dart';
 import '../../../core/utils/normalize.dart';
 
 /// Un error típico de técnica, ya decodificado del JSON de la ficha.
-typedef ExerciseMistake = ({String title, String callout, List<String> highlight});
+typedef ExerciseMistake = ({String title, String callout, String why, List<String> highlight});
+
+/// Un fotograma de la demo (F05-06): SVG 200×200 + texto bajo la demo.
+typedef DemoFrame = ({int index, String caption, String asset});
 
 /// Todo lo que muestra la ficha de un ejercicio (tarea 1.11).
 class ExerciseDetail {
@@ -29,10 +32,23 @@ class ExerciseDetail {
         (
           title: m['title'] as String,
           callout: m['callout'] as String,
+          why: m['why'] as String? ?? '',
           highlight: (m['highlight'] as List<dynamic>).cast<String>(),
         ),
     ];
   }
+
+  List<DemoFrame> get frames {
+    final raw = content?.demoFramesJson;
+    if (raw == null) return const [];
+    return [
+      for (final f in (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>())
+        (index: f['index'] as int, caption: f['caption'] as String, asset: f['asset'] as String),
+    ];
+  }
+
+  /// `tiempo` (plancha, paseo del granjero): las "reps" son segundos.
+  bool get isTimed => exercise.logType == 'tiempo';
 
   List<ExerciseMuscle> get primary => muscles.where((m) => m.role == 'primary').toList();
   List<ExerciseMuscle> get secondary => muscles.where((m) => m.role == 'secondary').toList();

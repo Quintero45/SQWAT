@@ -26,6 +26,13 @@ void main() {
     await db.close();
   });
 
+  test('v2 → v3: el esquema migrado coincide con el esquema nuevo', () async {
+    final connection = await verifier.startAt(2);
+    final db = AppDatabase(connection);
+    await verifier.migrateAndValidate(db, 3);
+    await db.close();
+  });
+
   test('v1 → v2: una serie de calentamiento pasa a set_type = warmup', () async {
     final schema = await verifier.schemaAt(1);
     final old = v1.DatabaseAtV1(schema.newConnection());

@@ -603,5 +603,32 @@
   "testSound": "Probar sonido",
   "testVibration": "Probar vibración",
   "testAction": "PROBAR",
-  "comingSoon": "Próximamente"
+  "comingSoon": "Próximamente",
+  "tabDemo": "Demo",
+  "tabTech": "Técnica",
+  "demoHint": "Bucle activo · toca un fotograma para ir a ese paso",
+  "demoHintOff": "Bucle apagado · toca un fotograma para ir a ese paso",
+  "mapLegendPrimary": "Principal",
+  "mapLegendSecondary": "Secundario",
+  "mapLegendNone": "No trabaja",
+  "mapFront": "FRENTE",
+  "mapBack": "ESPALDA",
+  "breathing": "Respiración",
+  "mistakeWhy": "Por qué: {why}",
+  "@mistakeWhy": {
+    "placeholders": {
+      "why": {}
+    }
+  },
+  "play": "Reproducir",
+  "pause": "Pausar",
+  "loopToggle": "Repetir en bucle",
+  "demoSpeed": "Velocidad {x}",
+  "@demoSpeed": {
+    "placeholders": {
+      "x": {}
+    }
+  },
+  "timedNote": "En este ejercicio las repeticiones son segundos.",
+  "timedTitle": "Por tiempo"
 }

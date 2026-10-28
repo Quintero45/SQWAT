@@ -97,6 +97,31 @@ void main() {
     skip: skip,
     (t) => shot(t, 'F05-05', Routes.exercise('squat_back')),
   );
+  Future<void> Function(WidgetTester) tab(int i, {bool demo = false}) => (t) async {
+    await t.tap(find.byKey(Key('tab-$i')));
+    await settle(t);
+    if (demo) {
+      await t.tap(find.byKey(const Key('demo-play')));
+      await t.tap(find.byKey(const Key('demo-thumb-2')));
+    }
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await settle(t);
+  };
+  for (final (n, id, base) in const [('05', 'squat_back', 5), ('10', 'bench_press', 10)]) {
+    for (final (k, demo) in const [(1, true), (2, false), (3, false)]) {
+      final f = 'F05-${(base + k).toString().padLeft(2, '0')}';
+      testWidgets('$f ficha $id tab $k', skip: skip, (t) {
+        return shot(t, f, Routes.exercise(id), act: tab(k, demo: demo));
+      });
+    }
+    if (n == '10') {
+      testWidgets(
+        'F05-10 press resumen',
+        skip: skip,
+        (t) => shot(t, 'F05-10', Routes.exercise(id)),
+      );
+    }
+  }
   testWidgets('F06-01 progreso', skip: skip, (t) => shot(t, 'F06-01', Routes.progress));
   testWidgets('F08-01 logros', skip: skip, (t) => shot(t, 'F08-01', Routes.achievements));
   testWidgets('F09-01 perfil', skip: skip, (t) => shot(t, 'F09-01', Routes.profile));

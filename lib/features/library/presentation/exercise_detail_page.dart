@@ -8,6 +8,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../routines/data/routine_repository.dart';
 import '../data/exercise_repository.dart';
+import 'exercise_sheet_widgets.dart';
 
 /// Ficha de ejercicio F05-03/05…18 (tarea 1.11): Resumen · Técnica y errores · Músculos.
 ///
@@ -27,68 +28,64 @@ class ExerciseDetailPage extends ConsumerWidget {
     final detail = ref.watch(exerciseDetailProvider(exerciseId));
     return switch (detail) {
       AsyncData(value: final d?) => DefaultTabController(
-        length: 3,
-        child: Scaffold(
-          appBar: SqTopBar(
-            title: '',
-            onBack: () => context.pop(),
-            actions: [
-              IconButton(
-                tooltip: d.exercise.isFavorite ? l.unfavorite : l.favorite,
-                onPressed: () => ref.read(exerciseRepositoryProvider).toggleFavorite(d.exercise),
-                icon: Icon(
-                  d.exercise.isFavorite ? Icons.star : Icons.star_border,
-                  color: d.exercise.isFavorite ? c.accent : c.textPrimary,
+        length: 4,
+        child: Builder(
+          builder: (context) => Scaffold(
+            appBar: SqTopBar(
+              title: '',
+              onBack: () => context.pop(),
+              actions: [
+                IconButton(
+                  tooltip: d.exercise.isFavorite ? l.unfavorite : l.favorite,
+                  onPressed: () => ref.read(exerciseRepositoryProvider).toggleFavorite(d.exercise),
+                  icon: Icon(
+                    d.exercise.isFavorite ? Icons.star : Icons.star_border,
+                    color: d.exercise.isFavorite ? c.accent : c.textPrimary,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: SqSpace.screen),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _TitleSplit(d.exercise.nameEs),
-                    const SizedBox(height: SqSpace.s),
-                    Wrap(
-                      spacing: SqSpace.s,
-                      children: [
-                        _Tag(l.exerciseType(d.exercise.type)),
-                        _Tag(l.difficulty(d.exercise.difficulty)),
-                        if (d.exercise.isCustom) _Tag(l.custom),
-                      ],
-                    ),
-                  ],
+              ],
+            ),
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: SqSpace.screen),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _TitleSplit(d.exercise.nameEs),
+                      const SizedBox(height: SqSpace.s),
+                      Wrap(
+                        spacing: SqSpace.s,
+                        children: [
+                          _Tag(l.exerciseType(d.exercise.type)),
+                          _Tag(l.difficulty(d.exercise.difficulty), filled: true),
+                          if (d.exercise.isCustom) _Tag(l.custom),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: SqSpace.m),
-              TabBar(
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                tabs: [
-                  Tab(text: l.tabSummary),
-                  Tab(text: l.tabTechnique),
-                  Tab(text: l.tabMuscles),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(children: [_SummaryTab(d), _TechniqueTab(d), _MusclesTab(d)]),
-              ),
-            ],
-          ),
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(SqSpace.screen),
-              child: SqButton(
-                label: l.addToRoutine,
-                icon: SqIcons.mas,
-                onPressed: () => showSqSheet<void>(
-                  context,
-                  title: l.addToRoutine,
-                  child: _AddToRoutineSheet(exerciseId: exerciseId, name: d.exercise.nameEs),
+                const SizedBox(height: SqSpace.m),
+                _PillTabs([l.tabSummary, l.tabDemo, l.tabTech, l.tabMuscles]),
+                Expanded(
+                  child: TabBarView(
+                    children: [_SummaryTab(d), _DemoTab(d), _TechniqueTab(d), _MusclesTab(d)],
+                  ),
+                ),
+              ],
+            ),
+            bottomNavigationBar: _OnlyOnSummary(
+              child: Padding(
+                padding: const EdgeInsets.all(SqSpace.screen),
+                child: SqButton(
+                  label: l.addToRoutine,
+                  icon: SqIcons.mas,
+                  onPressed: () => showSqSheet<void>(
+                    context,
+                    title: l.addToRoutine,
+                    child: _AddToRoutineSheet(exerciseId: exerciseId, name: d.exercise.nameEs),
+                  ),
                 ),
               ),
             ),
@@ -133,9 +130,10 @@ class _TitleSplit extends StatelessWidget {
 }
 
 class _Tag extends StatelessWidget {
-  const _Tag(this.text);
+  const _Tag(this.text, {this.filled = false});
 
   final String text;
+  final bool filled;
 
   @override
   Widget build(BuildContext context) {
@@ -143,9 +141,9 @@ class _Tag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: SqSpace.s, vertical: 2),
       decoration: BoxDecoration(
-        color: c.bgRaised,
+        color: filled ? const Color(0xFF1F4A2E) : c.bgRaised,
         borderRadius: BorderRadius.circular(SqRadius.sm),
-        border: Border.all(color: c.borderSubtle),
+        border: Border.all(color: filled ? const Color(0xFF1F4A2E) : c.accent),
       ),
       child: Text(text.toUpperCase(), style: context.sqType.label.copyWith(color: c.accent)),
     );
@@ -204,6 +202,7 @@ class _SummaryTab extends StatelessWidget {
         else ...[
           _Section(l.whatIsIt, Text(content.descriptionEs, style: body)),
           _Section(l.whatFor, Text(content.purposeEs, style: body)),
+          if (d.isTimed) _Section(l.timedTitle, Text(l.timedNote, style: body)),
           _Section(
             l.benefits,
             Column(
@@ -248,7 +247,11 @@ class _TechniqueTab extends StatelessWidget {
     final c = context.sq;
     final content = d.content;
     if (content == null) return const SingleChildScrollView(child: _GenericEmpty());
+    final frames = d.frames;
+    final key = frames.length >= 3 ? frames[2].asset : (frames.isEmpty ? null : frames.last.asset);
+    final mistakes = d.mistakes;
     return ListView(
+      key: const Key('tab-technique'),
       padding: const EdgeInsets.all(SqSpace.screen),
       children: [
         _Section(
@@ -257,25 +260,30 @@ class _TechniqueTab extends StatelessWidget {
             children: [
               for (final (i, s) in content.stepsJson.indexed)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: SqSpace.s),
+                  padding: const EdgeInsets.only(bottom: SqSpace.m),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        width: 24,
-                        height: 24,
+                        width: 28,
+                        height: 28,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: c.accent,
-                          borderRadius: BorderRadius.circular(SqRadius.sm),
+                          color: const Color(0xFF16291D),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           '${i + 1}',
-                          style: context.sqType.label.copyWith(color: c.textOnAccent),
+                          style: context.sqType.title.copyWith(color: c.accent, fontSize: 17),
                         ),
                       ),
                       const SizedBox(width: SqSpace.m),
-                      Expanded(child: Text(s, style: context.sqType.bodyM)),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Text(s, style: context.sqType.bodyM),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -284,40 +292,53 @@ class _TechniqueTab extends StatelessWidget {
         ),
         Row(
           children: [
-            Icon(Icons.warning_amber, color: c.danger, size: 18),
+            Icon(Icons.warning_amber_rounded, color: c.danger, size: 20),
             const SizedBox(width: SqSpace.xs),
             Text(
               l.commonMistakes.toUpperCase(),
-              style: context.sqType.label.copyWith(color: c.danger),
+              style: context.sqType.label.copyWith(color: c.danger, fontSize: 15),
             ),
           ],
         ),
         const SizedBox(height: SqSpace.s),
-        for (final m in d.mistakes)
-          Container(
-            margin: const EdgeInsets.only(bottom: SqSpace.s),
-            padding: const EdgeInsets.all(SqSpace.m),
-            decoration: BoxDecoration(
-              color: c.bgElevated,
-              borderRadius: BorderRadius.circular(SqRadius.md),
-              border: Border.all(color: c.danger.withValues(alpha: 0.6)),
-            ),
-            child: Column(
+        for (var i = 0; i < mistakes.length; i += 2)
+          Padding(
+            padding: const EdgeInsets.only(bottom: SqSpace.m),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
               children: [
-                Row(
-                  children: [
-                    Icon(Icons.close, color: c.danger, size: 18),
-                    const SizedBox(width: SqSpace.xs),
-                    Expanded(child: Text(m.title, style: context.sqType.bodyL)),
-                  ],
+                Expanded(
+                  child: MistakeCard(mistake: mistakes[i], frameAsset: key),
                 ),
-                const SizedBox(height: SqSpace.xs),
-                Text(m.callout, style: context.sqType.bodyM.copyWith(color: c.textSecondary)),
+                Expanded(
+                  child: i + 1 < mistakes.length
+                      ? MistakeCard(mistake: mistakes[i + 1], frameAsset: key)
+                      : const SizedBox(),
+                ),
               ],
             ),
           ),
+        if (content.breathingEs case final b? when b.isNotEmpty)
+          _Section(l.breathing, Text(b, style: context.sqType.bodyM)),
       ],
+    );
+  }
+}
+
+class _DemoTab extends StatelessWidget {
+  const _DemoTab(this.d);
+
+  final ExerciseDetail d;
+
+  @override
+  Widget build(BuildContext context) {
+    final frames = d.frames;
+    if (frames.isEmpty) return const SingleChildScrollView(child: _GenericEmpty());
+    return ListView(
+      key: const Key('tab-demo'),
+      padding: const EdgeInsets.all(SqSpace.screen),
+      children: [DemoViewer(frames: frames, autoplay: !context.reduceMotion)],
     );
   }
 }
@@ -329,47 +350,88 @@ class _MusclesTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final c = context.sq;
     if (d.muscles.isEmpty) return const SingleChildScrollView(child: _GenericEmpty());
-    Widget bar(String muscle, int pct, bool primary) => Padding(
-      padding: const EdgeInsets.only(bottom: SqSpace.m),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text(l.muscle(muscle), style: context.sqType.bodyM)),
-              Text('$pct %', style: context.sqType.label.copyWith(color: c.textSecondary)),
-            ],
-          ),
-          const SizedBox(height: SqSpace.xs),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(SqRadius.pill),
-            child: LinearProgressIndicator(
-              value: pct / 100,
-              minHeight: 8,
-              backgroundColor: c.bgRaised,
-              color: primary ? c.accent : c.sky,
-            ),
-          ),
-        ],
-      ),
-    );
+    final sorted = [...d.muscles]..sort((a, b) => b.pct.compareTo(a.pct));
     return ListView(
+      key: const Key('tab-muscles'),
       padding: const EdgeInsets.all(SqSpace.screen),
       children: [
-        if (d.primary.isNotEmpty)
-          _Section(
-            l.primary,
-            Column(children: [for (final m in d.primary) bar(m.muscle, m.pct, true)]),
-          ),
-        if (d.secondary.isNotEmpty)
-          _Section(
-            l.secondary,
-            Column(children: [for (final m in d.secondary) bar(m.muscle, m.pct, false)]),
-          ),
+        BodyMap(muscles: d.muscles),
+        const SizedBox(height: SqSpace.l),
+        for (final m in sorted) MusclePctRow(muscle: m),
       ],
+    );
+  }
+}
+
+/// Pestañas en píldora (F05-05): la activa en Volt, el resto con borde.
+class _PillTabs extends StatelessWidget {
+  const _PillTabs(this.labels);
+
+  final List<String> labels;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sq;
+    final ctrl = DefaultTabController.of(context);
+    return SizedBox(
+      height: 44,
+      child: AnimatedBuilder(
+        animation: ctrl,
+        builder: (context, _) => ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: SqSpace.screen),
+          children: [
+            for (final (i, t) in labels.indexed)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Semantics(
+                  button: true,
+                  selected: ctrl.index == i,
+                  child: GestureDetector(
+                    key: Key('tab-$i'),
+                    onTap: () {
+                      SqFeedback.tap();
+                      ctrl.animateTo(i);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: ctrl.index == i ? c.accent : c.bgSurface,
+                        borderRadius: BorderRadius.circular(SqRadius.pill),
+                        border: Border.all(color: ctrl.index == i ? c.accent : c.borderSubtle),
+                      ),
+                      child: Text(
+                        t,
+                        style: context.sqType.bodyM.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: ctrl.index == i ? c.textOnAccent : c.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "AGREGAR A RUTINA" solo en Resumen, como en Figma (F05-05 vs F05-06…08).
+class _OnlyOnSummary extends StatelessWidget {
+  const _OnlyOnSummary({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final ctrl = DefaultTabController.of(context);
+    return AnimatedBuilder(
+      animation: ctrl,
+      builder: (_, _) => ctrl.index == 0 ? SafeArea(child: child) : const SizedBox.shrink(),
     );
   }
 }

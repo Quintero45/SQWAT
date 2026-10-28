@@ -43,7 +43,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -79,6 +79,10 @@ class AppDatabase extends _$AppDatabase {
         // personal_records es una caché: cambiar su forma = recrearla.
         await m.deleteTable('personal_records');
         await m.createTable(personalRecords);
+      }
+      if (from < 3 && to >= 3) {
+        // Fichas completas: respiración. El seed v2 rellena el contenido.
+        await m.addColumn(exerciseContents, exerciseContents.breathingEs);
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

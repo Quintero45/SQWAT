@@ -35,11 +35,31 @@ void main() {
     expect(await db.exercisesDao.countActive(), 40);
 
     // Nueva versión del seed: se re-aplica, el favorito se conserva.
-    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 2;
+    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 3;
     expect(await SeedLoader(db, () async => jsonEncode(v2)).run(), isTrue);
     expect((await db.exercisesDao.byId('deadlift'))!.isFavorite, isTrue);
-    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '2');
+    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '3');
   });
+
+  test(
+    'los 40 ejercicios tienen ficha completa (pasos, errores con por qué, 4 fotogramas)',
+    () async {
+      await SeedLoader(db, () async => json).run();
+      for (final e in await db.select(db.exercises).get()) {
+        final c = await db.exercisesDao.contentFor(e.id);
+        expect(c, isNotNull, reason: e.id);
+        expect(c!.stepsJson.length, greaterThanOrEqualTo(4), reason: e.id);
+        expect(c.breathingEs, isNotEmpty, reason: e.id);
+        final frames = jsonDecode(c.demoFramesJson) as List<dynamic>;
+        expect(frames, hasLength(4), reason: e.id);
+        for (final f in frames.cast<Map<String, dynamic>>()) {
+          expect(File(f['asset'] as String).existsSync(), isTrue, reason: '${f['asset']}');
+        }
+        final mistakes = (jsonDecode(c.mistakesJson) as List<dynamic>).cast<Map<String, dynamic>>();
+        expect(mistakes.every((m) => (m['why'] as String).isNotEmpty), isTrue, reason: e.id);
+      }
+    },
+  );
 
   test('búsqueda sin acentos y por músculo', () async {
     await SeedLoader(db, () async => json).run();

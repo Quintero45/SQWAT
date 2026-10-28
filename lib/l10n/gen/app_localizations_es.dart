@@ -994,4 +994,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get comingSoon => 'Próximamente';
+
+  @override
+  String get tabDemo => 'Demo';
+
+  @override
+  String get tabTech => 'Técnica';
+
+  @override
+  String get demoHint => 'Bucle activo · toca un fotograma para ir a ese paso';
+
+  @override
+  String get demoHintOff => 'Bucle apagado · toca un fotograma para ir a ese paso';
+
+  @override
+  String get mapLegendPrimary => 'Principal';
+
+  @override
+  String get mapLegendSecondary => 'Secundario';
+
+  @override
+  String get mapLegendNone => 'No trabaja';
+
+  @override
+  String get mapFront => 'FRENTE';
+
+  @override
+  String get mapBack => 'ESPALDA';
+
+  @override
+  String get breathing => 'Respiración';
+
+  @override
+  String mistakeWhy(Object why) {
+    return 'Por qué: $why';
+  }
+
+  @override
+  String get play => 'Reproducir';
+
+  @override
+  String get pause => 'Pausar';
+
+  @override
+  String get loopToggle => 'Repetir en bucle';
+
+  @override
+  String demoSpeed(Object x) {
+    return 'Velocidad $x';
+  }
+
+  @override
+  String get timedNote => 'En este ejercicio las repeticiones son segundos.';
+
+  @override
+  String get timedTitle => 'Por tiempo';
 }

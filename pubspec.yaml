@@ -45,6 +45,47 @@ flutter:
     - assets/icons/
     - assets/figma/
     - assets/sounds/
+    - assets/exercises/
+    - assets/exercises/back_extension/
+    - assets/exercises/barbell_row/
+    - assets/exercises/bench_press/
+    - assets/exercises/bench_press_db/
+    - assets/exercises/bench_press_incline_db/
+    - assets/exercises/biceps_curl_bar/
+    - assets/exercises/calf_raise_standing/
+    - assets/exercises/chest_fly_cable/
+    - assets/exercises/crunch/
+    - assets/exercises/db_row/
+    - assets/exercises/deadlift/
+    - assets/exercises/deadlift_romanian/
+    - assets/exercises/dips/
+    - assets/exercises/face_pull/
+    - assets/exercises/farmer_walk/
+    - assets/exercises/hammer_curl/
+    - assets/exercises/hanging_leg_raise/
+    - assets/exercises/hip_adduction/
+    - assets/exercises/hip_thrust/
+    - assets/exercises/kettlebell_swing/
+    - assets/exercises/lat_pulldown/
+    - assets/exercises/lateral_raise/
+    - assets/exercises/leg_curl/
+    - assets/exercises/leg_extension/
+    - assets/exercises/leg_press/
+    - assets/exercises/lunge_db/
+    - assets/exercises/overhead_press/
+    - assets/exercises/plank/
+    - assets/exercises/pull_up/
+    - assets/exercises/push_up/
+    - assets/exercises/rear_delt_fly/
+    - assets/exercises/seated_cable_row/
+    - assets/exercises/shoulder_press_db/
+    - assets/exercises/shrug/
+    - assets/exercises/skull_crusher/
+    - assets/exercises/split_squat_bulgarian/
+    - assets/exercises/squat_back/
+    - assets/exercises/squat_front/
+    - assets/exercises/squat_goblet/
+    - assets/exercises/triceps_pushdown/
   # Fuentes empaquetadas: la app funciona sin internet (antes usaba google_fonts).
   fonts:
     - family: BarlowCondensed
