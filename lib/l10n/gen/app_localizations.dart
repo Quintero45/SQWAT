@@ -2923,6 +2923,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{day} · {time}'**
   String backupDateDay(Object day, Object time);
+
+  /// No description provided for @themeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tema'**
+  String get themeTitle;
+
+  /// No description provided for @themeAppearance.
+  ///
+  /// In es, this message translates to:
+  /// **'Apariencia'**
+  String get themeAppearance;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro'**
+  String get themeLight;
+
+  /// No description provided for @themeAccent.
+  ///
+  /// In es, this message translates to:
+  /// **'Acento'**
+  String get themeAccent;
+
+  /// No description provided for @themeFollowSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir tema del sistema'**
+  String get themeFollowSystem;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistema'**
+  String get themeSystem;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1623,4 +1623,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String backupDateDay(Object day, Object time) {
     return '$day · $time';
   }
+
+  @override
+  String get themeTitle => 'Tema';
+
+  @override
+  String get themeAppearance => 'Apariencia';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeAccent => 'Acento';
+
+  @override
+  String get themeFollowSystem => 'Seguir tema del sistema';
+
+  @override
+  String get themeSystem => 'Sistema';
 }

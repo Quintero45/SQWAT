@@ -191,10 +191,10 @@ class _TodayCard extends StatelessWidget {
                 ),
               ),
             ),
-            const Positioned(
+            Positioned(
               right: 14,
               top: 50,
-              child: SqMark(width: 90, color: SqPalette.moss700),
+              child: SqMark(width: 90, color: c.isLight ? SqPalette.moss500 : SqPalette.moss700),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
@@ -211,6 +211,8 @@ class _TodayCard extends StatelessWidget {
                   ),
                   Text(
                     meta,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: context.sqType.bodyM.copyWith(color: c.textSecondary, fontSize: 13),
                   ),
                   const Spacer(),

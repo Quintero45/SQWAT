@@ -7,6 +7,9 @@ import 'sqwat_tokens.dart';
 /// Aprenderás: ThemeData solo trae los colores de Material (primary, surface…).
 /// Con una ThemeExtension añadimos los NUESTROS y los leemos con
 /// `context.sq.textMuted`. `lerp` permite animar entre tema claro y oscuro.
+/// Acentos elegibles en Ajustes › Tema (F09-02).
+enum SqAccent { volt, lime, sky, ember }
+
 @immutable
 class SqwatColors extends ThemeExtension<SqwatColors> {
   const SqwatColors({
@@ -69,6 +72,64 @@ class SqwatColors extends ThemeExtension<SqwatColors> {
     ember: SqPalette.ember500,
     sky: SqPalette.sky500,
   );
+
+  /// Tema claro (`semantic.light`): hueso con acento Moss.
+  static const light = SqwatColors(
+    bgBase: SqPalette.bone50,
+    bgSurface: SqPalette.bone0,
+    bgElevated: SqPalette.bone100,
+    bgRaised: SqPalette.bone200,
+    bgBrand: SqPalette.moss700,
+    borderSubtle: SqPalette.bone200,
+    borderStrong: SqPalette.bone300,
+    textPrimary: SqPalette.ink950,
+    textSecondary: SqPalette.ink500,
+    textMuted: SqPalette.bone500,
+    textOnAccent: SqPalette.bone0,
+    accent: SqPalette.moss700,
+    accentHover: SqPalette.moss500,
+    accentPressed: SqPalette.moss900,
+    success: SqPalette.moss500,
+    danger: SqPalette.red500,
+    ember: SqPalette.ember500,
+    sky: SqPalette.sky500,
+  );
+
+  bool get isLight => bgBase.computeLuminance() > 0.5;
+
+  /// Aplica uno de los 4 acentos de F09-02. En claro, Volt se traduce a Moss
+  /// (Volt sobre hueso no se lee) y los demás llevan texto oscuro encima.
+  SqwatColors withAccent(SqAccent a) {
+    if (a == SqAccent.volt) return this;
+    final col = switch (a) {
+      SqAccent.lime => SqPalette.volt600,
+      SqAccent.sky => SqPalette.sky500,
+      SqAccent.ember => SqPalette.ember500,
+      SqAccent.volt => accent,
+    };
+    final soft = Color.lerp(col, Colors.white, .3)!;
+    final deep = Color.lerp(col, Colors.black, .3)!;
+    return SqwatColors(
+      bgBase: bgBase,
+      bgSurface: bgSurface,
+      bgElevated: bgElevated,
+      bgRaised: bgRaised,
+      bgBrand: bgBrand,
+      borderSubtle: borderSubtle,
+      borderStrong: borderStrong,
+      textPrimary: textPrimary,
+      textSecondary: textSecondary,
+      textMuted: textMuted,
+      textOnAccent: SqPalette.ink950,
+      accent: col,
+      accentHover: soft,
+      accentPressed: deep,
+      success: success,
+      danger: danger,
+      ember: ember,
+      sky: sky,
+    );
+  }
 
   @override
   SqwatColors copyWith({Color? accent, Color? bgBase}) => SqwatColors(

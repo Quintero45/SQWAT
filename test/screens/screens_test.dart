@@ -360,6 +360,31 @@ void main() {
       );
     });
 
+    for (final (n, kv, loc) in const [
+      ('F09-02', <(String, String)>[], Routes.theme),
+      ('F09-02L', [('theme_light', '1')], Routes.theme),
+      ('F09-02S', [('theme_accent', 'sky')], Routes.theme),
+      ('F02-01L', [('theme_light', '1')], Routes.today),
+      ('F09-01L', [('theme_light', '1')], Routes.profile),
+    ]) {
+      testWidgets('$n$sfx tema', skip: skip, (t) async {
+        await shot(
+          t,
+          '$n$sfx',
+          loc,
+          size: size,
+          withTemplate: loc == Routes.today,
+          before: (db) async {
+            for (final (k, v) in kv) {
+              await db
+                  .into(db.appMetaTable)
+                  .insertOnConflictUpdate(AppMetaTableCompanion(key: Value(k), value: Value(v)));
+            }
+            return null;
+          },
+        );
+      });
+    }
     testWidgets('F09-03$sfx copia y restaurar', skip: skip, (t) async {
       await shot(
         t,

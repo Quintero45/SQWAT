@@ -15,6 +15,7 @@ import '../../notifications/domain/notif_plan.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../../routines/data/routine_repository.dart';
 import '../../stats/data/stats_repository.dart';
+import '../../theme/data/theme_prefs.dart';
 
 /// Perfil y ajustes (Figma "10 Perfil y ajustes" F09).
 class ProfilePage extends ConsumerWidget {
@@ -46,6 +47,8 @@ class ProfilePage extends ConsumerWidget {
       style: context.sqType.bodyM.copyWith(color: c.accent, fontWeight: FontWeight.w800),
     );
 
+    final tp = ref.watch(themePrefsProvider).value ?? const ThemePrefs();
+    final themeValue = tp.followSystem ? l.themeSystem : (tp.light ? l.themeLight : l.themeDark);
     final rows = <Widget>[
       SqSettingRow(
         icon: SqIcons.bascula,
@@ -68,6 +71,13 @@ class ProfilePage extends ConsumerWidget {
           _ => l.notifPresetNormal,
         },
         onTap: () => context.push(Routes.notifications),
+      ),
+      SqSettingRow(
+        key: const Key('row-theme'),
+        icon: SqIcons.luna,
+        label: l.themeTitle,
+        value: themeValue,
+        onTap: () => context.push(Routes.theme),
       ),
       SqSettingRow(
         icon: SqIcons.rayo,

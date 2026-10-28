@@ -941,5 +941,12 @@
       "day": {},
       "time": {}
     }
-  }
+  },
+  "themeTitle": "Tema",
+  "themeAppearance": "Apariencia",
+  "themeDark": "Oscuro",
+  "themeLight": "Claro",
+  "themeAccent": "Acento",
+  "themeFollowSystem": "Seguir tema del sistema",
+  "themeSystem": "Sistema"
 }

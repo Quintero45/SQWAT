@@ -51,17 +51,21 @@ class SqPageTransitionsBuilder extends PageTransitionsBuilder {
 
 abstract final class SqwatTheme {
   /// Tema oscuro (por defecto). Sin sombras: la profundidad son capas de color.
-  static ThemeData get dark {
-    const c = SqwatColors.dark;
+  static ThemeData get dark => build(SqwatColors.dark);
+  static ThemeData get light => build(SqwatColors.light);
+
+  /// Construye el tema para unos colores (oscuro o claro, con su acento).
+  static ThemeData build(SqwatColors c) {
+    final isLight = c.isLight;
     final type = SqwatType.fromColor(c.textPrimary);
     final base = ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: isLight ? Brightness.light : Brightness.dark,
       fontFamily: SqwatType.body,
     );
     return base.copyWith(
       scaffoldBackgroundColor: c.bgBase,
-      colorScheme: ColorScheme.dark(
+      colorScheme: (isLight ? ColorScheme.light : ColorScheme.dark)(
         primary: c.accent,
         onPrimary: c.textOnAccent,
         secondary: SqPalette.moss700,
@@ -90,7 +94,7 @@ abstract final class SqwatTheme {
       dialogTheme: DialogThemeData(backgroundColor: c.bgElevated, elevation: 0),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: c.bgElevated,
-        modalBarrierColor: Colors.black.withValues(alpha: 0.6),
+        modalBarrierColor: Colors.black.withValues(alpha: isLight ? 0.35 : 0.6),
         elevation: 0,
       ),
       dividerTheme: DividerThemeData(color: c.borderSubtle, thickness: 1),

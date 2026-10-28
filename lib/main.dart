@@ -36,9 +36,7 @@ Future<void> main() async {
   }
   // Copia automática semanal (2.8), sin bloquear el arranque.
   unawaited(
-    maybeAutoBackup(db, getApplicationSupportDirectory, DateTime.now()).catchError((
-      Object e,
-    ) {
+    maybeAutoBackup(db, getApplicationSupportDirectory, DateTime.now()).catchError((Object e) {
       debugPrint('auto backup: $e');
       return null;
     }),

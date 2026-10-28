@@ -6,9 +6,9 @@ import 'package:go_router/go_router.dart';
 import '../features/notifications/data/notif_repository.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/splash/splash_overlay.dart';
+import '../features/theme/data/theme_prefs.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'router.dart';
-import 'theme/sqwat_theme.dart';
 
 /// El router vive en un provider: se crea una sola vez y escucha el onboarding.
 final routerProvider = Provider<GoRouter>((ref) {
@@ -29,10 +29,14 @@ class SqwatApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Reprograma recordatorios, racha y resumen cuando cambian sus datos (2.7).
     ref.watch(notificationSchedulerProvider);
+    final tp = ref.watch(themePrefsProvider).value ?? const ThemePrefs();
     return MaterialApp.router(
       onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: SqwatTheme.dark,
+      // F09-02: claro/oscuro + acento; MaterialApp anima el cambio.
+      theme: tp.theme(Brightness.light),
+      darkTheme: tp.theme(Brightness.dark),
+      themeMode: tp.followSystem ? ThemeMode.system : (tp.light ? ThemeMode.light : ThemeMode.dark),
       locale: const Locale('es'),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

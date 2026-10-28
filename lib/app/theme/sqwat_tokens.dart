@@ -19,7 +19,11 @@ abstract final class SqPalette {
   static const volt500 = Color(0xFFC6FF3D);
   static const volt600 = Color(0xFFB6FF00);
   static const volt700 = Color(0xFF8DBF1A);
+  static const moss500 = Color(0xFF1C7A4C);
+  static const bone0 = Color(0xFFFFFFFF);
   static const bone50 = Color(0xFFF2F5EF);
+  static const bone100 = Color(0xFFE6EBE3);
+  static const bone200 = Color(0xFFD3DBD2);
   static const bone300 = Color(0xFFA9B5AC);
   static const bone500 = Color(0xFF6E7C72);
   static const sky500 = Color(0xFF5CE1E6);

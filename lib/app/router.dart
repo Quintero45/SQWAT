@@ -14,6 +14,7 @@ import '../features/routines/presentation/routine_detail_page.dart';
 import '../features/routines/presentation/routine_summary_page.dart';
 import '../features/routines/presentation/workouts_page.dart';
 import '../features/streak/presentation/streak_page.dart';
+import '../features/theme/presentation/theme_page.dart';
 import '../features/today/presentation/today_page.dart';
 import '../features/workout/presentation/summary_page.dart';
 import '../features/workout/presentation/workout_page.dart';
@@ -32,6 +33,7 @@ abstract final class Routes {
   static const streak = '/logros/racha';
   static const notifications = '/perfil/notificaciones';
   static const backup = '/perfil/copia';
+  static const theme = '/perfil/tema';
 
   // Subrutas de Entrenos (se abren encima, sin barra inferior).
   static const newRoutine = '/entrenos/rutina/nueva';
@@ -178,6 +180,11 @@ GoRouter buildRouter({
                     path: 'copia',
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (_, _) => const BackupPage(),
+                  ),
+                  GoRoute(
+                    path: 'tema',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const ThemePage(),
                   ),
                 ],
               ),
