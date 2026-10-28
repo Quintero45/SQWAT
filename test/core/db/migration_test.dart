@@ -30,7 +30,7 @@ void main() {
     final schema = await verifier.schemaAt(1);
     final old = v1.DatabaseAtV1(schema.newConnection());
     await old.customStatement(
-      "INSERT INTO exercises (id, name_es, name_en, slug, type) "
+      'INSERT INTO exercises (id, name_es, name_en, slug, type) '
       "VALUES ('squat_back', 'Sentadilla', 'Squat', 'sentadilla', 'compuesto')",
     );
     await old.customStatement("INSERT INTO sessions (id, started_at) VALUES ('s1', 0)");
