@@ -8,6 +8,7 @@ import '../features/library/presentation/exercise_detail_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/profile/presentation/profile_page.dart';
+import '../features/progress/presentation/progress_detail_pages.dart';
 import '../features/progress/presentation/progress_page.dart';
 import '../features/routines/presentation/routine_builder_page.dart';
 import '../features/routines/presentation/routine_detail_page.dart';
@@ -28,6 +29,9 @@ abstract final class Routes {
   static const workouts = '/entrenos';
   static const progress = '/progreso';
   static String body([String tab = 'weight']) => '/progreso/cuerpo?tab=$tab';
+  static const prs = '/progreso/prs';
+  static const calendar = '/progreso/calendario';
+  static const history = '/progreso/historial';
   static const achievements = '/logros';
   static const profile = '/perfil';
   static const streak = '/logros/racha';
@@ -137,6 +141,9 @@ GoRouter buildRouter({
                 path: Routes.progress,
                 builder: (_, _) => const ProgressPage(),
                 routes: [
+                  GoRoute(path: 'prs', builder: (_, _) => const PrsPage()),
+                  GoRoute(path: 'calendario', builder: (_, _) => const CalendarPage()),
+                  GoRoute(path: 'historial', builder: (_, _) => const HistoryPage()),
                   GoRoute(
                     path: 'cuerpo',
                     builder: (_, s) => BodyPage(

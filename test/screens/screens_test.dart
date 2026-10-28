@@ -19,6 +19,7 @@ import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 
 import '../helpers/app_harness.dart';
+import '../helpers/progress_seed.dart';
 import '../helpers/test_db.dart';
 
 /// Capturas de pantallas completas a 390×844 para comparar con Figma.
@@ -130,7 +131,6 @@ void main() {
       );
     }
   }
-  testWidgets('F06-01 progreso', skip: skip, (t) => shot(t, 'F06-01', Routes.progress));
   testWidgets('F09-01 perfil', skip: skip, (t) => shot(t, 'F09-01', Routes.profile));
   Future<String> session(AppDatabase db, {bool finish = false}) async {
     final w = WorkoutRepository(db, clock: () => DateTime(2026, 10, 20, 18));
@@ -381,6 +381,34 @@ void main() {
                   .insertOnConflictUpdate(AppMetaTableCompanion(key: Value(k), value: Value(v)));
             }
             return null;
+          },
+        );
+      });
+    }
+    for (final (n, loc, data) in const [
+      ('F06-01', Routes.progress, true),
+      ('F06-01V', Routes.progress, false),
+      ('F06-02', Routes.prs, false),
+      ('F06-03', Routes.prs, true),
+      ('F06-04', Routes.calendar, true),
+      ('F06-05', Routes.history, true),
+    ]) {
+      testWidgets('$n$sfx progreso', skip: skip, (t) async {
+        await shot(
+          t,
+          '$n$sfx',
+          loc,
+          size: size,
+          now: DateTime(2026, 10, 27, 10),
+          before: (db) async {
+            if (data) await seedProgress(db);
+            return null;
+          },
+          act: (t) async {
+            for (var i = 0; i < 3; i++) {
+              await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+              await t.pump(const Duration(milliseconds: 100));
+            }
           },
         );
       });

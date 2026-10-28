@@ -1065,9 +1065,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String streakRecord(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n días', one: '1 día');
-    return 'Récord: $_temp0';
+  String streakRecord(Object n) {
+    return 'récord: $n';
   }
 
   @override
@@ -1644,4 +1643,96 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeSystem => 'Sistema';
+
+  @override
+  String get prsEmptyKicker => 'Marcas personales';
+
+  @override
+  String get prsEmptyTitle => 'Récords';
+
+  @override
+  String get prsEmptyHeadline => 'Tu primer PR te espera';
+
+  @override
+  String get prsEmptyBody => 'Registra series y aquí verás tus marcas.';
+
+  @override
+  String prsActive(Object n) {
+    return '$n récords activos';
+  }
+
+  @override
+  String get prsTitle => 'Tus PRs';
+
+  @override
+  String get todayLower => 'hoy';
+
+  @override
+  String get prNew => 'NUEVO';
+
+  @override
+  String get bodyweightShort => 'PC';
+
+  @override
+  String get calendarTitle => 'Calendario';
+
+  @override
+  String get calendarTrained => 'Entreno';
+
+  @override
+  String get calendarRest => 'Descanso';
+
+  @override
+  String get calendarNone => 'Sin registro';
+
+  @override
+  String calendarSessionsIn(Object m) {
+    return 'SESIONES $m';
+  }
+
+  @override
+  String calendarVsPrev(Object d, Object m) {
+    return '$d vs $m';
+  }
+
+  @override
+  String get currentStreak => 'RACHA ACTUAL';
+
+  @override
+  String get daysUnit => 'días';
+
+  @override
+  String historyCount(Object n) {
+    return '$n sesiones';
+  }
+
+  @override
+  String get historyTitle => 'Historial';
+
+  @override
+  String get freeWorkout => 'Entreno libre';
+
+  @override
+  String get progressPrsTile => 'Récords';
+
+  @override
+  String progressPrsHint(Object n) {
+    return '$n marcas personales';
+  }
+
+  @override
+  String get progressCalendarTile => 'Calendario';
+
+  @override
+  String progressCalendarHint(Object n) {
+    return '$n sesiones este mes';
+  }
+
+  @override
+  String get progressHistoryTile => 'Historial';
+
+  @override
+  String progressHistoryHint(Object n) {
+    return '$n sesiones en total';
+  }
 }

@@ -1913,8 +1913,8 @@ abstract class AppLocalizations {
   /// No description provided for @streakRecord.
   ///
   /// In es, this message translates to:
-  /// **'Récord: {n, plural, =1{1 día} other{{n} días}}'**
-  String streakRecord(int n);
+  /// **'récord: {n}'**
+  String streakRecord(Object n);
 
   /// No description provided for @last5Weeks.
   ///
@@ -2965,6 +2965,162 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sistema'**
   String get themeSystem;
+
+  /// No description provided for @prsEmptyKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcas personales'**
+  String get prsEmptyKicker;
+
+  /// No description provided for @prsEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Récords'**
+  String get prsEmptyTitle;
+
+  /// No description provided for @prsEmptyHeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu primer PR te espera'**
+  String get prsEmptyHeadline;
+
+  /// No description provided for @prsEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra series y aquí verás tus marcas.'**
+  String get prsEmptyBody;
+
+  /// No description provided for @prsActive.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} récords activos'**
+  String prsActive(Object n);
+
+  /// No description provided for @prsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus PRs'**
+  String get prsTitle;
+
+  /// No description provided for @todayLower.
+  ///
+  /// In es, this message translates to:
+  /// **'hoy'**
+  String get todayLower;
+
+  /// No description provided for @prNew.
+  ///
+  /// In es, this message translates to:
+  /// **'NUEVO'**
+  String get prNew;
+
+  /// No description provided for @bodyweightShort.
+  ///
+  /// In es, this message translates to:
+  /// **'PC'**
+  String get bodyweightShort;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarTrained.
+  ///
+  /// In es, this message translates to:
+  /// **'Entreno'**
+  String get calendarTrained;
+
+  /// No description provided for @calendarRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso'**
+  String get calendarRest;
+
+  /// No description provided for @calendarNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin registro'**
+  String get calendarNone;
+
+  /// No description provided for @calendarSessionsIn.
+  ///
+  /// In es, this message translates to:
+  /// **'SESIONES {m}'**
+  String calendarSessionsIn(Object m);
+
+  /// No description provided for @calendarVsPrev.
+  ///
+  /// In es, this message translates to:
+  /// **'{d} vs {m}'**
+  String calendarVsPrev(Object d, Object m);
+
+  /// No description provided for @currentStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA ACTUAL'**
+  String get currentStreak;
+
+  /// No description provided for @daysUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'días'**
+  String get daysUnit;
+
+  /// No description provided for @historyCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} sesiones'**
+  String historyCount(Object n);
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get historyTitle;
+
+  /// No description provided for @freeWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'Entreno libre'**
+  String get freeWorkout;
+
+  /// No description provided for @progressPrsTile.
+  ///
+  /// In es, this message translates to:
+  /// **'Récords'**
+  String get progressPrsTile;
+
+  /// No description provided for @progressPrsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} marcas personales'**
+  String progressPrsHint(Object n);
+
+  /// No description provided for @progressCalendarTile.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario'**
+  String get progressCalendarTile;
+
+  /// No description provided for @progressCalendarHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} sesiones este mes'**
+  String progressCalendarHint(Object n);
+
+  /// No description provided for @progressHistoryTile.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get progressHistoryTile;
+
+  /// No description provided for @progressHistoryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} sesiones en total'**
+  String progressHistoryHint(Object n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
