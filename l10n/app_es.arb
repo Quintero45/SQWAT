@@ -1601,5 +1601,136 @@
       "app": {}
     }
   },
-  "shareFailed": "No se pudo compartir. Prueba con Más."
+  "shareFailed": "No se pudo compartir. Prueba con Más.",
+  "recoveryTitle": "Recuperación",
+  "recoveryReady": "Listo",
+  "recoveryRecovering": "Recuperando",
+  "recoveryFatigued": "Fatigado",
+  "recoveryCheckin": "CHECK-IN · 1 TOQUE",
+  "recoverySleep": "SUEÑO",
+  "recoveryEnergy": "ENERGÍA",
+  "recoverySleepValue": "{h} h {m}",
+  "@recoverySleepValue": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "recoverySleepHours": "{h} h",
+  "@recoverySleepHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "recoverySleepTap": "Toca",
+  "recoverySuggestKicker": "QUÉ ENTRENAR HOY",
+  "recoveryReadyOne": "{muscles} está listo",
+  "@recoveryReadyOne": {
+    "placeholders": {
+      "muscles": {}
+    }
+  },
+  "recoveryReadyMany": "{muscles} están listos",
+  "@recoveryReadyMany": {
+    "placeholders": {
+      "muscles": {}
+    }
+  },
+  "recoveryAnd": " y ",
+  "recoveryRestTitle": "DESCANSO ACTIVO",
+  "recoveryRestBody": "Casi todo está recuperando. Movilidad o cardio suave.",
+  "recoveryWeekly": "CARGA SEMANAL",
+  "recoveryLoadLow": "BAJA",
+  "recoveryLoadNormal": "NORMAL",
+  "recoveryLoadHigh": "ALTA",
+  "recoveryWeekLabel": "S{n}",
+  "@recoveryWeekLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryDeloadTitle": "SEMANA DE DESCARGA",
+  "recoveryDeloadBody": "Carga alta {n} semanas.\nPropuesta: −{pct}% volumen.",
+  "@recoveryDeloadBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryApply": "APLICAR",
+  "recoveryDeloadApplied": "Descarga aplicada: −{pct}% de series 7 días",
+  "@recoveryDeloadApplied": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryNotice": "Orientativo: se calcula con tus series, sueño y energía. No es consejo médico; escucha a tu cuerpo.",
+  "recoveryEmptyTitle": "ENTRENA {n} VECES",
+  "@recoveryEmptyTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryEmptyBody": "y verás qué músculos están listos.",
+  "recoveryEmptyKicker": "MIENTRAS TANTO · ¿CÓMO DORMISTE?",
+  "recoveryStart": "Empezar {name}",
+  "@recoveryStart": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "sleepTitle": "Sueño",
+  "sleepHowMuch": "¿CUÁNTO DORMISTE?",
+  "sleepHoursMax": "9 h+",
+  "sleepQuality": "CALIDAD",
+  "sleepQ1": "Mal",
+  "sleepQ2": "Regular",
+  "sleepQ3": "Bien",
+  "sleepQ4": "Genial",
+  "sleepBedWake": "ACOSTARSE · LEVANTARSE",
+  "sleepPrefill": "Prellenado con tu media. Toca GUARDAR y listo.",
+  "sleepSaved": "Sueño guardado: {value}",
+  "@sleepSaved": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "energySaved": "Energía {n} de 5",
+  "@energySaved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "energyLevel": "Energía {n}",
+  "@energyLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryTile": "Recuperación",
+  "recoveryTileHint": "Qué entrenar hoy y tu sueño",
+  "restRecoveryPlan": "PLAN DE RECUPERACIÓN",
+  "restSleepRow": "Sueño",
+  "restSleepEmpty": "Toca para registrar",
+  "restSeeRecovery": "VER RECUPERACIÓN"
 }

@@ -227,6 +227,14 @@ class ProgressPage extends ConsumerWidget {
                 onTap: () => context.go(Routes.muscleSets),
               ),
               const SizedBox(height: 8),
+              SqEntryTile(
+                key: const Key('entry-recovery'),
+                icon: SqIcons.luna,
+                title: l.recoveryTile,
+                hint: l.recoveryTileHint,
+                onTap: () => context.go(Routes.recovery),
+              ),
+              const SizedBox(height: 8),
               const BodyEntryCard(),
             ].indexed)
               SqStagger(index: i, child: w),

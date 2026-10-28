@@ -13,6 +13,7 @@ import '../features/plans/presentation/plans_pages.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/progress/presentation/progress_detail_pages.dart';
 import '../features/progress/presentation/progress_page.dart';
+import '../features/recovery/presentation/recovery_page.dart';
 import '../features/routines/presentation/routine_builder_page.dart';
 import '../features/routines/presentation/routine_detail_page.dart';
 import '../features/routines/presentation/routine_summary_page.dart';
@@ -40,6 +41,7 @@ abstract final class Routes {
   static const calendar = '/progreso/calendario';
   static const muscleSets = '/progreso/musculos';
   static const history = '/progreso/historial';
+  static const recovery = '/progreso/recuperacion';
   static const achievements = '/logros';
   static const profile = '/perfil';
   static const streak = '/logros/racha';
@@ -264,6 +266,7 @@ GoRouter buildRouter({
                   GoRoute(path: 'musculos', builder: (_, _) => const MuscleSetsPage()),
                   GoRoute(path: 'calendario', builder: (_, _) => const CalendarPage()),
                   GoRoute(path: 'historial', builder: (_, _) => const HistoryPage()),
+                  GoRoute(path: 'recuperacion', builder: (_, _) => const RecoveryPage()),
                   GoRoute(
                     path: 'cuerpo',
                     builder: (_, s) => BodyPage(

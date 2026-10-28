@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
+import '../../recovery/data/recovery_repository.dart';
 import '../domain/pr_detector.dart';
 import '../domain/progression.dart';
 import '../domain/set_type.dart';
@@ -151,6 +152,9 @@ class WorkoutRepository {
           .getSingleOrNull();
       pct = r?.read<double>('p') ?? 100;
     }
+    // Descarga aplicada desde Recuperación (F15-03): −40 % de series durante 7 días.
+    final cut = await RecoveryRepository(_db, clock: _now).deloadPct();
+    int sets(int n) => cut == 0 ? n : (n * (100 - cut) / 100).round().clamp(1, n);
     double? load(double? kg) =>
         kg == null || pct == 100 ? kg : ((kg * pct / 100) / 2.5).round() * 2.5;
     final swaps = await this.swaps(sessionId);
@@ -162,7 +166,7 @@ class WorkoutRepository {
           PlannedExercise(
             exerciseId: it.exercise.id,
             name: it.exercise.nameEs,
-            sets: it.item.sets,
+            sets: sets(it.item.sets),
             reps: it.item.reps,
             restSec: it.item.restSec,
             kg: load(it.item.weightKg),

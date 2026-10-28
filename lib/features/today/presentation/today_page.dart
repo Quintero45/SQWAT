@@ -7,6 +7,9 @@ import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../onboarding/data/profile_repository.dart';
+import '../../recovery/data/recovery_repository.dart';
+import '../../recovery/domain/recovery.dart';
+import '../../recovery/presentation/sleep_sheet.dart';
 import '../../routines/data/routine_repository.dart';
 import '../../stats/data/muscle_volume.dart';
 import '../../stats/data/stats_repository.dart';
@@ -241,12 +244,15 @@ class _TodayCard extends StatelessWidget {
 }
 
 /// F02-02: día de descanso.
-class _RestDay extends StatelessWidget {
+class _RestDay extends ConsumerWidget {
   const _RestDay({required this.date});
   final String date;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rec = ref.watch(recoveryProvider).value;
+    final sleep = rec?.sleep;
+    final mins = sleep == null ? null : (sleep.hours * 60).round();
     final c = context.sq;
     final l = AppLocalizations.of(context);
     return Scaffold(
@@ -275,9 +281,35 @@ class _RestDay extends StatelessWidget {
                 const SizedBox(height: 24),
                 const Center(child: SqArtwork(SqArt.restDay, height: 150)),
                 const SizedBox(height: 24),
+                Text(
+                  l.restRecoveryPlan,
+                  style: context.sqType.caps.copyWith(color: c.textSecondary),
+                ),
+                const SizedBox(height: 12),
+                SqEntryTile(
+                  key: const Key('rest-sleep'),
+                  icon: SqIcons.luna,
+                  title: l.restSleepRow,
+                  hint: mins == null
+                      ? l.restSleepEmpty
+                      : l.recoverySleepValue(mins ~/ 60, mins % 60),
+                  onTap: () => showSleepSheet(
+                    context,
+                    rec?.defaults ?? SleepDefaults.fallback,
+                    current: sleep,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SqButton(
+                  key: const Key('rest-recovery'),
+                  label: l.restSeeRecovery,
+                  size: SqButtonSize.m,
+                  onPressed: () => context.go(Routes.recovery),
+                ),
+                const SizedBox(height: 8),
                 SqButton(
                   label: l.trainAnyway,
-                  variant: SqButtonVariant.secondary,
+                  variant: SqButtonVariant.ghost,
                   size: SqButtonSize.m,
                   onPressed: () => context.go(Routes.workouts),
                 ),

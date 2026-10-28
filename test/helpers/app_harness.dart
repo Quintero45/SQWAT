@@ -59,6 +59,7 @@ Future<ProviderContainer> pumpSqwat(
 
 /// Desmonta todo y cierra la BD (si no, quedan streams vivos).
 Future<void> tearDownApp(WidgetTester tester, ProviderContainer c, AppDatabase db) async {
+  await tester.pump(const Duration(seconds: 3));
   await tester.pumpWidget(const SizedBox());
   c.dispose();
   await tester.runAsync(db.close);

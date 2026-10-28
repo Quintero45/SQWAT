@@ -28,6 +28,7 @@ import '../helpers/import_seed.dart';
 import '../helpers/muscle_seed.dart';
 import '../helpers/progress_seed.dart';
 import '../helpers/progression_seed.dart';
+import '../helpers/recovery_seed.dart';
 import '../helpers/share_seed.dart';
 import '../helpers/test_db.dart';
 
@@ -874,6 +875,45 @@ void main() {
     });
     testWidgets('F14-05 compartir racha', skip: skip, (t) async {
       await shot(t, 'F14-05', Routes.shareStreak, now: now, before: history, act: art);
+    });
+    // F15 · Recuperación (fecha por defecto: martes 27 oct 10:00).
+    Future<String?> recovery(AppDatabase db) async {
+      await seedRecovery(db);
+      await seedCheckin(db);
+      return Routes.recovery;
+    }
+
+    testWidgets('F15-01 hub de recuperación', skip: skip, (t) async {
+      await shot(t, 'F15-01', null, before: recovery, act: art);
+    });
+    testWidgets('F15-02 registro de sueño', skip: skip, (t) async {
+      await shot(
+        t,
+        'F15-02',
+        null,
+        before: recovery,
+        act: (t) async {
+          await art(t);
+          await t.tap(find.byKey(const Key('rec-sleep')));
+          await art(t);
+        },
+      );
+    });
+    testWidgets('F15-03 sugerencia de descarga', skip: skip, (t) async {
+      await shot(
+        t,
+        'F15-03',
+        null,
+        before: (db) async {
+          await seedDeload(db);
+          await seedCheckin(db);
+          return Routes.recovery;
+        },
+        act: art,
+      );
+    });
+    testWidgets('F15-04 recuperación vacía', skip: skip, (t) async {
+      await shot(t, 'F15-04', Routes.recovery, act: art);
     });
   });
 }

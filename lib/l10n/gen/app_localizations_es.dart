@@ -2714,4 +2714,176 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareFailed => 'No se pudo compartir. Prueba con Más.';
+
+  @override
+  String get recoveryTitle => 'Recuperación';
+
+  @override
+  String get recoveryReady => 'Listo';
+
+  @override
+  String get recoveryRecovering => 'Recuperando';
+
+  @override
+  String get recoveryFatigued => 'Fatigado';
+
+  @override
+  String get recoveryCheckin => 'CHECK-IN · 1 TOQUE';
+
+  @override
+  String get recoverySleep => 'SUEÑO';
+
+  @override
+  String get recoveryEnergy => 'ENERGÍA';
+
+  @override
+  String recoverySleepValue(int h, int m) {
+    return '$h h $m';
+  }
+
+  @override
+  String recoverySleepHours(int h) {
+    return '$h h';
+  }
+
+  @override
+  String get recoverySleepTap => 'Toca';
+
+  @override
+  String get recoverySuggestKicker => 'QUÉ ENTRENAR HOY';
+
+  @override
+  String recoveryReadyOne(Object muscles) {
+    return '$muscles está listo';
+  }
+
+  @override
+  String recoveryReadyMany(Object muscles) {
+    return '$muscles están listos';
+  }
+
+  @override
+  String get recoveryAnd => ' y ';
+
+  @override
+  String get recoveryRestTitle => 'DESCANSO ACTIVO';
+
+  @override
+  String get recoveryRestBody => 'Casi todo está recuperando. Movilidad o cardio suave.';
+
+  @override
+  String get recoveryWeekly => 'CARGA SEMANAL';
+
+  @override
+  String get recoveryLoadLow => 'BAJA';
+
+  @override
+  String get recoveryLoadNormal => 'NORMAL';
+
+  @override
+  String get recoveryLoadHigh => 'ALTA';
+
+  @override
+  String recoveryWeekLabel(int n) {
+    return 'S$n';
+  }
+
+  @override
+  String get recoveryDeloadTitle => 'SEMANA DE DESCARGA';
+
+  @override
+  String recoveryDeloadBody(int n, int pct) {
+    return 'Carga alta $n semanas.\nPropuesta: −$pct% volumen.';
+  }
+
+  @override
+  String get recoveryApply => 'APLICAR';
+
+  @override
+  String recoveryDeloadApplied(int pct) {
+    return 'Descarga aplicada: −$pct% de series 7 días';
+  }
+
+  @override
+  String get recoveryNotice =>
+      'Orientativo: se calcula con tus series, sueño y energía. No es consejo médico; escucha a tu cuerpo.';
+
+  @override
+  String recoveryEmptyTitle(int n) {
+    return 'ENTRENA $n VECES';
+  }
+
+  @override
+  String get recoveryEmptyBody => 'y verás qué músculos están listos.';
+
+  @override
+  String get recoveryEmptyKicker => 'MIENTRAS TANTO · ¿CÓMO DORMISTE?';
+
+  @override
+  String recoveryStart(Object name) {
+    return 'Empezar $name';
+  }
+
+  @override
+  String get sleepTitle => 'Sueño';
+
+  @override
+  String get sleepHowMuch => '¿CUÁNTO DORMISTE?';
+
+  @override
+  String get sleepHoursMax => '9 h+';
+
+  @override
+  String get sleepQuality => 'CALIDAD';
+
+  @override
+  String get sleepQ1 => 'Mal';
+
+  @override
+  String get sleepQ2 => 'Regular';
+
+  @override
+  String get sleepQ3 => 'Bien';
+
+  @override
+  String get sleepQ4 => 'Genial';
+
+  @override
+  String get sleepBedWake => 'ACOSTARSE · LEVANTARSE';
+
+  @override
+  String get sleepPrefill => 'Prellenado con tu media. Toca GUARDAR y listo.';
+
+  @override
+  String sleepSaved(Object value) {
+    return 'Sueño guardado: $value';
+  }
+
+  @override
+  String energySaved(int n) {
+    return 'Energía $n de 5';
+  }
+
+  @override
+  String energyLevel(int n) {
+    return 'Energía $n';
+  }
+
+  @override
+  String get recoveryTile => 'Recuperación';
+
+  @override
+  String get recoveryTileHint => 'Qué entrenar hoy y tu sueño';
+
+  @override
+  String get restRecoveryPlan => 'PLAN DE RECUPERACIÓN';
+
+  @override
+  String get restSleepRow => 'Sueño';
+
+  @override
+  String get restSleepEmpty => 'Toca para registrar';
+
+  @override
+  String get restSeeRecovery => 'VER RECUPERACIÓN';
 }

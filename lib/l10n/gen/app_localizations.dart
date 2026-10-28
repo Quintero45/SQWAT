@@ -4831,6 +4831,300 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se pudo compartir. Prueba con Más.'**
   String get shareFailed;
+
+  /// No description provided for @recoveryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperación'**
+  String get recoveryTitle;
+
+  /// No description provided for @recoveryReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get recoveryReady;
+
+  /// No description provided for @recoveryRecovering.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperando'**
+  String get recoveryRecovering;
+
+  /// No description provided for @recoveryFatigued.
+  ///
+  /// In es, this message translates to:
+  /// **'Fatigado'**
+  String get recoveryFatigued;
+
+  /// No description provided for @recoveryCheckin.
+  ///
+  /// In es, this message translates to:
+  /// **'CHECK-IN · 1 TOQUE'**
+  String get recoveryCheckin;
+
+  /// No description provided for @recoverySleep.
+  ///
+  /// In es, this message translates to:
+  /// **'SUEÑO'**
+  String get recoverySleep;
+
+  /// No description provided for @recoveryEnergy.
+  ///
+  /// In es, this message translates to:
+  /// **'ENERGÍA'**
+  String get recoveryEnergy;
+
+  /// No description provided for @recoverySleepValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{h} h {m}'**
+  String recoverySleepValue(int h, int m);
+
+  /// No description provided for @recoverySleepHours.
+  ///
+  /// In es, this message translates to:
+  /// **'{h} h'**
+  String recoverySleepHours(int h);
+
+  /// No description provided for @recoverySleepTap.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca'**
+  String get recoverySleepTap;
+
+  /// No description provided for @recoverySuggestKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'QUÉ ENTRENAR HOY'**
+  String get recoverySuggestKicker;
+
+  /// No description provided for @recoveryReadyOne.
+  ///
+  /// In es, this message translates to:
+  /// **'{muscles} está listo'**
+  String recoveryReadyOne(Object muscles);
+
+  /// No description provided for @recoveryReadyMany.
+  ///
+  /// In es, this message translates to:
+  /// **'{muscles} están listos'**
+  String recoveryReadyMany(Object muscles);
+
+  /// No description provided for @recoveryAnd.
+  ///
+  /// In es, this message translates to:
+  /// **' y '**
+  String get recoveryAnd;
+
+  /// No description provided for @recoveryRestTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCANSO ACTIVO'**
+  String get recoveryRestTitle;
+
+  /// No description provided for @recoveryRestBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Casi todo está recuperando. Movilidad o cardio suave.'**
+  String get recoveryRestBody;
+
+  /// No description provided for @recoveryWeekly.
+  ///
+  /// In es, this message translates to:
+  /// **'CARGA SEMANAL'**
+  String get recoveryWeekly;
+
+  /// No description provided for @recoveryLoadLow.
+  ///
+  /// In es, this message translates to:
+  /// **'BAJA'**
+  String get recoveryLoadLow;
+
+  /// No description provided for @recoveryLoadNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'NORMAL'**
+  String get recoveryLoadNormal;
+
+  /// No description provided for @recoveryLoadHigh.
+  ///
+  /// In es, this message translates to:
+  /// **'ALTA'**
+  String get recoveryLoadHigh;
+
+  /// No description provided for @recoveryWeekLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'S{n}'**
+  String recoveryWeekLabel(int n);
+
+  /// No description provided for @recoveryDeloadTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'SEMANA DE DESCARGA'**
+  String get recoveryDeloadTitle;
+
+  /// No description provided for @recoveryDeloadBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Carga alta {n} semanas.\nPropuesta: −{pct}% volumen.'**
+  String recoveryDeloadBody(int n, int pct);
+
+  /// No description provided for @recoveryApply.
+  ///
+  /// In es, this message translates to:
+  /// **'APLICAR'**
+  String get recoveryApply;
+
+  /// No description provided for @recoveryDeloadApplied.
+  ///
+  /// In es, this message translates to:
+  /// **'Descarga aplicada: −{pct}% de series 7 días'**
+  String recoveryDeloadApplied(int pct);
+
+  /// No description provided for @recoveryNotice.
+  ///
+  /// In es, this message translates to:
+  /// **'Orientativo: se calcula con tus series, sueño y energía. No es consejo médico; escucha a tu cuerpo.'**
+  String get recoveryNotice;
+
+  /// No description provided for @recoveryEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'ENTRENA {n} VECES'**
+  String recoveryEmptyTitle(int n);
+
+  /// No description provided for @recoveryEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'y verás qué músculos están listos.'**
+  String get recoveryEmptyBody;
+
+  /// No description provided for @recoveryEmptyKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'MIENTRAS TANTO · ¿CÓMO DORMISTE?'**
+  String get recoveryEmptyKicker;
+
+  /// No description provided for @recoveryStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar {name}'**
+  String recoveryStart(Object name);
+
+  /// No description provided for @sleepTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sueño'**
+  String get sleepTitle;
+
+  /// No description provided for @sleepHowMuch.
+  ///
+  /// In es, this message translates to:
+  /// **'¿CUÁNTO DORMISTE?'**
+  String get sleepHowMuch;
+
+  /// No description provided for @sleepHoursMax.
+  ///
+  /// In es, this message translates to:
+  /// **'9 h+'**
+  String get sleepHoursMax;
+
+  /// No description provided for @sleepQuality.
+  ///
+  /// In es, this message translates to:
+  /// **'CALIDAD'**
+  String get sleepQuality;
+
+  /// No description provided for @sleepQ1.
+  ///
+  /// In es, this message translates to:
+  /// **'Mal'**
+  String get sleepQ1;
+
+  /// No description provided for @sleepQ2.
+  ///
+  /// In es, this message translates to:
+  /// **'Regular'**
+  String get sleepQ2;
+
+  /// No description provided for @sleepQ3.
+  ///
+  /// In es, this message translates to:
+  /// **'Bien'**
+  String get sleepQ3;
+
+  /// No description provided for @sleepQ4.
+  ///
+  /// In es, this message translates to:
+  /// **'Genial'**
+  String get sleepQ4;
+
+  /// No description provided for @sleepBedWake.
+  ///
+  /// In es, this message translates to:
+  /// **'ACOSTARSE · LEVANTARSE'**
+  String get sleepBedWake;
+
+  /// No description provided for @sleepPrefill.
+  ///
+  /// In es, this message translates to:
+  /// **'Prellenado con tu media. Toca GUARDAR y listo.'**
+  String get sleepPrefill;
+
+  /// No description provided for @sleepSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Sueño guardado: {value}'**
+  String sleepSaved(Object value);
+
+  /// No description provided for @energySaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Energía {n} de 5'**
+  String energySaved(int n);
+
+  /// No description provided for @energyLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Energía {n}'**
+  String energyLevel(int n);
+
+  /// No description provided for @recoveryTile.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperación'**
+  String get recoveryTile;
+
+  /// No description provided for @recoveryTileHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué entrenar hoy y tu sueño'**
+  String get recoveryTileHint;
+
+  /// No description provided for @restRecoveryPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'PLAN DE RECUPERACIÓN'**
+  String get restRecoveryPlan;
+
+  /// No description provided for @restSleepRow.
+  ///
+  /// In es, this message translates to:
+  /// **'Sueño'**
+  String get restSleepRow;
+
+  /// No description provided for @restSleepEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para registrar'**
+  String get restSleepEmpty;
+
+  /// No description provided for @restSeeRecovery.
+  ///
+  /// In es, this message translates to:
+  /// **'VER RECUPERACIÓN'**
+  String get restSeeRecovery;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
