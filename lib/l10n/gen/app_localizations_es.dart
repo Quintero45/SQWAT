@@ -944,4 +944,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profileFooter => 'SQWAT 1.0 · Tus datos viven en este teléfono.';
+
+  @override
+  String get progressPrs => 'TUS RÉCORDS';
+
+  @override
+  String get progressCalendar => 'CALENDARIO';
+
+  @override
+  String get progressHistory => 'HISTORIAL';
+
+  @override
+  String historySets(Object n) {
+    return '$n series';
+  }
 }

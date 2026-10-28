@@ -582,5 +582,14 @@
   "exportCsv": "Exportar datos (CSV)",
   "localBackup": "Copia de seguridad local",
   "comingPhase2": "Llega en la fase 2.",
-  "profileFooter": "SQWAT 1.0 · Tus datos viven en este teléfono."
+  "profileFooter": "SQWAT 1.0 · Tus datos viven en este teléfono.",
+  "progressPrs": "TUS RÉCORDS",
+  "progressCalendar": "CALENDARIO",
+  "progressHistory": "HISTORIAL",
+  "historySets": "{n} series",
+  "@historySets": {
+    "placeholders": {
+      "n": {}
+    }
+  }
 }

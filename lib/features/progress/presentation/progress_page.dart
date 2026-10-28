@@ -8,6 +8,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../../stats/data/stats_repository.dart';
+import '../../stats/domain/stats.dart';
 import '../../workout/domain/progression.dart';
 
 final _rangeProvider = NotifierProvider<_Range, StatsRange>(_Range.new);
@@ -194,6 +195,19 @@ class ProgressPage extends ConsumerWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 16),
+              if (stats != null && stats.bestLifts.isNotEmpty) ...[
+                _PrList(stats.bestLifts.take(5).toList()),
+                const SizedBox(height: 16),
+              ],
+              _MonthCalendar(
+                now: now,
+                trained: {
+                  for (final s in stats?.sessions ?? const <SessionStat>[]) dayOf(s.startedAt),
+                },
+              ),
+              const SizedBox(height: 16),
+              _History((stats?.sessions ?? const <SessionStat>[]).reversed.take(10).toList()),
             ].indexed)
               SqStagger(index: i, child: w),
           ],
@@ -216,4 +230,150 @@ class ProgressPage extends ConsumerWidget {
     'NOV',
     'DIC',
   ][d.month - 1];
+}
+
+String _monthName(DateTime d) => ProgressPage._mon(d);
+
+class _PrList extends StatelessWidget {
+  const _PrList(this.lifts);
+  final List<BestLift> lifts;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sq;
+    final l = AppLocalizations.of(context);
+    return SqCard(
+      radius: 20,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.progressPrs, style: context.sqType.caps.copyWith(color: c.textSecondary)),
+          const SizedBox(height: 8),
+          for (final b in lifts)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  Expanded(child: Text(b.name, style: context.sqType.bodyM)),
+                  Text(
+                    '${fmtKg(b.maxKg)} KG',
+                    style: context.sqType.label.copyWith(color: c.accent),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Calendario del mes: los días con entreno se marcan en volt.
+class _MonthCalendar extends StatelessWidget {
+  const _MonthCalendar({required this.now, required this.trained});
+  final DateTime now;
+  final Set<DateTime> trained;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sq;
+    final l = AppLocalizations.of(context);
+    final first = DateTime(now.year, now.month);
+    final days = DateTime(now.year, now.month + 1, 0).day;
+    final lead = first.weekday - 1;
+    return SqCard(
+      radius: 20,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${l.progressCalendar} · ${_monthName(now)}',
+            style: context.sqType.caps.copyWith(color: c.textSecondary),
+          ),
+          const SizedBox(height: 10),
+          GridView.count(
+            crossAxisCount: 7,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 6,
+            crossAxisSpacing: 6,
+            children: [
+              for (final d in const ['L', 'M', 'X', 'J', 'V', 'S', 'D'])
+                Center(
+                  child: Text(d, style: context.sqType.caps.copyWith(color: c.textMuted)),
+                ),
+              for (var i = 0; i < lead; i++) const SizedBox.shrink(),
+              for (var d = 1; d <= days; d++)
+                Builder(
+                  builder: (context) {
+                    final day = DateTime(now.year, now.month, d);
+                    final on = trained.contains(day);
+                    final isToday = d == now.day;
+                    return Container(
+                      key: on ? Key('cal-on-$d') : null,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: on ? c.accent : c.bgElevated,
+                        borderRadius: BorderRadius.circular(8),
+                        border: isToday ? Border.all(color: c.accent, width: 1.5) : null,
+                      ),
+                      child: Text(
+                        '$d',
+                        style: context.sqType.label.copyWith(
+                          color: on ? c.textOnAccent : c.textSecondary,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _History extends StatelessWidget {
+  const _History(this.sessions);
+  final List<SessionStat> sessions;
+
+  @override
+  Widget build(BuildContext context) {
+    if (sessions.isEmpty) return const SizedBox.shrink();
+    final c = context.sq;
+    final l = AppLocalizations.of(context);
+    return SqCard(
+      radius: 20,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.progressHistory, style: context.sqType.caps.copyWith(color: c.textSecondary)),
+          const SizedBox(height: 8),
+          for (final s in sessions)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 64,
+                    child: Text(
+                      '${s.startedAt.day} ${_monthName(s.startedAt)}',
+                      style: context.sqType.label,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      l.historySets(s.sets),
+                      style: context.sqType.bodyM.copyWith(color: c.textSecondary),
+                    ),
+                  ),
+                  Text('${fmtKg(s.volumeKg)} KG', style: context.sqType.label),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

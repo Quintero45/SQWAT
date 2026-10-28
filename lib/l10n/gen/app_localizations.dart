@@ -1723,6 +1723,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'SQWAT 1.0 · Tus datos viven en este teléfono.'**
   String get profileFooter;
+
+  /// No description provided for @progressPrs.
+  ///
+  /// In es, this message translates to:
+  /// **'TUS RÉCORDS'**
+  String get progressPrs;
+
+  /// No description provided for @progressCalendar.
+  ///
+  /// In es, this message translates to:
+  /// **'CALENDARIO'**
+  String get progressCalendar;
+
+  /// No description provided for @progressHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'HISTORIAL'**
+  String get progressHistory;
+
+  /// No description provided for @historySets.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} series'**
+  String historySets(Object n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
