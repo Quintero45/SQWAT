@@ -12,7 +12,7 @@ import 'templates_view.dart';
 
 /// Pestaña Entrenos: Semana · Rutinas · Plantillas · Biblioteca (chips como en F03-06).
 class WorkoutsPage extends StatefulWidget {
-  const WorkoutsPage({super.key, this.initialSection = 1});
+  const WorkoutsPage({super.key, this.initialSection = 0});
 
   final int initialSection;
 

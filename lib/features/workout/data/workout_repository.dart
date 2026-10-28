@@ -19,8 +19,11 @@ class PlannedExercise {
     this.kg,
     this.supersetGroup,
     this.notes,
+    this.fromPlan = false,
   });
 
+  /// El peso lo decide el plan (semana y descarga): no se aplica la sugerencia.
+  final bool fromPlan;
   final String exerciseId;
   final String name;
   final int sets;
@@ -99,12 +102,18 @@ class WorkoutRepository {
           .watchSingleOrNull();
 
   /// Empieza una sesión desde una rutina (o vacía). Si ya hay una en curso, la devuelve.
-  Future<String> start(String? routineId) async {
+  /// [planSessionId]: la sesión viene de un plan (F11-03) → aplica su % de carga.
+  Future<String> start(String? routineId, {String? planSessionId}) async {
     final active = await activeSession();
     if (active != null) return active.id;
     final id = _uuid.v4();
     await _db.sessionsDao.startSession(
-      SessionsCompanion.insert(id: id, routineId: Value(routineId), startedAt: _now()),
+      SessionsCompanion.insert(
+        id: id,
+        routineId: Value(routineId),
+        startedAt: _now(),
+        planSessionId: Value(planSessionId),
+      ),
     );
     return id;
   }
@@ -120,6 +129,20 @@ class WorkoutRepository {
     final s = await session(sessionId);
     if (s.routineId == null) return const [];
     final items = await _db.routinesDao.itemsOf(s.routineId!);
+    // Semana de descarga de un plan: el peso planificado baja (−10 %), redondeado a 2,5.
+    var pct = 100.0;
+    if (s.planSessionId != null) {
+      final r = await _db
+          .customSelect(
+            'SELECT pw.load_pct p FROM plan_sessions ps JOIN plan_weeks pw '
+            'ON pw.id = ps.plan_week_id WHERE ps.id = ?',
+            variables: [Variable.withString(s.planSessionId!)],
+          )
+          .getSingleOrNull();
+      pct = r?.read<double>('p') ?? 100;
+    }
+    double? load(double? kg) =>
+        kg == null || pct == 100 ? kg : ((kg * pct / 100) / 2.5).round() * 2.5;
     return [
       for (final it in items)
         PlannedExercise(
@@ -128,9 +151,10 @@ class WorkoutRepository {
           sets: it.item.sets,
           reps: it.item.reps,
           restSec: it.item.restSec,
-          kg: it.item.weightKg,
+          kg: load(it.item.weightKg),
           supersetGroup: it.item.supersetGroup,
           notes: it.item.notes,
+          fromPlan: s.planSessionId != null,
         ),
     ];
   }

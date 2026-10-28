@@ -188,7 +188,7 @@ class ProgressPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              ProgressEntryTile(
+              SqEntryTile(
                 key: const Key('entry-prs'),
                 icon: SqIcons.trofeo,
                 title: l.progressPrsTile,
@@ -196,7 +196,7 @@ class ProgressPage extends ConsumerWidget {
                 onTap: () => context.go(Routes.prs),
               ),
               const SizedBox(height: 8),
-              ProgressEntryTile(
+              SqEntryTile(
                 key: const Key('entry-calendar'),
                 icon: SqIcons.calendario,
                 title: l.progressCalendarTile,
@@ -210,7 +210,7 @@ class ProgressPage extends ConsumerWidget {
                 onTap: () => context.go(Routes.calendar),
               ),
               const SizedBox(height: 8),
-              ProgressEntryTile(
+              SqEntryTile(
                 key: const Key('entry-history'),
                 icon: SqIcons.repetir,
                 title: l.progressHistoryTile,
@@ -273,55 +273,6 @@ class BodyEntryCard extends StatelessWidget {
               children: [
                 Text(l.bodyEntry, style: context.sqType.title.copyWith(fontSize: 18)),
                 Text(l.bodyEntryHint, style: context.sqType.bodyM.copyWith(color: c.textSecondary)),
-              ],
-            ),
-          ),
-          SqIcon(SqIcons.chevron, color: c.textMuted),
-        ],
-      ),
-    );
-  }
-}
-
-/// Fila de acceso a una pantalla de Progreso (F06-03/04/05).
-class ProgressEntryTile extends StatelessWidget {
-  const ProgressEntryTile({
-    required this.icon,
-    required this.title,
-    required this.hint,
-    required this.onTap,
-    super.key,
-  });
-
-  final String icon;
-  final String title;
-  final String hint;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.sq;
-    return SqCard(
-      onTap: onTap,
-      child: Row(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: c.accent.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            alignment: Alignment.center,
-            child: SqIcon(icon, color: c.accent),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: context.sqType.title.copyWith(fontSize: 18)),
-                Text(hint, style: context.sqType.bodyM.copyWith(color: c.textSecondary)),
               ],
             ),
           ),

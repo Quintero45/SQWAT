@@ -635,12 +635,10 @@
       }
     }
   },
-  "streakRecord": "Récord: {n, plural, =1{1 día} other{{n} días}}",
+  "streakRecord": "récord: {n}",
   "@streakRecord": {
     "placeholders": {
-      "n": {
-        "type": "int"
-      }
+      "n": {}
     }
   },
   "last5Weeks": "Últimas 5 semanas",
@@ -954,7 +952,11 @@
   "prsEmptyHeadline": "Tu primer PR te espera",
   "prsEmptyBody": "Registra series y aquí verás tus marcas.",
   "prsActive": "{n} récords activos",
-  "@prsActive": {"placeholders": {"n": {}}},
+  "@prsActive": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "prsTitle": "Tus PRs",
   "todayLower": "hoy",
   "prNew": "NUEVO",
@@ -964,24 +966,138 @@
   "calendarRest": "Descanso",
   "calendarNone": "Sin registro",
   "calendarSessionsIn": "SESIONES {m}",
-  "@calendarSessionsIn": {"placeholders": {"m": {}}},
+  "@calendarSessionsIn": {
+    "placeholders": {
+      "m": {}
+    }
+  },
   "calendarVsPrev": "{d} vs {m}",
-  "@calendarVsPrev": {"placeholders": {"d": {}, "m": {}}},
+  "@calendarVsPrev": {
+    "placeholders": {
+      "d": {},
+      "m": {}
+    }
+  },
   "currentStreak": "RACHA ACTUAL",
   "daysUnit": "días",
-  "streakRecord": "récord: {n}",
-  "@streakRecord": {"placeholders": {"n": {}}},
   "historyCount": "{n} sesiones",
-  "@historyCount": {"placeholders": {"n": {}}},
+  "@historyCount": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "historyTitle": "Historial",
   "freeWorkout": "Entreno libre",
   "progressPrsTile": "Récords",
   "progressPrsHint": "{n} marcas personales",
-  "@progressPrsHint": {"placeholders": {"n": {}}},
+  "@progressPrsHint": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "progressCalendarTile": "Calendario",
   "progressCalendarHint": "{n} sesiones este mes",
-  "@progressCalendarHint": {"placeholders": {"n": {}}},
+  "@progressCalendarHint": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "progressHistoryTile": "Historial",
   "progressHistoryHint": "{n} sesiones en total",
-  "@progressHistoryHint": {"placeholders": {"n": {}}}
+  "@progressHistoryHint": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "plansKicker": "Elige y listo · Progresión automática",
+  "plansTitle": "Planes",
+  "planActiveTag": "Activo",
+  "planTagPopular": "Popular",
+  "planMeta": "{days} días · +{kg} kg/semana",
+  "@planMeta": {
+    "placeholders": {
+      "days": {},
+      "kg": {}
+    }
+  },
+  "planWeeksDays": "{weeks} semanas · {days} días",
+  "@planWeeksDays": {
+    "placeholders": {
+      "weeks": {},
+      "days": {}
+    }
+  },
+  "planAutoProgression": "PROGRESIÓN AUTOMÁTICA",
+  "planProgressionRule": "+{kg} kg si completas todas las reps.",
+  "@planProgressionRule": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "planDeloadRule": "Descarga en semana {weeks} ({pct} %).",
+  "@planDeloadRule": {
+    "placeholders": {
+      "weeks": {},
+      "pct": {}
+    }
+  },
+  "planProgressionOff": "Sin subidas: repites el peso cada semana.",
+  "planTypicalWeek": "SEMANA TIPO",
+  "planLoadPerWeek": "CARGA POR SEMANA",
+  "planStart": "EMPEZAR PLAN",
+  "planSwitchTitle": "¿Cambiar de plan?",
+  "planSwitchBody": "Dejarás {name}. Tus rutinas y sesiones se quedan.",
+  "@planSwitchBody": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "planSwitchOk": "CAMBIAR",
+  "planWeekOf": "Semana {week}/{total}",
+  "@planWeekOf": {
+    "placeholders": {
+      "week": {},
+      "total": {}
+    }
+  },
+  "planThisWeek": "ESTA SEMANA",
+  "planDeloadBadge": "DESCARGA",
+  "planBumpedTitle": "Subimos +{kg} kg: completaste",
+  "@planBumpedTitle": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "planBumpedBody": "todas las series la semana pasada.",
+  "planKeptTitle": "Mantenemos el peso:",
+  "planKeptBody": "completa todas las reps y subimos.",
+  "planFirstTitle": "Semana 1: encuentra tu peso.",
+  "planFirstBody": "Si completas todas las reps, subimos solos.",
+  "planDeloadTitle": "Semana de descarga (−10 %):",
+  "planDeloadBody": "recupera y vuelve más fuerte.",
+  "planStartDay": "EMPEZAR {day}",
+  "@planStartDay": {
+    "placeholders": {
+      "day": {}
+    }
+  },
+  "planAllDone": "SEMANA COMPLETA",
+  "planAbandon": "Abandonar plan",
+  "planAbandoned": "Plan abandonado",
+  "planEditTitle": "PROGRESIÓN",
+  "planIncrement": "Subida por semana",
+  "planDeloadPct": "Descarga",
+  "planEditHint": "Se aplica al cerrar cada semana. Nada es obligatorio.",
+  "plansTileTitle": "Planes",
+  "plansTileHint": "Programas que suben el peso por ti",
+  "planActiveTileHint": "{name} · semana {week}/{total}",
+  "@planActiveTileHint": {
+    "placeholders": {
+      "name": {},
+      "week": {},
+      "total": {}
+    }
+  },
+  "planFinished": "¡Plan terminado!",
+  "and": " y "
 }

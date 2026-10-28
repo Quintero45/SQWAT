@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import 'exercise_tables.dart';
+import 'phase3_tables.dart';
 import 'routine_tables.dart';
 
 @DataClassName('Session')
@@ -18,6 +19,14 @@ class Sessions extends Table {
   /// Volumen total cacheado al terminar (kg × reps).
   RealColumn get volumeKg => real().withDefault(const Constant(0))();
   BoolColumn get gymMode => boolean().withDefault(const Constant(false))();
+
+  /// v5: sesión de un plan (para saber la semana y aplicar la descarga).
+  TextColumn get planSessionId =>
+      text().nullable().references(PlanSessions, #id, onDelete: KeyAction.setNull)();
+
+  /// v5: sesión importada de Strong/Hevy (deshacer por lote).
+  TextColumn get importJobId =>
+      text().nullable().references(ImportJobs, #id, onDelete: KeyAction.cascade)();
 
   @override
   Set<Column<Object>> get primaryKey => {id};

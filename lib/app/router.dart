@@ -7,6 +7,7 @@ import '../features/body/presentation/body_page.dart';
 import '../features/library/presentation/exercise_detail_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
+import '../features/plans/presentation/plans_pages.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/progress/presentation/progress_detail_pages.dart';
 import '../features/progress/presentation/progress_page.dart';
@@ -45,6 +46,9 @@ abstract final class Routes {
   static String routineSummary(String id) => '/entrenos/rutina/$id/resumen';
   static String editRoutine(String id) => '/entrenos/rutina/$id/editar';
   static String exercise(String id) => '/entrenos/ejercicio/$id';
+  static const plans = '/entrenos/planes';
+  static const activePlan = '/entrenos/planes/activo';
+  static String plan(String id) => '/entrenos/planes/$id';
 
   // Entreno en curso y su resumen (pantalla completa, fuera de las pestañas).
   static String workout(String sessionId) => '/entreno/$sessionId';
@@ -123,6 +127,19 @@ GoRouter buildRouter({
                         path: 'editar',
                         parentNavigatorKey: rootNavigatorKey,
                         builder: (_, s) => RoutineBuilderPage(routineId: s.pathParameters['id']),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'planes',
+                    builder: (_, _) => const PlansPage(),
+                    routes: [
+                      // 'activo' va ANTES que ':id'.
+                      GoRoute(path: 'activo', builder: (_, _) => const ActivePlanPage()),
+                      GoRoute(
+                        path: ':id',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, s) => PlanDetailPage(planId: s.pathParameters['id']!),
                       ),
                     ],
                   ),

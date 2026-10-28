@@ -18,6 +18,7 @@ import 'core/feedback/sq_feedback.dart';
 import 'core/notifications/notifications.dart';
 import 'features/achievements/data/achievements_repository.dart';
 import 'features/backup/data/backup_service.dart';
+import 'features/plans/data/plan_seeder.dart';
 
 /// Arranque: abre la BD, aplica el seed (solo si hace falta), carga los ajustes de
 /// sonido/vibración, prepara las notificaciones e inyecta todo.
@@ -27,6 +28,7 @@ Future<void> main() async {
   SqErrors.install();
   final db = AppDatabase(openAppConnection());
   await SeedLoader(db, () => rootBundle.loadString('assets/seed/seed_v1.json')).run();
+  await PlanSeeder(db).run();
   await loadFeedbackSettings(db);
   // Logros ya merecidos (p. ej. al actualizar desde 0.1): se guardan sin modal.
   try {

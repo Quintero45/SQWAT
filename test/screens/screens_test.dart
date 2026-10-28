@@ -15,6 +15,7 @@ import 'package:sqwat/features/backup/data/backup_service.dart';
 import 'package:sqwat/features/backup/presentation/restoring_page.dart';
 import 'package:sqwat/features/body/data/body_repository.dart';
 import 'package:sqwat/features/body/presentation/no_space_page.dart';
+import 'package:sqwat/features/plans/data/plan_repository.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 
@@ -512,4 +513,24 @@ void main() {
       );
     });
   }
+
+  // Fase 3 · Planes (F11) a 360 dp.
+  group('F11 planes', () {
+    const size = Size(360, 800);
+    final now = DateTime(2026, 10, 29, 10); // jueves
+    Future<String?> enrolled(AppDatabase db) async {
+      await PlanRepository(db, clock: () => now).enroll('upper_lower_4');
+      return null;
+    }
+
+    testWidgets('F11-01 planes', skip: skip, (t) async {
+      await shot(t, 'F11-01', Routes.plans, size: size, now: now, before: enrolled);
+    });
+    testWidgets('F11-02 detalle', skip: skip, (t) async {
+      await shot(t, 'F11-02', Routes.plan('upper_lower_4'), size: size, now: now);
+    });
+    testWidgets('F11-03 activo', skip: skip, (t) async {
+      await shot(t, 'F11-03', Routes.activePlan, size: size, now: now, before: enrolled);
+    });
+  });
 }

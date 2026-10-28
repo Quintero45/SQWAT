@@ -10,6 +10,7 @@ import 'package:sqwat/core/db/app_database.dart';
 import 'package:sqwat/core/db/db_providers.dart';
 import 'package:sqwat/core/db/seed/seed_loader.dart';
 import 'package:sqwat/core/utils/clock.dart';
+import 'package:sqwat/features/plans/data/plan_seeder.dart';
 
 import 'test_db.dart';
 
@@ -20,6 +21,7 @@ Future<AppDatabase> seededDb(WidgetTester tester, {bool onboarded = true}) async
   final db = newTestDatabase();
   await tester.runAsync(() async {
     await SeedLoader(db, () async => _seed).run();
+    await PlanSeeder(db).run();
     if (onboarded) {
       await db.profileDao.updateProfile(
         const UserProfileTableCompanion(onboardingDone: Value(true)),

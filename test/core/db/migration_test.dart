@@ -6,6 +6,7 @@ import 'package:sqwat/core/db/app_database.dart';
 import '../../generated_migrations/schema.dart';
 import '../../generated_migrations/schema_v1.dart' as v1;
 import '../../generated_migrations/schema_v3.dart' as v3;
+import '../../generated_migrations/schema_v4.dart' as v4;
 import '../../helpers/test_db.dart';
 
 /// Aprenderás: los esquemas de cada versión se guardan en `drift_schemas/`
@@ -112,6 +113,67 @@ void main() {
       (prefs.preset, prefs.reminderTime, prefs.quietStart, prefs.quietEnd),
       ('normal', '18:30', '22:30', '07:00'),
     );
+    await db.close();
+  });
+
+  test('v4 → v5: el esquema migrado coincide con el esquema nuevo', () async {
+    final connection = await verifier.startAt(4);
+    final db = AppDatabase(connection);
+    await verifier.migrateAndValidate(db, 5);
+    await db.close();
+  });
+
+  test('v4 → v5: conserva rutinas, sesiones, series y ajustes; añade planes y modo gym', () async {
+    final schema = await verifier.schemaAt(4);
+    final old = v4.DatabaseAtV4(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO exercises (id, name_es, name_en, slug, type) '
+      "VALUES ('bench_press', 'Press banca', 'Bench press', 'press-banca', 'compuesto')",
+    );
+    await old.customStatement("INSERT INTO routines (id, name) VALUES ('r1', 'Torso')");
+    await old.customStatement(
+      'INSERT INTO routine_exercises (id, routine_id, exercise_id, position, auto_progress) '
+      "VALUES ('re1', 'r1', 'bench_press', 0, 1)",
+    );
+    await old.customStatement("INSERT INTO week_plan_days (weekday, routine_id) VALUES (3, 'r1')");
+    await old.customStatement(
+      'INSERT INTO sessions (id, routine_id, started_at, ended_at, volume_kg) '
+      "VALUES ('s1', 'r1', 1761580800, 1761584400, 3200)",
+    );
+    await old.customStatement(
+      'INSERT INTO set_logs (id, session_id, exercise_id, set_index, kg, reps, set_type, done_at) '
+      "VALUES ('a', 's1', 'bench_press', 0, 80, 8, 'normal', 1761581000)",
+    );
+    await old.customStatement(
+      "INSERT INTO settings (id, default_rest_sec, accent) VALUES ('me', 150, 'ember')",
+    );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    expect((await db.select(db.routines).get()).single.name, 'Torso');
+    expect((await db.select(db.routineExercises).get()).single.autoProgress, isTrue);
+    final day = await (db.select(db.weekPlanDays)..where((d) => d.weekday.equals(3))).getSingle();
+    expect(day.routineId, 'r1');
+    final s = (await db.select(db.sessions).get()).single;
+    expect((s.volumeKg, s.planSessionId, s.importJobId), (3200.0, null, null));
+    final l = (await db.select(db.setLogs).get()).single;
+    expect((l.kg, l.reps, l.swappedFromExerciseId), (80.0, 8, null));
+    final st = await db.profileDao.getSettings();
+    expect((st.defaultRestSec, st.accent), (150, 'ember'));
+    // Ajustes nuevos de progresión (F17-12): conservadores por defecto.
+    expect((st.progressionRule, st.incUpperKg, st.incLowerKg, st.incDumbbellKg), (
+      'all_reps',
+      2.5,
+      5.0,
+      2.0,
+    ));
+    expect(st.deloadAfterFails, isTrue);
+    // Tablas nuevas: vacías (los planes semilla los pone PlanSeeder al arrancar).
+    expect(await db.select(db.plans).get(), isEmpty);
+    expect(await db.select(db.planEnrollments).get(), isEmpty);
+    expect(await db.select(db.importJobs).get(), isEmpty);
+    final gym = (await db.select(db.gymModeSettingsTable).get()).single;
+    expect((gym.keepScreenOn, gym.autoLock, gym.hand), (true, true, 'right'));
     await db.close();
   });
 }

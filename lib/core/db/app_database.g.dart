@@ -749,6 +749,59 @@ class $SettingsTableTable extends SettingsTable with TableInfo<$SettingsTableTab
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _progressionRuleMeta = const VerificationMeta('progressionRule');
+  @override
+  late final GeneratedColumn<String> progressionRule = GeneratedColumn<String>(
+    'progression_rule',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('all_reps'),
+  );
+  static const VerificationMeta _incUpperKgMeta = const VerificationMeta('incUpperKg');
+  @override
+  late final GeneratedColumn<double> incUpperKg = GeneratedColumn<double>(
+    'inc_upper_kg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(2.5),
+  );
+  static const VerificationMeta _incLowerKgMeta = const VerificationMeta('incLowerKg');
+  @override
+  late final GeneratedColumn<double> incLowerKg = GeneratedColumn<double>(
+    'inc_lower_kg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(5),
+  );
+  static const VerificationMeta _incDumbbellKgMeta = const VerificationMeta('incDumbbellKg');
+  @override
+  late final GeneratedColumn<double> incDumbbellKg = GeneratedColumn<double>(
+    'inc_dumbbell_kg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(2),
+  );
+  static const VerificationMeta _deloadAfterFailsMeta = const VerificationMeta('deloadAfterFails');
+  @override
+  late final GeneratedColumn<bool> deloadAfterFails = GeneratedColumn<bool>(
+    'deload_after_fails',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deload_after_fails" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
@@ -778,6 +831,11 @@ class $SettingsTableTable extends SettingsTable with TableInfo<$SettingsTableTab
     lastBackupAt,
     lastBackupName,
     lastBackupBytes,
+    progressionRule,
+    incUpperKg,
+    incLowerKg,
+    incDumbbellKg,
+    deloadAfterFails,
     updatedAt,
   ];
   @override
@@ -885,6 +943,36 @@ class $SettingsTableTable extends SettingsTable with TableInfo<$SettingsTableTab
         lastBackupBytes.isAcceptableOrUnknown(data['last_backup_bytes']!, _lastBackupBytesMeta),
       );
     }
+    if (data.containsKey('progression_rule')) {
+      context.handle(
+        _progressionRuleMeta,
+        progressionRule.isAcceptableOrUnknown(data['progression_rule']!, _progressionRuleMeta),
+      );
+    }
+    if (data.containsKey('inc_upper_kg')) {
+      context.handle(
+        _incUpperKgMeta,
+        incUpperKg.isAcceptableOrUnknown(data['inc_upper_kg']!, _incUpperKgMeta),
+      );
+    }
+    if (data.containsKey('inc_lower_kg')) {
+      context.handle(
+        _incLowerKgMeta,
+        incLowerKg.isAcceptableOrUnknown(data['inc_lower_kg']!, _incLowerKgMeta),
+      );
+    }
+    if (data.containsKey('inc_dumbbell_kg')) {
+      context.handle(
+        _incDumbbellKgMeta,
+        incDumbbellKg.isAcceptableOrUnknown(data['inc_dumbbell_kg']!, _incDumbbellKgMeta),
+      );
+    }
+    if (data.containsKey('deload_after_fails')) {
+      context.handle(
+        _deloadAfterFailsMeta,
+        deloadAfterFails.isAcceptableOrUnknown(data['deload_after_fails']!, _deloadAfterFailsMeta),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -965,6 +1053,26 @@ class $SettingsTableTable extends SettingsTable with TableInfo<$SettingsTableTab
         DriftSqlType.int,
         data['${effectivePrefix}last_backup_bytes'],
       ),
+      progressionRule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}progression_rule'],
+      )!,
+      incUpperKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}inc_upper_kg'],
+      )!,
+      incLowerKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}inc_lower_kg'],
+      )!,
+      incDumbbellKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}inc_dumbbell_kg'],
+      )!,
+      deloadAfterFails: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deload_after_fails'],
+      )!,
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -1004,6 +1112,13 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
   final DateTime? lastBackupAt;
   final String? lastBackupName;
   final int? lastBackupBytes;
+
+  /// v5: progresión automática fuera de planes (F17-12). Regla: all_reps · rir2.
+  final String progressionRule;
+  final double incUpperKg;
+  final double incLowerKg;
+  final double incDumbbellKg;
+  final bool deloadAfterFails;
   final DateTime updatedAt;
   const AppSettings({
     required this.id,
@@ -1023,6 +1138,11 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     this.lastBackupAt,
     this.lastBackupName,
     this.lastBackupBytes,
+    required this.progressionRule,
+    required this.incUpperKg,
+    required this.incLowerKg,
+    required this.incDumbbellKg,
+    required this.deloadAfterFails,
     required this.updatedAt,
   });
   @override
@@ -1053,6 +1173,11 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     if (!nullToAbsent || lastBackupBytes != null) {
       map['last_backup_bytes'] = Variable<int>(lastBackupBytes);
     }
+    map['progression_rule'] = Variable<String>(progressionRule);
+    map['inc_upper_kg'] = Variable<double>(incUpperKg);
+    map['inc_lower_kg'] = Variable<double>(incLowerKg);
+    map['inc_dumbbell_kg'] = Variable<double>(incDumbbellKg);
+    map['deload_after_fails'] = Variable<bool>(deloadAfterFails);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -1082,6 +1207,11 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       lastBackupBytes: lastBackupBytes == null && nullToAbsent
           ? const Value.absent()
           : Value(lastBackupBytes),
+      progressionRule: Value(progressionRule),
+      incUpperKg: Value(incUpperKg),
+      incLowerKg: Value(incLowerKg),
+      incDumbbellKg: Value(incDumbbellKg),
+      deloadAfterFails: Value(deloadAfterFails),
       updatedAt: Value(updatedAt),
     );
   }
@@ -1106,6 +1236,11 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       lastBackupAt: serializer.fromJson<DateTime?>(json['lastBackupAt']),
       lastBackupName: serializer.fromJson<String?>(json['lastBackupName']),
       lastBackupBytes: serializer.fromJson<int?>(json['lastBackupBytes']),
+      progressionRule: serializer.fromJson<String>(json['progressionRule']),
+      incUpperKg: serializer.fromJson<double>(json['incUpperKg']),
+      incLowerKg: serializer.fromJson<double>(json['incLowerKg']),
+      incDumbbellKg: serializer.fromJson<double>(json['incDumbbellKg']),
+      deloadAfterFails: serializer.fromJson<bool>(json['deloadAfterFails']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -1130,6 +1265,11 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       'lastBackupAt': serializer.toJson<DateTime?>(lastBackupAt),
       'lastBackupName': serializer.toJson<String?>(lastBackupName),
       'lastBackupBytes': serializer.toJson<int?>(lastBackupBytes),
+      'progressionRule': serializer.toJson<String>(progressionRule),
+      'incUpperKg': serializer.toJson<double>(incUpperKg),
+      'incLowerKg': serializer.toJson<double>(incLowerKg),
+      'incDumbbellKg': serializer.toJson<double>(incDumbbellKg),
+      'deloadAfterFails': serializer.toJson<bool>(deloadAfterFails),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -1152,6 +1292,11 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     Value<DateTime?> lastBackupAt = const Value.absent(),
     Value<String?> lastBackupName = const Value.absent(),
     Value<int?> lastBackupBytes = const Value.absent(),
+    String? progressionRule,
+    double? incUpperKg,
+    double? incLowerKg,
+    double? incDumbbellKg,
+    bool? deloadAfterFails,
     DateTime? updatedAt,
   }) => AppSettings(
     id: id ?? this.id,
@@ -1171,6 +1316,11 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     lastBackupAt: lastBackupAt.present ? lastBackupAt.value : this.lastBackupAt,
     lastBackupName: lastBackupName.present ? lastBackupName.value : this.lastBackupName,
     lastBackupBytes: lastBackupBytes.present ? lastBackupBytes.value : this.lastBackupBytes,
+    progressionRule: progressionRule ?? this.progressionRule,
+    incUpperKg: incUpperKg ?? this.incUpperKg,
+    incLowerKg: incLowerKg ?? this.incLowerKg,
+    incDumbbellKg: incDumbbellKg ?? this.incDumbbellKg,
+    deloadAfterFails: deloadAfterFails ?? this.deloadAfterFails,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   AppSettings copyWithCompanion(SettingsTableCompanion data) {
@@ -1200,6 +1350,15 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       lastBackupBytes: data.lastBackupBytes.present
           ? data.lastBackupBytes.value
           : this.lastBackupBytes,
+      progressionRule: data.progressionRule.present
+          ? data.progressionRule.value
+          : this.progressionRule,
+      incUpperKg: data.incUpperKg.present ? data.incUpperKg.value : this.incUpperKg,
+      incLowerKg: data.incLowerKg.present ? data.incLowerKg.value : this.incLowerKg,
+      incDumbbellKg: data.incDumbbellKg.present ? data.incDumbbellKg.value : this.incDumbbellKg,
+      deloadAfterFails: data.deloadAfterFails.present
+          ? data.deloadAfterFails.value
+          : this.deloadAfterFails,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -1224,13 +1383,18 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
           ..write('lastBackupAt: $lastBackupAt, ')
           ..write('lastBackupName: $lastBackupName, ')
           ..write('lastBackupBytes: $lastBackupBytes, ')
+          ..write('progressionRule: $progressionRule, ')
+          ..write('incUpperKg: $incUpperKg, ')
+          ..write('incLowerKg: $incLowerKg, ')
+          ..write('incDumbbellKg: $incDumbbellKg, ')
+          ..write('deloadAfterFails: $deloadAfterFails, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     defaultSets,
     defaultReps,
@@ -1248,8 +1412,13 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     lastBackupAt,
     lastBackupName,
     lastBackupBytes,
+    progressionRule,
+    incUpperKg,
+    incLowerKg,
+    incDumbbellKg,
+    deloadAfterFails,
     updatedAt,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1271,6 +1440,11 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
           other.lastBackupAt == this.lastBackupAt &&
           other.lastBackupName == this.lastBackupName &&
           other.lastBackupBytes == this.lastBackupBytes &&
+          other.progressionRule == this.progressionRule &&
+          other.incUpperKg == this.incUpperKg &&
+          other.incLowerKg == this.incLowerKg &&
+          other.incDumbbellKg == this.incDumbbellKg &&
+          other.deloadAfterFails == this.deloadAfterFails &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -1292,6 +1466,11 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
   final Value<DateTime?> lastBackupAt;
   final Value<String?> lastBackupName;
   final Value<int?> lastBackupBytes;
+  final Value<String> progressionRule;
+  final Value<double> incUpperKg;
+  final Value<double> incLowerKg;
+  final Value<double> incDumbbellKg;
+  final Value<bool> deloadAfterFails;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const SettingsTableCompanion({
@@ -1312,6 +1491,11 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     this.lastBackupAt = const Value.absent(),
     this.lastBackupName = const Value.absent(),
     this.lastBackupBytes = const Value.absent(),
+    this.progressionRule = const Value.absent(),
+    this.incUpperKg = const Value.absent(),
+    this.incLowerKg = const Value.absent(),
+    this.incDumbbellKg = const Value.absent(),
+    this.deloadAfterFails = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1333,6 +1517,11 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     this.lastBackupAt = const Value.absent(),
     this.lastBackupName = const Value.absent(),
     this.lastBackupBytes = const Value.absent(),
+    this.progressionRule = const Value.absent(),
+    this.incUpperKg = const Value.absent(),
+    this.incLowerKg = const Value.absent(),
+    this.incDumbbellKg = const Value.absent(),
+    this.deloadAfterFails = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1354,6 +1543,11 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     Expression<DateTime>? lastBackupAt,
     Expression<String>? lastBackupName,
     Expression<int>? lastBackupBytes,
+    Expression<String>? progressionRule,
+    Expression<double>? incUpperKg,
+    Expression<double>? incLowerKg,
+    Expression<double>? incDumbbellKg,
+    Expression<bool>? deloadAfterFails,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -1375,6 +1569,11 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
       if (lastBackupAt != null) 'last_backup_at': lastBackupAt,
       if (lastBackupName != null) 'last_backup_name': lastBackupName,
       if (lastBackupBytes != null) 'last_backup_bytes': lastBackupBytes,
+      if (progressionRule != null) 'progression_rule': progressionRule,
+      if (incUpperKg != null) 'inc_upper_kg': incUpperKg,
+      if (incLowerKg != null) 'inc_lower_kg': incLowerKg,
+      if (incDumbbellKg != null) 'inc_dumbbell_kg': incDumbbellKg,
+      if (deloadAfterFails != null) 'deload_after_fails': deloadAfterFails,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1398,6 +1597,11 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     Value<DateTime?>? lastBackupAt,
     Value<String?>? lastBackupName,
     Value<int?>? lastBackupBytes,
+    Value<String>? progressionRule,
+    Value<double>? incUpperKg,
+    Value<double>? incLowerKg,
+    Value<double>? incDumbbellKg,
+    Value<bool>? deloadAfterFails,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -1419,6 +1623,11 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
       lastBackupAt: lastBackupAt ?? this.lastBackupAt,
       lastBackupName: lastBackupName ?? this.lastBackupName,
       lastBackupBytes: lastBackupBytes ?? this.lastBackupBytes,
+      progressionRule: progressionRule ?? this.progressionRule,
+      incUpperKg: incUpperKg ?? this.incUpperKg,
+      incLowerKg: incLowerKg ?? this.incLowerKg,
+      incDumbbellKg: incDumbbellKg ?? this.incDumbbellKg,
+      deloadAfterFails: deloadAfterFails ?? this.deloadAfterFails,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1478,6 +1687,21 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
     if (lastBackupBytes.present) {
       map['last_backup_bytes'] = Variable<int>(lastBackupBytes.value);
     }
+    if (progressionRule.present) {
+      map['progression_rule'] = Variable<String>(progressionRule.value);
+    }
+    if (incUpperKg.present) {
+      map['inc_upper_kg'] = Variable<double>(incUpperKg.value);
+    }
+    if (incLowerKg.present) {
+      map['inc_lower_kg'] = Variable<double>(incLowerKg.value);
+    }
+    if (incDumbbellKg.present) {
+      map['inc_dumbbell_kg'] = Variable<double>(incDumbbellKg.value);
+    }
+    if (deloadAfterFails.present) {
+      map['deload_after_fails'] = Variable<bool>(deloadAfterFails.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -1507,6 +1731,11 @@ class SettingsTableCompanion extends UpdateCompanion<AppSettings> {
           ..write('lastBackupAt: $lastBackupAt, ')
           ..write('lastBackupName: $lastBackupName, ')
           ..write('lastBackupBytes: $lastBackupBytes, ')
+          ..write('progressionRule: $progressionRule, ')
+          ..write('incUpperKg: $incUpperKg, ')
+          ..write('incLowerKg: $incLowerKg, ')
+          ..write('incDumbbellKg: $incDumbbellKg, ')
+          ..write('deloadAfterFails: $deloadAfterFails, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -5064,6 +5293,1637 @@ class TemplatesCompanion extends UpdateCompanion<Template> {
   }
 }
 
+class $PlansTable extends Plans with TableInfo<$PlansTable, Plan> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlansTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weeksMeta = const VerificationMeta('weeks');
+  @override
+  late final GeneratedColumn<int> weeks = GeneratedColumn<int>(
+    'weeks',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _daysPerWeekMeta = const VerificationMeta('daysPerWeek');
+  @override
+  late final GeneratedColumn<int> daysPerWeek = GeneratedColumn<int>(
+    'days_per_week',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _progressionJsonMeta = const VerificationMeta('progressionJson');
+  @override
+  late final GeneratedColumn<String> progressionJson = GeneratedColumn<String>(
+    'progression_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isSeedMeta = const VerificationMeta('isSeed');
+  @override
+  late final GeneratedColumn<bool> isSeed = GeneratedColumn<bool>(
+    'is_seed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("is_seed" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _tagMeta = const VerificationMeta('tag');
+  @override
+  late final GeneratedColumn<String> tag = GeneratedColumn<String>(
+    'tag',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta('position');
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    weeks,
+    daysPerWeek,
+    progressionJson,
+    isSeed,
+    tag,
+    position,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plans';
+  @override
+  VerificationContext validateIntegrity(Insertable<Plan> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('weeks')) {
+      context.handle(_weeksMeta, weeks.isAcceptableOrUnknown(data['weeks']!, _weeksMeta));
+    } else if (isInserting) {
+      context.missing(_weeksMeta);
+    }
+    if (data.containsKey('days_per_week')) {
+      context.handle(
+        _daysPerWeekMeta,
+        daysPerWeek.isAcceptableOrUnknown(data['days_per_week']!, _daysPerWeekMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_daysPerWeekMeta);
+    }
+    if (data.containsKey('progression_json')) {
+      context.handle(
+        _progressionJsonMeta,
+        progressionJson.isAcceptableOrUnknown(data['progression_json']!, _progressionJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_progressionJsonMeta);
+    }
+    if (data.containsKey('is_seed')) {
+      context.handle(_isSeedMeta, isSeed.isAcceptableOrUnknown(data['is_seed']!, _isSeedMeta));
+    }
+    if (data.containsKey('tag')) {
+      context.handle(_tagMeta, tag.isAcceptableOrUnknown(data['tag']!, _tagMeta));
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Plan map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Plan(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      weeks: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}weeks'])!,
+      daysPerWeek: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}days_per_week'],
+      )!,
+      progressionJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}progression_json'],
+      )!,
+      isSeed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_seed'],
+      )!,
+      tag: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}tag']),
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+    );
+  }
+
+  @override
+  $PlansTable createAlias(String alias) {
+    return $PlansTable(attachedDatabase, alias);
+  }
+}
+
+class Plan extends DataClass implements Insertable<Plan> {
+  final String id;
+  final String name;
+  final int weeks;
+  final int daysPerWeek;
+  final String progressionJson;
+  final bool isSeed;
+
+  /// Etiqueta de la lista F11-01 (p. ej. `popular`). NULL = sin etiqueta.
+  final String? tag;
+  final int position;
+  const Plan({
+    required this.id,
+    required this.name,
+    required this.weeks,
+    required this.daysPerWeek,
+    required this.progressionJson,
+    required this.isSeed,
+    this.tag,
+    required this.position,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['weeks'] = Variable<int>(weeks);
+    map['days_per_week'] = Variable<int>(daysPerWeek);
+    map['progression_json'] = Variable<String>(progressionJson);
+    map['is_seed'] = Variable<bool>(isSeed);
+    if (!nullToAbsent || tag != null) {
+      map['tag'] = Variable<String>(tag);
+    }
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  PlansCompanion toCompanion(bool nullToAbsent) {
+    return PlansCompanion(
+      id: Value(id),
+      name: Value(name),
+      weeks: Value(weeks),
+      daysPerWeek: Value(daysPerWeek),
+      progressionJson: Value(progressionJson),
+      isSeed: Value(isSeed),
+      tag: tag == null && nullToAbsent ? const Value.absent() : Value(tag),
+      position: Value(position),
+    );
+  }
+
+  factory Plan.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Plan(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      weeks: serializer.fromJson<int>(json['weeks']),
+      daysPerWeek: serializer.fromJson<int>(json['daysPerWeek']),
+      progressionJson: serializer.fromJson<String>(json['progressionJson']),
+      isSeed: serializer.fromJson<bool>(json['isSeed']),
+      tag: serializer.fromJson<String?>(json['tag']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'weeks': serializer.toJson<int>(weeks),
+      'daysPerWeek': serializer.toJson<int>(daysPerWeek),
+      'progressionJson': serializer.toJson<String>(progressionJson),
+      'isSeed': serializer.toJson<bool>(isSeed),
+      'tag': serializer.toJson<String?>(tag),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  Plan copyWith({
+    String? id,
+    String? name,
+    int? weeks,
+    int? daysPerWeek,
+    String? progressionJson,
+    bool? isSeed,
+    Value<String?> tag = const Value.absent(),
+    int? position,
+  }) => Plan(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    weeks: weeks ?? this.weeks,
+    daysPerWeek: daysPerWeek ?? this.daysPerWeek,
+    progressionJson: progressionJson ?? this.progressionJson,
+    isSeed: isSeed ?? this.isSeed,
+    tag: tag.present ? tag.value : this.tag,
+    position: position ?? this.position,
+  );
+  Plan copyWithCompanion(PlansCompanion data) {
+    return Plan(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      weeks: data.weeks.present ? data.weeks.value : this.weeks,
+      daysPerWeek: data.daysPerWeek.present ? data.daysPerWeek.value : this.daysPerWeek,
+      progressionJson: data.progressionJson.present
+          ? data.progressionJson.value
+          : this.progressionJson,
+      isSeed: data.isSeed.present ? data.isSeed.value : this.isSeed,
+      tag: data.tag.present ? data.tag.value : this.tag,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Plan(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('weeks: $weeks, ')
+          ..write('daysPerWeek: $daysPerWeek, ')
+          ..write('progressionJson: $progressionJson, ')
+          ..write('isSeed: $isSeed, ')
+          ..write('tag: $tag, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, name, weeks, daysPerWeek, progressionJson, isSeed, tag, position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Plan &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.weeks == this.weeks &&
+          other.daysPerWeek == this.daysPerWeek &&
+          other.progressionJson == this.progressionJson &&
+          other.isSeed == this.isSeed &&
+          other.tag == this.tag &&
+          other.position == this.position);
+}
+
+class PlansCompanion extends UpdateCompanion<Plan> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> weeks;
+  final Value<int> daysPerWeek;
+  final Value<String> progressionJson;
+  final Value<bool> isSeed;
+  final Value<String?> tag;
+  final Value<int> position;
+  final Value<int> rowid;
+  const PlansCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.weeks = const Value.absent(),
+    this.daysPerWeek = const Value.absent(),
+    this.progressionJson = const Value.absent(),
+    this.isSeed = const Value.absent(),
+    this.tag = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlansCompanion.insert({
+    required String id,
+    required String name,
+    required int weeks,
+    required int daysPerWeek,
+    required String progressionJson,
+    this.isSeed = const Value.absent(),
+    this.tag = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       weeks = Value(weeks),
+       daysPerWeek = Value(daysPerWeek),
+       progressionJson = Value(progressionJson);
+  static Insertable<Plan> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? weeks,
+    Expression<int>? daysPerWeek,
+    Expression<String>? progressionJson,
+    Expression<bool>? isSeed,
+    Expression<String>? tag,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (weeks != null) 'weeks': weeks,
+      if (daysPerWeek != null) 'days_per_week': daysPerWeek,
+      if (progressionJson != null) 'progression_json': progressionJson,
+      if (isSeed != null) 'is_seed': isSeed,
+      if (tag != null) 'tag': tag,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlansCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? weeks,
+    Value<int>? daysPerWeek,
+    Value<String>? progressionJson,
+    Value<bool>? isSeed,
+    Value<String?>? tag,
+    Value<int>? position,
+    Value<int>? rowid,
+  }) {
+    return PlansCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      weeks: weeks ?? this.weeks,
+      daysPerWeek: daysPerWeek ?? this.daysPerWeek,
+      progressionJson: progressionJson ?? this.progressionJson,
+      isSeed: isSeed ?? this.isSeed,
+      tag: tag ?? this.tag,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (weeks.present) {
+      map['weeks'] = Variable<int>(weeks.value);
+    }
+    if (daysPerWeek.present) {
+      map['days_per_week'] = Variable<int>(daysPerWeek.value);
+    }
+    if (progressionJson.present) {
+      map['progression_json'] = Variable<String>(progressionJson.value);
+    }
+    if (isSeed.present) {
+      map['is_seed'] = Variable<bool>(isSeed.value);
+    }
+    if (tag.present) {
+      map['tag'] = Variable<String>(tag.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlansCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('weeks: $weeks, ')
+          ..write('daysPerWeek: $daysPerWeek, ')
+          ..write('progressionJson: $progressionJson, ')
+          ..write('isSeed: $isSeed, ')
+          ..write('tag: $tag, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlanWeeksTable extends PlanWeeks with TableInfo<$PlanWeeksTable, PlanWeek> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanWeeksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _planIdMeta = const VerificationMeta('planId');
+  @override
+  late final GeneratedColumn<String> planId = GeneratedColumn<String>(
+    'plan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES plans (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _idxMeta = const VerificationMeta('idx');
+  @override
+  late final GeneratedColumn<int> idx = GeneratedColumn<int>(
+    'idx',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _loadPctMeta = const VerificationMeta('loadPct');
+  @override
+  late final GeneratedColumn<double> loadPct = GeneratedColumn<double>(
+    'load_pct',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(100),
+  );
+  static const VerificationMeta _isDeloadMeta = const VerificationMeta('isDeload');
+  @override
+  late final GeneratedColumn<bool> isDeload = GeneratedColumn<bool>(
+    'is_deload',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("is_deload" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, planId, idx, loadPct, isDeload];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_weeks';
+  @override
+  VerificationContext validateIntegrity(Insertable<PlanWeek> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('plan_id')) {
+      context.handle(_planIdMeta, planId.isAcceptableOrUnknown(data['plan_id']!, _planIdMeta));
+    } else if (isInserting) {
+      context.missing(_planIdMeta);
+    }
+    if (data.containsKey('idx')) {
+      context.handle(_idxMeta, idx.isAcceptableOrUnknown(data['idx']!, _idxMeta));
+    } else if (isInserting) {
+      context.missing(_idxMeta);
+    }
+    if (data.containsKey('load_pct')) {
+      context.handle(_loadPctMeta, loadPct.isAcceptableOrUnknown(data['load_pct']!, _loadPctMeta));
+    }
+    if (data.containsKey('is_deload')) {
+      context.handle(
+        _isDeloadMeta,
+        isDeload.isAcceptableOrUnknown(data['is_deload']!, _isDeloadMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanWeek map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanWeek(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      planId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_id'],
+      )!,
+      idx: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}idx'])!,
+      loadPct: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}load_pct'],
+      )!,
+      isDeload: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_deload'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanWeeksTable createAlias(String alias) {
+    return $PlanWeeksTable(attachedDatabase, alias);
+  }
+}
+
+class PlanWeek extends DataClass implements Insertable<PlanWeek> {
+  final String id;
+  final String planId;
+  final int idx;
+  final double loadPct;
+  final bool isDeload;
+  const PlanWeek({
+    required this.id,
+    required this.planId,
+    required this.idx,
+    required this.loadPct,
+    required this.isDeload,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['plan_id'] = Variable<String>(planId);
+    map['idx'] = Variable<int>(idx);
+    map['load_pct'] = Variable<double>(loadPct);
+    map['is_deload'] = Variable<bool>(isDeload);
+    return map;
+  }
+
+  PlanWeeksCompanion toCompanion(bool nullToAbsent) {
+    return PlanWeeksCompanion(
+      id: Value(id),
+      planId: Value(planId),
+      idx: Value(idx),
+      loadPct: Value(loadPct),
+      isDeload: Value(isDeload),
+    );
+  }
+
+  factory PlanWeek.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanWeek(
+      id: serializer.fromJson<String>(json['id']),
+      planId: serializer.fromJson<String>(json['planId']),
+      idx: serializer.fromJson<int>(json['idx']),
+      loadPct: serializer.fromJson<double>(json['loadPct']),
+      isDeload: serializer.fromJson<bool>(json['isDeload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'planId': serializer.toJson<String>(planId),
+      'idx': serializer.toJson<int>(idx),
+      'loadPct': serializer.toJson<double>(loadPct),
+      'isDeload': serializer.toJson<bool>(isDeload),
+    };
+  }
+
+  PlanWeek copyWith({String? id, String? planId, int? idx, double? loadPct, bool? isDeload}) =>
+      PlanWeek(
+        id: id ?? this.id,
+        planId: planId ?? this.planId,
+        idx: idx ?? this.idx,
+        loadPct: loadPct ?? this.loadPct,
+        isDeload: isDeload ?? this.isDeload,
+      );
+  PlanWeek copyWithCompanion(PlanWeeksCompanion data) {
+    return PlanWeek(
+      id: data.id.present ? data.id.value : this.id,
+      planId: data.planId.present ? data.planId.value : this.planId,
+      idx: data.idx.present ? data.idx.value : this.idx,
+      loadPct: data.loadPct.present ? data.loadPct.value : this.loadPct,
+      isDeload: data.isDeload.present ? data.isDeload.value : this.isDeload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanWeek(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('idx: $idx, ')
+          ..write('loadPct: $loadPct, ')
+          ..write('isDeload: $isDeload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, planId, idx, loadPct, isDeload);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanWeek &&
+          other.id == this.id &&
+          other.planId == this.planId &&
+          other.idx == this.idx &&
+          other.loadPct == this.loadPct &&
+          other.isDeload == this.isDeload);
+}
+
+class PlanWeeksCompanion extends UpdateCompanion<PlanWeek> {
+  final Value<String> id;
+  final Value<String> planId;
+  final Value<int> idx;
+  final Value<double> loadPct;
+  final Value<bool> isDeload;
+  final Value<int> rowid;
+  const PlanWeeksCompanion({
+    this.id = const Value.absent(),
+    this.planId = const Value.absent(),
+    this.idx = const Value.absent(),
+    this.loadPct = const Value.absent(),
+    this.isDeload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanWeeksCompanion.insert({
+    required String id,
+    required String planId,
+    required int idx,
+    this.loadPct = const Value.absent(),
+    this.isDeload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       planId = Value(planId),
+       idx = Value(idx);
+  static Insertable<PlanWeek> custom({
+    Expression<String>? id,
+    Expression<String>? planId,
+    Expression<int>? idx,
+    Expression<double>? loadPct,
+    Expression<bool>? isDeload,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (planId != null) 'plan_id': planId,
+      if (idx != null) 'idx': idx,
+      if (loadPct != null) 'load_pct': loadPct,
+      if (isDeload != null) 'is_deload': isDeload,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanWeeksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? planId,
+    Value<int>? idx,
+    Value<double>? loadPct,
+    Value<bool>? isDeload,
+    Value<int>? rowid,
+  }) {
+    return PlanWeeksCompanion(
+      id: id ?? this.id,
+      planId: planId ?? this.planId,
+      idx: idx ?? this.idx,
+      loadPct: loadPct ?? this.loadPct,
+      isDeload: isDeload ?? this.isDeload,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (planId.present) {
+      map['plan_id'] = Variable<String>(planId.value);
+    }
+    if (idx.present) {
+      map['idx'] = Variable<int>(idx.value);
+    }
+    if (loadPct.present) {
+      map['load_pct'] = Variable<double>(loadPct.value);
+    }
+    if (isDeload.present) {
+      map['is_deload'] = Variable<bool>(isDeload.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanWeeksCompanion(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('idx: $idx, ')
+          ..write('loadPct: $loadPct, ')
+          ..write('isDeload: $isDeload, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlanSessionsTable extends PlanSessions with TableInfo<$PlanSessionsTable, PlanSession> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _planWeekIdMeta = const VerificationMeta('planWeekId');
+  @override
+  late final GeneratedColumn<String> planWeekId = GeneratedColumn<String>(
+    'plan_week_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES plan_weeks (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _weekdayMeta = const VerificationMeta('weekday');
+  @override
+  late final GeneratedColumn<int> weekday = GeneratedColumn<int>(
+    'weekday',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('weekday BETWEEN 1 AND 7'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta('payloadJson');
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _routineIdMeta = const VerificationMeta('routineId');
+  @override
+  late final GeneratedColumn<String> routineId = GeneratedColumn<String>(
+    'routine_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES routines (id) ON DELETE SET NULL',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, planWeekId, weekday, name, payloadJson, routineId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanSession> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('plan_week_id')) {
+      context.handle(
+        _planWeekIdMeta,
+        planWeekId.isAcceptableOrUnknown(data['plan_week_id']!, _planWeekIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_planWeekIdMeta);
+    }
+    if (data.containsKey('weekday')) {
+      context.handle(_weekdayMeta, weekday.isAcceptableOrUnknown(data['weekday']!, _weekdayMeta));
+    } else if (isInserting) {
+      context.missing(_weekdayMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(data['payload_json']!, _payloadJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('routine_id')) {
+      context.handle(
+        _routineIdMeta,
+        routineId.isAcceptableOrUnknown(data['routine_id']!, _routineIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanSession map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanSession(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      planWeekId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_week_id'],
+      )!,
+      weekday: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekday'],
+      )!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      routineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}routine_id'],
+      ),
+    );
+  }
+
+  @override
+  $PlanSessionsTable createAlias(String alias) {
+    return $PlanSessionsTable(attachedDatabase, alias);
+  }
+}
+
+class PlanSession extends DataClass implements Insertable<PlanSession> {
+  final String id;
+  final String planWeekId;
+  final int weekday;
+  final String name;
+  final String payloadJson;
+  final String? routineId;
+  const PlanSession({
+    required this.id,
+    required this.planWeekId,
+    required this.weekday,
+    required this.name,
+    required this.payloadJson,
+    this.routineId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['plan_week_id'] = Variable<String>(planWeekId);
+    map['weekday'] = Variable<int>(weekday);
+    map['name'] = Variable<String>(name);
+    map['payload_json'] = Variable<String>(payloadJson);
+    if (!nullToAbsent || routineId != null) {
+      map['routine_id'] = Variable<String>(routineId);
+    }
+    return map;
+  }
+
+  PlanSessionsCompanion toCompanion(bool nullToAbsent) {
+    return PlanSessionsCompanion(
+      id: Value(id),
+      planWeekId: Value(planWeekId),
+      weekday: Value(weekday),
+      name: Value(name),
+      payloadJson: Value(payloadJson),
+      routineId: routineId == null && nullToAbsent ? const Value.absent() : Value(routineId),
+    );
+  }
+
+  factory PlanSession.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanSession(
+      id: serializer.fromJson<String>(json['id']),
+      planWeekId: serializer.fromJson<String>(json['planWeekId']),
+      weekday: serializer.fromJson<int>(json['weekday']),
+      name: serializer.fromJson<String>(json['name']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      routineId: serializer.fromJson<String?>(json['routineId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'planWeekId': serializer.toJson<String>(planWeekId),
+      'weekday': serializer.toJson<int>(weekday),
+      'name': serializer.toJson<String>(name),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'routineId': serializer.toJson<String?>(routineId),
+    };
+  }
+
+  PlanSession copyWith({
+    String? id,
+    String? planWeekId,
+    int? weekday,
+    String? name,
+    String? payloadJson,
+    Value<String?> routineId = const Value.absent(),
+  }) => PlanSession(
+    id: id ?? this.id,
+    planWeekId: planWeekId ?? this.planWeekId,
+    weekday: weekday ?? this.weekday,
+    name: name ?? this.name,
+    payloadJson: payloadJson ?? this.payloadJson,
+    routineId: routineId.present ? routineId.value : this.routineId,
+  );
+  PlanSession copyWithCompanion(PlanSessionsCompanion data) {
+    return PlanSession(
+      id: data.id.present ? data.id.value : this.id,
+      planWeekId: data.planWeekId.present ? data.planWeekId.value : this.planWeekId,
+      weekday: data.weekday.present ? data.weekday.value : this.weekday,
+      name: data.name.present ? data.name.value : this.name,
+      payloadJson: data.payloadJson.present ? data.payloadJson.value : this.payloadJson,
+      routineId: data.routineId.present ? data.routineId.value : this.routineId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanSession(')
+          ..write('id: $id, ')
+          ..write('planWeekId: $planWeekId, ')
+          ..write('weekday: $weekday, ')
+          ..write('name: $name, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('routineId: $routineId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, planWeekId, weekday, name, payloadJson, routineId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanSession &&
+          other.id == this.id &&
+          other.planWeekId == this.planWeekId &&
+          other.weekday == this.weekday &&
+          other.name == this.name &&
+          other.payloadJson == this.payloadJson &&
+          other.routineId == this.routineId);
+}
+
+class PlanSessionsCompanion extends UpdateCompanion<PlanSession> {
+  final Value<String> id;
+  final Value<String> planWeekId;
+  final Value<int> weekday;
+  final Value<String> name;
+  final Value<String> payloadJson;
+  final Value<String?> routineId;
+  final Value<int> rowid;
+  const PlanSessionsCompanion({
+    this.id = const Value.absent(),
+    this.planWeekId = const Value.absent(),
+    this.weekday = const Value.absent(),
+    this.name = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.routineId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanSessionsCompanion.insert({
+    required String id,
+    required String planWeekId,
+    required int weekday,
+    required String name,
+    required String payloadJson,
+    this.routineId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       planWeekId = Value(planWeekId),
+       weekday = Value(weekday),
+       name = Value(name),
+       payloadJson = Value(payloadJson);
+  static Insertable<PlanSession> custom({
+    Expression<String>? id,
+    Expression<String>? planWeekId,
+    Expression<int>? weekday,
+    Expression<String>? name,
+    Expression<String>? payloadJson,
+    Expression<String>? routineId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (planWeekId != null) 'plan_week_id': planWeekId,
+      if (weekday != null) 'weekday': weekday,
+      if (name != null) 'name': name,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (routineId != null) 'routine_id': routineId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanSessionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? planWeekId,
+    Value<int>? weekday,
+    Value<String>? name,
+    Value<String>? payloadJson,
+    Value<String?>? routineId,
+    Value<int>? rowid,
+  }) {
+    return PlanSessionsCompanion(
+      id: id ?? this.id,
+      planWeekId: planWeekId ?? this.planWeekId,
+      weekday: weekday ?? this.weekday,
+      name: name ?? this.name,
+      payloadJson: payloadJson ?? this.payloadJson,
+      routineId: routineId ?? this.routineId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (planWeekId.present) {
+      map['plan_week_id'] = Variable<String>(planWeekId.value);
+    }
+    if (weekday.present) {
+      map['weekday'] = Variable<int>(weekday.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (routineId.present) {
+      map['routine_id'] = Variable<String>(routineId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('planWeekId: $planWeekId, ')
+          ..write('weekday: $weekday, ')
+          ..write('name: $name, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('routineId: $routineId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ImportJobsTable extends ImportJobs with TableInfo<$ImportJobsTable, ImportJob> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ImportJobsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileNameMeta = const VerificationMeta('fileName');
+  @override
+  late final GeneratedColumn<String> fileName = GeneratedColumn<String>(
+    'file_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('done'),
+  );
+  static const VerificationMeta _mappingJsonMeta = const VerificationMeta('mappingJson');
+  @override
+  late final GeneratedColumn<String> mappingJson = GeneratedColumn<String>(
+    'mapping_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _sessionsMeta = const VerificationMeta('sessions');
+  @override
+  late final GeneratedColumn<int> sessions = GeneratedColumn<int>(
+    'sessions',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _setsMeta = const VerificationMeta('sets');
+  @override
+  late final GeneratedColumn<int> sets = GeneratedColumn<int>(
+    'sets',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    source,
+    fileName,
+    createdAt,
+    status,
+    mappingJson,
+    sessions,
+    sets,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'import_jobs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImportJob> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(_sourceMeta, source.isAcceptableOrUnknown(data['source']!, _sourceMeta));
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    if (data.containsKey('file_name')) {
+      context.handle(
+        _fileNameMeta,
+        fileName.isAcceptableOrUnknown(data['file_name']!, _fileNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileNameMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('mapping_json')) {
+      context.handle(
+        _mappingJsonMeta,
+        mappingJson.isAcceptableOrUnknown(data['mapping_json']!, _mappingJsonMeta),
+      );
+    }
+    if (data.containsKey('sessions')) {
+      context.handle(
+        _sessionsMeta,
+        sessions.isAcceptableOrUnknown(data['sessions']!, _sessionsMeta),
+      );
+    }
+    if (data.containsKey('sets')) {
+      context.handle(_setsMeta, sets.isAcceptableOrUnknown(data['sets']!, _setsMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportJob map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportJob(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      fileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_name'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      mappingJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mapping_json'],
+      )!,
+      sessions: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sessions'],
+      )!,
+      sets: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}sets'])!,
+    );
+  }
+
+  @override
+  $ImportJobsTable createAlias(String alias) {
+    return $ImportJobsTable(attachedDatabase, alias);
+  }
+}
+
+class ImportJob extends DataClass implements Insertable<ImportJob> {
+  final String id;
+
+  /// strong · hevy · csv
+  final String source;
+  final String fileName;
+  final DateTime createdAt;
+
+  /// done · undone
+  final String status;
+
+  /// Mapeo nombre del CSV → id de ejercicio usado.
+  final String mappingJson;
+  final int sessions;
+  final int sets;
+  const ImportJob({
+    required this.id,
+    required this.source,
+    required this.fileName,
+    required this.createdAt,
+    required this.status,
+    required this.mappingJson,
+    required this.sessions,
+    required this.sets,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['source'] = Variable<String>(source);
+    map['file_name'] = Variable<String>(fileName);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['status'] = Variable<String>(status);
+    map['mapping_json'] = Variable<String>(mappingJson);
+    map['sessions'] = Variable<int>(sessions);
+    map['sets'] = Variable<int>(sets);
+    return map;
+  }
+
+  ImportJobsCompanion toCompanion(bool nullToAbsent) {
+    return ImportJobsCompanion(
+      id: Value(id),
+      source: Value(source),
+      fileName: Value(fileName),
+      createdAt: Value(createdAt),
+      status: Value(status),
+      mappingJson: Value(mappingJson),
+      sessions: Value(sessions),
+      sets: Value(sets),
+    );
+  }
+
+  factory ImportJob.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportJob(
+      id: serializer.fromJson<String>(json['id']),
+      source: serializer.fromJson<String>(json['source']),
+      fileName: serializer.fromJson<String>(json['fileName']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      status: serializer.fromJson<String>(json['status']),
+      mappingJson: serializer.fromJson<String>(json['mappingJson']),
+      sessions: serializer.fromJson<int>(json['sessions']),
+      sets: serializer.fromJson<int>(json['sets']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'source': serializer.toJson<String>(source),
+      'fileName': serializer.toJson<String>(fileName),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'status': serializer.toJson<String>(status),
+      'mappingJson': serializer.toJson<String>(mappingJson),
+      'sessions': serializer.toJson<int>(sessions),
+      'sets': serializer.toJson<int>(sets),
+    };
+  }
+
+  ImportJob copyWith({
+    String? id,
+    String? source,
+    String? fileName,
+    DateTime? createdAt,
+    String? status,
+    String? mappingJson,
+    int? sessions,
+    int? sets,
+  }) => ImportJob(
+    id: id ?? this.id,
+    source: source ?? this.source,
+    fileName: fileName ?? this.fileName,
+    createdAt: createdAt ?? this.createdAt,
+    status: status ?? this.status,
+    mappingJson: mappingJson ?? this.mappingJson,
+    sessions: sessions ?? this.sessions,
+    sets: sets ?? this.sets,
+  );
+  ImportJob copyWithCompanion(ImportJobsCompanion data) {
+    return ImportJob(
+      id: data.id.present ? data.id.value : this.id,
+      source: data.source.present ? data.source.value : this.source,
+      fileName: data.fileName.present ? data.fileName.value : this.fileName,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      status: data.status.present ? data.status.value : this.status,
+      mappingJson: data.mappingJson.present ? data.mappingJson.value : this.mappingJson,
+      sessions: data.sessions.present ? data.sessions.value : this.sessions,
+      sets: data.sets.present ? data.sets.value : this.sets,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportJob(')
+          ..write('id: $id, ')
+          ..write('source: $source, ')
+          ..write('fileName: $fileName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('status: $status, ')
+          ..write('mappingJson: $mappingJson, ')
+          ..write('sessions: $sessions, ')
+          ..write('sets: $sets')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, source, fileName, createdAt, status, mappingJson, sessions, sets);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportJob &&
+          other.id == this.id &&
+          other.source == this.source &&
+          other.fileName == this.fileName &&
+          other.createdAt == this.createdAt &&
+          other.status == this.status &&
+          other.mappingJson == this.mappingJson &&
+          other.sessions == this.sessions &&
+          other.sets == this.sets);
+}
+
+class ImportJobsCompanion extends UpdateCompanion<ImportJob> {
+  final Value<String> id;
+  final Value<String> source;
+  final Value<String> fileName;
+  final Value<DateTime> createdAt;
+  final Value<String> status;
+  final Value<String> mappingJson;
+  final Value<int> sessions;
+  final Value<int> sets;
+  final Value<int> rowid;
+  const ImportJobsCompanion({
+    this.id = const Value.absent(),
+    this.source = const Value.absent(),
+    this.fileName = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.status = const Value.absent(),
+    this.mappingJson = const Value.absent(),
+    this.sessions = const Value.absent(),
+    this.sets = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ImportJobsCompanion.insert({
+    required String id,
+    required String source,
+    required String fileName,
+    required DateTime createdAt,
+    this.status = const Value.absent(),
+    this.mappingJson = const Value.absent(),
+    this.sessions = const Value.absent(),
+    this.sets = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       source = Value(source),
+       fileName = Value(fileName),
+       createdAt = Value(createdAt);
+  static Insertable<ImportJob> custom({
+    Expression<String>? id,
+    Expression<String>? source,
+    Expression<String>? fileName,
+    Expression<DateTime>? createdAt,
+    Expression<String>? status,
+    Expression<String>? mappingJson,
+    Expression<int>? sessions,
+    Expression<int>? sets,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (source != null) 'source': source,
+      if (fileName != null) 'file_name': fileName,
+      if (createdAt != null) 'created_at': createdAt,
+      if (status != null) 'status': status,
+      if (mappingJson != null) 'mapping_json': mappingJson,
+      if (sessions != null) 'sessions': sessions,
+      if (sets != null) 'sets': sets,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ImportJobsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? source,
+    Value<String>? fileName,
+    Value<DateTime>? createdAt,
+    Value<String>? status,
+    Value<String>? mappingJson,
+    Value<int>? sessions,
+    Value<int>? sets,
+    Value<int>? rowid,
+  }) {
+    return ImportJobsCompanion(
+      id: id ?? this.id,
+      source: source ?? this.source,
+      fileName: fileName ?? this.fileName,
+      createdAt: createdAt ?? this.createdAt,
+      status: status ?? this.status,
+      mappingJson: mappingJson ?? this.mappingJson,
+      sessions: sessions ?? this.sessions,
+      sets: sets ?? this.sets,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (fileName.present) {
+      map['file_name'] = Variable<String>(fileName.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (mappingJson.present) {
+      map['mapping_json'] = Variable<String>(mappingJson.value);
+    }
+    if (sessions.present) {
+      map['sessions'] = Variable<int>(sessions.value);
+    }
+    if (sets.present) {
+      map['sets'] = Variable<int>(sets.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportJobsCompanion(')
+          ..write('id: $id, ')
+          ..write('source: $source, ')
+          ..write('fileName: $fileName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('status: $status, ')
+          ..write('mappingJson: $mappingJson, ')
+          ..write('sessions: $sessions, ')
+          ..write('sets: $sets, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -5138,6 +6998,30 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("gym_mode" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _planSessionIdMeta = const VerificationMeta('planSessionId');
+  @override
+  late final GeneratedColumn<String> planSessionId = GeneratedColumn<String>(
+    'plan_session_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES plan_sessions (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _importJobIdMeta = const VerificationMeta('importJobId');
+  @override
+  late final GeneratedColumn<String> importJobId = GeneratedColumn<String>(
+    'import_job_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES import_jobs (id) ON DELETE CASCADE',
+    ),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -5147,6 +7031,8 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     notes,
     volumeKg,
     gymMode,
+    planSessionId,
+    importJobId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5191,6 +7077,18 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     if (data.containsKey('gym_mode')) {
       context.handle(_gymModeMeta, gymMode.isAcceptableOrUnknown(data['gym_mode']!, _gymModeMeta));
     }
+    if (data.containsKey('plan_session_id')) {
+      context.handle(
+        _planSessionIdMeta,
+        planSessionId.isAcceptableOrUnknown(data['plan_session_id']!, _planSessionIdMeta),
+      );
+    }
+    if (data.containsKey('import_job_id')) {
+      context.handle(
+        _importJobIdMeta,
+        importJobId.isAcceptableOrUnknown(data['import_job_id']!, _importJobIdMeta),
+      );
+    }
     return context;
   }
 
@@ -5225,6 +7123,14 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
         DriftSqlType.bool,
         data['${effectivePrefix}gym_mode'],
       )!,
+      planSessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_session_id'],
+      ),
+      importJobId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}import_job_id'],
+      ),
     );
   }
 
@@ -5246,6 +7152,12 @@ class Session extends DataClass implements Insertable<Session> {
   /// Volumen total cacheado al terminar (kg × reps).
   final double volumeKg;
   final bool gymMode;
+
+  /// v5: sesión de un plan (para saber la semana y aplicar la descarga).
+  final String? planSessionId;
+
+  /// v5: sesión importada de Strong/Hevy (deshacer por lote).
+  final String? importJobId;
   const Session({
     required this.id,
     this.routineId,
@@ -5254,6 +7166,8 @@ class Session extends DataClass implements Insertable<Session> {
     this.notes,
     required this.volumeKg,
     required this.gymMode,
+    this.planSessionId,
+    this.importJobId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5271,6 +7185,12 @@ class Session extends DataClass implements Insertable<Session> {
     }
     map['volume_kg'] = Variable<double>(volumeKg);
     map['gym_mode'] = Variable<bool>(gymMode);
+    if (!nullToAbsent || planSessionId != null) {
+      map['plan_session_id'] = Variable<String>(planSessionId);
+    }
+    if (!nullToAbsent || importJobId != null) {
+      map['import_job_id'] = Variable<String>(importJobId);
+    }
     return map;
   }
 
@@ -5283,6 +7203,10 @@ class Session extends DataClass implements Insertable<Session> {
       notes: notes == null && nullToAbsent ? const Value.absent() : Value(notes),
       volumeKg: Value(volumeKg),
       gymMode: Value(gymMode),
+      planSessionId: planSessionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(planSessionId),
+      importJobId: importJobId == null && nullToAbsent ? const Value.absent() : Value(importJobId),
     );
   }
 
@@ -5296,6 +7220,8 @@ class Session extends DataClass implements Insertable<Session> {
       notes: serializer.fromJson<String?>(json['notes']),
       volumeKg: serializer.fromJson<double>(json['volumeKg']),
       gymMode: serializer.fromJson<bool>(json['gymMode']),
+      planSessionId: serializer.fromJson<String?>(json['planSessionId']),
+      importJobId: serializer.fromJson<String?>(json['importJobId']),
     );
   }
   @override
@@ -5309,6 +7235,8 @@ class Session extends DataClass implements Insertable<Session> {
       'notes': serializer.toJson<String?>(notes),
       'volumeKg': serializer.toJson<double>(volumeKg),
       'gymMode': serializer.toJson<bool>(gymMode),
+      'planSessionId': serializer.toJson<String?>(planSessionId),
+      'importJobId': serializer.toJson<String?>(importJobId),
     };
   }
 
@@ -5320,6 +7248,8 @@ class Session extends DataClass implements Insertable<Session> {
     Value<String?> notes = const Value.absent(),
     double? volumeKg,
     bool? gymMode,
+    Value<String?> planSessionId = const Value.absent(),
+    Value<String?> importJobId = const Value.absent(),
   }) => Session(
     id: id ?? this.id,
     routineId: routineId.present ? routineId.value : this.routineId,
@@ -5328,6 +7258,8 @@ class Session extends DataClass implements Insertable<Session> {
     notes: notes.present ? notes.value : this.notes,
     volumeKg: volumeKg ?? this.volumeKg,
     gymMode: gymMode ?? this.gymMode,
+    planSessionId: planSessionId.present ? planSessionId.value : this.planSessionId,
+    importJobId: importJobId.present ? importJobId.value : this.importJobId,
   );
   Session copyWithCompanion(SessionsCompanion data) {
     return Session(
@@ -5338,6 +7270,8 @@ class Session extends DataClass implements Insertable<Session> {
       notes: data.notes.present ? data.notes.value : this.notes,
       volumeKg: data.volumeKg.present ? data.volumeKg.value : this.volumeKg,
       gymMode: data.gymMode.present ? data.gymMode.value : this.gymMode,
+      planSessionId: data.planSessionId.present ? data.planSessionId.value : this.planSessionId,
+      importJobId: data.importJobId.present ? data.importJobId.value : this.importJobId,
     );
   }
 
@@ -5350,13 +7284,25 @@ class Session extends DataClass implements Insertable<Session> {
           ..write('endedAt: $endedAt, ')
           ..write('notes: $notes, ')
           ..write('volumeKg: $volumeKg, ')
-          ..write('gymMode: $gymMode')
+          ..write('gymMode: $gymMode, ')
+          ..write('planSessionId: $planSessionId, ')
+          ..write('importJobId: $importJobId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, routineId, startedAt, endedAt, notes, volumeKg, gymMode);
+  int get hashCode => Object.hash(
+    id,
+    routineId,
+    startedAt,
+    endedAt,
+    notes,
+    volumeKg,
+    gymMode,
+    planSessionId,
+    importJobId,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5367,7 +7313,9 @@ class Session extends DataClass implements Insertable<Session> {
           other.endedAt == this.endedAt &&
           other.notes == this.notes &&
           other.volumeKg == this.volumeKg &&
-          other.gymMode == this.gymMode);
+          other.gymMode == this.gymMode &&
+          other.planSessionId == this.planSessionId &&
+          other.importJobId == this.importJobId);
 }
 
 class SessionsCompanion extends UpdateCompanion<Session> {
@@ -5378,6 +7326,8 @@ class SessionsCompanion extends UpdateCompanion<Session> {
   final Value<String?> notes;
   final Value<double> volumeKg;
   final Value<bool> gymMode;
+  final Value<String?> planSessionId;
+  final Value<String?> importJobId;
   final Value<int> rowid;
   const SessionsCompanion({
     this.id = const Value.absent(),
@@ -5387,6 +7337,8 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     this.notes = const Value.absent(),
     this.volumeKg = const Value.absent(),
     this.gymMode = const Value.absent(),
+    this.planSessionId = const Value.absent(),
+    this.importJobId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SessionsCompanion.insert({
@@ -5397,6 +7349,8 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     this.notes = const Value.absent(),
     this.volumeKg = const Value.absent(),
     this.gymMode = const Value.absent(),
+    this.planSessionId = const Value.absent(),
+    this.importJobId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        startedAt = Value(startedAt);
@@ -5408,6 +7362,8 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     Expression<String>? notes,
     Expression<double>? volumeKg,
     Expression<bool>? gymMode,
+    Expression<String>? planSessionId,
+    Expression<String>? importJobId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5418,6 +7374,8 @@ class SessionsCompanion extends UpdateCompanion<Session> {
       if (notes != null) 'notes': notes,
       if (volumeKg != null) 'volume_kg': volumeKg,
       if (gymMode != null) 'gym_mode': gymMode,
+      if (planSessionId != null) 'plan_session_id': planSessionId,
+      if (importJobId != null) 'import_job_id': importJobId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5430,6 +7388,8 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     Value<String?>? notes,
     Value<double>? volumeKg,
     Value<bool>? gymMode,
+    Value<String?>? planSessionId,
+    Value<String?>? importJobId,
     Value<int>? rowid,
   }) {
     return SessionsCompanion(
@@ -5440,6 +7400,8 @@ class SessionsCompanion extends UpdateCompanion<Session> {
       notes: notes ?? this.notes,
       volumeKg: volumeKg ?? this.volumeKg,
       gymMode: gymMode ?? this.gymMode,
+      planSessionId: planSessionId ?? this.planSessionId,
+      importJobId: importJobId ?? this.importJobId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5468,6 +7430,12 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     if (gymMode.present) {
       map['gym_mode'] = Variable<bool>(gymMode.value);
     }
+    if (planSessionId.present) {
+      map['plan_session_id'] = Variable<String>(planSessionId.value);
+    }
+    if (importJobId.present) {
+      map['import_job_id'] = Variable<String>(importJobId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5484,6 +7452,8 @@ class SessionsCompanion extends UpdateCompanion<Session> {
           ..write('notes: $notes, ')
           ..write('volumeKg: $volumeKg, ')
           ..write('gymMode: $gymMode, ')
+          ..write('planSessionId: $planSessionId, ')
+          ..write('importJobId: $importJobId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8394,6 +10364,866 @@ class NotificationPrefsTableCompanion extends UpdateCompanion<NotificationPrefs>
   }
 }
 
+class $PlanEnrollmentsTable extends PlanEnrollments
+    with TableInfo<$PlanEnrollmentsTable, PlanEnrollment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanEnrollmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _planIdMeta = const VerificationMeta('planId');
+  @override
+  late final GeneratedColumn<String> planId = GeneratedColumn<String>(
+    'plan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES plans (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta('startDate');
+  @override
+  late final GeneratedColumn<String> startDate = GeneratedColumn<String>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentWeekMeta = const VerificationMeta('currentWeek');
+  @override
+  late final GeneratedColumn<int> currentWeek = GeneratedColumn<int>(
+    'current_week',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _activeMeta = const VerificationMeta('active');
+  @override
+  late final GeneratedColumn<bool> active = GeneratedColumn<bool>(
+    'active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("active" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _endedAtMeta = const VerificationMeta('endedAt');
+  @override
+  late final GeneratedColumn<DateTime> endedAt = GeneratedColumn<DateTime>(
+    'ended_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _previousPlanJsonMeta = const VerificationMeta('previousPlanJson');
+  @override
+  late final GeneratedColumn<String> previousPlanJson = GeneratedColumn<String>(
+    'previous_plan_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastProgressJsonMeta = const VerificationMeta('lastProgressJson');
+  @override
+  late final GeneratedColumn<String> lastProgressJson = GeneratedColumn<String>(
+    'last_progress_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    planId,
+    startDate,
+    currentWeek,
+    active,
+    endedAt,
+    previousPlanJson,
+    lastProgressJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_enrollments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanEnrollment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('plan_id')) {
+      context.handle(_planIdMeta, planId.isAcceptableOrUnknown(data['plan_id']!, _planIdMeta));
+    } else if (isInserting) {
+      context.missing(_planIdMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('current_week')) {
+      context.handle(
+        _currentWeekMeta,
+        currentWeek.isAcceptableOrUnknown(data['current_week']!, _currentWeekMeta),
+      );
+    }
+    if (data.containsKey('active')) {
+      context.handle(_activeMeta, active.isAcceptableOrUnknown(data['active']!, _activeMeta));
+    }
+    if (data.containsKey('ended_at')) {
+      context.handle(_endedAtMeta, endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta));
+    }
+    if (data.containsKey('previous_plan_json')) {
+      context.handle(
+        _previousPlanJsonMeta,
+        previousPlanJson.isAcceptableOrUnknown(data['previous_plan_json']!, _previousPlanJsonMeta),
+      );
+    }
+    if (data.containsKey('last_progress_json')) {
+      context.handle(
+        _lastProgressJsonMeta,
+        lastProgressJson.isAcceptableOrUnknown(data['last_progress_json']!, _lastProgressJsonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanEnrollment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanEnrollment(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      planId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_id'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
+      )!,
+      currentWeek: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_week'],
+      )!,
+      active: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}active'],
+      )!,
+      endedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}ended_at'],
+      ),
+      previousPlanJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}previous_plan_json'],
+      ),
+      lastProgressJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_progress_json'],
+      ),
+    );
+  }
+
+  @override
+  $PlanEnrollmentsTable createAlias(String alias) {
+    return $PlanEnrollmentsTable(attachedDatabase, alias);
+  }
+}
+
+class PlanEnrollment extends DataClass implements Insertable<PlanEnrollment> {
+  final String id;
+  final String planId;
+
+  /// 'aaaa-mm-dd' local (lunes de la semana 1).
+  final String startDate;
+  final int currentWeek;
+  final bool active;
+  final DateTime? endedAt;
+
+  /// Planificador anterior (para restaurarlo al abandonar con DESHACER).
+  final String? previousPlanJson;
+
+  /// Última subida aplicada: `{"week":2,"up":3,"kg":2.5}` (banner de F11-03).
+  final String? lastProgressJson;
+  const PlanEnrollment({
+    required this.id,
+    required this.planId,
+    required this.startDate,
+    required this.currentWeek,
+    required this.active,
+    this.endedAt,
+    this.previousPlanJson,
+    this.lastProgressJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['plan_id'] = Variable<String>(planId);
+    map['start_date'] = Variable<String>(startDate);
+    map['current_week'] = Variable<int>(currentWeek);
+    map['active'] = Variable<bool>(active);
+    if (!nullToAbsent || endedAt != null) {
+      map['ended_at'] = Variable<DateTime>(endedAt);
+    }
+    if (!nullToAbsent || previousPlanJson != null) {
+      map['previous_plan_json'] = Variable<String>(previousPlanJson);
+    }
+    if (!nullToAbsent || lastProgressJson != null) {
+      map['last_progress_json'] = Variable<String>(lastProgressJson);
+    }
+    return map;
+  }
+
+  PlanEnrollmentsCompanion toCompanion(bool nullToAbsent) {
+    return PlanEnrollmentsCompanion(
+      id: Value(id),
+      planId: Value(planId),
+      startDate: Value(startDate),
+      currentWeek: Value(currentWeek),
+      active: Value(active),
+      endedAt: endedAt == null && nullToAbsent ? const Value.absent() : Value(endedAt),
+      previousPlanJson: previousPlanJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(previousPlanJson),
+      lastProgressJson: lastProgressJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastProgressJson),
+    );
+  }
+
+  factory PlanEnrollment.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanEnrollment(
+      id: serializer.fromJson<String>(json['id']),
+      planId: serializer.fromJson<String>(json['planId']),
+      startDate: serializer.fromJson<String>(json['startDate']),
+      currentWeek: serializer.fromJson<int>(json['currentWeek']),
+      active: serializer.fromJson<bool>(json['active']),
+      endedAt: serializer.fromJson<DateTime?>(json['endedAt']),
+      previousPlanJson: serializer.fromJson<String?>(json['previousPlanJson']),
+      lastProgressJson: serializer.fromJson<String?>(json['lastProgressJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'planId': serializer.toJson<String>(planId),
+      'startDate': serializer.toJson<String>(startDate),
+      'currentWeek': serializer.toJson<int>(currentWeek),
+      'active': serializer.toJson<bool>(active),
+      'endedAt': serializer.toJson<DateTime?>(endedAt),
+      'previousPlanJson': serializer.toJson<String?>(previousPlanJson),
+      'lastProgressJson': serializer.toJson<String?>(lastProgressJson),
+    };
+  }
+
+  PlanEnrollment copyWith({
+    String? id,
+    String? planId,
+    String? startDate,
+    int? currentWeek,
+    bool? active,
+    Value<DateTime?> endedAt = const Value.absent(),
+    Value<String?> previousPlanJson = const Value.absent(),
+    Value<String?> lastProgressJson = const Value.absent(),
+  }) => PlanEnrollment(
+    id: id ?? this.id,
+    planId: planId ?? this.planId,
+    startDate: startDate ?? this.startDate,
+    currentWeek: currentWeek ?? this.currentWeek,
+    active: active ?? this.active,
+    endedAt: endedAt.present ? endedAt.value : this.endedAt,
+    previousPlanJson: previousPlanJson.present ? previousPlanJson.value : this.previousPlanJson,
+    lastProgressJson: lastProgressJson.present ? lastProgressJson.value : this.lastProgressJson,
+  );
+  PlanEnrollment copyWithCompanion(PlanEnrollmentsCompanion data) {
+    return PlanEnrollment(
+      id: data.id.present ? data.id.value : this.id,
+      planId: data.planId.present ? data.planId.value : this.planId,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      currentWeek: data.currentWeek.present ? data.currentWeek.value : this.currentWeek,
+      active: data.active.present ? data.active.value : this.active,
+      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+      previousPlanJson: data.previousPlanJson.present
+          ? data.previousPlanJson.value
+          : this.previousPlanJson,
+      lastProgressJson: data.lastProgressJson.present
+          ? data.lastProgressJson.value
+          : this.lastProgressJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanEnrollment(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('startDate: $startDate, ')
+          ..write('currentWeek: $currentWeek, ')
+          ..write('active: $active, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('previousPlanJson: $previousPlanJson, ')
+          ..write('lastProgressJson: $lastProgressJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    planId,
+    startDate,
+    currentWeek,
+    active,
+    endedAt,
+    previousPlanJson,
+    lastProgressJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanEnrollment &&
+          other.id == this.id &&
+          other.planId == this.planId &&
+          other.startDate == this.startDate &&
+          other.currentWeek == this.currentWeek &&
+          other.active == this.active &&
+          other.endedAt == this.endedAt &&
+          other.previousPlanJson == this.previousPlanJson &&
+          other.lastProgressJson == this.lastProgressJson);
+}
+
+class PlanEnrollmentsCompanion extends UpdateCompanion<PlanEnrollment> {
+  final Value<String> id;
+  final Value<String> planId;
+  final Value<String> startDate;
+  final Value<int> currentWeek;
+  final Value<bool> active;
+  final Value<DateTime?> endedAt;
+  final Value<String?> previousPlanJson;
+  final Value<String?> lastProgressJson;
+  final Value<int> rowid;
+  const PlanEnrollmentsCompanion({
+    this.id = const Value.absent(),
+    this.planId = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.currentWeek = const Value.absent(),
+    this.active = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.previousPlanJson = const Value.absent(),
+    this.lastProgressJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanEnrollmentsCompanion.insert({
+    required String id,
+    required String planId,
+    required String startDate,
+    this.currentWeek = const Value.absent(),
+    this.active = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.previousPlanJson = const Value.absent(),
+    this.lastProgressJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       planId = Value(planId),
+       startDate = Value(startDate);
+  static Insertable<PlanEnrollment> custom({
+    Expression<String>? id,
+    Expression<String>? planId,
+    Expression<String>? startDate,
+    Expression<int>? currentWeek,
+    Expression<bool>? active,
+    Expression<DateTime>? endedAt,
+    Expression<String>? previousPlanJson,
+    Expression<String>? lastProgressJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (planId != null) 'plan_id': planId,
+      if (startDate != null) 'start_date': startDate,
+      if (currentWeek != null) 'current_week': currentWeek,
+      if (active != null) 'active': active,
+      if (endedAt != null) 'ended_at': endedAt,
+      if (previousPlanJson != null) 'previous_plan_json': previousPlanJson,
+      if (lastProgressJson != null) 'last_progress_json': lastProgressJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanEnrollmentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? planId,
+    Value<String>? startDate,
+    Value<int>? currentWeek,
+    Value<bool>? active,
+    Value<DateTime?>? endedAt,
+    Value<String?>? previousPlanJson,
+    Value<String?>? lastProgressJson,
+    Value<int>? rowid,
+  }) {
+    return PlanEnrollmentsCompanion(
+      id: id ?? this.id,
+      planId: planId ?? this.planId,
+      startDate: startDate ?? this.startDate,
+      currentWeek: currentWeek ?? this.currentWeek,
+      active: active ?? this.active,
+      endedAt: endedAt ?? this.endedAt,
+      previousPlanJson: previousPlanJson ?? this.previousPlanJson,
+      lastProgressJson: lastProgressJson ?? this.lastProgressJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (planId.present) {
+      map['plan_id'] = Variable<String>(planId.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
+    }
+    if (currentWeek.present) {
+      map['current_week'] = Variable<int>(currentWeek.value);
+    }
+    if (active.present) {
+      map['active'] = Variable<bool>(active.value);
+    }
+    if (endedAt.present) {
+      map['ended_at'] = Variable<DateTime>(endedAt.value);
+    }
+    if (previousPlanJson.present) {
+      map['previous_plan_json'] = Variable<String>(previousPlanJson.value);
+    }
+    if (lastProgressJson.present) {
+      map['last_progress_json'] = Variable<String>(lastProgressJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanEnrollmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('startDate: $startDate, ')
+          ..write('currentWeek: $currentWeek, ')
+          ..write('active: $active, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('previousPlanJson: $previousPlanJson, ')
+          ..write('lastProgressJson: $lastProgressJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GymModeSettingsTableTable extends GymModeSettingsTable
+    with TableInfo<$GymModeSettingsTableTable, GymModeSettings> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GymModeSettingsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('me'),
+  );
+  static const VerificationMeta _keepScreenOnMeta = const VerificationMeta('keepScreenOn');
+  @override
+  late final GeneratedColumn<bool> keepScreenOn = GeneratedColumn<bool>(
+    'keep_screen_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("keep_screen_on" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _hapticsMeta = const VerificationMeta('haptics');
+  @override
+  late final GeneratedColumn<bool> haptics = GeneratedColumn<bool>(
+    'haptics',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("haptics" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _soundMeta = const VerificationMeta('sound');
+  @override
+  late final GeneratedColumn<bool> sound = GeneratedColumn<bool>(
+    'sound',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("sound" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _autoLockMeta = const VerificationMeta('autoLock');
+  @override
+  late final GeneratedColumn<bool> autoLock = GeneratedColumn<bool>(
+    'auto_lock',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("auto_lock" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _handMeta = const VerificationMeta('hand');
+  @override
+  late final GeneratedColumn<String> hand = GeneratedColumn<String>(
+    'hand',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('right'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, keepScreenOn, haptics, sound, autoLock, hand];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'gym_mode_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GymModeSettings> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('keep_screen_on')) {
+      context.handle(
+        _keepScreenOnMeta,
+        keepScreenOn.isAcceptableOrUnknown(data['keep_screen_on']!, _keepScreenOnMeta),
+      );
+    }
+    if (data.containsKey('haptics')) {
+      context.handle(_hapticsMeta, haptics.isAcceptableOrUnknown(data['haptics']!, _hapticsMeta));
+    }
+    if (data.containsKey('sound')) {
+      context.handle(_soundMeta, sound.isAcceptableOrUnknown(data['sound']!, _soundMeta));
+    }
+    if (data.containsKey('auto_lock')) {
+      context.handle(
+        _autoLockMeta,
+        autoLock.isAcceptableOrUnknown(data['auto_lock']!, _autoLockMeta),
+      );
+    }
+    if (data.containsKey('hand')) {
+      context.handle(_handMeta, hand.isAcceptableOrUnknown(data['hand']!, _handMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GymModeSettings map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GymModeSettings(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      keepScreenOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}keep_screen_on'],
+      )!,
+      haptics: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}haptics'],
+      )!,
+      sound: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}sound'])!,
+      autoLock: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}auto_lock'],
+      )!,
+      hand: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}hand'])!,
+    );
+  }
+
+  @override
+  $GymModeSettingsTableTable createAlias(String alias) {
+    return $GymModeSettingsTableTable(attachedDatabase, alias);
+  }
+}
+
+class GymModeSettings extends DataClass implements Insertable<GymModeSettings> {
+  final String id;
+  final bool keepScreenOn;
+  final bool haptics;
+  final bool sound;
+  final bool autoLock;
+
+  /// right · left
+  final String hand;
+  const GymModeSettings({
+    required this.id,
+    required this.keepScreenOn,
+    required this.haptics,
+    required this.sound,
+    required this.autoLock,
+    required this.hand,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['keep_screen_on'] = Variable<bool>(keepScreenOn);
+    map['haptics'] = Variable<bool>(haptics);
+    map['sound'] = Variable<bool>(sound);
+    map['auto_lock'] = Variable<bool>(autoLock);
+    map['hand'] = Variable<String>(hand);
+    return map;
+  }
+
+  GymModeSettingsTableCompanion toCompanion(bool nullToAbsent) {
+    return GymModeSettingsTableCompanion(
+      id: Value(id),
+      keepScreenOn: Value(keepScreenOn),
+      haptics: Value(haptics),
+      sound: Value(sound),
+      autoLock: Value(autoLock),
+      hand: Value(hand),
+    );
+  }
+
+  factory GymModeSettings.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GymModeSettings(
+      id: serializer.fromJson<String>(json['id']),
+      keepScreenOn: serializer.fromJson<bool>(json['keepScreenOn']),
+      haptics: serializer.fromJson<bool>(json['haptics']),
+      sound: serializer.fromJson<bool>(json['sound']),
+      autoLock: serializer.fromJson<bool>(json['autoLock']),
+      hand: serializer.fromJson<String>(json['hand']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'keepScreenOn': serializer.toJson<bool>(keepScreenOn),
+      'haptics': serializer.toJson<bool>(haptics),
+      'sound': serializer.toJson<bool>(sound),
+      'autoLock': serializer.toJson<bool>(autoLock),
+      'hand': serializer.toJson<String>(hand),
+    };
+  }
+
+  GymModeSettings copyWith({
+    String? id,
+    bool? keepScreenOn,
+    bool? haptics,
+    bool? sound,
+    bool? autoLock,
+    String? hand,
+  }) => GymModeSettings(
+    id: id ?? this.id,
+    keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+    haptics: haptics ?? this.haptics,
+    sound: sound ?? this.sound,
+    autoLock: autoLock ?? this.autoLock,
+    hand: hand ?? this.hand,
+  );
+  GymModeSettings copyWithCompanion(GymModeSettingsTableCompanion data) {
+    return GymModeSettings(
+      id: data.id.present ? data.id.value : this.id,
+      keepScreenOn: data.keepScreenOn.present ? data.keepScreenOn.value : this.keepScreenOn,
+      haptics: data.haptics.present ? data.haptics.value : this.haptics,
+      sound: data.sound.present ? data.sound.value : this.sound,
+      autoLock: data.autoLock.present ? data.autoLock.value : this.autoLock,
+      hand: data.hand.present ? data.hand.value : this.hand,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GymModeSettings(')
+          ..write('id: $id, ')
+          ..write('keepScreenOn: $keepScreenOn, ')
+          ..write('haptics: $haptics, ')
+          ..write('sound: $sound, ')
+          ..write('autoLock: $autoLock, ')
+          ..write('hand: $hand')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, keepScreenOn, haptics, sound, autoLock, hand);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GymModeSettings &&
+          other.id == this.id &&
+          other.keepScreenOn == this.keepScreenOn &&
+          other.haptics == this.haptics &&
+          other.sound == this.sound &&
+          other.autoLock == this.autoLock &&
+          other.hand == this.hand);
+}
+
+class GymModeSettingsTableCompanion extends UpdateCompanion<GymModeSettings> {
+  final Value<String> id;
+  final Value<bool> keepScreenOn;
+  final Value<bool> haptics;
+  final Value<bool> sound;
+  final Value<bool> autoLock;
+  final Value<String> hand;
+  final Value<int> rowid;
+  const GymModeSettingsTableCompanion({
+    this.id = const Value.absent(),
+    this.keepScreenOn = const Value.absent(),
+    this.haptics = const Value.absent(),
+    this.sound = const Value.absent(),
+    this.autoLock = const Value.absent(),
+    this.hand = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GymModeSettingsTableCompanion.insert({
+    this.id = const Value.absent(),
+    this.keepScreenOn = const Value.absent(),
+    this.haptics = const Value.absent(),
+    this.sound = const Value.absent(),
+    this.autoLock = const Value.absent(),
+    this.hand = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  static Insertable<GymModeSettings> custom({
+    Expression<String>? id,
+    Expression<bool>? keepScreenOn,
+    Expression<bool>? haptics,
+    Expression<bool>? sound,
+    Expression<bool>? autoLock,
+    Expression<String>? hand,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (keepScreenOn != null) 'keep_screen_on': keepScreenOn,
+      if (haptics != null) 'haptics': haptics,
+      if (sound != null) 'sound': sound,
+      if (autoLock != null) 'auto_lock': autoLock,
+      if (hand != null) 'hand': hand,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GymModeSettingsTableCompanion copyWith({
+    Value<String>? id,
+    Value<bool>? keepScreenOn,
+    Value<bool>? haptics,
+    Value<bool>? sound,
+    Value<bool>? autoLock,
+    Value<String>? hand,
+    Value<int>? rowid,
+  }) {
+    return GymModeSettingsTableCompanion(
+      id: id ?? this.id,
+      keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+      haptics: haptics ?? this.haptics,
+      sound: sound ?? this.sound,
+      autoLock: autoLock ?? this.autoLock,
+      hand: hand ?? this.hand,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (keepScreenOn.present) {
+      map['keep_screen_on'] = Variable<bool>(keepScreenOn.value);
+    }
+    if (haptics.present) {
+      map['haptics'] = Variable<bool>(haptics.value);
+    }
+    if (sound.present) {
+      map['sound'] = Variable<bool>(sound.value);
+    }
+    if (autoLock.present) {
+      map['auto_lock'] = Variable<bool>(autoLock.value);
+    }
+    if (hand.present) {
+      map['hand'] = Variable<String>(hand.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GymModeSettingsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('keepScreenOn: $keepScreenOn, ')
+          ..write('haptics: $haptics, ')
+          ..write('sound: $sound, ')
+          ..write('autoLock: $autoLock, ')
+          ..write('hand: $hand, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8407,6 +11237,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RoutineExercisesTable routineExercises = $RoutineExercisesTable(this);
   late final $WeekPlanDaysTable weekPlanDays = $WeekPlanDaysTable(this);
   late final $TemplatesTable templates = $TemplatesTable(this);
+  late final $PlansTable plans = $PlansTable(this);
+  late final $PlanWeeksTable planWeeks = $PlanWeeksTable(this);
+  late final $PlanSessionsTable planSessions = $PlanSessionsTable(this);
+  late final $ImportJobsTable importJobs = $ImportJobsTable(this);
   late final $SessionsTable sessions = $SessionsTable(this);
   late final $SetLogsTable setLogs = $SetLogsTable(this);
   late final $PersonalRecordsTable personalRecords = $PersonalRecordsTable(this);
@@ -8418,6 +11252,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $NotificationPrefsTableTable notificationPrefsTable = $NotificationPrefsTableTable(
     this,
   );
+  late final $PlanEnrollmentsTable planEnrollments = $PlanEnrollmentsTable(this);
+  late final $GymModeSettingsTableTable gymModeSettingsTable = $GymModeSettingsTableTable(this);
   late final Index idxExercisesFavorite = Index(
     'idx_exercises_favorite',
     'CREATE INDEX idx_exercises_favorite ON exercises (is_favorite)',
@@ -8446,6 +11282,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_measurements_part_date',
     'CREATE INDEX idx_measurements_part_date ON measurements (part, date)',
   );
+  late final Index idxPlanEnrollmentsActive = Index(
+    'idx_plan_enrollments_active',
+    'CREATE UNIQUE INDEX idx_plan_enrollments_active ON plan_enrollments (active) WHERE active = 1',
+  );
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final ExercisesDao exercisesDao = ExercisesDao(this as AppDatabase);
   late final RoutinesDao routinesDao = RoutinesDao(this as AppDatabase);
@@ -8465,6 +11305,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     routineExercises,
     weekPlanDays,
     templates,
+    plans,
+    planWeeks,
+    planSessions,
+    importJobs,
     sessions,
     setLogs,
     personalRecords,
@@ -8474,6 +11318,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     measurements,
     progressPhotos,
     notificationPrefsTable,
+    planEnrollments,
+    gymModeSettingsTable,
     idxExercisesFavorite,
     idxExerciseMusclesMuscle,
     idxRoutineExercisesPos,
@@ -8481,6 +11327,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxSetLogsExerciseDone,
     idxSetLogsSession,
     idxMeasurementsPartDate,
+    idxPlanEnrollmentsActive,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -8501,8 +11348,28 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       result: [TableUpdate('week_plan_days', kind: UpdateKind.update)],
     ),
     WritePropagation(
+      on: TableUpdateQuery.onTableName('plans', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('plan_weeks', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('plan_weeks', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('plan_sessions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('routines', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('plan_sessions', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
       on: TableUpdateQuery.onTableName('routines', limitUpdateKind: UpdateKind.delete),
       result: [TableUpdate('sessions', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('plan_sessions', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('sessions', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('import_jobs', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('sessions', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName('sessions', limitUpdateKind: UpdateKind.delete),
@@ -8511,6 +11378,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     WritePropagation(
       on: TableUpdateQuery.onTableName('set_logs', limitUpdateKind: UpdateKind.delete),
       result: [TableUpdate('personal_records', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('plans', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('plan_enrollments', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -8784,6 +11655,11 @@ typedef $$SettingsTableTableCreateCompanionBuilder =
       Value<DateTime?> lastBackupAt,
       Value<String?> lastBackupName,
       Value<int?> lastBackupBytes,
+      Value<String> progressionRule,
+      Value<double> incUpperKg,
+      Value<double> incLowerKg,
+      Value<double> incDumbbellKg,
+      Value<bool> deloadAfterFails,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -8806,6 +11682,11 @@ typedef $$SettingsTableTableUpdateCompanionBuilder =
       Value<DateTime?> lastBackupAt,
       Value<String?> lastBackupName,
       Value<int?> lastBackupBytes,
+      Value<String> progressionRule,
+      Value<double> incUpperKg,
+      Value<double> incLowerKg,
+      Value<double> incDumbbellKg,
+      Value<bool> deloadAfterFails,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -8874,6 +11755,25 @@ class $$SettingsTableTableFilterComposer extends Composer<_$AppDatabase, $Settin
 
   ColumnFilters<int> get lastBackupBytes => $composableBuilder(
     column: $table.lastBackupBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get progressionRule => $composableBuilder(
+    column: $table.progressionRule,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get incUpperKg =>
+      $composableBuilder(column: $table.incUpperKg, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get incLowerKg =>
+      $composableBuilder(column: $table.incLowerKg, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get incDumbbellKg =>
+      $composableBuilder(column: $table.incDumbbellKg, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get deloadAfterFails => $composableBuilder(
+    column: $table.deloadAfterFails,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8952,6 +11852,27 @@ class $$SettingsTableTableOrderingComposer extends Composer<_$AppDatabase, $Sett
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get progressionRule => $composableBuilder(
+    column: $table.progressionRule,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get incUpperKg =>
+      $composableBuilder(column: $table.incUpperKg, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get incLowerKg =>
+      $composableBuilder(column: $table.incLowerKg, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get incDumbbellKg => $composableBuilder(
+    column: $table.incDumbbellKg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deloadAfterFails => $composableBuilder(
+    column: $table.deloadAfterFails,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 }
@@ -9015,6 +11936,21 @@ class $$SettingsTableTableAnnotationComposer extends Composer<_$AppDatabase, $Se
   GeneratedColumn<int> get lastBackupBytes =>
       $composableBuilder(column: $table.lastBackupBytes, builder: (column) => column);
 
+  GeneratedColumn<String> get progressionRule =>
+      $composableBuilder(column: $table.progressionRule, builder: (column) => column);
+
+  GeneratedColumn<double> get incUpperKg =>
+      $composableBuilder(column: $table.incUpperKg, builder: (column) => column);
+
+  GeneratedColumn<double> get incLowerKg =>
+      $composableBuilder(column: $table.incLowerKg, builder: (column) => column);
+
+  GeneratedColumn<double> get incDumbbellKg =>
+      $composableBuilder(column: $table.incDumbbellKg, builder: (column) => column);
+
+  GeneratedColumn<bool> get deloadAfterFails =>
+      $composableBuilder(column: $table.deloadAfterFails, builder: (column) => column);
+
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
@@ -9063,6 +11999,11 @@ class $$SettingsTableTableTableManager
                 Value<DateTime?> lastBackupAt = const Value.absent(),
                 Value<String?> lastBackupName = const Value.absent(),
                 Value<int?> lastBackupBytes = const Value.absent(),
+                Value<String> progressionRule = const Value.absent(),
+                Value<double> incUpperKg = const Value.absent(),
+                Value<double> incLowerKg = const Value.absent(),
+                Value<double> incDumbbellKg = const Value.absent(),
+                Value<bool> deloadAfterFails = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SettingsTableCompanion(
@@ -9083,6 +12024,11 @@ class $$SettingsTableTableTableManager
                 lastBackupAt: lastBackupAt,
                 lastBackupName: lastBackupName,
                 lastBackupBytes: lastBackupBytes,
+                progressionRule: progressionRule,
+                incUpperKg: incUpperKg,
+                incLowerKg: incLowerKg,
+                incDumbbellKg: incDumbbellKg,
+                deloadAfterFails: deloadAfterFails,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -9105,6 +12051,11 @@ class $$SettingsTableTableTableManager
                 Value<DateTime?> lastBackupAt = const Value.absent(),
                 Value<String?> lastBackupName = const Value.absent(),
                 Value<int?> lastBackupBytes = const Value.absent(),
+                Value<String> progressionRule = const Value.absent(),
+                Value<double> incUpperKg = const Value.absent(),
+                Value<double> incLowerKg = const Value.absent(),
+                Value<double> incDumbbellKg = const Value.absent(),
+                Value<bool> deloadAfterFails = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SettingsTableCompanion.insert(
@@ -9125,6 +12076,11 @@ class $$SettingsTableTableTableManager
                 lastBackupAt: lastBackupAt,
                 lastBackupName: lastBackupName,
                 lastBackupBytes: lastBackupBytes,
+                progressionRule: progressionRule,
+                incUpperKg: incUpperKg,
+                incLowerKg: incLowerKg,
+                incDumbbellKg: incDumbbellKg,
+                deloadAfterFails: deloadAfterFails,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -10621,6 +13577,23 @@ final class $$RoutinesTableReferences
     return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 
+  static MultiTypedResultKey<$PlanSessionsTable, List<PlanSession>> _planSessionsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.planSessions,
+    aliasName: $_aliasNameGenerator(db.routines.id, db.planSessions.routineId),
+  );
+
+  $$PlanSessionsTableProcessedTableManager get planSessionsRefs {
+    final manager = $$PlanSessionsTableTableManager(
+      $_db,
+      $_db.planSessions,
+    ).filter((f) => f.routineId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_planSessionsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+
   static MultiTypedResultKey<$SessionsTable, List<Session>> _sessionsRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.sessions,
@@ -10704,6 +13677,26 @@ class $$RoutinesTableFilterComposer extends Composer<_$AppDatabase, $RoutinesTab
           $$WeekPlanDaysTableFilterComposer(
             $db: $db,
             $table: $db.weekPlanDays,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> planSessionsRefs(
+    Expression<bool> Function($$PlanSessionsTableFilterComposer f) f,
+  ) {
+    final $$PlanSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planSessions,
+      getReferencedColumn: (t) => t.routineId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.planSessions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
@@ -10838,6 +13831,26 @@ class $$RoutinesTableAnnotationComposer extends Composer<_$AppDatabase, $Routine
     return f(composer);
   }
 
+  Expression<T> planSessionsRefs<T extends Object>(
+    Expression<T> Function($$PlanSessionsTableAnnotationComposer a) f,
+  ) {
+    final $$PlanSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planSessions,
+      getReferencedColumn: (t) => t.routineId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> sessionsRefs<T extends Object>(
     Expression<T> Function($$SessionsTableAnnotationComposer a) f,
   ) {
@@ -10875,6 +13888,7 @@ class $$RoutinesTableTableManager
           PrefetchHooks Function({
             bool routineExercisesRefs,
             bool weekPlanDaysRefs,
+            bool planSessionsRefs,
             bool sessionsRefs,
           })
         > {
@@ -10934,12 +13948,18 @@ class $$RoutinesTableTableManager
           withReferenceMapper: (p0) =>
               p0.map((e) => (e.readTable(table), $$RoutinesTableReferences(db, table, e))).toList(),
           prefetchHooksCallback:
-              ({routineExercisesRefs = false, weekPlanDaysRefs = false, sessionsRefs = false}) {
+              ({
+                routineExercisesRefs = false,
+                weekPlanDaysRefs = false,
+                planSessionsRefs = false,
+                sessionsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (routineExercisesRefs) db.routineExercises,
                     if (weekPlanDaysRefs) db.weekPlanDays,
+                    if (planSessionsRefs) db.planSessions,
                     if (sessionsRefs) db.sessions,
                   ],
                   addJoins: null,
@@ -10961,6 +13981,16 @@ class $$RoutinesTableTableManager
                           referencedTable: $$RoutinesTableReferences._weekPlanDaysRefsTable(db),
                           managerFromTypedResult: (p0) =>
                               $$RoutinesTableReferences(db, table, p0).weekPlanDaysRefs,
+                          referencedItemsForCurrentItem: (item, referencedItems) =>
+                              referencedItems.where((e) => e.routineId == item.id),
+                          typedResults: items,
+                        ),
+                      if (planSessionsRefs)
+                        await $_getPrefetchedData<Routine, $RoutinesTable, PlanSession>(
+                          currentTable: table,
+                          referencedTable: $$RoutinesTableReferences._planSessionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$RoutinesTableReferences(db, table, p0).planSessionsRefs,
                           referencedItemsForCurrentItem: (item, referencedItems) =>
                               referencedItems.where((e) => e.routineId == item.id),
                           typedResults: items,
@@ -10995,7 +14025,12 @@ typedef $$RoutinesTableProcessedTableManager =
       $$RoutinesTableUpdateCompanionBuilder,
       (Routine, $$RoutinesTableReferences),
       Routine,
-      PrefetchHooks Function({bool routineExercisesRefs, bool weekPlanDaysRefs, bool sessionsRefs})
+      PrefetchHooks Function({
+        bool routineExercisesRefs,
+        bool weekPlanDaysRefs,
+        bool planSessionsRefs,
+        bool sessionsRefs,
+      })
     >;
 typedef $$RoutineExercisesTableCreateCompanionBuilder =
     RoutineExercisesCompanion Function({
@@ -11890,6 +14925,1428 @@ typedef $$TemplatesTableProcessedTableManager =
       Template,
       PrefetchHooks Function()
     >;
+typedef $$PlansTableCreateCompanionBuilder =
+    PlansCompanion Function({
+      required String id,
+      required String name,
+      required int weeks,
+      required int daysPerWeek,
+      required String progressionJson,
+      Value<bool> isSeed,
+      Value<String?> tag,
+      Value<int> position,
+      Value<int> rowid,
+    });
+typedef $$PlansTableUpdateCompanionBuilder =
+    PlansCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<int> weeks,
+      Value<int> daysPerWeek,
+      Value<String> progressionJson,
+      Value<bool> isSeed,
+      Value<String?> tag,
+      Value<int> position,
+      Value<int> rowid,
+    });
+
+final class $$PlansTableReferences extends BaseReferences<_$AppDatabase, $PlansTable, Plan> {
+  $$PlansTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$PlanWeeksTable, List<PlanWeek>> _planWeeksRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.planWeeks,
+    aliasName: $_aliasNameGenerator(db.plans.id, db.planWeeks.planId),
+  );
+
+  $$PlanWeeksTableProcessedTableManager get planWeeksRefs {
+    final manager = $$PlanWeeksTableTableManager(
+      $_db,
+      $_db.planWeeks,
+    ).filter((f) => f.planId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_planWeeksRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PlanEnrollmentsTable, List<PlanEnrollment>> _planEnrollmentsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.planEnrollments,
+    aliasName: $_aliasNameGenerator(db.plans.id, db.planEnrollments.planId),
+  );
+
+  $$PlanEnrollmentsTableProcessedTableManager get planEnrollmentsRefs {
+    final manager = $$PlanEnrollmentsTableTableManager(
+      $_db,
+      $_db.planEnrollments,
+    ).filter((f) => f.planId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_planEnrollmentsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PlansTableFilterComposer extends Composer<_$AppDatabase, $PlansTable> {
+  $$PlansTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get weeks =>
+      $composableBuilder(column: $table.weeks, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get daysPerWeek =>
+      $composableBuilder(column: $table.daysPerWeek, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get progressionJson => $composableBuilder(
+    column: $table.progressionJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isSeed =>
+      $composableBuilder(column: $table.isSeed, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get tag =>
+      $composableBuilder(column: $table.tag, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> planWeeksRefs(Expression<bool> Function($$PlanWeeksTableFilterComposer f) f) {
+    final $$PlanWeeksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planWeeks,
+      getReferencedColumn: (t) => t.planId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanWeeksTableFilterComposer(
+            $db: $db,
+            $table: $db.planWeeks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> planEnrollmentsRefs(
+    Expression<bool> Function($$PlanEnrollmentsTableFilterComposer f) f,
+  ) {
+    final $$PlanEnrollmentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planEnrollments,
+      getReferencedColumn: (t) => t.planId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanEnrollmentsTableFilterComposer(
+            $db: $db,
+            $table: $db.planEnrollments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlansTableOrderingComposer extends Composer<_$AppDatabase, $PlansTable> {
+  $$PlansTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get weeks =>
+      $composableBuilder(column: $table.weeks, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get daysPerWeek =>
+      $composableBuilder(column: $table.daysPerWeek, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get progressionJson => $composableBuilder(
+    column: $table.progressionJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isSeed =>
+      $composableBuilder(column: $table.isSeed, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get tag =>
+      $composableBuilder(column: $table.tag, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => ColumnOrderings(column));
+}
+
+class $$PlansTableAnnotationComposer extends Composer<_$AppDatabase, $PlansTable> {
+  $$PlansTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get weeks =>
+      $composableBuilder(column: $table.weeks, builder: (column) => column);
+
+  GeneratedColumn<int> get daysPerWeek =>
+      $composableBuilder(column: $table.daysPerWeek, builder: (column) => column);
+
+  GeneratedColumn<String> get progressionJson =>
+      $composableBuilder(column: $table.progressionJson, builder: (column) => column);
+
+  GeneratedColumn<bool> get isSeed =>
+      $composableBuilder(column: $table.isSeed, builder: (column) => column);
+
+  GeneratedColumn<String> get tag =>
+      $composableBuilder(column: $table.tag, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  Expression<T> planWeeksRefs<T extends Object>(
+    Expression<T> Function($$PlanWeeksTableAnnotationComposer a) f,
+  ) {
+    final $$PlanWeeksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planWeeks,
+      getReferencedColumn: (t) => t.planId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanWeeksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planWeeks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> planEnrollmentsRefs<T extends Object>(
+    Expression<T> Function($$PlanEnrollmentsTableAnnotationComposer a) f,
+  ) {
+    final $$PlanEnrollmentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planEnrollments,
+      getReferencedColumn: (t) => t.planId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanEnrollmentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planEnrollments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlansTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlansTable,
+          Plan,
+          $$PlansTableFilterComposer,
+          $$PlansTableOrderingComposer,
+          $$PlansTableAnnotationComposer,
+          $$PlansTableCreateCompanionBuilder,
+          $$PlansTableUpdateCompanionBuilder,
+          (Plan, $$PlansTableReferences),
+          Plan,
+          PrefetchHooks Function({bool planWeeksRefs, bool planEnrollmentsRefs})
+        > {
+  $$PlansTableTableManager(_$AppDatabase db, $PlansTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$PlansTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PlansTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$PlansTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> weeks = const Value.absent(),
+                Value<int> daysPerWeek = const Value.absent(),
+                Value<String> progressionJson = const Value.absent(),
+                Value<bool> isSeed = const Value.absent(),
+                Value<String?> tag = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlansCompanion(
+                id: id,
+                name: name,
+                weeks: weeks,
+                daysPerWeek: daysPerWeek,
+                progressionJson: progressionJson,
+                isSeed: isSeed,
+                tag: tag,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required int weeks,
+                required int daysPerWeek,
+                required String progressionJson,
+                Value<bool> isSeed = const Value.absent(),
+                Value<String?> tag = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlansCompanion.insert(
+                id: id,
+                name: name,
+                weeks: weeks,
+                daysPerWeek: daysPerWeek,
+                progressionJson: progressionJson,
+                isSeed: isSeed,
+                tag: tag,
+                position: position,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), $$PlansTableReferences(db, table, e))).toList(),
+          prefetchHooksCallback: ({planWeeksRefs = false, planEnrollmentsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (planWeeksRefs) db.planWeeks,
+                if (planEnrollmentsRefs) db.planEnrollments,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (planWeeksRefs)
+                    await $_getPrefetchedData<Plan, $PlansTable, PlanWeek>(
+                      currentTable: table,
+                      referencedTable: $$PlansTableReferences._planWeeksRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$PlansTableReferences(db, table, p0).planWeeksRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.planId == item.id),
+                      typedResults: items,
+                    ),
+                  if (planEnrollmentsRefs)
+                    await $_getPrefetchedData<Plan, $PlansTable, PlanEnrollment>(
+                      currentTable: table,
+                      referencedTable: $$PlansTableReferences._planEnrollmentsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$PlansTableReferences(db, table, p0).planEnrollmentsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.planId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlansTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlansTable,
+      Plan,
+      $$PlansTableFilterComposer,
+      $$PlansTableOrderingComposer,
+      $$PlansTableAnnotationComposer,
+      $$PlansTableCreateCompanionBuilder,
+      $$PlansTableUpdateCompanionBuilder,
+      (Plan, $$PlansTableReferences),
+      Plan,
+      PrefetchHooks Function({bool planWeeksRefs, bool planEnrollmentsRefs})
+    >;
+typedef $$PlanWeeksTableCreateCompanionBuilder =
+    PlanWeeksCompanion Function({
+      required String id,
+      required String planId,
+      required int idx,
+      Value<double> loadPct,
+      Value<bool> isDeload,
+      Value<int> rowid,
+    });
+typedef $$PlanWeeksTableUpdateCompanionBuilder =
+    PlanWeeksCompanion Function({
+      Value<String> id,
+      Value<String> planId,
+      Value<int> idx,
+      Value<double> loadPct,
+      Value<bool> isDeload,
+      Value<int> rowid,
+    });
+
+final class $$PlanWeeksTableReferences
+    extends BaseReferences<_$AppDatabase, $PlanWeeksTable, PlanWeek> {
+  $$PlanWeeksTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PlansTable _planIdTable(_$AppDatabase db) =>
+      db.plans.createAlias($_aliasNameGenerator(db.planWeeks.planId, db.plans.id));
+
+  $$PlansTableProcessedTableManager get planId {
+    final $_column = $_itemColumn<String>('plan_id')!;
+
+    final manager = $$PlansTableTableManager(
+      $_db,
+      $_db.plans,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_planIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$PlanSessionsTable, List<PlanSession>> _planSessionsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.planSessions,
+    aliasName: $_aliasNameGenerator(db.planWeeks.id, db.planSessions.planWeekId),
+  );
+
+  $$PlanSessionsTableProcessedTableManager get planSessionsRefs {
+    final manager = $$PlanSessionsTableTableManager(
+      $_db,
+      $_db.planSessions,
+    ).filter((f) => f.planWeekId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_planSessionsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PlanWeeksTableFilterComposer extends Composer<_$AppDatabase, $PlanWeeksTable> {
+  $$PlanWeeksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get idx =>
+      $composableBuilder(column: $table.idx, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get loadPct =>
+      $composableBuilder(column: $table.loadPct, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isDeload =>
+      $composableBuilder(column: $table.isDeload, builder: (column) => ColumnFilters(column));
+
+  $$PlansTableFilterComposer get planId {
+    final $$PlansTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlansTableFilterComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> planSessionsRefs(
+    Expression<bool> Function($$PlanSessionsTableFilterComposer f) f,
+  ) {
+    final $$PlanSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planSessions,
+      getReferencedColumn: (t) => t.planWeekId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.planSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlanWeeksTableOrderingComposer extends Composer<_$AppDatabase, $PlanWeeksTable> {
+  $$PlanWeeksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get idx =>
+      $composableBuilder(column: $table.idx, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get loadPct =>
+      $composableBuilder(column: $table.loadPct, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isDeload =>
+      $composableBuilder(column: $table.isDeload, builder: (column) => ColumnOrderings(column));
+
+  $$PlansTableOrderingComposer get planId {
+    final $$PlansTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlansTableOrderingComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanWeeksTableAnnotationComposer extends Composer<_$AppDatabase, $PlanWeeksTable> {
+  $$PlanWeeksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get idx =>
+      $composableBuilder(column: $table.idx, builder: (column) => column);
+
+  GeneratedColumn<double> get loadPct =>
+      $composableBuilder(column: $table.loadPct, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeload =>
+      $composableBuilder(column: $table.isDeload, builder: (column) => column);
+
+  $$PlansTableAnnotationComposer get planId {
+    final $$PlansTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlansTableAnnotationComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> planSessionsRefs<T extends Object>(
+    Expression<T> Function($$PlanSessionsTableAnnotationComposer a) f,
+  ) {
+    final $$PlanSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planSessions,
+      getReferencedColumn: (t) => t.planWeekId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlanWeeksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlanWeeksTable,
+          PlanWeek,
+          $$PlanWeeksTableFilterComposer,
+          $$PlanWeeksTableOrderingComposer,
+          $$PlanWeeksTableAnnotationComposer,
+          $$PlanWeeksTableCreateCompanionBuilder,
+          $$PlanWeeksTableUpdateCompanionBuilder,
+          (PlanWeek, $$PlanWeeksTableReferences),
+          PlanWeek,
+          PrefetchHooks Function({bool planId, bool planSessionsRefs})
+        > {
+  $$PlanWeeksTableTableManager(_$AppDatabase db, $PlanWeeksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$PlanWeeksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PlanWeeksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanWeeksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> planId = const Value.absent(),
+                Value<int> idx = const Value.absent(),
+                Value<double> loadPct = const Value.absent(),
+                Value<bool> isDeload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanWeeksCompanion(
+                id: id,
+                planId: planId,
+                idx: idx,
+                loadPct: loadPct,
+                isDeload: isDeload,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String planId,
+                required int idx,
+                Value<double> loadPct = const Value.absent(),
+                Value<bool> isDeload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanWeeksCompanion.insert(
+                id: id,
+                planId: planId,
+                idx: idx,
+                loadPct: loadPct,
+                isDeload: isDeload,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), $$PlanWeeksTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: ({planId = false, planSessionsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (planSessionsRefs) db.planSessions],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (planId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.planId,
+                                referencedTable: $$PlanWeeksTableReferences._planIdTable(db),
+                                referencedColumn: $$PlanWeeksTableReferences._planIdTable(db).id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (planSessionsRefs)
+                    await $_getPrefetchedData<PlanWeek, $PlanWeeksTable, PlanSession>(
+                      currentTable: table,
+                      referencedTable: $$PlanWeeksTableReferences._planSessionsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$PlanWeeksTableReferences(db, table, p0).planSessionsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.planWeekId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlanWeeksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanWeeksTable,
+      PlanWeek,
+      $$PlanWeeksTableFilterComposer,
+      $$PlanWeeksTableOrderingComposer,
+      $$PlanWeeksTableAnnotationComposer,
+      $$PlanWeeksTableCreateCompanionBuilder,
+      $$PlanWeeksTableUpdateCompanionBuilder,
+      (PlanWeek, $$PlanWeeksTableReferences),
+      PlanWeek,
+      PrefetchHooks Function({bool planId, bool planSessionsRefs})
+    >;
+typedef $$PlanSessionsTableCreateCompanionBuilder =
+    PlanSessionsCompanion Function({
+      required String id,
+      required String planWeekId,
+      required int weekday,
+      required String name,
+      required String payloadJson,
+      Value<String?> routineId,
+      Value<int> rowid,
+    });
+typedef $$PlanSessionsTableUpdateCompanionBuilder =
+    PlanSessionsCompanion Function({
+      Value<String> id,
+      Value<String> planWeekId,
+      Value<int> weekday,
+      Value<String> name,
+      Value<String> payloadJson,
+      Value<String?> routineId,
+      Value<int> rowid,
+    });
+
+final class $$PlanSessionsTableReferences
+    extends BaseReferences<_$AppDatabase, $PlanSessionsTable, PlanSession> {
+  $$PlanSessionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PlanWeeksTable _planWeekIdTable(_$AppDatabase db) =>
+      db.planWeeks.createAlias($_aliasNameGenerator(db.planSessions.planWeekId, db.planWeeks.id));
+
+  $$PlanWeeksTableProcessedTableManager get planWeekId {
+    final $_column = $_itemColumn<String>('plan_week_id')!;
+
+    final manager = $$PlanWeeksTableTableManager(
+      $_db,
+      $_db.planWeeks,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_planWeekIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $RoutinesTable _routineIdTable(_$AppDatabase db) =>
+      db.routines.createAlias($_aliasNameGenerator(db.planSessions.routineId, db.routines.id));
+
+  $$RoutinesTableProcessedTableManager? get routineId {
+    final $_column = $_itemColumn<String>('routine_id');
+    if ($_column == null) return null;
+    final manager = $$RoutinesTableTableManager(
+      $_db,
+      $_db.routines,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_routineIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$SessionsTable, List<Session>> _sessionsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.sessions,
+        aliasName: $_aliasNameGenerator(db.planSessions.id, db.sessions.planSessionId),
+      );
+
+  $$SessionsTableProcessedTableManager get sessionsRefs {
+    final manager = $$SessionsTableTableManager(
+      $_db,
+      $_db.sessions,
+    ).filter((f) => f.planSessionId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_sessionsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PlanSessionsTableFilterComposer extends Composer<_$AppDatabase, $PlanSessionsTable> {
+  $$PlanSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get weekday =>
+      $composableBuilder(column: $table.weekday, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get payloadJson =>
+      $composableBuilder(column: $table.payloadJson, builder: (column) => ColumnFilters(column));
+
+  $$PlanWeeksTableFilterComposer get planWeekId {
+    final $$PlanWeeksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planWeekId,
+      referencedTable: $db.planWeeks,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanWeeksTableFilterComposer(
+            $db: $db,
+            $table: $db.planWeeks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$RoutinesTableFilterComposer get routineId {
+    final $$RoutinesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routineId,
+      referencedTable: $db.routines,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RoutinesTableFilterComposer(
+            $db: $db,
+            $table: $db.routines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> sessionsRefs(Expression<bool> Function($$SessionsTableFilterComposer f) f) {
+    final $$SessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.sessions,
+      getReferencedColumn: (t) => t.planSessionId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.sessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlanSessionsTableOrderingComposer extends Composer<_$AppDatabase, $PlanSessionsTable> {
+  $$PlanSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get weekday =>
+      $composableBuilder(column: $table.weekday, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get payloadJson =>
+      $composableBuilder(column: $table.payloadJson, builder: (column) => ColumnOrderings(column));
+
+  $$PlanWeeksTableOrderingComposer get planWeekId {
+    final $$PlanWeeksTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planWeekId,
+      referencedTable: $db.planWeeks,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanWeeksTableOrderingComposer(
+            $db: $db,
+            $table: $db.planWeeks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$RoutinesTableOrderingComposer get routineId {
+    final $$RoutinesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routineId,
+      referencedTable: $db.routines,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RoutinesTableOrderingComposer(
+            $db: $db,
+            $table: $db.routines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanSessionsTableAnnotationComposer extends Composer<_$AppDatabase, $PlanSessionsTable> {
+  $$PlanSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get weekday =>
+      $composableBuilder(column: $table.weekday, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson =>
+      $composableBuilder(column: $table.payloadJson, builder: (column) => column);
+
+  $$PlanWeeksTableAnnotationComposer get planWeekId {
+    final $$PlanWeeksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planWeekId,
+      referencedTable: $db.planWeeks,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanWeeksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planWeeks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$RoutinesTableAnnotationComposer get routineId {
+    final $$RoutinesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routineId,
+      referencedTable: $db.routines,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RoutinesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.routines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> sessionsRefs<T extends Object>(
+    Expression<T> Function($$SessionsTableAnnotationComposer a) f,
+  ) {
+    final $$SessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.sessions,
+      getReferencedColumn: (t) => t.planSessionId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.sessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PlanSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlanSessionsTable,
+          PlanSession,
+          $$PlanSessionsTableFilterComposer,
+          $$PlanSessionsTableOrderingComposer,
+          $$PlanSessionsTableAnnotationComposer,
+          $$PlanSessionsTableCreateCompanionBuilder,
+          $$PlanSessionsTableUpdateCompanionBuilder,
+          (PlanSession, $$PlanSessionsTableReferences),
+          PlanSession,
+          PrefetchHooks Function({bool planWeekId, bool routineId, bool sessionsRefs})
+        > {
+  $$PlanSessionsTableTableManager(_$AppDatabase db, $PlanSessionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$PlanSessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PlanSessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanSessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> planWeekId = const Value.absent(),
+                Value<int> weekday = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> payloadJson = const Value.absent(),
+                Value<String?> routineId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanSessionsCompanion(
+                id: id,
+                planWeekId: planWeekId,
+                weekday: weekday,
+                name: name,
+                payloadJson: payloadJson,
+                routineId: routineId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String planWeekId,
+                required int weekday,
+                required String name,
+                required String payloadJson,
+                Value<String?> routineId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanSessionsCompanion.insert(
+                id: id,
+                planWeekId: planWeekId,
+                weekday: weekday,
+                name: name,
+                payloadJson: payloadJson,
+                routineId: routineId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), $$PlanSessionsTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: ({planWeekId = false, routineId = false, sessionsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (sessionsRefs) db.sessions],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (planWeekId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.planWeekId,
+                                referencedTable: $$PlanSessionsTableReferences._planWeekIdTable(db),
+                                referencedColumn: $$PlanSessionsTableReferences
+                                    ._planWeekIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+                    if (routineId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.routineId,
+                                referencedTable: $$PlanSessionsTableReferences._routineIdTable(db),
+                                referencedColumn: $$PlanSessionsTableReferences
+                                    ._routineIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (sessionsRefs)
+                    await $_getPrefetchedData<PlanSession, $PlanSessionsTable, Session>(
+                      currentTable: table,
+                      referencedTable: $$PlanSessionsTableReferences._sessionsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$PlanSessionsTableReferences(db, table, p0).sessionsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.planSessionId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlanSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanSessionsTable,
+      PlanSession,
+      $$PlanSessionsTableFilterComposer,
+      $$PlanSessionsTableOrderingComposer,
+      $$PlanSessionsTableAnnotationComposer,
+      $$PlanSessionsTableCreateCompanionBuilder,
+      $$PlanSessionsTableUpdateCompanionBuilder,
+      (PlanSession, $$PlanSessionsTableReferences),
+      PlanSession,
+      PrefetchHooks Function({bool planWeekId, bool routineId, bool sessionsRefs})
+    >;
+typedef $$ImportJobsTableCreateCompanionBuilder =
+    ImportJobsCompanion Function({
+      required String id,
+      required String source,
+      required String fileName,
+      required DateTime createdAt,
+      Value<String> status,
+      Value<String> mappingJson,
+      Value<int> sessions,
+      Value<int> sets,
+      Value<int> rowid,
+    });
+typedef $$ImportJobsTableUpdateCompanionBuilder =
+    ImportJobsCompanion Function({
+      Value<String> id,
+      Value<String> source,
+      Value<String> fileName,
+      Value<DateTime> createdAt,
+      Value<String> status,
+      Value<String> mappingJson,
+      Value<int> sessions,
+      Value<int> sets,
+      Value<int> rowid,
+    });
+
+final class $$ImportJobsTableReferences
+    extends BaseReferences<_$AppDatabase, $ImportJobsTable, ImportJob> {
+  $$ImportJobsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$SessionsTable, List<Session>> _sessionsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.sessions,
+        aliasName: $_aliasNameGenerator(db.importJobs.id, db.sessions.importJobId),
+      );
+
+  $$SessionsTableProcessedTableManager get sessionsRefs {
+    final manager = $$SessionsTableTableManager(
+      $_db,
+      $_db.sessions,
+    ).filter((f) => f.importJobId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_sessionsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$ImportJobsTableFilterComposer extends Composer<_$AppDatabase, $ImportJobsTable> {
+  $$ImportJobsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get mappingJson =>
+      $composableBuilder(column: $table.mappingJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get sessions =>
+      $composableBuilder(column: $table.sessions, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get sets =>
+      $composableBuilder(column: $table.sets, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> sessionsRefs(Expression<bool> Function($$SessionsTableFilterComposer f) f) {
+    final $$SessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.sessions,
+      getReferencedColumn: (t) => t.importJobId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.sessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ImportJobsTableOrderingComposer extends Composer<_$AppDatabase, $ImportJobsTable> {
+  $$ImportJobsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get mappingJson =>
+      $composableBuilder(column: $table.mappingJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get sessions =>
+      $composableBuilder(column: $table.sessions, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get sets =>
+      $composableBuilder(column: $table.sets, builder: (column) => ColumnOrderings(column));
+}
+
+class $$ImportJobsTableAnnotationComposer extends Composer<_$AppDatabase, $ImportJobsTable> {
+  $$ImportJobsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get mappingJson =>
+      $composableBuilder(column: $table.mappingJson, builder: (column) => column);
+
+  GeneratedColumn<int> get sessions =>
+      $composableBuilder(column: $table.sessions, builder: (column) => column);
+
+  GeneratedColumn<int> get sets =>
+      $composableBuilder(column: $table.sets, builder: (column) => column);
+
+  Expression<T> sessionsRefs<T extends Object>(
+    Expression<T> Function($$SessionsTableAnnotationComposer a) f,
+  ) {
+    final $$SessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.sessions,
+      getReferencedColumn: (t) => t.importJobId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.sessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ImportJobsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ImportJobsTable,
+          ImportJob,
+          $$ImportJobsTableFilterComposer,
+          $$ImportJobsTableOrderingComposer,
+          $$ImportJobsTableAnnotationComposer,
+          $$ImportJobsTableCreateCompanionBuilder,
+          $$ImportJobsTableUpdateCompanionBuilder,
+          (ImportJob, $$ImportJobsTableReferences),
+          ImportJob,
+          PrefetchHooks Function({bool sessionsRefs})
+        > {
+  $$ImportJobsTableTableManager(_$AppDatabase db, $ImportJobsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$ImportJobsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$ImportJobsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ImportJobsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<String> fileName = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> mappingJson = const Value.absent(),
+                Value<int> sessions = const Value.absent(),
+                Value<int> sets = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ImportJobsCompanion(
+                id: id,
+                source: source,
+                fileName: fileName,
+                createdAt: createdAt,
+                status: status,
+                mappingJson: mappingJson,
+                sessions: sessions,
+                sets: sets,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String source,
+                required String fileName,
+                required DateTime createdAt,
+                Value<String> status = const Value.absent(),
+                Value<String> mappingJson = const Value.absent(),
+                Value<int> sessions = const Value.absent(),
+                Value<int> sets = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ImportJobsCompanion.insert(
+                id: id,
+                source: source,
+                fileName: fileName,
+                createdAt: createdAt,
+                status: status,
+                mappingJson: mappingJson,
+                sessions: sessions,
+                sets: sets,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), $$ImportJobsTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: ({sessionsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (sessionsRefs) db.sessions],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (sessionsRefs)
+                    await $_getPrefetchedData<ImportJob, $ImportJobsTable, Session>(
+                      currentTable: table,
+                      referencedTable: $$ImportJobsTableReferences._sessionsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ImportJobsTableReferences(db, table, p0).sessionsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.importJobId == item.id),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ImportJobsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ImportJobsTable,
+      ImportJob,
+      $$ImportJobsTableFilterComposer,
+      $$ImportJobsTableOrderingComposer,
+      $$ImportJobsTableAnnotationComposer,
+      $$ImportJobsTableCreateCompanionBuilder,
+      $$ImportJobsTableUpdateCompanionBuilder,
+      (ImportJob, $$ImportJobsTableReferences),
+      ImportJob,
+      PrefetchHooks Function({bool sessionsRefs})
+    >;
 typedef $$SessionsTableCreateCompanionBuilder =
     SessionsCompanion Function({
       required String id,
@@ -11899,6 +16356,8 @@ typedef $$SessionsTableCreateCompanionBuilder =
       Value<String?> notes,
       Value<double> volumeKg,
       Value<bool> gymMode,
+      Value<String?> planSessionId,
+      Value<String?> importJobId,
       Value<int> rowid,
     });
 typedef $$SessionsTableUpdateCompanionBuilder =
@@ -11910,6 +16369,8 @@ typedef $$SessionsTableUpdateCompanionBuilder =
       Value<String?> notes,
       Value<double> volumeKg,
       Value<bool> gymMode,
+      Value<String?> planSessionId,
+      Value<String?> importJobId,
       Value<int> rowid,
     });
 
@@ -11928,6 +16389,37 @@ final class $$SessionsTableReferences
       $_db.routines,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_routineIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $PlanSessionsTable _planSessionIdTable(_$AppDatabase db) => db.planSessions.createAlias(
+    $_aliasNameGenerator(db.sessions.planSessionId, db.planSessions.id),
+  );
+
+  $$PlanSessionsTableProcessedTableManager? get planSessionId {
+    final $_column = $_itemColumn<String>('plan_session_id');
+    if ($_column == null) return null;
+    final manager = $$PlanSessionsTableTableManager(
+      $_db,
+      $_db.planSessions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_planSessionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $ImportJobsTable _importJobIdTable(_$AppDatabase db) =>
+      db.importJobs.createAlias($_aliasNameGenerator(db.sessions.importJobId, db.importJobs.id));
+
+  $$ImportJobsTableProcessedTableManager? get importJobId {
+    final $_column = $_itemColumn<String>('import_job_id');
+    if ($_column == null) return null;
+    final manager = $$ImportJobsTableTableManager(
+      $_db,
+      $_db.importJobs,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_importJobIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
@@ -11985,6 +16477,42 @@ class $$SessionsTableFilterComposer extends Composer<_$AppDatabase, $SessionsTab
           $$RoutinesTableFilterComposer(
             $db: $db,
             $table: $db.routines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PlanSessionsTableFilterComposer get planSessionId {
+    final $$PlanSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planSessionId,
+      referencedTable: $db.planSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.planSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ImportJobsTableFilterComposer get importJobId {
+    final $$ImportJobsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.importJobId,
+      referencedTable: $db.importJobs,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$ImportJobsTableFilterComposer(
+            $db: $db,
+            $table: $db.importJobs,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
@@ -12055,6 +16583,42 @@ class $$SessionsTableOrderingComposer extends Composer<_$AppDatabase, $SessionsT
     );
     return composer;
   }
+
+  $$PlanSessionsTableOrderingComposer get planSessionId {
+    final $$PlanSessionsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planSessionId,
+      referencedTable: $db.planSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanSessionsTableOrderingComposer(
+            $db: $db,
+            $table: $db.planSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ImportJobsTableOrderingComposer get importJobId {
+    final $$ImportJobsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.importJobId,
+      referencedTable: $db.importJobs,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$ImportJobsTableOrderingComposer(
+            $db: $db,
+            $table: $db.importJobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$SessionsTableAnnotationComposer extends Composer<_$AppDatabase, $SessionsTable> {
@@ -12101,6 +16665,42 @@ class $$SessionsTableAnnotationComposer extends Composer<_$AppDatabase, $Session
     return composer;
   }
 
+  $$PlanSessionsTableAnnotationComposer get planSessionId {
+    final $$PlanSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planSessionId,
+      referencedTable: $db.planSessions,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlanSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ImportJobsTableAnnotationComposer get importJobId {
+    final $$ImportJobsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.importJobId,
+      referencedTable: $db.importJobs,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$ImportJobsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.importJobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
   Expression<T> setLogsRefs<T extends Object>(
     Expression<T> Function($$SetLogsTableAnnotationComposer a) f,
   ) {
@@ -12135,7 +16735,12 @@ class $$SessionsTableTableManager
           $$SessionsTableUpdateCompanionBuilder,
           (Session, $$SessionsTableReferences),
           Session,
-          PrefetchHooks Function({bool routineId, bool setLogsRefs})
+          PrefetchHooks Function({
+            bool routineId,
+            bool planSessionId,
+            bool importJobId,
+            bool setLogsRefs,
+          })
         > {
   $$SessionsTableTableManager(_$AppDatabase db, $SessionsTable table)
     : super(
@@ -12155,6 +16760,8 @@ class $$SessionsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<double> volumeKg = const Value.absent(),
                 Value<bool> gymMode = const Value.absent(),
+                Value<String?> planSessionId = const Value.absent(),
+                Value<String?> importJobId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SessionsCompanion(
                 id: id,
@@ -12164,6 +16771,8 @@ class $$SessionsTableTableManager
                 notes: notes,
                 volumeKg: volumeKg,
                 gymMode: gymMode,
+                planSessionId: planSessionId,
+                importJobId: importJobId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -12175,6 +16784,8 @@ class $$SessionsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<double> volumeKg = const Value.absent(),
                 Value<bool> gymMode = const Value.absent(),
+                Value<String?> planSessionId = const Value.absent(),
+                Value<String?> importJobId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SessionsCompanion.insert(
                 id: id,
@@ -12184,59 +16795,97 @@ class $$SessionsTableTableManager
                 notes: notes,
                 volumeKg: volumeKg,
                 gymMode: gymMode,
+                planSessionId: planSessionId,
+                importJobId: importJobId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) =>
               p0.map((e) => (e.readTable(table), $$SessionsTableReferences(db, table, e))).toList(),
-          prefetchHooksCallback: ({routineId = false, setLogsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (setLogsRefs) db.setLogs],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (routineId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.routineId,
-                                referencedTable: $$SessionsTableReferences._routineIdTable(db),
-                                referencedColumn: $$SessionsTableReferences._routineIdTable(db).id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({
+                routineId = false,
+                planSessionId = false,
+                importJobId = false,
+                setLogsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [if (setLogsRefs) db.setLogs],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (routineId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.routineId,
+                                    referencedTable: $$SessionsTableReferences._routineIdTable(db),
+                                    referencedColumn: $$SessionsTableReferences
+                                        ._routineIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
+                        if (planSessionId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.planSessionId,
+                                    referencedTable: $$SessionsTableReferences._planSessionIdTable(
+                                      db,
+                                    ),
+                                    referencedColumn: $$SessionsTableReferences
+                                        ._planSessionIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
+                        if (importJobId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.importJobId,
+                                    referencedTable: $$SessionsTableReferences._importJobIdTable(
+                                      db,
+                                    ),
+                                    referencedColumn: $$SessionsTableReferences
+                                        ._importJobIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (setLogsRefs)
+                        await $_getPrefetchedData<Session, $SessionsTable, SetLog>(
+                          currentTable: table,
+                          referencedTable: $$SessionsTableReferences._setLogsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SessionsTableReferences(db, table, p0).setLogsRefs,
+                          referencedItemsForCurrentItem: (item, referencedItems) =>
+                              referencedItems.where((e) => e.sessionId == item.id),
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (setLogsRefs)
-                    await $_getPrefetchedData<Session, $SessionsTable, SetLog>(
-                      currentTable: table,
-                      referencedTable: $$SessionsTableReferences._setLogsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$SessionsTableReferences(db, table, p0).setLogsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.sessionId == item.id),
-                      typedResults: items,
-                    ),
-                ];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -12253,7 +16902,12 @@ typedef $$SessionsTableProcessedTableManager =
       $$SessionsTableUpdateCompanionBuilder,
       (Session, $$SessionsTableReferences),
       Session,
-      PrefetchHooks Function({bool routineId, bool setLogsRefs})
+      PrefetchHooks Function({
+        bool routineId,
+        bool planSessionId,
+        bool importJobId,
+        bool setLogsRefs,
+      })
     >;
 typedef $$SetLogsTableCreateCompanionBuilder =
     SetLogsCompanion Function({
@@ -14101,6 +18755,527 @@ typedef $$NotificationPrefsTableTableProcessedTableManager =
       NotificationPrefs,
       PrefetchHooks Function()
     >;
+typedef $$PlanEnrollmentsTableCreateCompanionBuilder =
+    PlanEnrollmentsCompanion Function({
+      required String id,
+      required String planId,
+      required String startDate,
+      Value<int> currentWeek,
+      Value<bool> active,
+      Value<DateTime?> endedAt,
+      Value<String?> previousPlanJson,
+      Value<String?> lastProgressJson,
+      Value<int> rowid,
+    });
+typedef $$PlanEnrollmentsTableUpdateCompanionBuilder =
+    PlanEnrollmentsCompanion Function({
+      Value<String> id,
+      Value<String> planId,
+      Value<String> startDate,
+      Value<int> currentWeek,
+      Value<bool> active,
+      Value<DateTime?> endedAt,
+      Value<String?> previousPlanJson,
+      Value<String?> lastProgressJson,
+      Value<int> rowid,
+    });
+
+final class $$PlanEnrollmentsTableReferences
+    extends BaseReferences<_$AppDatabase, $PlanEnrollmentsTable, PlanEnrollment> {
+  $$PlanEnrollmentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PlansTable _planIdTable(_$AppDatabase db) =>
+      db.plans.createAlias($_aliasNameGenerator(db.planEnrollments.planId, db.plans.id));
+
+  $$PlansTableProcessedTableManager get planId {
+    final $_column = $_itemColumn<String>('plan_id')!;
+
+    final manager = $$PlansTableTableManager(
+      $_db,
+      $_db.plans,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_planIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PlanEnrollmentsTableFilterComposer extends Composer<_$AppDatabase, $PlanEnrollmentsTable> {
+  $$PlanEnrollmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get currentWeek =>
+      $composableBuilder(column: $table.currentWeek, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get endedAt =>
+      $composableBuilder(column: $table.endedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get previousPlanJson => $composableBuilder(
+    column: $table.previousPlanJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastProgressJson => $composableBuilder(
+    column: $table.lastProgressJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PlansTableFilterComposer get planId {
+    final $$PlansTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlansTableFilterComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanEnrollmentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlanEnrollmentsTable> {
+  $$PlanEnrollmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get currentWeek =>
+      $composableBuilder(column: $table.currentWeek, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get endedAt =>
+      $composableBuilder(column: $table.endedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get previousPlanJson => $composableBuilder(
+    column: $table.previousPlanJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastProgressJson => $composableBuilder(
+    column: $table.lastProgressJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PlansTableOrderingComposer get planId {
+    final $$PlansTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlansTableOrderingComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanEnrollmentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlanEnrollmentsTable> {
+  $$PlanEnrollmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<int> get currentWeek =>
+      $composableBuilder(column: $table.currentWeek, builder: (column) => column);
+
+  GeneratedColumn<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endedAt =>
+      $composableBuilder(column: $table.endedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get previousPlanJson =>
+      $composableBuilder(column: $table.previousPlanJson, builder: (column) => column);
+
+  GeneratedColumn<String> get lastProgressJson =>
+      $composableBuilder(column: $table.lastProgressJson, builder: (column) => column);
+
+  $$PlansTableAnnotationComposer get planId {
+    final $$PlansTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.planId,
+      referencedTable: $db.plans,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$PlansTableAnnotationComposer(
+            $db: $db,
+            $table: $db.plans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanEnrollmentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlanEnrollmentsTable,
+          PlanEnrollment,
+          $$PlanEnrollmentsTableFilterComposer,
+          $$PlanEnrollmentsTableOrderingComposer,
+          $$PlanEnrollmentsTableAnnotationComposer,
+          $$PlanEnrollmentsTableCreateCompanionBuilder,
+          $$PlanEnrollmentsTableUpdateCompanionBuilder,
+          (PlanEnrollment, $$PlanEnrollmentsTableReferences),
+          PlanEnrollment,
+          PrefetchHooks Function({bool planId})
+        > {
+  $$PlanEnrollmentsTableTableManager(_$AppDatabase db, $PlanEnrollmentsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanEnrollmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanEnrollmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanEnrollmentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> planId = const Value.absent(),
+                Value<String> startDate = const Value.absent(),
+                Value<int> currentWeek = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<DateTime?> endedAt = const Value.absent(),
+                Value<String?> previousPlanJson = const Value.absent(),
+                Value<String?> lastProgressJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanEnrollmentsCompanion(
+                id: id,
+                planId: planId,
+                startDate: startDate,
+                currentWeek: currentWeek,
+                active: active,
+                endedAt: endedAt,
+                previousPlanJson: previousPlanJson,
+                lastProgressJson: lastProgressJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String planId,
+                required String startDate,
+                Value<int> currentWeek = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<DateTime?> endedAt = const Value.absent(),
+                Value<String?> previousPlanJson = const Value.absent(),
+                Value<String?> lastProgressJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanEnrollmentsCompanion.insert(
+                id: id,
+                planId: planId,
+                startDate: startDate,
+                currentWeek: currentWeek,
+                active: active,
+                endedAt: endedAt,
+                previousPlanJson: previousPlanJson,
+                lastProgressJson: lastProgressJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), $$PlanEnrollmentsTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: ({planId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (planId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.planId,
+                                referencedTable: $$PlanEnrollmentsTableReferences._planIdTable(db),
+                                referencedColumn: $$PlanEnrollmentsTableReferences
+                                    ._planIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlanEnrollmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanEnrollmentsTable,
+      PlanEnrollment,
+      $$PlanEnrollmentsTableFilterComposer,
+      $$PlanEnrollmentsTableOrderingComposer,
+      $$PlanEnrollmentsTableAnnotationComposer,
+      $$PlanEnrollmentsTableCreateCompanionBuilder,
+      $$PlanEnrollmentsTableUpdateCompanionBuilder,
+      (PlanEnrollment, $$PlanEnrollmentsTableReferences),
+      PlanEnrollment,
+      PrefetchHooks Function({bool planId})
+    >;
+typedef $$GymModeSettingsTableTableCreateCompanionBuilder =
+    GymModeSettingsTableCompanion Function({
+      Value<String> id,
+      Value<bool> keepScreenOn,
+      Value<bool> haptics,
+      Value<bool> sound,
+      Value<bool> autoLock,
+      Value<String> hand,
+      Value<int> rowid,
+    });
+typedef $$GymModeSettingsTableTableUpdateCompanionBuilder =
+    GymModeSettingsTableCompanion Function({
+      Value<String> id,
+      Value<bool> keepScreenOn,
+      Value<bool> haptics,
+      Value<bool> sound,
+      Value<bool> autoLock,
+      Value<String> hand,
+      Value<int> rowid,
+    });
+
+class $$GymModeSettingsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $GymModeSettingsTableTable> {
+  $$GymModeSettingsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get keepScreenOn =>
+      $composableBuilder(column: $table.keepScreenOn, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get haptics =>
+      $composableBuilder(column: $table.haptics, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get sound =>
+      $composableBuilder(column: $table.sound, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get autoLock =>
+      $composableBuilder(column: $table.autoLock, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get hand =>
+      $composableBuilder(column: $table.hand, builder: (column) => ColumnFilters(column));
+}
+
+class $$GymModeSettingsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $GymModeSettingsTableTable> {
+  $$GymModeSettingsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get keepScreenOn =>
+      $composableBuilder(column: $table.keepScreenOn, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get haptics =>
+      $composableBuilder(column: $table.haptics, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get sound =>
+      $composableBuilder(column: $table.sound, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get autoLock =>
+      $composableBuilder(column: $table.autoLock, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get hand =>
+      $composableBuilder(column: $table.hand, builder: (column) => ColumnOrderings(column));
+}
+
+class $$GymModeSettingsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GymModeSettingsTableTable> {
+  $$GymModeSettingsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get keepScreenOn =>
+      $composableBuilder(column: $table.keepScreenOn, builder: (column) => column);
+
+  GeneratedColumn<bool> get haptics =>
+      $composableBuilder(column: $table.haptics, builder: (column) => column);
+
+  GeneratedColumn<bool> get sound =>
+      $composableBuilder(column: $table.sound, builder: (column) => column);
+
+  GeneratedColumn<bool> get autoLock =>
+      $composableBuilder(column: $table.autoLock, builder: (column) => column);
+
+  GeneratedColumn<String> get hand =>
+      $composableBuilder(column: $table.hand, builder: (column) => column);
+}
+
+class $$GymModeSettingsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GymModeSettingsTableTable,
+          GymModeSettings,
+          $$GymModeSettingsTableTableFilterComposer,
+          $$GymModeSettingsTableTableOrderingComposer,
+          $$GymModeSettingsTableTableAnnotationComposer,
+          $$GymModeSettingsTableTableCreateCompanionBuilder,
+          $$GymModeSettingsTableTableUpdateCompanionBuilder,
+          (
+            GymModeSettings,
+            BaseReferences<_$AppDatabase, $GymModeSettingsTableTable, GymModeSettings>,
+          ),
+          GymModeSettings,
+          PrefetchHooks Function()
+        > {
+  $$GymModeSettingsTableTableTableManager(_$AppDatabase db, $GymModeSettingsTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GymModeSettingsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GymModeSettingsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GymModeSettingsTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<bool> keepScreenOn = const Value.absent(),
+                Value<bool> haptics = const Value.absent(),
+                Value<bool> sound = const Value.absent(),
+                Value<bool> autoLock = const Value.absent(),
+                Value<String> hand = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GymModeSettingsTableCompanion(
+                id: id,
+                keepScreenOn: keepScreenOn,
+                haptics: haptics,
+                sound: sound,
+                autoLock: autoLock,
+                hand: hand,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<bool> keepScreenOn = const Value.absent(),
+                Value<bool> haptics = const Value.absent(),
+                Value<bool> sound = const Value.absent(),
+                Value<bool> autoLock = const Value.absent(),
+                Value<String> hand = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GymModeSettingsTableCompanion.insert(
+                id: id,
+                keepScreenOn: keepScreenOn,
+                haptics: haptics,
+                sound: sound,
+                autoLock: autoLock,
+                hand: hand,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GymModeSettingsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GymModeSettingsTableTable,
+      GymModeSettings,
+      $$GymModeSettingsTableTableFilterComposer,
+      $$GymModeSettingsTableTableOrderingComposer,
+      $$GymModeSettingsTableTableAnnotationComposer,
+      $$GymModeSettingsTableTableCreateCompanionBuilder,
+      $$GymModeSettingsTableTableUpdateCompanionBuilder,
+      (GymModeSettings, BaseReferences<_$AppDatabase, $GymModeSettingsTableTable, GymModeSettings>),
+      GymModeSettings,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -14122,6 +19297,12 @@ class $AppDatabaseManager {
   $$WeekPlanDaysTableTableManager get weekPlanDays =>
       $$WeekPlanDaysTableTableManager(_db, _db.weekPlanDays);
   $$TemplatesTableTableManager get templates => $$TemplatesTableTableManager(_db, _db.templates);
+  $$PlansTableTableManager get plans => $$PlansTableTableManager(_db, _db.plans);
+  $$PlanWeeksTableTableManager get planWeeks => $$PlanWeeksTableTableManager(_db, _db.planWeeks);
+  $$PlanSessionsTableTableManager get planSessions =>
+      $$PlanSessionsTableTableManager(_db, _db.planSessions);
+  $$ImportJobsTableTableManager get importJobs =>
+      $$ImportJobsTableTableManager(_db, _db.importJobs);
   $$SessionsTableTableManager get sessions => $$SessionsTableTableManager(_db, _db.sessions);
   $$SetLogsTableTableManager get setLogs => $$SetLogsTableTableManager(_db, _db.setLogs);
   $$PersonalRecordsTableTableManager get personalRecords =>
@@ -14138,4 +19319,8 @@ class $AppDatabaseManager {
       $$ProgressPhotosTableTableManager(_db, _db.progressPhotos);
   $$NotificationPrefsTableTableTableManager get notificationPrefsTable =>
       $$NotificationPrefsTableTableTableManager(_db, _db.notificationPrefsTable);
+  $$PlanEnrollmentsTableTableManager get planEnrollments =>
+      $$PlanEnrollmentsTableTableManager(_db, _db.planEnrollments);
+  $$GymModeSettingsTableTableTableManager get gymModeSettingsTable =>
+      $$GymModeSettingsTableTableTableManager(_db, _db.gymModeSettingsTable);
 }

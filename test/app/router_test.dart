@@ -9,6 +9,7 @@ import 'package:sqwat/core/widgets/widgets.dart';
 import 'package:sqwat/features/library/data/exercise_repository.dart';
 import 'package:sqwat/features/onboarding/data/profile_repository.dart';
 import 'package:sqwat/features/onboarding/domain/onboarding_draft.dart';
+import 'package:sqwat/features/planner/presentation/planner_view.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/stats/data/stats_repository.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
@@ -87,7 +88,8 @@ void main() {
 
     await t.tap(find.text('Entrenos'));
     await t.pumpAndSettle();
-    expect(find.text('AÚN NO HAY RUTINAS'), findsOneWidget);
+    // Entrenos abre en "Mi semana" (F03-06).
+    expect(find.byType(PlannerView), findsOneWidget);
   });
 
   testWidgets('con onboarding hecho arranca directo en Hoy', (t) async {

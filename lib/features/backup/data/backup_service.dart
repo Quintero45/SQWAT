@@ -36,6 +36,16 @@ typedef RestoreProgress =
 const _format = 'sqwat-backup';
 
 /// Orden de inserción (padres antes que hijos).
+/// Tablas nuevas de la Fase 3 (esquema v5).
+const _phase3 = {
+  'plans',
+  'plan_weeks',
+  'plan_sessions',
+  'plan_enrollments',
+  'import_jobs',
+  'gym_mode_settings',
+};
+
 const _order = [
   'user_profile',
   'settings',
@@ -47,6 +57,12 @@ const _order = [
   'routine_exercises',
   'week_plan_days',
   'templates',
+  'plans',
+  'plan_weeks',
+  'plan_sessions',
+  'plan_enrollments',
+  'import_jobs',
+  'gym_mode_settings',
   'sessions',
   'set_logs',
   'personal_records',
@@ -117,7 +133,9 @@ class BackupService {
     await _db.customStatement('PRAGMA foreign_keys = OFF');
     try {
       await _db.transaction(() async {
+        // Una copia antigua (sin planes, modo gym…) no borra lo que no trae.
         for (final t in _order.reversed.where(existing.contains)) {
+          if (!tables.containsKey(t) && _phase3.contains(t)) continue;
           await _db.customStatement('DELETE FROM $t');
         }
         var done = 0;
@@ -154,6 +172,14 @@ class BackupService {
             }
           }
           if (step == RestoreStep.routines) onProgress?.call(step, 0.3, 0, sessionsTotal);
+        }
+        if (existing.contains('plan_enrollments') && !tables.containsKey('plan_enrollments')) {
+          // Copia anterior a los planes: las rutinas del plan ya no existen.
+          await _db.customStatement('UPDATE plan_enrollments SET active = 0 WHERE active = 1');
+          await _db.customStatement('UPDATE plan_sessions SET routine_id = NULL');
+        }
+        if (existing.contains('gym_mode_settings')) {
+          await _db.customStatement("INSERT OR IGNORE INTO gym_mode_settings (id) VALUES ('me')");
         }
       });
     } finally {

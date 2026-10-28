@@ -3121,6 +3121,246 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{n} sesiones en total'**
   String progressHistoryHint(Object n);
+
+  /// No description provided for @plansKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige y listo · Progresión automática'**
+  String get plansKicker;
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Planes'**
+  String get plansTitle;
+
+  /// No description provided for @planActiveTag.
+  ///
+  /// In es, this message translates to:
+  /// **'Activo'**
+  String get planActiveTag;
+
+  /// No description provided for @planTagPopular.
+  ///
+  /// In es, this message translates to:
+  /// **'Popular'**
+  String get planTagPopular;
+
+  /// No description provided for @planMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} días · +{kg} kg/semana'**
+  String planMeta(Object days, Object kg);
+
+  /// No description provided for @planWeeksDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{weeks} semanas · {days} días'**
+  String planWeeksDays(Object weeks, Object days);
+
+  /// No description provided for @planAutoProgression.
+  ///
+  /// In es, this message translates to:
+  /// **'PROGRESIÓN AUTOMÁTICA'**
+  String get planAutoProgression;
+
+  /// No description provided for @planProgressionRule.
+  ///
+  /// In es, this message translates to:
+  /// **'+{kg} kg si completas todas las reps.'**
+  String planProgressionRule(Object kg);
+
+  /// No description provided for @planDeloadRule.
+  ///
+  /// In es, this message translates to:
+  /// **'Descarga en semana {weeks} ({pct} %).'**
+  String planDeloadRule(Object weeks, Object pct);
+
+  /// No description provided for @planProgressionOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin subidas: repites el peso cada semana.'**
+  String get planProgressionOff;
+
+  /// No description provided for @planTypicalWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'SEMANA TIPO'**
+  String get planTypicalWeek;
+
+  /// No description provided for @planLoadPerWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'CARGA POR SEMANA'**
+  String get planLoadPerWeek;
+
+  /// No description provided for @planStart.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR PLAN'**
+  String get planStart;
+
+  /// No description provided for @planSwitchTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cambiar de plan?'**
+  String get planSwitchTitle;
+
+  /// No description provided for @planSwitchBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejarás {name}. Tus rutinas y sesiones se quedan.'**
+  String planSwitchBody(Object name);
+
+  /// No description provided for @planSwitchOk.
+  ///
+  /// In es, this message translates to:
+  /// **'CAMBIAR'**
+  String get planSwitchOk;
+
+  /// No description provided for @planWeekOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana {week}/{total}'**
+  String planWeekOf(Object week, Object total);
+
+  /// No description provided for @planThisWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'ESTA SEMANA'**
+  String get planThisWeek;
+
+  /// No description provided for @planDeloadBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCARGA'**
+  String get planDeloadBadge;
+
+  /// No description provided for @planBumpedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Subimos +{kg} kg: completaste'**
+  String planBumpedTitle(Object kg);
+
+  /// No description provided for @planBumpedBody.
+  ///
+  /// In es, this message translates to:
+  /// **'todas las series la semana pasada.'**
+  String get planBumpedBody;
+
+  /// No description provided for @planKeptTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantenemos el peso:'**
+  String get planKeptTitle;
+
+  /// No description provided for @planKeptBody.
+  ///
+  /// In es, this message translates to:
+  /// **'completa todas las reps y subimos.'**
+  String get planKeptBody;
+
+  /// No description provided for @planFirstTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana 1: encuentra tu peso.'**
+  String get planFirstTitle;
+
+  /// No description provided for @planFirstBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Si completas todas las reps, subimos solos.'**
+  String get planFirstBody;
+
+  /// No description provided for @planDeloadTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana de descarga (−10 %):'**
+  String get planDeloadTitle;
+
+  /// No description provided for @planDeloadBody.
+  ///
+  /// In es, this message translates to:
+  /// **'recupera y vuelve más fuerte.'**
+  String get planDeloadBody;
+
+  /// No description provided for @planStartDay.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR {day}'**
+  String planStartDay(Object day);
+
+  /// No description provided for @planAllDone.
+  ///
+  /// In es, this message translates to:
+  /// **'SEMANA COMPLETA'**
+  String get planAllDone;
+
+  /// No description provided for @planAbandon.
+  ///
+  /// In es, this message translates to:
+  /// **'Abandonar plan'**
+  String get planAbandon;
+
+  /// No description provided for @planAbandoned.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan abandonado'**
+  String get planAbandoned;
+
+  /// No description provided for @planEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'PROGRESIÓN'**
+  String get planEditTitle;
+
+  /// No description provided for @planIncrement.
+  ///
+  /// In es, this message translates to:
+  /// **'Subida por semana'**
+  String get planIncrement;
+
+  /// No description provided for @planDeloadPct.
+  ///
+  /// In es, this message translates to:
+  /// **'Descarga'**
+  String get planDeloadPct;
+
+  /// No description provided for @planEditHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se aplica al cerrar cada semana. Nada es obligatorio.'**
+  String get planEditHint;
+
+  /// No description provided for @plansTileTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Planes'**
+  String get plansTileTitle;
+
+  /// No description provided for @plansTileHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Programas que suben el peso por ti'**
+  String get plansTileHint;
+
+  /// No description provided for @planActiveTileHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · semana {week}/{total}'**
+  String planActiveTileHint(Object name, Object week, Object total);
+
+  /// No description provided for @planFinished.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Plan terminado!'**
+  String get planFinished;
+
+  /// No description provided for @and.
+  ///
+  /// In es, this message translates to:
+  /// **' y '**
+  String get and;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

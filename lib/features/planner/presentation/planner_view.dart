@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:go_router/go_router.dart';
+
+import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/db/daos/routines_dao.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../plans/data/plan_repository.dart';
 import '../../routines/data/routine_repository.dart';
 import '../../routines/presentation/templates_view.dart';
 import 'day_menu.dart';
@@ -144,7 +148,29 @@ class PlannerView extends ConsumerWidget {
           const SizedBox(height: SqSpace.s),
           const TemplateQuickChips(),
         ],
+        const SizedBox(height: SqSpace.l),
+        const _PlansTile(),
       ],
+    );
+  }
+}
+
+/// Acceso a Planes (F11): muestra el plan activo y su semana si lo hay.
+class _PlansTile extends ConsumerWidget {
+  const _PlansTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final active = ref.watch(activePlanProvider).value;
+    return SqEntryTile(
+      key: const Key('plans-tile'),
+      icon: SqIcons.calendario,
+      title: l.plansTileTitle,
+      hint: active == null
+          ? l.plansTileHint
+          : l.planActiveTileHint(active.plan.name, active.week, active.plan.weeks),
+      onTap: () => context.go(active == null ? Routes.plans : Routes.activePlan),
     );
   }
 }

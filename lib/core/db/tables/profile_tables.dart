@@ -63,6 +63,13 @@ class SettingsTable extends Table {
   DateTimeColumn get lastBackupAt => dateTime().nullable()();
   TextColumn get lastBackupName => text().nullable()();
   IntColumn get lastBackupBytes => integer().nullable()();
+
+  /// v5: progresión automática fuera de planes (F17-12). Regla: all_reps · rir2.
+  TextColumn get progressionRule => text().withDefault(const Constant('all_reps'))();
+  RealColumn get incUpperKg => real().withDefault(const Constant(2.5))();
+  RealColumn get incLowerKg => real().withDefault(const Constant(5))();
+  RealColumn get incDumbbellKg => real().withDefault(const Constant(2))();
+  BoolColumn get deloadAfterFails => boolean().withDefault(const Constant(true))();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override

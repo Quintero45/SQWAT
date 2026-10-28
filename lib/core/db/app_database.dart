@@ -7,6 +7,7 @@ import 'daos/routines_dao.dart';
 import 'daos/sessions_dao.dart';
 import 'tables/exercise_tables.dart';
 import 'tables/phase2_tables.dart';
+import 'tables/phase3_tables.dart';
 import 'tables/profile_tables.dart';
 import 'tables/routine_tables.dart';
 import 'tables/session_tables.dart';
@@ -43,6 +44,12 @@ part 'app_database.g.dart';
     Measurements,
     ProgressPhotos,
     NotificationPrefsTable,
+    Plans,
+    PlanWeeks,
+    PlanSessions,
+    PlanEnrollments,
+    GymModeSettingsTable,
+    ImportJobs,
   ],
   daos: [ProfileDao, ExercisesDao, RoutinesDao, SessionsDao],
 )
@@ -50,7 +57,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -60,6 +67,7 @@ class AppDatabase extends _$AppDatabase {
       await into(userProfileTable).insert(UserProfileTableCompanion.insert());
       await into(settingsTable).insert(SettingsTableCompanion.insert());
       await into(notificationPrefsTable).insert(NotificationPrefsTableCompanion.insert());
+      await into(gymModeSettingsTable).insert(GymModeSettingsTableCompanion.insert());
       for (var d = 1; d <= 7; d++) {
         await into(weekPlanDays).insert(WeekPlanDaysCompanion.insert(weekday: Value(d)));
       }
@@ -116,6 +124,33 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(settingsTable, c);
         }
         await into(notificationPrefsTable).insert(NotificationPrefsTableCompanion.insert());
+      }
+      if (from < 5 && to >= 5) {
+        // Fase 3: planes, modo gimnasio, importaciones. Los planes seed los carga
+        // PlanSeeder al abrir la app (igual que la biblioteca).
+        for (final TableInfo<Table, Object?> t in [
+          plans,
+          planWeeks,
+          planSessions,
+          planEnrollments,
+          gymModeSettingsTable,
+          importJobs,
+        ]) {
+          await m.createTable(t);
+        }
+        await m.createIndex(idxPlanEnrollmentsActive);
+        await m.addColumn(sessions, sessions.planSessionId);
+        await m.addColumn(sessions, sessions.importJobId);
+        for (final c in [
+          settingsTable.progressionRule,
+          settingsTable.incUpperKg,
+          settingsTable.incLowerKg,
+          settingsTable.incDumbbellKg,
+          settingsTable.deloadAfterFails,
+        ]) {
+          await m.addColumn(settingsTable, c);
+        }
+        await into(gymModeSettingsTable).insert(GymModeSettingsTableCompanion.insert());
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

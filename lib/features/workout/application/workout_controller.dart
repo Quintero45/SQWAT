@@ -203,7 +203,9 @@ class WorkoutController extends Notifier<WorkoutState?> {
 
   Future<ExerciseLog> _buildLog(PlannedExercise p, List<SetLog> logged) async {
     final prev = await _repo.previousSets(p.exerciseId, excludeSession: sessionId);
-    final sug = Progression.suggest(previous: prev, targetReps: p.reps, plannedKg: p.kg);
+    final sug = p.fromPlan && p.kg != null
+        ? Suggestion(kg: p.kg!, reps: p.reps, reason: SuggestReason.repeat)
+        : Progression.suggest(previous: prev, targetReps: p.reps, plannedKg: p.kg);
     final count = p.sets > logged.length ? p.sets : logged.length;
     final work = prev.where((s) => s.type.countsForStats).toList();
     final slots = <SetSlot>[];

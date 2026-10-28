@@ -1735,4 +1735,142 @@ class AppLocalizationsEs extends AppLocalizations {
   String progressHistoryHint(Object n) {
     return '$n sesiones en total';
   }
+
+  @override
+  String get plansKicker => 'Elige y listo · Progresión automática';
+
+  @override
+  String get plansTitle => 'Planes';
+
+  @override
+  String get planActiveTag => 'Activo';
+
+  @override
+  String get planTagPopular => 'Popular';
+
+  @override
+  String planMeta(Object days, Object kg) {
+    return '$days días · +$kg kg/semana';
+  }
+
+  @override
+  String planWeeksDays(Object weeks, Object days) {
+    return '$weeks semanas · $days días';
+  }
+
+  @override
+  String get planAutoProgression => 'PROGRESIÓN AUTOMÁTICA';
+
+  @override
+  String planProgressionRule(Object kg) {
+    return '+$kg kg si completas todas las reps.';
+  }
+
+  @override
+  String planDeloadRule(Object weeks, Object pct) {
+    return 'Descarga en semana $weeks ($pct %).';
+  }
+
+  @override
+  String get planProgressionOff => 'Sin subidas: repites el peso cada semana.';
+
+  @override
+  String get planTypicalWeek => 'SEMANA TIPO';
+
+  @override
+  String get planLoadPerWeek => 'CARGA POR SEMANA';
+
+  @override
+  String get planStart => 'EMPEZAR PLAN';
+
+  @override
+  String get planSwitchTitle => '¿Cambiar de plan?';
+
+  @override
+  String planSwitchBody(Object name) {
+    return 'Dejarás $name. Tus rutinas y sesiones se quedan.';
+  }
+
+  @override
+  String get planSwitchOk => 'CAMBIAR';
+
+  @override
+  String planWeekOf(Object week, Object total) {
+    return 'Semana $week/$total';
+  }
+
+  @override
+  String get planThisWeek => 'ESTA SEMANA';
+
+  @override
+  String get planDeloadBadge => 'DESCARGA';
+
+  @override
+  String planBumpedTitle(Object kg) {
+    return 'Subimos +$kg kg: completaste';
+  }
+
+  @override
+  String get planBumpedBody => 'todas las series la semana pasada.';
+
+  @override
+  String get planKeptTitle => 'Mantenemos el peso:';
+
+  @override
+  String get planKeptBody => 'completa todas las reps y subimos.';
+
+  @override
+  String get planFirstTitle => 'Semana 1: encuentra tu peso.';
+
+  @override
+  String get planFirstBody => 'Si completas todas las reps, subimos solos.';
+
+  @override
+  String get planDeloadTitle => 'Semana de descarga (−10 %):';
+
+  @override
+  String get planDeloadBody => 'recupera y vuelve más fuerte.';
+
+  @override
+  String planStartDay(Object day) {
+    return 'EMPEZAR $day';
+  }
+
+  @override
+  String get planAllDone => 'SEMANA COMPLETA';
+
+  @override
+  String get planAbandon => 'Abandonar plan';
+
+  @override
+  String get planAbandoned => 'Plan abandonado';
+
+  @override
+  String get planEditTitle => 'PROGRESIÓN';
+
+  @override
+  String get planIncrement => 'Subida por semana';
+
+  @override
+  String get planDeloadPct => 'Descarga';
+
+  @override
+  String get planEditHint => 'Se aplica al cerrar cada semana. Nada es obligatorio.';
+
+  @override
+  String get plansTileTitle => 'Planes';
+
+  @override
+  String get plansTileHint => 'Programas que suben el peso por ti';
+
+  @override
+  String planActiveTileHint(Object name, Object week, Object total) {
+    return '$name · semana $week/$total';
+  }
+
+  @override
+  String get planFinished => '¡Plan terminado!';
+
+  @override
+  String get and => ' y ';
 }
