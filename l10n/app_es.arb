@@ -594,5 +594,6 @@
   },
   "errorTitle": "ALGO FALLÓ",
   "errorBody": "No perdiste nada: tus series ya están guardadas. Prueba otra vez.",
-  "retry": "REINTENTAR"
+  "retry": "REINTENTAR",
+  "backHome": "VOLVER A INICIO"
 }

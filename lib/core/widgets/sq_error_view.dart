@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import '../../app/theme/sqwat_theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'sq_button.dart';
+import 'sq_icon.dart';
 
-/// Estado de error de pantalla (F10): mensaje humano + REINTENTAR.
+/// Estado de error de pantalla (Figma F10-01): ilustración, mensaje humano,
+/// REINTENTAR y VOLVER A INICIO.
 class SqErrorView extends StatelessWidget {
-  const SqErrorView({super.key, this.onRetry});
+  const SqErrorView({super.key, this.onRetry, this.onHome});
   final VoidCallback? onRetry;
+  final VoidCallback? onHome;
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +21,9 @@ class SqErrorView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.error_outline, color: c.danger, size: 48),
-          const SizedBox(height: 16),
-          Text(l.errorTitle, style: context.sqType.displayM, textAlign: TextAlign.center),
+          const SqArtwork(SqArt.error, width: 250, height: 180),
+          const SizedBox(height: 24),
+          Text(l.errorTitle, style: context.sqType.displayL, textAlign: TextAlign.center),
           const SizedBox(height: 8),
           Text(
             l.errorBody,
@@ -28,8 +31,12 @@ class SqErrorView extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           if (onRetry != null) ...[
-            const SizedBox(height: 20),
-            SqButton(label: l.retry, onPressed: onRetry),
+            const SizedBox(height: 24),
+            SqButton(label: l.retry, icon: SqIcons.repetir, onPressed: onRetry),
+          ],
+          if (onHome != null) ...[
+            const SizedBox(height: 12),
+            SqButton(label: l.backHome, variant: SqButtonVariant.ghost, onPressed: onHome),
           ],
         ],
       ),

@@ -1765,6 +1765,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'REINTENTAR'**
   String get retry;
+
+  /// No description provided for @backHome.
+  ///
+  /// In es, this message translates to:
+  /// **'VOLVER A INICIO'**
+  String get backHome;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

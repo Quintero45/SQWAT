@@ -967,4 +967,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get retry => 'REINTENTAR';
+
+  @override
+  String get backHome => 'VOLVER A INICIO';
 }

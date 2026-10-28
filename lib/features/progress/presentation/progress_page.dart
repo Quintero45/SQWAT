@@ -67,7 +67,12 @@ class ProgressPage extends ConsumerWidget {
       return Scaffold(
         backgroundColor: c.bgBase,
         body: SafeArea(
-          child: Center(child: SqErrorView(onRetry: () => ref.invalidate(statsProvider))),
+          child: Center(
+            child: SqErrorView(
+              onRetry: () => ref.invalidate(statsProvider),
+              onHome: () => context.go(Routes.today),
+            ),
+          ),
         ),
       );
     }
