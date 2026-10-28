@@ -8,7 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Acciones que llegan desde la notificación del descanso (F17-04/05).
-enum RestAction { add15, skip, open }
+enum RestAction { sub15, add15, skip, open }
 
 /// Notificaciones de SQWAT (tarea 1.20).
 ///
@@ -24,7 +24,13 @@ enum RestAction { add15, skip, open }
 abstract class SqNotifications {
   Future<void> init();
   Future<bool> requestPermission();
-  Future<void> showRest({required DateTime endsAt, required String title, required String body});
+  Future<void> showRest({
+    required DateTime endsAt,
+    required String title,
+    required String body,
+    int totalSec = 0,
+    int remainingSec = 0,
+  });
   Future<void> showRestDone({required String title, required String body});
   Future<void> cancelRest();
   Stream<RestAction> get actions;
@@ -44,7 +50,9 @@ class NoopNotifications implements SqNotifications {
     required DateTime endsAt,
     required String title,
     required String body,
-  }) async => shown.add('rest:$title');
+    int totalSec = 0,
+    int remainingSec = 0,
+  }) async => shown.add('rest:$title|$body');
   @override
   Future<void> showRestDone({required String title, required String body}) async =>
       shown.add('done:$title');
@@ -60,10 +68,13 @@ class NoopNotifications implements SqNotifications {
 const _portName = 'sqwat_rest_actions';
 const _restId = 7;
 const _doneId = 8;
-const _channelRest = 'sqwat_rest';
+// v2: el canal v1 era de importancia baja y ColorOS lo mandaba a "Silenciadas";
+// la importancia de un canal no se puede cambiar después de creado.
+const _channelRest = 'sqwat_rest_v2';
 const _channelDone = 'sqwat_rest_done';
 
 RestAction? _parse(String? id) => switch (id) {
+  'sub15' => RestAction.sub15,
   'add15' => RestAction.add15,
   'skip' => RestAction.skip,
   _ => null,
@@ -108,35 +119,58 @@ class LocalNotifications implements SqNotifications {
     return await _android?.requestNotificationsPermission() ?? false;
   }
 
+  bool _fgsStarted = false;
+
   @override
   Future<void> showRest({
     required DateTime endsAt,
     required String title,
     required String body,
+    int totalSec = 0,
+    int remainingSec = 0,
   }) async {
     await init();
     final details = AndroidNotificationDetails(
       _channelRest,
-      'Descanso',
-      channelDescription: 'Cuenta atrás entre series',
-      importance: Importance.low,
-      priority: Priority.low,
+      'Descanso entre series',
+      channelDescription: 'Cuenta atrás visible también con el móvil bloqueado',
+      importance: Importance.high,
+      priority: Priority.high,
       category: AndroidNotificationCategory.stopwatch,
       visibility: NotificationVisibility.public,
       ongoing: true,
+      autoCancel: false,
       onlyAlertOnce: true,
       playSound: false,
       enableVibration: false,
       when: endsAt.millisecondsSinceEpoch,
       usesChronometer: true,
       chronometerCountDown: true,
-      color: const Color(0xFFD4FF3A),
-      timeoutAfter: endsAt.difference(DateTime.now()).inMilliseconds + 1000,
+      // Volt de SQWAT; `colorized` pinta el fondo (Android lo permite en servicios en primer plano).
+      color: const Color(0xFFC6FF3D),
+      colorized: true,
+      largeIcon: const DrawableResourceAndroidBitmap('ic_notif_large'),
+      showProgress: totalSec > 0,
+      maxProgress: totalSec,
+      progress: (totalSec - remainingSec).clamp(0, totalSec),
+      styleInformation: BigTextStyleInformation(body, contentTitle: title),
+      timeoutAfter: endsAt.difference(DateTime.now()).inMilliseconds + 1500,
       actions: const [
+        AndroidNotificationAction('sub15', '−15 s', cancelNotification: false),
         AndroidNotificationAction('add15', '+15 s', cancelNotification: false),
         AndroidNotificationAction('skip', 'SALTAR'),
       ],
     );
+    if (_fgsStarted) {
+      // Ya hay servicio: solo se actualiza (mismo id, sin volver a sonar).
+      await _plugin.show(
+        id: _restId,
+        title: title,
+        body: body,
+        notificationDetails: NotificationDetails(android: details),
+      );
+      return;
+    }
     try {
       await _android?.startForegroundService(
         id: _restId,
@@ -146,6 +180,7 @@ class LocalNotifications implements SqNotifications {
         startType: AndroidServiceStartType.startNotSticky,
         foregroundServiceTypes: {AndroidServiceForegroundType.foregroundServiceTypeSpecialUse},
       );
+      _fgsStarted = true;
     } catch (e) {
       // Sin permiso o servicio no disponible: notificación normal como plan B.
       debugPrint('foreground service: $e');
@@ -174,7 +209,8 @@ class LocalNotifications implements SqNotifications {
           priority: Priority.high,
           category: AndroidNotificationCategory.alarm,
           visibility: NotificationVisibility.public,
-          color: Color(0xFFD4FF3A),
+          color: Color(0xFFC6FF3D),
+          largeIcon: DrawableResourceAndroidBitmap('ic_notif_large'),
           timeoutAfter: 15000,
         ),
       ),
@@ -184,6 +220,7 @@ class LocalNotifications implements SqNotifications {
   @override
   Future<void> cancelRest() async {
     if (!_ready) return;
+    _fgsStarted = false;
     try {
       await _android?.stopForegroundService();
     } catch (_) {}

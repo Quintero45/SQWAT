@@ -356,7 +356,7 @@ class WorkoutController extends Notifier<WorkoutState?> {
         .start(
           e.plan.restSec,
           title: '${target.plan.name} · serie ${target.activeSlot + 1} de ${target.slots.length}',
-          next: '${fmtKg(slot.kg)} × ${slot.reps}',
+          next: nextSetLabel(slot.kg, slot.reps),
         );
   }
 

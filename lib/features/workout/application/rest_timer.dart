@@ -42,6 +42,15 @@ class RestState {
   );
 }
 
+/// Título de la notificación: la cuenta atrás bien visible ("DESCANSO · 1:19").
+String restNotifTitle(int remainingSec) => 'DESCANSO · ${fmtClock(remainingSec)}';
+
+/// "80 kg × 8" o, sin peso (peso corporal), "8 reps".
+String nextSetLabel(double kg, int reps) => kg > 0 ? '${_kg(kg)} kg × $reps' : '$reps reps';
+
+String _kg(double kg) =>
+    kg == kg.roundToDouble() ? kg.toStringAsFixed(0) : kg.toStringAsFixed(1).replaceAll('.', ',');
+
 /// "1:24"
 String fmtClock(int sec) => '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
 
@@ -64,6 +73,8 @@ class RestTimer extends Notifier<RestState?> {
   RestState? build() {
     _actions = _n.actions.listen((a) {
       switch (a) {
+        case RestAction.sub15:
+          add(-15);
         case RestAction.add15:
           add(15);
         case RestAction.skip:
@@ -98,7 +109,13 @@ class RestTimer extends Notifier<RestState?> {
     final s = state;
     if (s == null) return;
     unawaited(
-      _n.showRest(endsAt: s.endsAt, title: 'DESCANSO', body: '${s.title} · Siguiente: ${s.next}'),
+      _n.showRest(
+        endsAt: s.endsAt,
+        title: restNotifTitle(s.remainingSec),
+        body: '${s.title}\nSiguiente: ${s.next}',
+        totalSec: s.totalSec,
+        remainingSec: s.remainingSec,
+      ),
     );
   }
 
@@ -110,6 +127,8 @@ class RestTimer extends Notifier<RestState?> {
       _finish(notify: true);
     } else if (next.remainingSec != s.remainingSec) {
       state = next;
+      // La cuenta atrás grande va en el título: se actualiza cada segundo.
+      _notify();
     }
   }
 
@@ -138,7 +157,7 @@ class RestTimer extends Notifier<RestState?> {
     if (s == null) return;
     if (notify) {
       unawaited(SqFeedback.restDone());
-      unawaited(_n.showRestDone(title: '¡A POR LA SIGUIENTE!', body: s.next));
+      unawaited(_n.showRestDone(title: '¡A POR LA SIGUIENTE!', body: 'Siguiente: ${s.next}'));
     } else {
       unawaited(_n.cancelRest());
     }

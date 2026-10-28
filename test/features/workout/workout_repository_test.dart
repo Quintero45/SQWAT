@@ -163,7 +163,9 @@ void main() {
       expect(now.doneSets, 1);
       expect(now.rirFor, (0, 0));
       expect(c.read(restTimerProvider), isNotNull);
-      expect(notifications.shown.first, startsWith('rest:'));
+      expect(notifications.shown.first, startsWith('rest:DESCANSO · '));
+      expect(notifications.shown.first, contains('Siguiente: '));
+      expect(notifications.shown.first, isNot(contains('0 ×')));
       expect(SqFeedback.log, contains('sound:setDone'));
       await ctrl.setRir(2);
       final set = (await repo.watchSets(sid).first).single;
@@ -173,9 +175,19 @@ void main() {
       notifications.emit(RestAction.add15);
       await Future<void>.delayed(Duration.zero);
       expect(c.read(restTimerProvider)!.endsAt.difference(before).inSeconds, 15);
+      notifications.emit(RestAction.sub15);
+      await Future<void>.delayed(Duration.zero);
+      expect(c.read(restTimerProvider)!.endsAt, before);
       notifications.emit(RestAction.skip);
       await Future<void>.delayed(Duration.zero);
       expect(c.read(restTimerProvider), isNull);
+    });
+
+    test('textos de la notificación del descanso', () {
+      expect(restNotifTitle(79), 'DESCANSO · 1:19');
+      expect(nextSetLabel(80, 8), '80 kg × 8');
+      expect(nextSetLabel(82.5, 6), '82,5 kg × 6');
+      expect(nextSetLabel(0, 11), '11 reps'); // peso corporal (dominadas)
     });
 
     test('superserie: pasa al siguiente ejercicio sin descanso', () async {
