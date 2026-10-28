@@ -2521,6 +2521,228 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{d} {m}'**
   String dayMonthUpper(int d, String m);
+
+  /// No description provided for @notifTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Notificaciones'**
+  String get notifTitle;
+
+  /// No description provided for @notifPresetLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Preset · 1 toque'**
+  String get notifPresetLabel;
+
+  /// No description provided for @notifPresetFew.
+  ///
+  /// In es, this message translates to:
+  /// **'Pocas'**
+  String get notifPresetFew;
+
+  /// No description provided for @notifPresetNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normales'**
+  String get notifPresetNormal;
+
+  /// No description provided for @notifPresetAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get notifPresetAll;
+
+  /// No description provided for @notifPresetCustom.
+  ///
+  /// In es, this message translates to:
+  /// **'Personalizado'**
+  String get notifPresetCustom;
+
+  /// No description provided for @notifTypeReminder.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorio de entreno'**
+  String get notifTypeReminder;
+
+  /// No description provided for @notifTypeRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Fin del descanso'**
+  String get notifTypeRest;
+
+  /// No description provided for @notifTypeStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha en riesgo'**
+  String get notifTypeStreak;
+
+  /// No description provided for @notifTypePr.
+  ///
+  /// In es, this message translates to:
+  /// **'PR logrado'**
+  String get notifTypePr;
+
+  /// No description provided for @notifTypeWeekly.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen semanal'**
+  String get notifTypeWeekly;
+
+  /// No description provided for @notifTypeRecovery.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerencia de recuperación'**
+  String get notifTypeRecovery;
+
+  /// No description provided for @notifSubRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Vibración + sonido'**
+  String get notifSubRest;
+
+  /// No description provided for @notifSubStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'21:00 si no entrenaste'**
+  String get notifSubStreak;
+
+  /// No description provided for @notifSubPr.
+  ///
+  /// In es, this message translates to:
+  /// **'Con botón Compartir'**
+  String get notifSubPr;
+
+  /// No description provided for @notifSubWeekly.
+  ///
+  /// In es, this message translates to:
+  /// **'Domingo 20:00'**
+  String get notifSubWeekly;
+
+  /// No description provided for @notifSubRecovery.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando estés listo'**
+  String get notifSubRecovery;
+
+  /// No description provided for @notifSubReminderNoDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin días en el plan · {time}'**
+  String notifSubReminderNoDays(Object time);
+
+  /// No description provided for @notifQuiet.
+  ///
+  /// In es, this message translates to:
+  /// **'Horas de silencio'**
+  String get notifQuiet;
+
+  /// No description provided for @notifPresetNote.
+  ///
+  /// In es, this message translates to:
+  /// **'\"{preset}\": {on} de {total} activas. Cambia uno y pasa a Personalizado.'**
+  String notifPresetNote(Object preset, Object on, Object total);
+
+  /// No description provided for @notifCustomNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Personalizado: {on} de {total} activas. Toca un preset para volver.'**
+  String notifCustomNote(Object on, Object total);
+
+  /// No description provided for @notifReminderTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora del recordatorio'**
+  String get notifReminderTime;
+
+  /// No description provided for @notifDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa las notificaciones de SQWAT en los ajustes de Android para recibir avisos.'**
+  String get notifDenied;
+
+  /// No description provided for @notifRemTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy toca {routine}'**
+  String notifRemTitle(Object routine);
+
+  /// No description provided for @notifRemBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{time} · {count} ejercicios'**
+  String notifRemBody(Object time, Object count);
+
+  /// No description provided for @notifRemTitleGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy toca entrenar'**
+  String get notifRemTitleGeneric;
+
+  /// No description provided for @notifRemBodyGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'{time} · Tu plan te espera'**
+  String notifRemBodyGeneric(Object time);
+
+  /// No description provided for @notifActStart.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR'**
+  String get notifActStart;
+
+  /// No description provided for @notifActSnooze.
+  ///
+  /// In es, this message translates to:
+  /// **'POSPONER 1 H'**
+  String get notifActSnooze;
+
+  /// No description provided for @notifStreakTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha en riesgo'**
+  String get notifStreakTitle;
+
+  /// No description provided for @notifStreakBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} días. Entrena hoy o usa tu comodín.'**
+  String notifStreakBody(Object days);
+
+  /// No description provided for @notifActTrain.
+  ///
+  /// In es, this message translates to:
+  /// **'ENTRENAR'**
+  String get notifActTrain;
+
+  /// No description provided for @notifWeeklyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen semanal'**
+  String get notifWeeklyTitle;
+
+  /// No description provided for @notifWeeklyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira tu semana: entrenos, volumen y PR.'**
+  String get notifWeeklyBody;
+
+  /// No description provided for @notifActWeekly.
+  ///
+  /// In es, this message translates to:
+  /// **'VER RESUMEN'**
+  String get notifActWeekly;
+
+  /// No description provided for @notifQuietFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde'**
+  String get notifQuietFrom;
+
+  /// No description provided for @notifQuietTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta'**
+  String get notifQuietTo;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

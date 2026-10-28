@@ -8,9 +8,10 @@ import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/feedback/feedback_settings.dart';
-import '../../../core/notifications/notifications.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../notifications/data/notif_repository.dart';
+import '../../notifications/domain/notif_plan.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../../routines/data/routine_repository.dart';
 import '../../stats/data/stats_repository.dart';
@@ -59,12 +60,14 @@ class ProfilePage extends ConsumerWidget {
       ),
       SqSettingRow(
         icon: SqIcons.notificacion,
-        label: l.restNotifications,
-        trailing: SqToggle(
-          value: true,
-          semanticLabel: l.restNotifications,
-          onChanged: (_) => ref.read(notificationsProvider).requestPermission(),
-        ),
+        label: l.notifTitle,
+        value: switch (ref.watch(notifPrefsProvider).value?.preset) {
+          NotifPreset.few => l.notifPresetFew,
+          NotifPreset.all => l.notifPresetAll,
+          NotifPreset.custom => l.notifPresetCustom,
+          _ => l.notifPresetNormal,
+        },
+        onTap: () => context.push(Routes.notifications),
       ),
       SqSettingRow(
         icon: SqIcons.rayo,

@@ -339,6 +339,23 @@ void main() {
         },
       );
     });
+    testWidgets('F16-04$sfx ajustes de notificaciones', skip: skip, (t) async {
+      await shot(t, 'F16-04$sfx', Routes.notifications, size: size, now: now);
+    });
+    testWidgets('F09-04$sfx hora del recordatorio', skip: skip, (t) async {
+      await shot(
+        t,
+        'F09-04$sfx',
+        Routes.notifications,
+        size: size,
+        now: now,
+        act: (t) async {
+          await t.drag(find.byType(ListView), const Offset(0, -900));
+          await t.pump(const Duration(seconds: 1));
+        },
+      );
+    });
+
     testWidgets('F10-04$sfx sin almacenamiento', skip: skip, (t) async {
       await shot(
         t,

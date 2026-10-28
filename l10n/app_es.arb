@@ -812,5 +812,81 @@
         "type": "String"
       }
     }
-  }
+  },
+  "notifTitle": "Notificaciones",
+  "notifPresetLabel": "Preset · 1 toque",
+  "notifPresetFew": "Pocas",
+  "notifPresetNormal": "Normales",
+  "notifPresetAll": "Todas",
+  "notifPresetCustom": "Personalizado",
+  "notifTypeReminder": "Recordatorio de entreno",
+  "notifTypeRest": "Fin del descanso",
+  "notifTypeStreak": "Racha en riesgo",
+  "notifTypePr": "PR logrado",
+  "notifTypeWeekly": "Resumen semanal",
+  "notifTypeRecovery": "Sugerencia de recuperación",
+  "notifSubRest": "Vibración + sonido",
+  "notifSubStreak": "21:00 si no entrenaste",
+  "notifSubPr": "Con botón Compartir",
+  "notifSubWeekly": "Domingo 20:00",
+  "notifSubRecovery": "Cuando estés listo",
+  "notifSubReminderNoDays": "Sin días en el plan · {time}",
+  "@notifSubReminderNoDays": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "notifQuiet": "Horas de silencio",
+  "notifPresetNote": "\"{preset}\": {on} de {total} activas. Cambia uno y pasa a Personalizado.",
+  "@notifPresetNote": {
+    "placeholders": {
+      "preset": {},
+      "on": {},
+      "total": {}
+    }
+  },
+  "notifCustomNote": "Personalizado: {on} de {total} activas. Toca un preset para volver.",
+  "@notifCustomNote": {
+    "placeholders": {
+      "on": {},
+      "total": {}
+    }
+  },
+  "notifReminderTime": "Hora del recordatorio",
+  "notifDenied": "Activa las notificaciones de SQWAT en los ajustes de Android para recibir avisos.",
+  "notifRemTitle": "Hoy toca {routine}",
+  "@notifRemTitle": {
+    "placeholders": {
+      "routine": {}
+    }
+  },
+  "notifRemBody": "{time} · {count} ejercicios",
+  "@notifRemBody": {
+    "placeholders": {
+      "time": {},
+      "count": {}
+    }
+  },
+  "notifRemTitleGeneric": "Hoy toca entrenar",
+  "notifRemBodyGeneric": "{time} · Tu plan te espera",
+  "@notifRemBodyGeneric": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "notifActStart": "EMPEZAR",
+  "notifActSnooze": "POSPONER 1 H",
+  "notifStreakTitle": "Racha en riesgo",
+  "notifStreakBody": "{days} días. Entrena hoy o usa tu comodín.",
+  "@notifStreakBody": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "notifActTrain": "ENTRENAR",
+  "notifWeeklyTitle": "Resumen semanal",
+  "notifWeeklyBody": "Mira tu semana: entrenos, volumen y PR.",
+  "notifActWeekly": "VER RESUMEN",
+  "notifQuietFrom": "Desde",
+  "notifQuietTo": "Hasta"
 }

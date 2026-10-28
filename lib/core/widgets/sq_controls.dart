@@ -118,16 +118,19 @@ class SqSegmented<T> extends StatelessWidget {
               AnimatedPositioned(
                 duration: context.reduceMotion ? Duration.zero : SqMotion.tab,
                 curve: Curves.easeOutCubic,
-                left: idx * w,
+                left: idx < 0 ? 0 : idx * w,
                 top: 0,
                 bottom: 0,
                 width: w,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: c.accent,
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                ),
+                // Sin opción seleccionada (p. ej. preset "Personalizado") no hay pastilla.
+                child: idx < 0
+                    ? const SizedBox.shrink()
+                    : DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: c.accent,
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                      ),
               ),
               Row(
                 children: [

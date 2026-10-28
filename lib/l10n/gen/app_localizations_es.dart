@@ -1398,4 +1398,130 @@ class AppLocalizationsEs extends AppLocalizations {
   String dayMonthUpper(int d, String m) {
     return '$d $m';
   }
+
+  @override
+  String get notifTitle => 'Notificaciones';
+
+  @override
+  String get notifPresetLabel => 'Preset · 1 toque';
+
+  @override
+  String get notifPresetFew => 'Pocas';
+
+  @override
+  String get notifPresetNormal => 'Normales';
+
+  @override
+  String get notifPresetAll => 'Todas';
+
+  @override
+  String get notifPresetCustom => 'Personalizado';
+
+  @override
+  String get notifTypeReminder => 'Recordatorio de entreno';
+
+  @override
+  String get notifTypeRest => 'Fin del descanso';
+
+  @override
+  String get notifTypeStreak => 'Racha en riesgo';
+
+  @override
+  String get notifTypePr => 'PR logrado';
+
+  @override
+  String get notifTypeWeekly => 'Resumen semanal';
+
+  @override
+  String get notifTypeRecovery => 'Sugerencia de recuperación';
+
+  @override
+  String get notifSubRest => 'Vibración + sonido';
+
+  @override
+  String get notifSubStreak => '21:00 si no entrenaste';
+
+  @override
+  String get notifSubPr => 'Con botón Compartir';
+
+  @override
+  String get notifSubWeekly => 'Domingo 20:00';
+
+  @override
+  String get notifSubRecovery => 'Cuando estés listo';
+
+  @override
+  String notifSubReminderNoDays(Object time) {
+    return 'Sin días en el plan · $time';
+  }
+
+  @override
+  String get notifQuiet => 'Horas de silencio';
+
+  @override
+  String notifPresetNote(Object preset, Object on, Object total) {
+    return '\"$preset\": $on de $total activas. Cambia uno y pasa a Personalizado.';
+  }
+
+  @override
+  String notifCustomNote(Object on, Object total) {
+    return 'Personalizado: $on de $total activas. Toca un preset para volver.';
+  }
+
+  @override
+  String get notifReminderTime => 'Hora del recordatorio';
+
+  @override
+  String get notifDenied =>
+      'Activa las notificaciones de SQWAT en los ajustes de Android para recibir avisos.';
+
+  @override
+  String notifRemTitle(Object routine) {
+    return 'Hoy toca $routine';
+  }
+
+  @override
+  String notifRemBody(Object time, Object count) {
+    return '$time · $count ejercicios';
+  }
+
+  @override
+  String get notifRemTitleGeneric => 'Hoy toca entrenar';
+
+  @override
+  String notifRemBodyGeneric(Object time) {
+    return '$time · Tu plan te espera';
+  }
+
+  @override
+  String get notifActStart => 'EMPEZAR';
+
+  @override
+  String get notifActSnooze => 'POSPONER 1 H';
+
+  @override
+  String get notifStreakTitle => 'Racha en riesgo';
+
+  @override
+  String notifStreakBody(Object days) {
+    return '$days días. Entrena hoy o usa tu comodín.';
+  }
+
+  @override
+  String get notifActTrain => 'ENTRENAR';
+
+  @override
+  String get notifWeeklyTitle => 'Resumen semanal';
+
+  @override
+  String get notifWeeklyBody => 'Mira tu semana: entrenos, volumen y PR.';
+
+  @override
+  String get notifActWeekly => 'VER RESUMEN';
+
+  @override
+  String get notifQuietFrom => 'Desde';
+
+  @override
+  String get notifQuietTo => 'Hasta';
 }

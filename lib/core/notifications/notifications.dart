@@ -6,9 +6,32 @@ import 'dart:ui' show Color, IsolateNameServer;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 /// Acciones que llegan desde la notificación del descanso (F17-04/05).
 enum RestAction { sub15, add15, skip, open }
+
+/// Aviso programado (recordatorio, racha, resumen) listo para el plugin.
+class SqScheduled {
+  const SqScheduled({
+    required this.id,
+    required this.at,
+    required this.title,
+    required this.body,
+    this.actions = const [],
+    this.snoozeLabel,
+  });
+  final int id;
+  final DateTime at;
+  final String title;
+  final String body;
+
+  /// Botones que abren la app (EMPEZAR, ENTRENAR, VER RESUMEN).
+  final List<String> actions;
+
+  /// Si no es null, añade "POSPONER 1 H" (se resuelve sin abrir la app).
+  final String? snoozeLabel;
+}
 
 /// Notificaciones de SQWAT (tarea 1.20).
 ///
@@ -34,6 +57,12 @@ abstract class SqNotifications {
   Future<void> showRestDone({required String title, required String body});
   Future<void> cancelRest();
   Stream<RestAction> get actions;
+
+  /// "Fin del descanso" en F16-04: si está apagado no se muestra nada del descanso.
+  bool restEnabled = true;
+
+  /// Programa avisos (reemplaza los de [cancelIds] antes).
+  Future<void> schedule(List<SqScheduled> items, {required List<int> cancelIds});
 }
 
 /// Implementación vacía: tests, escritorio y plataformas sin soporte.
@@ -61,6 +90,16 @@ class NoopNotifications implements SqNotifications {
   @override
   Stream<RestAction> get actions => _ctrl.stream;
 
+  @override
+  bool restEnabled = true;
+  final scheduled = <SqScheduled>[];
+  @override
+  Future<void> schedule(List<SqScheduled> items, {required List<int> cancelIds}) async {
+    scheduled
+      ..removeWhere((e) => cancelIds.contains(e.id))
+      ..addAll(items);
+  }
+
   /// Simula que el usuario toca un botón de la notificación.
   void emit(RestAction a) => _ctrl.add(a);
 }
@@ -72,6 +111,58 @@ const _doneId = 8;
 // la importancia de un canal no se puede cambiar después de creado.
 const _channelRest = 'sqwat_rest_v2';
 const _channelDone = 'sqwat_rest_done';
+const _channelReminders = 'sqwat_reminders';
+const _snoozeId = 'snooze';
+const _snoozeNotifId = 130;
+
+AndroidNotificationDetails _reminderDetails(List<AndroidNotificationAction> actions) =>
+    AndroidNotificationDetails(
+      _channelReminders,
+      'Recordatorios',
+      channelDescription: 'Recordatorio de entreno, racha en riesgo y resumen semanal',
+      importance: Importance.high,
+      priority: Priority.high,
+      category: AndroidNotificationCategory.reminder,
+      color: const Color(0xFFC6FF3D),
+      largeIcon: const DrawableResourceAndroidBitmap('ic_notif_large'),
+      groupKey: 'sqwat',
+      actions: actions,
+    );
+
+Future<void> _zoned(FlutterLocalNotificationsPlugin p, SqScheduled n, AndroidScheduleMode mode) =>
+    p.zonedSchedule(
+      id: n.id,
+      title: n.title,
+      body: n.body,
+      // Instante absoluto en UTC: no necesitamos la base de zonas horarias.
+      scheduledDate: tz.TZDateTime.from(n.at.toUtc(), tz.UTC),
+      notificationDetails: NotificationDetails(
+        android: _reminderDetails([
+          for (final a in n.actions) AndroidNotificationAction('open', a, showsUserInterface: true),
+          if (n.snoozeLabel != null) AndroidNotificationAction(_snoozeId, n.snoozeLabel!),
+        ]),
+      ),
+      androidScheduleMode: mode,
+      payload: '${n.title}\u0001${n.body}',
+    );
+
+/// POSPONER 1 H: vuelve a programar el mismo aviso dentro de una hora.
+Future<void> _snooze(FlutterLocalNotificationsPlugin p, NotificationResponse r) async {
+  final parts = (r.payload ?? '').split('\u0001');
+  if (r.id != null) await p.cancel(id: r.id!);
+  final android = p.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+  final exact = await android?.canScheduleExactNotifications() ?? false;
+  await _zoned(
+    p,
+    SqScheduled(
+      id: _snoozeNotifId,
+      at: DateTime.now().add(const Duration(hours: 1)),
+      title: parts.first,
+      body: parts.length > 1 ? parts[1] : '',
+    ),
+    exact ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
+  );
+}
 
 RestAction? _parse(String? id) => switch (id) {
   'sub15' => RestAction.sub15,
@@ -82,7 +173,17 @@ RestAction? _parse(String? id) => switch (id) {
 
 /// Se ejecuta en un isolate de fondo cuando se toca un botón sin abrir la app.
 @pragma('vm:entry-point')
-void sqNotificationBackgroundTap(NotificationResponse r) {
+Future<void> sqNotificationBackgroundTap(NotificationResponse r) async {
+  if (r.actionId == _snoozeId) {
+    final p = FlutterLocalNotificationsPlugin();
+    await p.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('@drawable/ic_stat_sqwat'),
+      ),
+    );
+    await _snooze(p, r);
+    return;
+  }
   final a = _parse(r.actionId);
   if (a == null) return;
   IsolateNameServer.lookupPortByName(_portName)?.send(a.index);
@@ -108,7 +209,13 @@ class LocalNotifications implements SqNotifications {
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@drawable/ic_stat_sqwat'),
       ),
-      onDidReceiveNotificationResponse: (r) => _ctrl.add(_parse(r.actionId) ?? RestAction.open),
+      onDidReceiveNotificationResponse: (r) {
+        if (r.actionId == _snoozeId) {
+          unawaited(_snooze(_plugin, r));
+          return;
+        }
+        _ctrl.add(_parse(r.actionId) ?? RestAction.open);
+      },
       onDidReceiveBackgroundNotificationResponse: sqNotificationBackgroundTap,
     );
   }
@@ -122,6 +229,33 @@ class LocalNotifications implements SqNotifications {
   bool _fgsStarted = false;
 
   @override
+  bool restEnabled = true;
+
+  @override
+  Future<void> schedule(List<SqScheduled> items, {required List<int> cancelIds}) async {
+    await init();
+    for (final id in cancelIds) {
+      await _plugin.cancel(id: id);
+    }
+    // Exactas si el sistema lo permite (Android 14 lo apaga por defecto); si no, inexactas
+    // (pueden llegar unos minutos tarde en reposo profundo).
+    final exact = await _android?.canScheduleExactNotifications() ?? false;
+    final mode = exact
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+    for (final n in items) {
+      try {
+        await _zoned(_plugin, n, mode);
+      } catch (e) {
+        debugPrint('schedule ${n.id}: $e');
+      }
+    }
+  }
+
+  /// Pide el permiso de alarmas exactas (abre Ajustes en Android 14+).
+  Future<void> requestExact() async => _android?.requestExactAlarmsPermission();
+
+  @override
   Future<void> showRest({
     required DateTime endsAt,
     required String title,
@@ -129,6 +263,7 @@ class LocalNotifications implements SqNotifications {
     int totalSec = 0,
     int remainingSec = 0,
   }) async {
+    if (!restEnabled) return;
     await init();
     final details = AndroidNotificationDetails(
       _channelRest,
@@ -196,6 +331,7 @@ class LocalNotifications implements SqNotifications {
   @override
   Future<void> showRestDone({required String title, required String body}) async {
     await cancelRest();
+    if (!restEnabled) return;
     await _plugin.show(
       id: _doneId,
       title: title,

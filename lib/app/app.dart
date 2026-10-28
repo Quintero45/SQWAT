@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/notifications/data/notif_repository.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/splash/splash_overlay.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -26,6 +27,8 @@ class SqwatApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Reprograma recordatorios, racha y resumen cuando cambian sus datos (2.7).
+    ref.watch(notificationSchedulerProvider);
     return MaterialApp.router(
       onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
       debugShowCheckedModeBanner: false,

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../features/achievements/presentation/achievements_page.dart';
 import '../features/body/presentation/body_page.dart';
 import '../features/library/presentation/exercise_detail_page.dart';
+import '../features/notifications/presentation/notifications_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/progress/presentation/progress_page.dart';
@@ -28,6 +29,7 @@ abstract final class Routes {
   static const achievements = '/logros';
   static const profile = '/perfil';
   static const streak = '/logros/racha';
+  static const notifications = '/perfil/notificaciones';
 
   // Subrutas de Entrenos (se abren encima, sin barra inferior).
   static const newRoutine = '/entrenos/rutina/nueva';
@@ -159,7 +161,21 @@ GoRouter buildRouter({
               ),
             ],
           ),
-          _branch(Routes.profile, const ProfilePage()),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.profile,
+                builder: (_, _) => const ProfilePage(),
+                routes: [
+                  GoRoute(
+                    path: 'notificaciones',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const NotificationsPage(),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     ],
