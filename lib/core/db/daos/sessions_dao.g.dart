@@ -24,5 +24,8 @@ class SessionsDaoManager {
   $$SetLogsTableTableManager get setLogs =>
       $$SetLogsTableTableManager(_db.attachedDatabase, _db.setLogs);
   $$PersonalRecordsTableTableManager get personalRecords =>
-      $$PersonalRecordsTableTableManager(_db.attachedDatabase, _db.personalRecords);
+      $$PersonalRecordsTableTableManager(
+        _db.attachedDatabase,
+        _db.personalRecords,
+      );
 }
