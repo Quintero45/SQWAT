@@ -267,6 +267,79 @@ class WorkoutRepository {
     ];
   }
 
+  /// Series de las últimas [limit] sesiones del ejercicio, la más reciente primero
+  /// (progresión automática F17-11).
+  Future<List<List<PrevSet>>> recentSets(
+    String exerciseId, {
+    String? excludeSession,
+    int limit = 2,
+  }) async {
+    final rows = await _db
+        .customSelect(
+          'SELECT l.session_id, l.kg, l.reps, l.set_type, l.rir FROM set_logs l '
+          'WHERE l.exercise_id = ?1 AND l.session_id IN ('
+          '  SELECT l2.session_id FROM set_logs l2 '
+          '  WHERE l2.exercise_id = ?1 AND l2.session_id != ?2 '
+          '  GROUP BY l2.session_id ORDER BY MAX(l2.done_at) DESC LIMIT ?3) '
+          'ORDER BY l.done_at DESC, l.set_index',
+          variables: [
+            Variable.withString(exerciseId),
+            Variable.withString(excludeSession ?? ''),
+            Variable.withInt(limit),
+          ],
+          readsFrom: {_db.setLogs},
+        )
+        .get();
+    final by = <String, List<PrevSet>>{};
+    for (final r in rows) {
+      by
+          .putIfAbsent(r.read<String>('session_id'), () => [])
+          .add(
+            PrevSet(
+              kg: r.read<double>('kg'),
+              reps: r.read<int>('reps'),
+              type: SetType.fromCode(r.read<String>('set_type')),
+              rir: r.readNullable<int>('rir'),
+            ),
+          );
+    }
+    return by.values.toList();
+  }
+
+  /// Grupo para la subida: mancuernas, tren inferior o superior.
+  Future<LiftGroup> liftGroup(String exerciseId) async {
+    final r = await _db
+        .customSelect(
+          'SELECT e.equipment_json eq, (SELECT m.muscle FROM exercise_muscles m '
+          "WHERE m.exercise_id = e.id AND m.role = 'primary' ORDER BY m.pct DESC LIMIT 1) mu "
+          'FROM exercises e WHERE e.id = ?',
+          variables: [Variable.withString(exerciseId)],
+        )
+        .getSingleOrNull();
+    if (r == null) return LiftGroup.upper;
+    final eq = (jsonDecode(r.read<String>('eq')) as List<dynamic>).cast<String>();
+    return AutoProgression.group(equipment: eq, muscle: r.readNullable<String>('mu'));
+  }
+
+  /// Acepta la subida (F17-11): la rutina guarda el peso nuevo.
+  Future<void> acceptProgression({
+    required String sessionId,
+    required int position,
+    required double kg,
+  }) async {
+    final s = await session(sessionId);
+    if (s.routineId == null) return;
+    await _db.customUpdate(
+      'UPDATE routine_exercises SET weight_kg = ? WHERE routine_id = ? AND position = ?',
+      variables: [
+        Variable.withReal(kg),
+        Variable.withString(s.routineId!),
+        Variable.withInt(position),
+      ],
+      updates: {_db.routineExercises},
+    );
+  }
+
   Stream<List<SetLog>> watchSets(String sessionId) => _db.sessionsDao.watchSets(sessionId);
 
   Future<List<PrRecord>> records(String exerciseId) async => [

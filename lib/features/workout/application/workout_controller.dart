@@ -1,14 +1,17 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../../core/db/db_providers.dart';
 import '../../../core/feedback/sq_feedback.dart';
 import '../../tools/application/pending_warmup.dart';
 import '../data/workout_repository.dart';
 import '../domain/pr_detector.dart';
 import '../domain/progression.dart';
 import '../domain/set_type.dart';
+import 'progression_settings.dart';
 import 'rest_timer.dart';
 
 /// Una fila del logger (F17-01): lo planeado y, si ya se hizo, su id en la BD.
@@ -59,13 +62,34 @@ class SetSlot {
   );
 }
 
+/// Sugerencia de progresión pendiente de aceptar o ignorar (F17-11).
+class ProgressOffer {
+  const ProgressOffer({
+    required this.fromKg,
+    required this.toKg,
+    required this.reason,
+    required this.lastSets,
+    required this.lastReps,
+  });
+  final double fromKg;
+  final double toKg;
+  final SuggestReason reason;
+  final int lastSets;
+  final int lastReps;
+
+  double get delta => toKg - fromKg;
+}
+
 class ExerciseLog {
   const ExerciseLog({
     required this.plan,
     required this.slots,
     required this.suggestion,
     this.note = '',
+    this.offer,
   });
+
+  final ProgressOffer? offer;
 
   final PlannedExercise plan;
   final List<SetSlot> slots;
@@ -78,12 +102,14 @@ class ExerciseLog {
   /// Índice de la primera serie sin hacer (o -1).
   int get activeSlot => slots.indexWhere((s) => !s.done);
 
-  ExerciseLog copyWith({List<SetSlot>? slots, String? note}) => ExerciseLog(
-    plan: plan,
-    slots: slots ?? this.slots,
-    suggestion: suggestion,
-    note: note ?? this.note,
-  );
+  ExerciseLog copyWith({List<SetSlot>? slots, String? note, ProgressOffer? Function()? offer}) =>
+      ExerciseLog(
+        plan: plan,
+        slots: slots ?? this.slots,
+        suggestion: suggestion,
+        note: note ?? this.note,
+        offer: offer != null ? offer() : this.offer,
+      );
 }
 
 /// Aviso de récord que pinta el logger (F17-06).
@@ -198,7 +224,15 @@ class WorkoutController extends Notifier<WorkoutState?> {
     return w.sets.length;
   }
 
+  String get _decidedKey => 'progression.decided.$sessionId';
+  Map<String, String> _decided = {};
+  ProgressionSettings _prefs = const ProgressionSettings();
+
   Future<void> _load() async {
+    final db = ref.read(databaseProvider);
+    final raw = await db.profileDao.getMeta(_decidedKey);
+    _decided = raw == null ? {} : (jsonDecode(raw) as Map<String, dynamic>).cast<String, String>();
+    _prefs = await ProgressionSettingsNotifier.load(ref);
     final s = await _repo.session(sessionId);
     final plan = await _repo.plan(sessionId);
     final title = await _repo.routineName(s.routineId) ?? 'Entreno libre';
@@ -249,9 +283,48 @@ class WorkoutController extends Notifier<WorkoutState?> {
 
   Future<ExerciseLog> _buildLog(PlannedExercise p, List<SetLog> logged) async {
     final prev = await _repo.previousSets(p.exerciseId, excludeSession: sessionId);
-    final sug = p.fromPlan && p.kg != null
-        ? Suggestion(kg: p.kg!, reps: p.reps, reason: SuggestReason.repeat)
-        : Progression.suggest(previous: prev, targetReps: p.reps, plannedKg: p.kg);
+    Suggestion sug;
+    ProgressOffer? offer;
+    if (p.fromPlan && p.kg != null) {
+      sug = Suggestion(kg: p.kg!, reps: p.reps, reason: SuggestReason.repeat);
+    } else if (!_prefs.enabled) {
+      final s0 = Progression.suggest(previous: prev, targetReps: p.reps, plannedKg: p.kg);
+      final work = prev.where((x) => x.type.countsForStats);
+      sug = s0.reason == SuggestReason.addWeight
+          ? Suggestion(
+              kg: work.map((x) => x.kg).reduce((a, b) => a > b ? a : b),
+              reps: p.reps,
+              reason: SuggestReason.repeat,
+            )
+          : s0;
+    } else {
+      final recent = await _repo.recentSets(p.exerciseId, excludeSession: sessionId);
+      final group = await _repo.liftGroup(p.exerciseId);
+      sug = AutoProgression.suggest(
+        recent: recent,
+        targetReps: p.reps,
+        step: _prefs.step(group),
+        plannedKg: p.kg,
+        rule: _prefs.rule,
+        deload: _prefs.deload,
+      );
+      if (sug.reason == SuggestReason.addWeight || sug.reason == SuggestReason.deload) {
+        final work = recent.first.where((x) => x.type.countsForStats).toList();
+        final base = work.map((x) => x.kg).reduce((a, b) => a > b ? a : b);
+        final d = _decided[p.exerciseId];
+        if (d == 'i') {
+          sug = Suggestion(kg: base, reps: p.reps, reason: SuggestReason.repeat);
+        } else if (d == null && logged.isEmpty) {
+          offer = ProgressOffer(
+            fromKg: base,
+            toKg: sug.kg,
+            reason: sug.reason,
+            lastSets: work.length,
+            lastReps: work.map((x) => x.reps).reduce((a, b) => a < b ? a : b),
+          );
+        }
+      }
+    }
     final count = p.sets > logged.length ? p.sets : logged.length;
     final work = prev.where((s) => s.type.countsForStats).toList();
     final slots = <SetSlot>[];
@@ -271,10 +344,57 @@ class WorkoutController extends Notifier<WorkoutState?> {
           ),
         );
       } else {
-        slots.add(SetSlot(kg: sug.kg, reps: sug.reps, suggested: sug.isIncrease, previous: pv));
+        slots.add(
+          SetSlot(
+            kg: sug.kg,
+            reps: sug.reps,
+            suggested: sug.isIncrease || sug.reason == SuggestReason.deload,
+            previous: pv,
+          ),
+        );
       }
     }
-    return ExerciseLog(plan: p, slots: slots, suggestion: sug);
+    return ExerciseLog(plan: p, slots: slots, suggestion: sug, offer: offer);
+  }
+
+  Future<void> _decide(String exerciseId, String v) async {
+    _decided = {..._decided, exerciseId: v};
+    await ref.read(databaseProvider).profileDao.setMeta(_decidedKey, jsonEncode(_decided));
+  }
+
+  /// F17-11 · Aceptar: todas las series pendientes quedan con el peso nuevo y la
+  /// rutina lo recuerda.
+  Future<void> acceptOffer(int ex) async {
+    final e = state!.exercises[ex];
+    final o = e.offer;
+    if (o == null) return;
+    _setExercise(
+      ex,
+      e.copyWith(
+        offer: () => null,
+        slots: [for (final x in e.slots) x.done ? x : x.copyWith(kg: o.toKg, suggested: true)],
+      ),
+    );
+    await _decide(e.plan.exerciseId, 'a');
+    final pos = e.plan.position;
+    if (pos != null && e.plan.swappedFrom == null) {
+      await _repo.acceptProgression(sessionId: sessionId, position: pos, kg: o.toKg);
+    }
+  }
+
+  /// F17-11 · Ignorar: se mantiene el peso de la última vez.
+  Future<void> ignoreOffer(int ex) async {
+    final e = state!.exercises[ex];
+    final o = e.offer;
+    if (o == null) return;
+    _setExercise(
+      ex,
+      e.copyWith(
+        offer: () => null,
+        slots: [for (final x in e.slots) x.done ? x : x.copyWith(kg: o.fromKg, suggested: false)],
+      ),
+    );
+    await _decide(e.plan.exerciseId, 'i');
   }
 
   void _setExercise(int i, ExerciseLog e) {

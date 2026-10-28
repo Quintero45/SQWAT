@@ -21,6 +21,7 @@ import 'package:sqwat/features/workout/data/workout_repository.dart';
 
 import '../helpers/app_harness.dart';
 import '../helpers/progress_seed.dart';
+import '../helpers/progression_seed.dart';
 import '../helpers/test_db.dart';
 
 /// Capturas de pantallas completas a 390×844 para comparar con Figma.
@@ -587,6 +588,22 @@ void main() {
           await settle(t, rounds: 5);
         },
       );
+    });
+    testWidgets('F17-11 sugerencia de progresion', skip: skip, (t) async {
+      await shot(
+        t,
+        'F17-11',
+        null,
+        size: size,
+        now: now,
+        before: (db) async {
+          await seedBench(db);
+          return Routes.workout(await WorkoutRepository(db).start('pe'));
+        },
+      );
+    });
+    testWidgets('F17-12 ajustes de progresion', skip: skip, (t) async {
+      await shot(t, 'F17-12', Routes.progression, size: size, now: now);
     });
   });
 

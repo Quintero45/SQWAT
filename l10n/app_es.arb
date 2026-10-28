@@ -1317,5 +1317,62 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "progTag": "PROGRESIÓN",
+  "progAccept": "ACEPTAR",
+  "progIgnore": "IGNORAR",
+  "progUp": "SUBE A {kg} KG",
+  "@progUp": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "progDown": "BAJA A {kg} KG",
+  "@progDown": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "progDid": "Hiciste {sets} × {reps} con {kg} kg",
+  "@progDid": {
+    "placeholders": {
+      "sets": {},
+      "reps": {},
+      "kg": {}
+    }
+  },
+  "progFailed": "2 sesiones sin completar las reps",
+  "progFoot": "Aceptar actualiza todas las series. Ignorar mantiene {kg} kg.",
+  "@progFoot": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "progDelta": "{d} kg",
+  "@progDelta": {
+    "placeholders": {
+      "d": {}
+    }
+  },
+  "progTitle": "Progresión automática",
+  "progSuggest": "Sugerir subidas",
+  "progSuggestSub": "Activado por defecto",
+  "progWhen": "CUÁNDO SUBIR",
+  "progAllReps": "Al completar todas las reps",
+  "progRecommended": "Recomendado",
+  "progRir2": "Con RIR 2 o más",
+  "progRir2Sub": "Si registras esfuerzo",
+  "progHowMuch": "CUÁNTO SUBIR",
+  "progUpper": "Tren superior",
+  "progLower": "Tren inferior",
+  "progDumbbell": "Mancuernas",
+  "progDeload": "Bajar 10% tras 2 fallos",
+  "progDeloadSub": "Si no completas las reps",
+  "progNote": "Nada es obligatorio: cada sugerencia se puede ignorar.",
+  "progAccepted": "Subida aceptada: {kg} kg",
+  "@progAccepted": {
+    "placeholders": {
+      "kg": {}
+    }
   }
 }

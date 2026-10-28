@@ -15,6 +15,7 @@ import '../data/workout_repository.dart';
 import '../domain/pr_detector.dart';
 import '../domain/progression.dart';
 import '../domain/set_type.dart';
+import 'progression_widgets.dart';
 import 'swap_sheet.dart';
 import 'workout_widgets.dart';
 
@@ -308,6 +309,21 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
                   child: SqTag(l.supersetTag(ex.plan.supersetGroup!), kind: SqTagKind.sky),
                 ),
               ],
+              if (ex.offer != null && ex.doneCount == 0) ...[
+                const SizedBox(height: 18),
+                ProgressOfferCard(
+                  key: ValueKey('offer-${s.current}'),
+                  offer: ex.offer!,
+                  onAccept: () async {
+                    unawaited(SqFeedback.cta());
+                    await _ctl.acceptOffer(s.current);
+                  },
+                  onIgnore: () async {
+                    unawaited(SqFeedback.tap());
+                    await _ctl.ignoreOffer(s.current);
+                  },
+                ),
+              ],
               const SizedBox(height: 20),
               const _ColumnsHeader(),
               const SizedBox(height: 8),
@@ -316,6 +332,9 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
                   key: ValueKey('${s.current}-$i-${ex.slots[i].loggedId}'),
                   index: i,
                   slot: ex.slots[i],
+                  delta: ex.offer != null && ex.doneCount == 0 && !ex.slots[i].done
+                      ? ex.offer!.delta
+                      : null,
                   isActive: i == active,
                   onCheck: ex.slots[i].done ? null : () => _complete(s.current, i),
                   onEdit: () => _editValue(s, s.current, i),
@@ -365,10 +384,23 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(SqSpace.screen, 8, SqSpace.screen, 12),
-          child: SqButton(
-            label: cta,
-            icon: s.allDone || !ex.complete ? SqIcons.check : SqIcons.chevron,
-            onPressed: () => _primary(s),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (ex.offer != null && ex.doneCount == 0) ...[
+                Text(
+                  l.progFoot(fmtKg(ex.offer!.fromKg)),
+                  textAlign: TextAlign.center,
+                  style: context.sqType.bodyM.copyWith(fontSize: 12, color: c.textMuted),
+                ),
+                const SizedBox(height: 10),
+              ],
+              SqButton(
+                label: cta,
+                icon: s.allDone || !ex.complete ? SqIcons.check : SqIcons.chevron,
+                onPressed: () => _primary(s),
+              ),
+            ],
           ),
         ),
       ),
@@ -469,9 +501,11 @@ class _SetRow extends StatelessWidget {
     required this.onType,
     required this.onKgDrag,
     required this.onDelete,
+    this.delta,
     super.key,
   });
 
+  final double? delta;
   final int index;
   final SetSlot slot;
   final bool isActive;
@@ -565,12 +599,34 @@ class _SetRow extends StatelessWidget {
           const SizedBox(height: 4),
           Padding(
             padding: const EdgeInsets.only(left: 46),
-            child: Text(
-              sub,
-              style: context.sqType.bodyM.copyWith(
-                fontSize: 13,
-                color: pr ? fg : (slot.suggested && !done ? c.accent : c.textMuted),
-              ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    sub,
+                    style: context.sqType.bodyM.copyWith(
+                      fontSize: 13,
+                      color: delta != null
+                          ? c.textMuted
+                          : pr
+                          ? fg
+                          : (slot.suggested && !done ? c.accent : c.textMuted),
+                    ),
+                  ),
+                ),
+                if (delta != null) ...[
+                  SqIcon(SqIcons.progreso, size: 14, color: c.accent),
+                  const SizedBox(width: 28),
+                  Text(
+                    l.progDelta('${delta! > 0 ? '+' : '−'}${fmtKg(delta!.abs())}'),
+                    style: context.sqType.bodyM.copyWith(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: c.accent,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ],

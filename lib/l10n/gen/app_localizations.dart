@@ -4009,6 +4009,156 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'EN LUGAR DE {name}'**
   String swappedFromTag(Object name);
+
+  /// No description provided for @progTag.
+  ///
+  /// In es, this message translates to:
+  /// **'PROGRESIÓN'**
+  String get progTag;
+
+  /// No description provided for @progAccept.
+  ///
+  /// In es, this message translates to:
+  /// **'ACEPTAR'**
+  String get progAccept;
+
+  /// No description provided for @progIgnore.
+  ///
+  /// In es, this message translates to:
+  /// **'IGNORAR'**
+  String get progIgnore;
+
+  /// No description provided for @progUp.
+  ///
+  /// In es, this message translates to:
+  /// **'SUBE A {kg} KG'**
+  String progUp(Object kg);
+
+  /// No description provided for @progDown.
+  ///
+  /// In es, this message translates to:
+  /// **'BAJA A {kg} KG'**
+  String progDown(Object kg);
+
+  /// No description provided for @progDid.
+  ///
+  /// In es, this message translates to:
+  /// **'Hiciste {sets} × {reps} con {kg} kg'**
+  String progDid(Object sets, Object reps, Object kg);
+
+  /// No description provided for @progFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'2 sesiones sin completar las reps'**
+  String get progFailed;
+
+  /// No description provided for @progFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar actualiza todas las series. Ignorar mantiene {kg} kg.'**
+  String progFoot(Object kg);
+
+  /// No description provided for @progDelta.
+  ///
+  /// In es, this message translates to:
+  /// **'{d} kg'**
+  String progDelta(Object d);
+
+  /// No description provided for @progTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Progresión automática'**
+  String get progTitle;
+
+  /// No description provided for @progSuggest.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerir subidas'**
+  String get progSuggest;
+
+  /// No description provided for @progSuggestSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Activado por defecto'**
+  String get progSuggestSub;
+
+  /// No description provided for @progWhen.
+  ///
+  /// In es, this message translates to:
+  /// **'CUÁNDO SUBIR'**
+  String get progWhen;
+
+  /// No description provided for @progAllReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Al completar todas las reps'**
+  String get progAllReps;
+
+  /// No description provided for @progRecommended.
+  ///
+  /// In es, this message translates to:
+  /// **'Recomendado'**
+  String get progRecommended;
+
+  /// No description provided for @progRir2.
+  ///
+  /// In es, this message translates to:
+  /// **'Con RIR 2 o más'**
+  String get progRir2;
+
+  /// No description provided for @progRir2Sub.
+  ///
+  /// In es, this message translates to:
+  /// **'Si registras esfuerzo'**
+  String get progRir2Sub;
+
+  /// No description provided for @progHowMuch.
+  ///
+  /// In es, this message translates to:
+  /// **'CUÁNTO SUBIR'**
+  String get progHowMuch;
+
+  /// No description provided for @progUpper.
+  ///
+  /// In es, this message translates to:
+  /// **'Tren superior'**
+  String get progUpper;
+
+  /// No description provided for @progLower.
+  ///
+  /// In es, this message translates to:
+  /// **'Tren inferior'**
+  String get progLower;
+
+  /// No description provided for @progDumbbell.
+  ///
+  /// In es, this message translates to:
+  /// **'Mancuernas'**
+  String get progDumbbell;
+
+  /// No description provided for @progDeload.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajar 10% tras 2 fallos'**
+  String get progDeload;
+
+  /// No description provided for @progDeloadSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Si no completas las reps'**
+  String get progDeloadSub;
+
+  /// No description provided for @progNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada es obligatorio: cada sugerencia se puede ignorar.'**
+  String get progNote;
+
+  /// No description provided for @progAccepted.
+  ///
+  /// In es, this message translates to:
+  /// **'Subida aceptada: {kg} kg'**
+  String progAccepted(Object kg);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

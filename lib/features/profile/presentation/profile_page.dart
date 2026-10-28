@@ -117,6 +117,12 @@ class ProfilePage extends ConsumerWidget {
         onTap: () => _editRest(context, ref, settings?.defaultRestSec ?? 90),
       ),
       SqSettingRow(
+        key: const Key('profile-progression'),
+        icon: SqIcons.progreso,
+        label: AppLocalizations.of(context).progTitle,
+        onTap: () => context.push(Routes.progression),
+      ),
+      SqSettingRow(
         key: const Key('profile-tools'),
         icon: SqIcons.bascula,
         label: l.tools,

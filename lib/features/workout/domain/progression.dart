@@ -48,7 +48,69 @@ abstract final class Progression {
   }
 }
 
-enum SuggestReason { firstTime, repeat, addWeight, addRep }
+enum SuggestReason { firstTime, repeat, addWeight, addRep, deload }
+
+/// Cuándo subir (F17-12).
+enum ProgressRule { allReps, rir2 }
+
+/// Para cuánto subir: tren superior, inferior o mancuernas (F17-12).
+enum LiftGroup { upper, lower, dumbbell }
+
+/// Progresión automática (F17-11/12), en Dart puro.
+///
+/// Aprenderás: es la misma doble progresión, pero con reglas que el usuario
+/// ajusta y una descarga (−10 %) si fallas las reps dos sesiones seguidas.
+abstract final class AutoProgression {
+  static const lowerMuscles = {'cuadriceps', 'gluteos', 'isquios', 'pantorrillas', 'aductores'};
+
+  static LiftGroup group({required List<String> equipment, required String? muscle}) {
+    if (equipment.contains('mancuerna') || equipment.contains('kettlebell')) {
+      return LiftGroup.dumbbell;
+    }
+    return lowerMuscles.contains(muscle) ? LiftGroup.lower : LiftGroup.upper;
+  }
+
+  static bool _hitReps(List<PrevSet> work, int target) =>
+      work.isNotEmpty && work.every((s) => s.reps >= target);
+
+  /// [recent]: series de las últimas sesiones, la más reciente primero.
+  static Suggestion suggest({
+    required List<List<PrevSet>> recent,
+    required int targetReps,
+    required double step,
+    double? plannedKg,
+    ProgressRule rule = ProgressRule.allReps,
+    bool deload = true,
+  }) {
+    final last = recent.isEmpty
+        ? const <PrevSet>[]
+        : recent.first.where((s) => s.type.countsForStats).toList();
+    if (last.isEmpty) {
+      return Suggestion(kg: plannedKg ?? 0, reps: targetReps, reason: SuggestReason.firstTime);
+    }
+    final best = last.map((s) => s.kg).reduce((a, b) => a > b ? a : b);
+    if (best <= 0) {
+      return Progression.suggest(previous: last, targetReps: targetReps, plannedKg: plannedKg);
+    }
+    final hit = _hitReps(last, targetReps);
+    final effortOk = rule == ProgressRule.allReps || last.every((s) => (s.rir ?? -1) >= 2);
+    if (hit && effortOk) {
+      return Suggestion(
+        kg: Progression.roundKg(best + step),
+        reps: targetReps,
+        reason: SuggestReason.addWeight,
+      );
+    }
+    if (deload && !hit && recent.length >= 2) {
+      final prev = recent[1].where((s) => s.type.countsForStats).toList();
+      if (prev.isNotEmpty && !_hitReps(prev, targetReps)) {
+        final kg = ((best * 0.9) / 2.5).round() * 2.5;
+        return Suggestion(kg: kg, reps: targetReps, reason: SuggestReason.deload);
+      }
+    }
+    return Suggestion(kg: best, reps: targetReps, reason: SuggestReason.repeat);
+  }
+}
 
 class Suggestion {
   const Suggestion({required this.kg, required this.reps, required this.reason});
@@ -61,10 +123,11 @@ class Suggestion {
 
 /// Serie de una sesión anterior (lo mínimo para sugerir).
 class PrevSet {
-  const PrevSet({required this.kg, required this.reps, this.type = SetType.normal});
+  const PrevSet({required this.kg, required this.reps, this.type = SetType.normal, this.rir});
   final double kg;
   final int reps;
   final SetType type;
+  final int? rir;
 }
 
 /// "82,5" / "80" — coma decimal, sin ceros sobrantes.

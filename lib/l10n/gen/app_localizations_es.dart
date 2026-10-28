@@ -2255,4 +2255,91 @@ class AppLocalizationsEs extends AppLocalizations {
   String swappedFromTag(Object name) {
     return 'EN LUGAR DE $name';
   }
+
+  @override
+  String get progTag => 'PROGRESIÓN';
+
+  @override
+  String get progAccept => 'ACEPTAR';
+
+  @override
+  String get progIgnore => 'IGNORAR';
+
+  @override
+  String progUp(Object kg) {
+    return 'SUBE A $kg KG';
+  }
+
+  @override
+  String progDown(Object kg) {
+    return 'BAJA A $kg KG';
+  }
+
+  @override
+  String progDid(Object sets, Object reps, Object kg) {
+    return 'Hiciste $sets × $reps con $kg kg';
+  }
+
+  @override
+  String get progFailed => '2 sesiones sin completar las reps';
+
+  @override
+  String progFoot(Object kg) {
+    return 'Aceptar actualiza todas las series. Ignorar mantiene $kg kg.';
+  }
+
+  @override
+  String progDelta(Object d) {
+    return '$d kg';
+  }
+
+  @override
+  String get progTitle => 'Progresión automática';
+
+  @override
+  String get progSuggest => 'Sugerir subidas';
+
+  @override
+  String get progSuggestSub => 'Activado por defecto';
+
+  @override
+  String get progWhen => 'CUÁNDO SUBIR';
+
+  @override
+  String get progAllReps => 'Al completar todas las reps';
+
+  @override
+  String get progRecommended => 'Recomendado';
+
+  @override
+  String get progRir2 => 'Con RIR 2 o más';
+
+  @override
+  String get progRir2Sub => 'Si registras esfuerzo';
+
+  @override
+  String get progHowMuch => 'CUÁNTO SUBIR';
+
+  @override
+  String get progUpper => 'Tren superior';
+
+  @override
+  String get progLower => 'Tren inferior';
+
+  @override
+  String get progDumbbell => 'Mancuernas';
+
+  @override
+  String get progDeload => 'Bajar 10% tras 2 fallos';
+
+  @override
+  String get progDeloadSub => 'Si no completas las reps';
+
+  @override
+  String get progNote => 'Nada es obligatorio: cada sugerencia se puede ignorar.';
+
+  @override
+  String progAccepted(Object kg) {
+    return 'Subida aceptada: $kg kg';
+  }
 }
