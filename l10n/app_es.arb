@@ -773,5 +773,44 @@
   "weightDeleted": "Registro borrado",
   "bodyEntry": "Medidas corporales",
   "bodyEntryHint": "Peso, medidas y fotos",
-  "trendHint": "Media de 7 días"
+  "trendHint": "Media de 7 días",
+  "compareLabel": "COMPARAR",
+  "allPhotos": "TODAS · {n}",
+  "@allPhotos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "onlyThisPhone": "Solo en este teléfono",
+  "addPhoto": "Añadir foto",
+  "takePhoto": "Hacer foto",
+  "fromGallery": "Elegir de la galería",
+  "noPhotosTitle": "Tu primera foto",
+  "noPhotosBody": "Misma luz, misma pose, cada 2 semanas. Las fotos se quedan solo en este teléfono.",
+  "deletePhotoQ": "¿Borrar esta foto?",
+  "photoDeleted": "Foto borrada",
+  "deleteWord": "BORRAR",
+  "cancelWord": "CANCELAR",
+  "noSpaceTitle": "SIN ESPACIO.",
+  "noSpaceBody": "No podemos guardar fotos nuevas.\nTus series siguen guardándose.",
+  "freeSpace": "LIBERAR ESPACIO",
+  "later": "MÁS TARDE",
+  "fullWord": "LLENO",
+  "vsWord": "VS",
+  "photoSaved": "Foto guardada",
+  "photoPickError": "No se pudo abrir la cámara",
+  "setAsAfter": "Toca una miniatura para compararla",
+  "dayMonthUpper": "{d} {m}",
+  "@dayMonthUpper": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  }
 }

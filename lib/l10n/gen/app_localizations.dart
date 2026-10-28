@@ -2389,6 +2389,138 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Media de 7 días'**
   String get trendHint;
+
+  /// No description provided for @compareLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPARAR'**
+  String get compareLabel;
+
+  /// No description provided for @allPhotos.
+  ///
+  /// In es, this message translates to:
+  /// **'TODAS · {n}'**
+  String allPhotos(int n);
+
+  /// No description provided for @onlyThisPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo en este teléfono'**
+  String get onlyThisPhone;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir foto'**
+  String get addPhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer foto'**
+  String get takePhoto;
+
+  /// No description provided for @fromGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir de la galería'**
+  String get fromGallery;
+
+  /// No description provided for @noPhotosTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu primera foto'**
+  String get noPhotosTitle;
+
+  /// No description provided for @noPhotosBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Misma luz, misma pose, cada 2 semanas. Las fotos se quedan solo en este teléfono.'**
+  String get noPhotosBody;
+
+  /// No description provided for @deletePhotoQ.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar esta foto?'**
+  String get deletePhotoQ;
+
+  /// No description provided for @photoDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto borrada'**
+  String get photoDeleted;
+
+  /// No description provided for @deleteWord.
+  ///
+  /// In es, this message translates to:
+  /// **'BORRAR'**
+  String get deleteWord;
+
+  /// No description provided for @cancelWord.
+  ///
+  /// In es, this message translates to:
+  /// **'CANCELAR'**
+  String get cancelWord;
+
+  /// No description provided for @noSpaceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'SIN ESPACIO.'**
+  String get noSpaceTitle;
+
+  /// No description provided for @noSpaceBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No podemos guardar fotos nuevas.\nTus series siguen guardándose.'**
+  String get noSpaceBody;
+
+  /// No description provided for @freeSpace.
+  ///
+  /// In es, this message translates to:
+  /// **'LIBERAR ESPACIO'**
+  String get freeSpace;
+
+  /// No description provided for @later.
+  ///
+  /// In es, this message translates to:
+  /// **'MÁS TARDE'**
+  String get later;
+
+  /// No description provided for @fullWord.
+  ///
+  /// In es, this message translates to:
+  /// **'LLENO'**
+  String get fullWord;
+
+  /// No description provided for @vsWord.
+  ///
+  /// In es, this message translates to:
+  /// **'VS'**
+  String get vsWord;
+
+  /// No description provided for @photoSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto guardada'**
+  String get photoSaved;
+
+  /// No description provided for @photoPickError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir la cámara'**
+  String get photoPickError;
+
+  /// No description provided for @setAsAfter.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una miniatura para compararla'**
+  String get setAsAfter;
+
+  /// No description provided for @dayMonthUpper.
+  ///
+  /// In es, this message translates to:
+  /// **'{d} {m}'**
+  String dayMonthUpper(int d, String m);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

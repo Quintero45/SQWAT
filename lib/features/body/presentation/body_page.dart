@@ -46,7 +46,9 @@ class _BodyPageState extends ConsumerState<BodyPage> {
     };
     return Scaffold(
       backgroundColor: c.bgBase,
-      floatingActionButton: _tab == BodyTab.weight ? const _AddWeightFab() : null,
+      floatingActionButton: _tab == BodyTab.measures
+          ? null
+          : _AddFab(photos: _tab == BodyTab.photos),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -374,19 +376,20 @@ class _WeightPainter extends CustomPainter {
   bool shouldRepaint(_WeightPainter o) => o.t != t || o.raw != raw;
 }
 
-class _AddWeightFab extends ConsumerWidget {
-  const _AddWeightFab();
+class _AddFab extends ConsumerWidget {
+  const _AddFab({required this.photos});
+  final bool photos;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final c = context.sq;
     return SqPressable(
-      key: const Key('add-weight'),
-      onTap: () => unawaited(showLogWeight(context, ref)),
+      key: Key(photos ? 'add-photo' : 'add-weight'),
+      onTap: () => unawaited(photos ? addProgressPhoto(context, ref) : showLogWeight(context, ref)),
       child: Semantics(
         button: true,
-        label: l.logWeight,
+        label: photos ? l.addPhoto : l.logWeight,
         child: Container(
           width: 60,
           height: 60,

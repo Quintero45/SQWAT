@@ -1,6 +1,7 @@
 @Tags(['screens'])
 library;
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:sqwat/app/app.dart';
 import 'package:sqwat/app/router.dart';
 import 'package:sqwat/core/db/app_database.dart';
 import 'package:sqwat/features/body/data/body_repository.dart';
+import 'package:sqwat/features/body/presentation/no_space_page.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 
@@ -305,6 +307,49 @@ void main() {
         now: now,
         before: body,
         act: (t) => t.pump(const Duration(seconds: 1)),
+      );
+    });
+
+    testWidgets('F07-03$sfx fotos', skip: skip, (t) async {
+      await shot(
+        t,
+        'F07-03$sfx',
+        Routes.body('photos'),
+        size: size,
+        now: now,
+        before: (db) async {
+          await history(db);
+          for (final (i, d) in [
+            '2026-10-27',
+            '2026-10-20',
+            '2026-10-13',
+            '2026-10-06',
+            '2026-09-29',
+            '2026-09-22',
+            '2026-09-15',
+            '2026-09-01',
+          ].indexed) {
+            await db
+                .into(db.progressPhotos)
+                .insert(
+                  ProgressPhotosCompanion.insert(id: 'p$i', date: d, fileName: 'no-existe-$i.jpg'),
+                );
+          }
+          return null;
+        },
+      );
+    });
+    testWidgets('F10-04$sfx sin almacenamiento', skip: skip, (t) async {
+      await shot(
+        t,
+        'F10-04$sfx',
+        Routes.achievements,
+        size: size,
+        now: now,
+        act: (t) async {
+          unawaited(showNoSpace(t.element(find.byType(Scaffold).first)));
+          await t.pump(const Duration(seconds: 1));
+        },
       );
     });
 

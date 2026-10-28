@@ -1327,4 +1327,75 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trendHint => 'Media de 7 días';
+
+  @override
+  String get compareLabel => 'COMPARAR';
+
+  @override
+  String allPhotos(int n) {
+    return 'TODAS · $n';
+  }
+
+  @override
+  String get onlyThisPhone => 'Solo en este teléfono';
+
+  @override
+  String get addPhoto => 'Añadir foto';
+
+  @override
+  String get takePhoto => 'Hacer foto';
+
+  @override
+  String get fromGallery => 'Elegir de la galería';
+
+  @override
+  String get noPhotosTitle => 'Tu primera foto';
+
+  @override
+  String get noPhotosBody =>
+      'Misma luz, misma pose, cada 2 semanas. Las fotos se quedan solo en este teléfono.';
+
+  @override
+  String get deletePhotoQ => '¿Borrar esta foto?';
+
+  @override
+  String get photoDeleted => 'Foto borrada';
+
+  @override
+  String get deleteWord => 'BORRAR';
+
+  @override
+  String get cancelWord => 'CANCELAR';
+
+  @override
+  String get noSpaceTitle => 'SIN ESPACIO.';
+
+  @override
+  String get noSpaceBody => 'No podemos guardar fotos nuevas.\nTus series siguen guardándose.';
+
+  @override
+  String get freeSpace => 'LIBERAR ESPACIO';
+
+  @override
+  String get later => 'MÁS TARDE';
+
+  @override
+  String get fullWord => 'LLENO';
+
+  @override
+  String get vsWord => 'VS';
+
+  @override
+  String get photoSaved => 'Foto guardada';
+
+  @override
+  String get photoPickError => 'No se pudo abrir la cámara';
+
+  @override
+  String get setAsAfter => 'Toca una miniatura para compararla';
+
+  @override
+  String dayMonthUpper(int d, String m) {
+    return '$d $m';
+  }
 }

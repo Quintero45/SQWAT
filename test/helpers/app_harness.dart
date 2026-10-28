@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/app.dart';
 import 'package:sqwat/core/db/app_database.dart';
@@ -35,12 +36,14 @@ Future<ProviderContainer> pumpSqwat(
   String? location,
   Size size = const Size(400, 860),
   DateTime? now,
+  List<Override> overrides = const [],
 }) async {
   await tester.binding.setSurfaceSize(size);
   final container = ProviderContainer(
     overrides: [
       databaseProvider.overrideWithValue(db),
       if (now != null) clockProvider.overrideWithValue(() => now),
+      ...overrides,
     ],
   );
   await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const SqwatApp()));
