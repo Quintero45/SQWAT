@@ -48,6 +48,26 @@ flutter:
     - assets/figma/
     - assets/sounds/
     - assets/exercises/
+    - assets/exercises/deadlift_romanian_db/
+    - assets/exercises/walking_lunge/
+    - assets/exercises/calf_raise_seated/
+    - assets/exercises/bench_press_incline/
+    - assets/exercises/preacher_curl/
+    - assets/exercises/overhead_triceps_extension/
+    - assets/exercises/cable_crunch/
+    - assets/exercises/arnold_press/
+    - assets/exercises/good_morning/
+    - assets/exercises/pullover_db/
+    - assets/exercises/step_up/
+    - assets/exercises/glute_bridge/
+    - assets/exercises/inverted_row/
+    - assets/exercises/upright_row/
+    - assets/exercises/triceps_kickback/
+    - assets/exercises/chin_up/
+    - assets/exercises/bench_dip/
+    - assets/exercises/bench_press_close_grip/
+    - assets/exercises/front_raise/
+    - assets/exercises/ab_wheel_rollout/
     - assets/exercises/back_extension/
     - assets/exercises/barbell_row/
     - assets/exercises/bench_press/

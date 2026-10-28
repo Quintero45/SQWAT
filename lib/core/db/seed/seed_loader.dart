@@ -4,7 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../app_database.dart';
 
-/// Carga la biblioteca de ejercicios y plantillas desde `assets/seed/seed_v1.json`.
+/// Carga la biblioteca (60 ejercicios, seedVersion 3) y plantillas desde `assets/seed/seed_v1.json`.
 ///
 /// Aprenderás:
 /// - **Idempotente**: puedes llamarlo 100 veces y el resultado es el mismo

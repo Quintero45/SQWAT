@@ -14,7 +14,7 @@ void main() {
     final c = await pumpSqwat(t, db, location: Routes.workouts);
     await openWorkoutsSection(t, 'Biblioteca');
 
-    expect(textCi('40 ejercicios'), findsOneWidget);
+    expect(textCi('60 ejercicios'), findsOneWidget);
     await t.enterText(find.byKey(const Key('library-search')), 'biceps');
     await settle(t);
     expect(textCi('Curl de bíceps con barra'), findsOneWidget);
@@ -44,7 +44,7 @@ void main() {
     await settle(t, rounds: 4);
     late int n;
     await t.runAsync(() async => n = await db.exercisesDao.countActive());
-    expect(n, 41);
+    expect(n, 61);
     await tearDownApp(t, c, db);
   });
 

@@ -8,15 +8,17 @@ import 'package:sqwat/core/utils/normalize.dart';
 
 import '../../helpers/test_db.dart';
 
+bool c0(String s) => s.trim().isNotEmpty;
+
 void main() {
   late AppDatabase db;
   final json = File('assets/seed/seed_v1.json').readAsStringSync();
   setUp(() => db = newTestDatabase());
   tearDown(() => db.close());
 
-  test('carga 40 ejercicios, 3 fichas completas y 3 plantillas', () async {
+  test('carga 60 ejercicios, 3 fichas completas y 3 plantillas', () async {
     expect(await SeedLoader(db, () async => json).run(), isTrue);
-    expect(await db.exercisesDao.countActive(), 40);
+    expect(await db.exercisesDao.countActive(), 60);
     for (final id in ['squat_back', 'bench_press', 'deadlift']) {
       final c = await db.exercisesDao.contentFor(id);
       expect(c, isNotNull, reason: id);
@@ -32,20 +34,26 @@ void main() {
     await loader.run();
     await db.exercisesDao.toggleFavorite('deadlift', value: true);
     expect(await loader.run(), isFalse); // misma versión: no hace nada
-    expect(await db.exercisesDao.countActive(), 40);
+    expect(await db.exercisesDao.countActive(), 60);
 
     // Nueva versión del seed: se re-aplica, el favorito se conserva.
-    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 3;
+    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 4;
     expect(await SeedLoader(db, () async => jsonEncode(v2)).run(), isTrue);
     expect((await db.exercisesDao.byId('deadlift'))!.isFavorite, isTrue);
-    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '3');
+    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '4');
   });
 
   test(
-    'los 40 ejercicios tienen ficha completa (pasos, errores con por qué, 4 fotogramas)',
+    'los 60 ejercicios tienen ficha completa (pasos, errores con por qué, 4 fotogramas)',
     () async {
       await SeedLoader(db, () async => json).run();
-      for (final e in await db.select(db.exercises).get()) {
+      final all = await db.select(db.exercises).get();
+      expect(all, hasLength(60));
+      for (final e in all) {
+        final muscles = await db.exercisesDao.musclesFor(e.id);
+        expect(muscles.where((m) => m.role == 'primary'), isNotEmpty, reason: e.id);
+        expect(muscles.fold<int>(0, (a, m) => a + m.pct), 100, reason: e.id);
+        expect(c0(e.nameEs), isTrue, reason: e.id);
         final c = await db.exercisesDao.contentFor(e.id);
         expect(c, isNotNull, reason: e.id);
         expect(c!.stepsJson.length, greaterThanOrEqualTo(4), reason: e.id);
@@ -60,6 +68,48 @@ void main() {
       }
     },
   );
+
+  test('seed v3: los 20 ejercicios de Fase 3 y migración desde v2', () async {
+    const f3 = [
+      'deadlift_romanian_db',
+      'walking_lunge',
+      'calf_raise_seated',
+      'bench_press_incline',
+      'preacher_curl',
+      'overhead_triceps_extension',
+      'cable_crunch',
+      'arnold_press',
+      'good_morning',
+      'pullover_db',
+      'step_up',
+      'glute_bridge',
+      'inverted_row',
+      'upright_row',
+      'triceps_kickback',
+      'chin_up',
+      'bench_dip',
+      'bench_press_close_grip',
+      'front_raise',
+      'ab_wheel_rollout',
+    ];
+    final raw = jsonDecode(json) as Map<String, dynamic>;
+    expect(raw['seedVersion'], 3);
+    // Usuario con seed v2 (40 ejercicios y un favorito): al actualizar recibe los 20 nuevos.
+    final v2 = Map<String, dynamic>.of(raw)
+      ..['seedVersion'] = 2
+      ..['exercises'] = (raw['exercises'] as List<dynamic>).take(40).toList();
+    await SeedLoader(db, () async => jsonEncode(v2)).run();
+    expect(await db.exercisesDao.countActive(), 40);
+    await db.exercisesDao.toggleFavorite('squat_back', value: true);
+    expect(await SeedLoader(db, () async => json).run(), isTrue);
+    expect(await db.exercisesDao.countActive(), 60);
+    expect((await db.exercisesDao.byId('squat_back'))!.isFavorite, isTrue);
+    for (final id in f3) {
+      expect(await db.exercisesDao.contentFor(id), isNotNull, reason: id);
+    }
+    final chin = await db.exercisesDao.searchBySlug(normalizeForSearch('dominadas supinas'));
+    expect(chin.map((e) => e.id), contains('chin_up'));
+  });
 
   test('búsqueda sin acentos y por músculo', () async {
     await SeedLoader(db, () async => json).run();
