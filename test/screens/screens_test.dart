@@ -66,6 +66,8 @@ void main() {
   }) async {
     var location = location0;
     final db = await seededDb(t, onboarded: onboarded);
+    // Mapas corporales ya leídos: la captura no depende del orden de los tests.
+    await t.runAsync(() => BodyMap.preload(rootBundle));
     if (before != null) await t.runAsync(() async => location = (await before(db)) ?? location);
     if (withTemplate) {
       // Antes de montar la app: con la UI viva, runAsync + transacción se cuelga.
