@@ -7,6 +7,7 @@ import '../../generated_migrations/schema.dart';
 import '../../generated_migrations/schema_v1.dart' as v1;
 import '../../generated_migrations/schema_v3.dart' as v3;
 import '../../generated_migrations/schema_v4.dart' as v4;
+import '../../generated_migrations/schema_v5.dart' as v5;
 import '../../helpers/test_db.dart';
 
 /// Aprenderás: los esquemas de cada versión se guardan en `drift_schemas/`
@@ -172,6 +173,53 @@ void main() {
     expect(await db.select(db.importJobs).get(), isEmpty);
     final gym = (await db.select(db.gymModeSettingsTable).get()).single;
     expect((gym.keepScreenOn, gym.autoLock, gym.hand), (true, true, 'right'));
+    await db.close();
+  });
+
+  test('v5 → v6: el esquema migrado coincide con el esquema nuevo', () async {
+    final connection = await verifier.startAt(5);
+    final db = AppDatabase(connection);
+    await verifier.migrateAndValidate(db, 6);
+    await db.close();
+  });
+
+  test('v5 → v6: conserva sesiones, planes y modo gym; añade compartir, sueño y widgets', () async {
+    final schema = await verifier.schemaAt(5);
+    final old = v5.DatabaseAtV5(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO exercises (id, name_es, name_en, slug, type) '
+      "VALUES ('squat', 'Sentadilla', 'Squat', 'sentadilla', 'compuesto')",
+    );
+    await old.customStatement("INSERT INTO routines (id, name) VALUES ('r1', 'Pierna')");
+    await old.customStatement(
+      'INSERT INTO sessions (id, routine_id, started_at, ended_at, volume_kg) '
+      "VALUES ('s1', 'r1', 1761580800, 1761584400, 12400)",
+    );
+    await old.customStatement(
+      'INSERT INTO set_logs (id, session_id, exercise_id, set_index, kg, reps, set_type, done_at) '
+      "VALUES ('a', 's1', 'squat', 0, 125, 5, 'normal', 1761581000)",
+    );
+    await old.customStatement(
+      'INSERT INTO plans (id, name, weeks, days_per_week, progression_json) '
+      "VALUES ('p1', 'Fuerza', 8, 3, '{}')",
+    );
+    await old.customStatement("INSERT INTO gym_mode_settings (id, hand) VALUES ('me', 'left')");
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    expect((await db.select(db.sessions).get()).single.volumeKg, 12400);
+    expect((await db.select(db.setLogs).get()).single.kg, 125);
+    expect((await db.select(db.plans).get()).single.name, 'Fuerza');
+    expect((await db.select(db.gymModeSettingsTable).get()).single.hand, 'left');
+    // share_prefs: una fila con los valores de Miller (peso visible por defecto).
+    final sp = (await db.select(db.sharePrefsTable).get()).single;
+    expect(
+      (sp.template, sp.format, sp.showWeight, sp.background, sp.prBadge),
+      ('poster', 'post4x5', true, 'volt', true),
+    );
+    expect(await db.select(db.sleepLogs).get(), isEmpty);
+    expect(await db.select(db.energyCheckins).get(), isEmpty);
+    expect(await db.select(db.widgetConfigs).get(), isEmpty);
     await db.close();
   });
 }

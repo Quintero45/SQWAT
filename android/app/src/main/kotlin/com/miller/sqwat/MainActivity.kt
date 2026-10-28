@@ -30,6 +30,10 @@ class MainActivity : FlutterActivity() {
                 result.success(null)
             } else result.notImplemented()
         }
+        // Canal "sqwat/share": enviar la imagen a una app concreta o guardarla (F14-03).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/share").setMethodCallHandler { call, result ->
+            ShareHandler.handle(this, call, result)
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/files").setMethodCallHandler { call, result ->
             if (pending != null) {
                 result.error("busy", "Selector ya abierto", null); return@setMethodCallHandler

@@ -1,5 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/router.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -119,7 +124,13 @@ class _UnlockCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 40),
                           SqPressable(
-                            onTap: () => showSqToast(context, l.comingSoon),
+                            key: const Key('unlock-share'),
+                            onTap: () {
+                              // F14-04: el arte del logro ya está listo; 1 toque más y se comparte.
+                              final router = GoRouter.of(context);
+                              Navigator.of(context).pop();
+                              unawaited(router.push(Routes.shareAchievement(d.id)));
+                            },
                             child: Container(
                               height: 50,
                               alignment: Alignment.center,

@@ -8,6 +8,7 @@ enum SqButtonVariant { primary, secondary, ghost, danger }
 
 enum SqButtonSize {
   l(56),
+  ml(52),
   m(48),
   s(40);
 

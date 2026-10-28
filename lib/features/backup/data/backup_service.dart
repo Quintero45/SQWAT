@@ -44,6 +44,10 @@ const _phase3 = {
   'plan_enrollments',
   'import_jobs',
   'gym_mode_settings',
+  // Fase 4
+  'share_prefs',
+  'sleep_logs',
+  'energy_checkins',
 };
 
 const _order = [
@@ -72,6 +76,9 @@ const _order = [
   'measurements',
   'progress_photos',
   'notification_prefs',
+  'share_prefs',
+  'sleep_logs',
+  'energy_checkins',
 ];
 
 class BackupService {
@@ -177,6 +184,9 @@ class BackupService {
           // Copia anterior a los planes: las rutinas del plan ya no existen.
           await _db.customStatement('UPDATE plan_enrollments SET active = 0 WHERE active = 1');
           await _db.customStatement('UPDATE plan_sessions SET routine_id = NULL');
+        }
+        if (existing.contains('share_prefs')) {
+          await _db.customStatement("INSERT OR IGNORE INTO share_prefs (id) VALUES ('me')");
         }
         if (existing.contains('gym_mode_settings')) {
           await _db.customStatement("INSERT OR IGNORE INTO gym_mode_settings (id) VALUES ('me')");

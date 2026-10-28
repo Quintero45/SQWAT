@@ -11224,6 +11224,1116 @@ class GymModeSettingsTableCompanion extends UpdateCompanion<GymModeSettings> {
   }
 }
 
+class $SharePrefsTableTable extends SharePrefsTable
+    with TableInfo<$SharePrefsTableTable, SharePrefs> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SharePrefsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('me'),
+  );
+  static const VerificationMeta _templateMeta = const VerificationMeta('template');
+  @override
+  late final GeneratedColumn<String> template = GeneratedColumn<String>(
+    'template',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('poster'),
+  );
+  static const VerificationMeta _formatMeta = const VerificationMeta('format');
+  @override
+  late final GeneratedColumn<String> format = GeneratedColumn<String>(
+    'format',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('post4x5'),
+  );
+  static const VerificationMeta _showWeightMeta = const VerificationMeta('showWeight');
+  @override
+  late final GeneratedColumn<bool> showWeight = GeneratedColumn<bool>(
+    'show_weight',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("show_weight" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _backgroundMeta = const VerificationMeta('background');
+  @override
+  late final GeneratedColumn<String> background = GeneratedColumn<String>(
+    'background',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('volt'),
+  );
+  static const VerificationMeta _prBadgeMeta = const VerificationMeta('prBadge');
+  @override
+  late final GeneratedColumn<bool> prBadge = GeneratedColumn<bool>(
+    'pr_badge',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("pr_badge" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, template, format, showWeight, background, prBadge];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'share_prefs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SharePrefs> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('template')) {
+      context.handle(
+        _templateMeta,
+        template.isAcceptableOrUnknown(data['template']!, _templateMeta),
+      );
+    }
+    if (data.containsKey('format')) {
+      context.handle(_formatMeta, format.isAcceptableOrUnknown(data['format']!, _formatMeta));
+    }
+    if (data.containsKey('show_weight')) {
+      context.handle(
+        _showWeightMeta,
+        showWeight.isAcceptableOrUnknown(data['show_weight']!, _showWeightMeta),
+      );
+    }
+    if (data.containsKey('background')) {
+      context.handle(
+        _backgroundMeta,
+        background.isAcceptableOrUnknown(data['background']!, _backgroundMeta),
+      );
+    }
+    if (data.containsKey('pr_badge')) {
+      context.handle(_prBadgeMeta, prBadge.isAcceptableOrUnknown(data['pr_badge']!, _prBadgeMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SharePrefs map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SharePrefs(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      template: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}template'],
+      )!,
+      format: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}format'],
+      )!,
+      showWeight: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}show_weight'],
+      )!,
+      background: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}background'],
+      )!,
+      prBadge: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pr_badge'],
+      )!,
+    );
+  }
+
+  @override
+  $SharePrefsTableTable createAlias(String alias) {
+    return $SharePrefsTableTable(attachedDatabase, alias);
+  }
+}
+
+class SharePrefs extends DataClass implements Insertable<SharePrefs> {
+  final String id;
+  final String template;
+  final String format;
+  final bool showWeight;
+  final String background;
+  final bool prBadge;
+  const SharePrefs({
+    required this.id,
+    required this.template,
+    required this.format,
+    required this.showWeight,
+    required this.background,
+    required this.prBadge,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['template'] = Variable<String>(template);
+    map['format'] = Variable<String>(format);
+    map['show_weight'] = Variable<bool>(showWeight);
+    map['background'] = Variable<String>(background);
+    map['pr_badge'] = Variable<bool>(prBadge);
+    return map;
+  }
+
+  SharePrefsTableCompanion toCompanion(bool nullToAbsent) {
+    return SharePrefsTableCompanion(
+      id: Value(id),
+      template: Value(template),
+      format: Value(format),
+      showWeight: Value(showWeight),
+      background: Value(background),
+      prBadge: Value(prBadge),
+    );
+  }
+
+  factory SharePrefs.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SharePrefs(
+      id: serializer.fromJson<String>(json['id']),
+      template: serializer.fromJson<String>(json['template']),
+      format: serializer.fromJson<String>(json['format']),
+      showWeight: serializer.fromJson<bool>(json['showWeight']),
+      background: serializer.fromJson<String>(json['background']),
+      prBadge: serializer.fromJson<bool>(json['prBadge']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'template': serializer.toJson<String>(template),
+      'format': serializer.toJson<String>(format),
+      'showWeight': serializer.toJson<bool>(showWeight),
+      'background': serializer.toJson<String>(background),
+      'prBadge': serializer.toJson<bool>(prBadge),
+    };
+  }
+
+  SharePrefs copyWith({
+    String? id,
+    String? template,
+    String? format,
+    bool? showWeight,
+    String? background,
+    bool? prBadge,
+  }) => SharePrefs(
+    id: id ?? this.id,
+    template: template ?? this.template,
+    format: format ?? this.format,
+    showWeight: showWeight ?? this.showWeight,
+    background: background ?? this.background,
+    prBadge: prBadge ?? this.prBadge,
+  );
+  SharePrefs copyWithCompanion(SharePrefsTableCompanion data) {
+    return SharePrefs(
+      id: data.id.present ? data.id.value : this.id,
+      template: data.template.present ? data.template.value : this.template,
+      format: data.format.present ? data.format.value : this.format,
+      showWeight: data.showWeight.present ? data.showWeight.value : this.showWeight,
+      background: data.background.present ? data.background.value : this.background,
+      prBadge: data.prBadge.present ? data.prBadge.value : this.prBadge,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SharePrefs(')
+          ..write('id: $id, ')
+          ..write('template: $template, ')
+          ..write('format: $format, ')
+          ..write('showWeight: $showWeight, ')
+          ..write('background: $background, ')
+          ..write('prBadge: $prBadge')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, template, format, showWeight, background, prBadge);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SharePrefs &&
+          other.id == this.id &&
+          other.template == this.template &&
+          other.format == this.format &&
+          other.showWeight == this.showWeight &&
+          other.background == this.background &&
+          other.prBadge == this.prBadge);
+}
+
+class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
+  final Value<String> id;
+  final Value<String> template;
+  final Value<String> format;
+  final Value<bool> showWeight;
+  final Value<String> background;
+  final Value<bool> prBadge;
+  final Value<int> rowid;
+  const SharePrefsTableCompanion({
+    this.id = const Value.absent(),
+    this.template = const Value.absent(),
+    this.format = const Value.absent(),
+    this.showWeight = const Value.absent(),
+    this.background = const Value.absent(),
+    this.prBadge = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SharePrefsTableCompanion.insert({
+    this.id = const Value.absent(),
+    this.template = const Value.absent(),
+    this.format = const Value.absent(),
+    this.showWeight = const Value.absent(),
+    this.background = const Value.absent(),
+    this.prBadge = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  static Insertable<SharePrefs> custom({
+    Expression<String>? id,
+    Expression<String>? template,
+    Expression<String>? format,
+    Expression<bool>? showWeight,
+    Expression<String>? background,
+    Expression<bool>? prBadge,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (template != null) 'template': template,
+      if (format != null) 'format': format,
+      if (showWeight != null) 'show_weight': showWeight,
+      if (background != null) 'background': background,
+      if (prBadge != null) 'pr_badge': prBadge,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SharePrefsTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? template,
+    Value<String>? format,
+    Value<bool>? showWeight,
+    Value<String>? background,
+    Value<bool>? prBadge,
+    Value<int>? rowid,
+  }) {
+    return SharePrefsTableCompanion(
+      id: id ?? this.id,
+      template: template ?? this.template,
+      format: format ?? this.format,
+      showWeight: showWeight ?? this.showWeight,
+      background: background ?? this.background,
+      prBadge: prBadge ?? this.prBadge,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (template.present) {
+      map['template'] = Variable<String>(template.value);
+    }
+    if (format.present) {
+      map['format'] = Variable<String>(format.value);
+    }
+    if (showWeight.present) {
+      map['show_weight'] = Variable<bool>(showWeight.value);
+    }
+    if (background.present) {
+      map['background'] = Variable<String>(background.value);
+    }
+    if (prBadge.present) {
+      map['pr_badge'] = Variable<bool>(prBadge.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SharePrefsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('template: $template, ')
+          ..write('format: $format, ')
+          ..write('showWeight: $showWeight, ')
+          ..write('background: $background, ')
+          ..write('prBadge: $prBadge, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SleepLogsTable extends SleepLogs with TableInfo<$SleepLogsTable, SleepLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SleepLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _hoursMeta = const VerificationMeta('hours');
+  @override
+  late final GeneratedColumn<double> hours = GeneratedColumn<double>(
+    'hours',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _qualityMeta = const VerificationMeta('quality');
+  @override
+  late final GeneratedColumn<int> quality = GeneratedColumn<int>(
+    'quality',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('quality BETWEEN 1 AND 4'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bedTimeMeta = const VerificationMeta('bedTime');
+  @override
+  late final GeneratedColumn<int> bedTime = GeneratedColumn<int>(
+    'bed_time',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _wakeTimeMeta = const VerificationMeta('wakeTime');
+  @override
+  late final GeneratedColumn<int> wakeTime = GeneratedColumn<int>(
+    'wake_time',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, hours, quality, bedTime, wakeTime];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sleep_logs';
+  @override
+  VerificationContext validateIntegrity(Insertable<SleepLog> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('date')) {
+      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('hours')) {
+      context.handle(_hoursMeta, hours.isAcceptableOrUnknown(data['hours']!, _hoursMeta));
+    } else if (isInserting) {
+      context.missing(_hoursMeta);
+    }
+    if (data.containsKey('quality')) {
+      context.handle(_qualityMeta, quality.isAcceptableOrUnknown(data['quality']!, _qualityMeta));
+    } else if (isInserting) {
+      context.missing(_qualityMeta);
+    }
+    if (data.containsKey('bed_time')) {
+      context.handle(_bedTimeMeta, bedTime.isAcceptableOrUnknown(data['bed_time']!, _bedTimeMeta));
+    }
+    if (data.containsKey('wake_time')) {
+      context.handle(
+        _wakeTimeMeta,
+        wakeTime.isAcceptableOrUnknown(data['wake_time']!, _wakeTimeMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SleepLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SleepLog(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      date: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}date'])!,
+      hours: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}hours'],
+      )!,
+      quality: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quality'],
+      )!,
+      bedTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bed_time'],
+      ),
+      wakeTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}wake_time'],
+      ),
+    );
+  }
+
+  @override
+  $SleepLogsTable createAlias(String alias) {
+    return $SleepLogsTable(attachedDatabase, alias);
+  }
+}
+
+class SleepLog extends DataClass implements Insertable<SleepLog> {
+  final int id;
+  final String date;
+  final double hours;
+  final int quality;
+  final int? bedTime;
+  final int? wakeTime;
+  const SleepLog({
+    required this.id,
+    required this.date,
+    required this.hours,
+    required this.quality,
+    this.bedTime,
+    this.wakeTime,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['date'] = Variable<String>(date);
+    map['hours'] = Variable<double>(hours);
+    map['quality'] = Variable<int>(quality);
+    if (!nullToAbsent || bedTime != null) {
+      map['bed_time'] = Variable<int>(bedTime);
+    }
+    if (!nullToAbsent || wakeTime != null) {
+      map['wake_time'] = Variable<int>(wakeTime);
+    }
+    return map;
+  }
+
+  SleepLogsCompanion toCompanion(bool nullToAbsent) {
+    return SleepLogsCompanion(
+      id: Value(id),
+      date: Value(date),
+      hours: Value(hours),
+      quality: Value(quality),
+      bedTime: bedTime == null && nullToAbsent ? const Value.absent() : Value(bedTime),
+      wakeTime: wakeTime == null && nullToAbsent ? const Value.absent() : Value(wakeTime),
+    );
+  }
+
+  factory SleepLog.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SleepLog(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<String>(json['date']),
+      hours: serializer.fromJson<double>(json['hours']),
+      quality: serializer.fromJson<int>(json['quality']),
+      bedTime: serializer.fromJson<int?>(json['bedTime']),
+      wakeTime: serializer.fromJson<int?>(json['wakeTime']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<String>(date),
+      'hours': serializer.toJson<double>(hours),
+      'quality': serializer.toJson<int>(quality),
+      'bedTime': serializer.toJson<int?>(bedTime),
+      'wakeTime': serializer.toJson<int?>(wakeTime),
+    };
+  }
+
+  SleepLog copyWith({
+    int? id,
+    String? date,
+    double? hours,
+    int? quality,
+    Value<int?> bedTime = const Value.absent(),
+    Value<int?> wakeTime = const Value.absent(),
+  }) => SleepLog(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    hours: hours ?? this.hours,
+    quality: quality ?? this.quality,
+    bedTime: bedTime.present ? bedTime.value : this.bedTime,
+    wakeTime: wakeTime.present ? wakeTime.value : this.wakeTime,
+  );
+  SleepLog copyWithCompanion(SleepLogsCompanion data) {
+    return SleepLog(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      hours: data.hours.present ? data.hours.value : this.hours,
+      quality: data.quality.present ? data.quality.value : this.quality,
+      bedTime: data.bedTime.present ? data.bedTime.value : this.bedTime,
+      wakeTime: data.wakeTime.present ? data.wakeTime.value : this.wakeTime,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SleepLog(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('hours: $hours, ')
+          ..write('quality: $quality, ')
+          ..write('bedTime: $bedTime, ')
+          ..write('wakeTime: $wakeTime')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, hours, quality, bedTime, wakeTime);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SleepLog &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.hours == this.hours &&
+          other.quality == this.quality &&
+          other.bedTime == this.bedTime &&
+          other.wakeTime == this.wakeTime);
+}
+
+class SleepLogsCompanion extends UpdateCompanion<SleepLog> {
+  final Value<int> id;
+  final Value<String> date;
+  final Value<double> hours;
+  final Value<int> quality;
+  final Value<int?> bedTime;
+  final Value<int?> wakeTime;
+  const SleepLogsCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.hours = const Value.absent(),
+    this.quality = const Value.absent(),
+    this.bedTime = const Value.absent(),
+    this.wakeTime = const Value.absent(),
+  });
+  SleepLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required String date,
+    required double hours,
+    required int quality,
+    this.bedTime = const Value.absent(),
+    this.wakeTime = const Value.absent(),
+  }) : date = Value(date),
+       hours = Value(hours),
+       quality = Value(quality);
+  static Insertable<SleepLog> custom({
+    Expression<int>? id,
+    Expression<String>? date,
+    Expression<double>? hours,
+    Expression<int>? quality,
+    Expression<int>? bedTime,
+    Expression<int>? wakeTime,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (hours != null) 'hours': hours,
+      if (quality != null) 'quality': quality,
+      if (bedTime != null) 'bed_time': bedTime,
+      if (wakeTime != null) 'wake_time': wakeTime,
+    });
+  }
+
+  SleepLogsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? date,
+    Value<double>? hours,
+    Value<int>? quality,
+    Value<int?>? bedTime,
+    Value<int?>? wakeTime,
+  }) {
+    return SleepLogsCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      hours: hours ?? this.hours,
+      quality: quality ?? this.quality,
+      bedTime: bedTime ?? this.bedTime,
+      wakeTime: wakeTime ?? this.wakeTime,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (hours.present) {
+      map['hours'] = Variable<double>(hours.value);
+    }
+    if (quality.present) {
+      map['quality'] = Variable<int>(quality.value);
+    }
+    if (bedTime.present) {
+      map['bed_time'] = Variable<int>(bedTime.value);
+    }
+    if (wakeTime.present) {
+      map['wake_time'] = Variable<int>(wakeTime.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SleepLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('hours: $hours, ')
+          ..write('quality: $quality, ')
+          ..write('bedTime: $bedTime, ')
+          ..write('wakeTime: $wakeTime')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EnergyCheckinsTable extends EnergyCheckins
+    with TableInfo<$EnergyCheckinsTable, EnergyCheckin> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnergyCheckinsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<int> level = GeneratedColumn<int>(
+    'level',
+    aliasedName,
+    false,
+    check: () => const CustomExpression<bool>('level BETWEEN 1 AND 5'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, level];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'energy_checkins';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EnergyCheckin> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('date')) {
+      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('level')) {
+      context.handle(_levelMeta, level.isAcceptableOrUnknown(data['level']!, _levelMeta));
+    } else if (isInserting) {
+      context.missing(_levelMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EnergyCheckin map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EnergyCheckin(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      date: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}date'])!,
+      level: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}level'])!,
+    );
+  }
+
+  @override
+  $EnergyCheckinsTable createAlias(String alias) {
+    return $EnergyCheckinsTable(attachedDatabase, alias);
+  }
+}
+
+class EnergyCheckin extends DataClass implements Insertable<EnergyCheckin> {
+  final int id;
+  final String date;
+  final int level;
+  const EnergyCheckin({required this.id, required this.date, required this.level});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['date'] = Variable<String>(date);
+    map['level'] = Variable<int>(level);
+    return map;
+  }
+
+  EnergyCheckinsCompanion toCompanion(bool nullToAbsent) {
+    return EnergyCheckinsCompanion(id: Value(id), date: Value(date), level: Value(level));
+  }
+
+  factory EnergyCheckin.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EnergyCheckin(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<String>(json['date']),
+      level: serializer.fromJson<int>(json['level']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<String>(date),
+      'level': serializer.toJson<int>(level),
+    };
+  }
+
+  EnergyCheckin copyWith({int? id, String? date, int? level}) =>
+      EnergyCheckin(id: id ?? this.id, date: date ?? this.date, level: level ?? this.level);
+  EnergyCheckin copyWithCompanion(EnergyCheckinsCompanion data) {
+    return EnergyCheckin(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      level: data.level.present ? data.level.value : this.level,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyCheckin(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('level: $level')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, level);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EnergyCheckin &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.level == this.level);
+}
+
+class EnergyCheckinsCompanion extends UpdateCompanion<EnergyCheckin> {
+  final Value<int> id;
+  final Value<String> date;
+  final Value<int> level;
+  const EnergyCheckinsCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.level = const Value.absent(),
+  });
+  EnergyCheckinsCompanion.insert({
+    this.id = const Value.absent(),
+    required String date,
+    required int level,
+  }) : date = Value(date),
+       level = Value(level);
+  static Insertable<EnergyCheckin> custom({
+    Expression<int>? id,
+    Expression<String>? date,
+    Expression<int>? level,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (level != null) 'level': level,
+    });
+  }
+
+  EnergyCheckinsCompanion copyWith({Value<int>? id, Value<String>? date, Value<int>? level}) {
+    return EnergyCheckinsCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      level: level ?? this.level,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<int>(level.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyCheckinsCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('level: $level')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WidgetConfigsTable extends WidgetConfigs with TableInfo<$WidgetConfigsTable, WidgetConfig> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WidgetConfigsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _widgetIdMeta = const VerificationMeta('widgetId');
+  @override
+  late final GeneratedColumn<int> widgetId = GeneratedColumn<int>(
+    'widget_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [widgetId, kind];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'widget_configs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WidgetConfig> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('widget_id')) {
+      context.handle(
+        _widgetIdMeta,
+        widgetId.isAcceptableOrUnknown(data['widget_id']!, _widgetIdMeta),
+      );
+    }
+    if (data.containsKey('kind')) {
+      context.handle(_kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {widgetId};
+  @override
+  WidgetConfig map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WidgetConfig(
+      widgetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}widget_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+    );
+  }
+
+  @override
+  $WidgetConfigsTable createAlias(String alias) {
+    return $WidgetConfigsTable(attachedDatabase, alias);
+  }
+}
+
+class WidgetConfig extends DataClass implements Insertable<WidgetConfig> {
+  final int widgetId;
+  final String kind;
+  const WidgetConfig({required this.widgetId, required this.kind});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['widget_id'] = Variable<int>(widgetId);
+    map['kind'] = Variable<String>(kind);
+    return map;
+  }
+
+  WidgetConfigsCompanion toCompanion(bool nullToAbsent) {
+    return WidgetConfigsCompanion(widgetId: Value(widgetId), kind: Value(kind));
+  }
+
+  factory WidgetConfig.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WidgetConfig(
+      widgetId: serializer.fromJson<int>(json['widgetId']),
+      kind: serializer.fromJson<String>(json['kind']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'widgetId': serializer.toJson<int>(widgetId),
+      'kind': serializer.toJson<String>(kind),
+    };
+  }
+
+  WidgetConfig copyWith({int? widgetId, String? kind}) =>
+      WidgetConfig(widgetId: widgetId ?? this.widgetId, kind: kind ?? this.kind);
+  WidgetConfig copyWithCompanion(WidgetConfigsCompanion data) {
+    return WidgetConfig(
+      widgetId: data.widgetId.present ? data.widgetId.value : this.widgetId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WidgetConfig(')
+          ..write('widgetId: $widgetId, ')
+          ..write('kind: $kind')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(widgetId, kind);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WidgetConfig && other.widgetId == this.widgetId && other.kind == this.kind);
+}
+
+class WidgetConfigsCompanion extends UpdateCompanion<WidgetConfig> {
+  final Value<int> widgetId;
+  final Value<String> kind;
+  const WidgetConfigsCompanion({
+    this.widgetId = const Value.absent(),
+    this.kind = const Value.absent(),
+  });
+  WidgetConfigsCompanion.insert({this.widgetId = const Value.absent(), required String kind})
+    : kind = Value(kind);
+  static Insertable<WidgetConfig> custom({Expression<int>? widgetId, Expression<String>? kind}) {
+    return RawValuesInsertable({
+      if (widgetId != null) 'widget_id': widgetId,
+      if (kind != null) 'kind': kind,
+    });
+  }
+
+  WidgetConfigsCompanion copyWith({Value<int>? widgetId, Value<String>? kind}) {
+    return WidgetConfigsCompanion(widgetId: widgetId ?? this.widgetId, kind: kind ?? this.kind);
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (widgetId.present) {
+      map['widget_id'] = Variable<int>(widgetId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WidgetConfigsCompanion(')
+          ..write('widgetId: $widgetId, ')
+          ..write('kind: $kind')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -11254,6 +12364,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $PlanEnrollmentsTable planEnrollments = $PlanEnrollmentsTable(this);
   late final $GymModeSettingsTableTable gymModeSettingsTable = $GymModeSettingsTableTable(this);
+  late final $SharePrefsTableTable sharePrefsTable = $SharePrefsTableTable(this);
+  late final $SleepLogsTable sleepLogs = $SleepLogsTable(this);
+  late final $EnergyCheckinsTable energyCheckins = $EnergyCheckinsTable(this);
+  late final $WidgetConfigsTable widgetConfigs = $WidgetConfigsTable(this);
   late final Index idxExercisesFavorite = Index(
     'idx_exercises_favorite',
     'CREATE INDEX idx_exercises_favorite ON exercises (is_favorite)',
@@ -11320,6 +12434,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     notificationPrefsTable,
     planEnrollments,
     gymModeSettingsTable,
+    sharePrefsTable,
+    sleepLogs,
+    energyCheckins,
+    widgetConfigs,
     idxExercisesFavorite,
     idxExerciseMusclesMuscle,
     idxRoutineExercisesPos,
@@ -19276,6 +20394,588 @@ typedef $$GymModeSettingsTableTableProcessedTableManager =
       GymModeSettings,
       PrefetchHooks Function()
     >;
+typedef $$SharePrefsTableTableCreateCompanionBuilder =
+    SharePrefsTableCompanion Function({
+      Value<String> id,
+      Value<String> template,
+      Value<String> format,
+      Value<bool> showWeight,
+      Value<String> background,
+      Value<bool> prBadge,
+      Value<int> rowid,
+    });
+typedef $$SharePrefsTableTableUpdateCompanionBuilder =
+    SharePrefsTableCompanion Function({
+      Value<String> id,
+      Value<String> template,
+      Value<String> format,
+      Value<bool> showWeight,
+      Value<String> background,
+      Value<bool> prBadge,
+      Value<int> rowid,
+    });
+
+class $$SharePrefsTableTableFilterComposer extends Composer<_$AppDatabase, $SharePrefsTableTable> {
+  $$SharePrefsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get template =>
+      $composableBuilder(column: $table.template, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get format =>
+      $composableBuilder(column: $table.format, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get showWeight =>
+      $composableBuilder(column: $table.showWeight, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get background =>
+      $composableBuilder(column: $table.background, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get prBadge =>
+      $composableBuilder(column: $table.prBadge, builder: (column) => ColumnFilters(column));
+}
+
+class $$SharePrefsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $SharePrefsTableTable> {
+  $$SharePrefsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get template =>
+      $composableBuilder(column: $table.template, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get format =>
+      $composableBuilder(column: $table.format, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get showWeight =>
+      $composableBuilder(column: $table.showWeight, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get background =>
+      $composableBuilder(column: $table.background, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get prBadge =>
+      $composableBuilder(column: $table.prBadge, builder: (column) => ColumnOrderings(column));
+}
+
+class $$SharePrefsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SharePrefsTableTable> {
+  $$SharePrefsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get template =>
+      $composableBuilder(column: $table.template, builder: (column) => column);
+
+  GeneratedColumn<String> get format =>
+      $composableBuilder(column: $table.format, builder: (column) => column);
+
+  GeneratedColumn<bool> get showWeight =>
+      $composableBuilder(column: $table.showWeight, builder: (column) => column);
+
+  GeneratedColumn<String> get background =>
+      $composableBuilder(column: $table.background, builder: (column) => column);
+
+  GeneratedColumn<bool> get prBadge =>
+      $composableBuilder(column: $table.prBadge, builder: (column) => column);
+}
+
+class $$SharePrefsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SharePrefsTableTable,
+          SharePrefs,
+          $$SharePrefsTableTableFilterComposer,
+          $$SharePrefsTableTableOrderingComposer,
+          $$SharePrefsTableTableAnnotationComposer,
+          $$SharePrefsTableTableCreateCompanionBuilder,
+          $$SharePrefsTableTableUpdateCompanionBuilder,
+          (SharePrefs, BaseReferences<_$AppDatabase, $SharePrefsTableTable, SharePrefs>),
+          SharePrefs,
+          PrefetchHooks Function()
+        > {
+  $$SharePrefsTableTableTableManager(_$AppDatabase db, $SharePrefsTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SharePrefsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SharePrefsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SharePrefsTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> template = const Value.absent(),
+                Value<String> format = const Value.absent(),
+                Value<bool> showWeight = const Value.absent(),
+                Value<String> background = const Value.absent(),
+                Value<bool> prBadge = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SharePrefsTableCompanion(
+                id: id,
+                template: template,
+                format: format,
+                showWeight: showWeight,
+                background: background,
+                prBadge: prBadge,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> template = const Value.absent(),
+                Value<String> format = const Value.absent(),
+                Value<bool> showWeight = const Value.absent(),
+                Value<String> background = const Value.absent(),
+                Value<bool> prBadge = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SharePrefsTableCompanion.insert(
+                id: id,
+                template: template,
+                format: format,
+                showWeight: showWeight,
+                background: background,
+                prBadge: prBadge,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SharePrefsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SharePrefsTableTable,
+      SharePrefs,
+      $$SharePrefsTableTableFilterComposer,
+      $$SharePrefsTableTableOrderingComposer,
+      $$SharePrefsTableTableAnnotationComposer,
+      $$SharePrefsTableTableCreateCompanionBuilder,
+      $$SharePrefsTableTableUpdateCompanionBuilder,
+      (SharePrefs, BaseReferences<_$AppDatabase, $SharePrefsTableTable, SharePrefs>),
+      SharePrefs,
+      PrefetchHooks Function()
+    >;
+typedef $$SleepLogsTableCreateCompanionBuilder =
+    SleepLogsCompanion Function({
+      Value<int> id,
+      required String date,
+      required double hours,
+      required int quality,
+      Value<int?> bedTime,
+      Value<int?> wakeTime,
+    });
+typedef $$SleepLogsTableUpdateCompanionBuilder =
+    SleepLogsCompanion Function({
+      Value<int> id,
+      Value<String> date,
+      Value<double> hours,
+      Value<int> quality,
+      Value<int?> bedTime,
+      Value<int?> wakeTime,
+    });
+
+class $$SleepLogsTableFilterComposer extends Composer<_$AppDatabase, $SleepLogsTable> {
+  $$SleepLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get hours =>
+      $composableBuilder(column: $table.hours, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get quality =>
+      $composableBuilder(column: $table.quality, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get bedTime =>
+      $composableBuilder(column: $table.bedTime, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get wakeTime =>
+      $composableBuilder(column: $table.wakeTime, builder: (column) => ColumnFilters(column));
+}
+
+class $$SleepLogsTableOrderingComposer extends Composer<_$AppDatabase, $SleepLogsTable> {
+  $$SleepLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get hours =>
+      $composableBuilder(column: $table.hours, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get quality =>
+      $composableBuilder(column: $table.quality, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get bedTime =>
+      $composableBuilder(column: $table.bedTime, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get wakeTime =>
+      $composableBuilder(column: $table.wakeTime, builder: (column) => ColumnOrderings(column));
+}
+
+class $$SleepLogsTableAnnotationComposer extends Composer<_$AppDatabase, $SleepLogsTable> {
+  $$SleepLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<double> get hours =>
+      $composableBuilder(column: $table.hours, builder: (column) => column);
+
+  GeneratedColumn<int> get quality =>
+      $composableBuilder(column: $table.quality, builder: (column) => column);
+
+  GeneratedColumn<int> get bedTime =>
+      $composableBuilder(column: $table.bedTime, builder: (column) => column);
+
+  GeneratedColumn<int> get wakeTime =>
+      $composableBuilder(column: $table.wakeTime, builder: (column) => column);
+}
+
+class $$SleepLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SleepLogsTable,
+          SleepLog,
+          $$SleepLogsTableFilterComposer,
+          $$SleepLogsTableOrderingComposer,
+          $$SleepLogsTableAnnotationComposer,
+          $$SleepLogsTableCreateCompanionBuilder,
+          $$SleepLogsTableUpdateCompanionBuilder,
+          (SleepLog, BaseReferences<_$AppDatabase, $SleepLogsTable, SleepLog>),
+          SleepLog,
+          PrefetchHooks Function()
+        > {
+  $$SleepLogsTableTableManager(_$AppDatabase db, $SleepLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$SleepLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$SleepLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SleepLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<double> hours = const Value.absent(),
+                Value<int> quality = const Value.absent(),
+                Value<int?> bedTime = const Value.absent(),
+                Value<int?> wakeTime = const Value.absent(),
+              }) => SleepLogsCompanion(
+                id: id,
+                date: date,
+                hours: hours,
+                quality: quality,
+                bedTime: bedTime,
+                wakeTime: wakeTime,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String date,
+                required double hours,
+                required int quality,
+                Value<int?> bedTime = const Value.absent(),
+                Value<int?> wakeTime = const Value.absent(),
+              }) => SleepLogsCompanion.insert(
+                id: id,
+                date: date,
+                hours: hours,
+                quality: quality,
+                bedTime: bedTime,
+                wakeTime: wakeTime,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SleepLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SleepLogsTable,
+      SleepLog,
+      $$SleepLogsTableFilterComposer,
+      $$SleepLogsTableOrderingComposer,
+      $$SleepLogsTableAnnotationComposer,
+      $$SleepLogsTableCreateCompanionBuilder,
+      $$SleepLogsTableUpdateCompanionBuilder,
+      (SleepLog, BaseReferences<_$AppDatabase, $SleepLogsTable, SleepLog>),
+      SleepLog,
+      PrefetchHooks Function()
+    >;
+typedef $$EnergyCheckinsTableCreateCompanionBuilder =
+    EnergyCheckinsCompanion Function({Value<int> id, required String date, required int level});
+typedef $$EnergyCheckinsTableUpdateCompanionBuilder =
+    EnergyCheckinsCompanion Function({Value<int> id, Value<String> date, Value<int> level});
+
+class $$EnergyCheckinsTableFilterComposer extends Composer<_$AppDatabase, $EnergyCheckinsTable> {
+  $$EnergyCheckinsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => ColumnFilters(column));
+}
+
+class $$EnergyCheckinsTableOrderingComposer extends Composer<_$AppDatabase, $EnergyCheckinsTable> {
+  $$EnergyCheckinsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => ColumnOrderings(column));
+}
+
+class $$EnergyCheckinsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EnergyCheckinsTable> {
+  $$EnergyCheckinsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
+}
+
+class $$EnergyCheckinsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EnergyCheckinsTable,
+          EnergyCheckin,
+          $$EnergyCheckinsTableFilterComposer,
+          $$EnergyCheckinsTableOrderingComposer,
+          $$EnergyCheckinsTableAnnotationComposer,
+          $$EnergyCheckinsTableCreateCompanionBuilder,
+          $$EnergyCheckinsTableUpdateCompanionBuilder,
+          (EnergyCheckin, BaseReferences<_$AppDatabase, $EnergyCheckinsTable, EnergyCheckin>),
+          EnergyCheckin,
+          PrefetchHooks Function()
+        > {
+  $$EnergyCheckinsTableTableManager(_$AppDatabase db, $EnergyCheckinsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EnergyCheckinsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EnergyCheckinsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EnergyCheckinsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int> level = const Value.absent(),
+              }) => EnergyCheckinsCompanion(id: id, date: date, level: level),
+          createCompanionCallback:
+              ({Value<int> id = const Value.absent(), required String date, required int level}) =>
+                  EnergyCheckinsCompanion.insert(id: id, date: date, level: level),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$EnergyCheckinsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EnergyCheckinsTable,
+      EnergyCheckin,
+      $$EnergyCheckinsTableFilterComposer,
+      $$EnergyCheckinsTableOrderingComposer,
+      $$EnergyCheckinsTableAnnotationComposer,
+      $$EnergyCheckinsTableCreateCompanionBuilder,
+      $$EnergyCheckinsTableUpdateCompanionBuilder,
+      (EnergyCheckin, BaseReferences<_$AppDatabase, $EnergyCheckinsTable, EnergyCheckin>),
+      EnergyCheckin,
+      PrefetchHooks Function()
+    >;
+typedef $$WidgetConfigsTableCreateCompanionBuilder =
+    WidgetConfigsCompanion Function({Value<int> widgetId, required String kind});
+typedef $$WidgetConfigsTableUpdateCompanionBuilder =
+    WidgetConfigsCompanion Function({Value<int> widgetId, Value<String> kind});
+
+class $$WidgetConfigsTableFilterComposer extends Composer<_$AppDatabase, $WidgetConfigsTable> {
+  $$WidgetConfigsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get widgetId =>
+      $composableBuilder(column: $table.widgetId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnFilters(column));
+}
+
+class $$WidgetConfigsTableOrderingComposer extends Composer<_$AppDatabase, $WidgetConfigsTable> {
+  $$WidgetConfigsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get widgetId =>
+      $composableBuilder(column: $table.widgetId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
+}
+
+class $$WidgetConfigsTableAnnotationComposer extends Composer<_$AppDatabase, $WidgetConfigsTable> {
+  $$WidgetConfigsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get widgetId =>
+      $composableBuilder(column: $table.widgetId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+}
+
+class $$WidgetConfigsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WidgetConfigsTable,
+          WidgetConfig,
+          $$WidgetConfigsTableFilterComposer,
+          $$WidgetConfigsTableOrderingComposer,
+          $$WidgetConfigsTableAnnotationComposer,
+          $$WidgetConfigsTableCreateCompanionBuilder,
+          $$WidgetConfigsTableUpdateCompanionBuilder,
+          (WidgetConfig, BaseReferences<_$AppDatabase, $WidgetConfigsTable, WidgetConfig>),
+          WidgetConfig,
+          PrefetchHooks Function()
+        > {
+  $$WidgetConfigsTableTableManager(_$AppDatabase db, $WidgetConfigsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$WidgetConfigsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WidgetConfigsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WidgetConfigsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> widgetId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+              }) => WidgetConfigsCompanion(widgetId: widgetId, kind: kind),
+          createCompanionCallback:
+              ({Value<int> widgetId = const Value.absent(), required String kind}) =>
+                  WidgetConfigsCompanion.insert(widgetId: widgetId, kind: kind),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WidgetConfigsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WidgetConfigsTable,
+      WidgetConfig,
+      $$WidgetConfigsTableFilterComposer,
+      $$WidgetConfigsTableOrderingComposer,
+      $$WidgetConfigsTableAnnotationComposer,
+      $$WidgetConfigsTableCreateCompanionBuilder,
+      $$WidgetConfigsTableUpdateCompanionBuilder,
+      (WidgetConfig, BaseReferences<_$AppDatabase, $WidgetConfigsTable, WidgetConfig>),
+      WidgetConfig,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -19323,4 +21023,11 @@ class $AppDatabaseManager {
       $$PlanEnrollmentsTableTableManager(_db, _db.planEnrollments);
   $$GymModeSettingsTableTableTableManager get gymModeSettingsTable =>
       $$GymModeSettingsTableTableTableManager(_db, _db.gymModeSettingsTable);
+  $$SharePrefsTableTableTableManager get sharePrefsTable =>
+      $$SharePrefsTableTableTableManager(_db, _db.sharePrefsTable);
+  $$SleepLogsTableTableManager get sleepLogs => $$SleepLogsTableTableManager(_db, _db.sleepLogs);
+  $$EnergyCheckinsTableTableManager get energyCheckins =>
+      $$EnergyCheckinsTableTableManager(_db, _db.energyCheckins);
+  $$WidgetConfigsTableTableManager get widgetConfigs =>
+      $$WidgetConfigsTableTableManager(_db, _db.widgetConfigs);
 }

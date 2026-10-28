@@ -8,6 +8,7 @@ import 'daos/sessions_dao.dart';
 import 'tables/exercise_tables.dart';
 import 'tables/phase2_tables.dart';
 import 'tables/phase3_tables.dart';
+import 'tables/phase4_tables.dart';
 import 'tables/profile_tables.dart';
 import 'tables/routine_tables.dart';
 import 'tables/session_tables.dart';
@@ -50,6 +51,10 @@ part 'app_database.g.dart';
     PlanEnrollments,
     GymModeSettingsTable,
     ImportJobs,
+    SharePrefsTable,
+    SleepLogs,
+    EnergyCheckins,
+    WidgetConfigs,
   ],
   daos: [ProfileDao, ExercisesDao, RoutinesDao, SessionsDao],
 )
@@ -57,7 +62,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -68,6 +73,7 @@ class AppDatabase extends _$AppDatabase {
       await into(settingsTable).insert(SettingsTableCompanion.insert());
       await into(notificationPrefsTable).insert(NotificationPrefsTableCompanion.insert());
       await into(gymModeSettingsTable).insert(GymModeSettingsTableCompanion.insert());
+      await into(sharePrefsTable).insert(SharePrefsTableCompanion.insert());
       for (var d = 1; d <= 7; d++) {
         await into(weekPlanDays).insert(WeekPlanDaysCompanion.insert(weekday: Value(d)));
       }
@@ -151,6 +157,18 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(settingsTable, c);
         }
         await into(gymModeSettingsTable).insert(GymModeSettingsTableCompanion.insert());
+      }
+      if (from < 6 && to >= 6) {
+        // Fase 4: compartir, sueño, energía y widgets. Solo tablas nuevas.
+        for (final TableInfo<Table, Object?> t in [
+          sharePrefsTable,
+          sleepLogs,
+          energyCheckins,
+          widgetConfigs,
+        ]) {
+          await m.createTable(t);
+        }
+        await into(sharePrefsTable).insert(SharePrefsTableCompanion.insert());
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

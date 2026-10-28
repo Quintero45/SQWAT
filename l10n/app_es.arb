@@ -1477,5 +1477,129 @@
   "importSeeProgress": "Ver progreso",
   "importFinish": "Listo",
   "backupImport": "Importar de Strong o Hevy",
-  "backupImportSub": "Trae tu historial desde un CSV"
+  "backupImportSub": "Trae tu historial desde un CSV",
+  "shareMinutes": "{n} MIN",
+  "@shareMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shareTonnes": "{t} t",
+  "@shareTonnes": {
+    "placeholders": {
+      "t": {}
+    }
+  },
+  "shareSets": "{n} series",
+  "@shareSets": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sharePrLine": "PR · {name} {kg} KG × {reps}",
+  "@sharePrLine": {
+    "placeholders": {
+      "name": {},
+      "kg": {},
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "sharePrLineReps": "PR · {name} · {reps} REPS",
+  "@sharePrLineReps": {
+    "placeholders": {
+      "name": {},
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "shareSessionDone": "SESIÓN COMPLETA",
+  "shareDuration": "DURACIÓN",
+  "shareVolume": "VOLUMEN",
+  "shareSetsLabel": "SERIES",
+  "shareRecords": "RÉCORDS",
+  "shareMinUnit": "MIN",
+  "shareTonUnit": "T",
+  "sharePrUnit": "PR",
+  "shareReps": "{n} reps",
+  "@shareReps": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shareTonnesCaps": "{t} T",
+  "@shareTonnesCaps": {
+    "placeholders": {
+      "t": {}
+    }
+  },
+  "shareSetsCaps": "{n} SERIES",
+  "@shareSetsCaps": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shareNewPr": "NUEVO PR",
+  "shareAchievementUnlocked": "LOGRO DESBLOQUEADO",
+  "shareStreakDays": "DÍAS DE RACHA",
+  "shareStreakRecord": "Récord: {record} · Semana {week}",
+  "@shareStreakRecord": {
+    "placeholders": {
+      "record": {
+        "type": "int"
+      },
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "shareWorkoutTitle": "Compartir entreno",
+  "shareOptionsTitle": "Opciones",
+  "shareAchievementTitle": "Compartir logro",
+  "shareStreakTitle": "Compartir racha",
+  "shareTplPoster": "Póster",
+  "shareTplStats": "Datos",
+  "shareTplMinimal": "Mínimo",
+  "shareTplStreak": "Racha",
+  "sharePost": "Post 4:5",
+  "shareStory": "Historia 9:16",
+  "shareOptionsCta": "OPCIONES",
+  "shareCta": "COMPARTIR",
+  "shareFooter": "1 toque: plantilla · 1 toque: compartir",
+  "shareShowWeight": "Mostrar peso",
+  "sharePrBadge": "Insignia de PR",
+  "shareBgLabel": "FONDO",
+  "shareBgVolt": "Volt",
+  "shareBgInk": "Ink",
+  "shareTemplateLabel": "PLANTILLA",
+  "shareSheetTitle": "COMPARTIR",
+  "shareToInstagram": "Instagram",
+  "shareToStories": "Historias",
+  "shareToWhatsapp": "WhatsApp",
+  "shareToX": "X",
+  "shareToSave": "Guardar",
+  "shareToMore": "Más",
+  "shareFondoVolt": "Fondo Volt",
+  "shareFondoInk": "Fondo Ink",
+  "shareAchievementNote": "Se genera al desbloquear. Sin editar nada.",
+  "shareAchievementCta": "COMPARTIR LOGRO",
+  "shareStreakCta": "COMPARTIR RACHA",
+  "shareSaved": "Imagen guardada en tu galería",
+  "shareNotInstalled": "{app} no está instalada. Prueba con Más.",
+  "@shareNotInstalled": {
+    "placeholders": {
+      "app": {}
+    }
+  },
+  "shareFailed": "No se pudo compartir. Prueba con Más."
 }

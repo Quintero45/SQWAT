@@ -17,6 +17,7 @@ import '../features/routines/presentation/routine_builder_page.dart';
 import '../features/routines/presentation/routine_detail_page.dart';
 import '../features/routines/presentation/routine_summary_page.dart';
 import '../features/routines/presentation/workouts_page.dart';
+import '../features/share/presentation/share_pages.dart';
 import '../features/stats/presentation/muscle_sets_page.dart';
 import '../features/streak/presentation/streak_page.dart';
 import '../features/theme/presentation/theme_page.dart';
@@ -83,6 +84,12 @@ abstract final class Routes {
   static String workout(String sessionId) => '/entreno/$sessionId';
   static String summary(String sessionId) => '/entreno/$sessionId/resumen';
   static String gym(String sessionId) => '/entreno/$sessionId/gimnasio';
+
+  // Compartir como imagen (F14), pantalla completa.
+  static String shareWorkout(String sessionId) => '/compartir/entreno/$sessionId';
+  static String shareWorkoutOptions(String sessionId) => '/compartir/entreno/$sessionId/opciones';
+  static String shareAchievement(String id) => '/compartir/logro/$id';
+  static const shareStreak = '/compartir/racha';
 }
 
 /// Construye el router.
@@ -131,6 +138,21 @@ GoRouter buildRouter({
           ),
         ],
       ),
+      GoRoute(
+        path: '/compartir/entreno/:id',
+        builder: (_, s) => WorkoutSharePage(sessionId: s.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'opciones',
+            builder: (_, s) => ShareOptionsPage(sessionId: s.pathParameters['id']!),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/compartir/logro/:id',
+        builder: (_, s) => AchievementSharePage(id: s.pathParameters['id']!),
+      ),
+      GoRoute(path: Routes.shareStreak, builder: (_, _) => const StreakSharePage()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => ShellPage(shell: shell),
         branches: [

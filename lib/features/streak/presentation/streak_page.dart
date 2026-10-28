@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
@@ -37,7 +38,19 @@ class StreakPage extends ConsumerWidget {
           ),
           Column(
             children: [
-              SqTopBar(title: l.streakDetailTitle, onBack: () => context.pop()),
+              SqTopBar(
+                title: l.streakDetailTitle,
+                onBack: () => context.pop(),
+                actions: [
+                  SqIconButton(
+                    key: const Key('streak-share'),
+                    icon: SqIcons.compartir,
+                    size: 44,
+                    tooltip: l.share,
+                    onPressed: () => context.push(Routes.shareStreak),
+                  ),
+                ],
+              ),
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(SqSpace.screen, 8, SqSpace.screen, 24),

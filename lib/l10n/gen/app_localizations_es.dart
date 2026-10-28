@@ -2532,4 +2532,186 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backupImportSub => 'Trae tu historial desde un CSV';
+
+  @override
+  String shareMinutes(int n) {
+    return '$n MIN';
+  }
+
+  @override
+  String shareTonnes(Object t) {
+    return '$t t';
+  }
+
+  @override
+  String shareSets(int n) {
+    return '$n series';
+  }
+
+  @override
+  String sharePrLine(Object name, Object kg, int reps) {
+    return 'PR · $name $kg KG × $reps';
+  }
+
+  @override
+  String sharePrLineReps(Object name, int reps) {
+    return 'PR · $name · $reps REPS';
+  }
+
+  @override
+  String get shareSessionDone => 'SESIÓN COMPLETA';
+
+  @override
+  String get shareDuration => 'DURACIÓN';
+
+  @override
+  String get shareVolume => 'VOLUMEN';
+
+  @override
+  String get shareSetsLabel => 'SERIES';
+
+  @override
+  String get shareRecords => 'RÉCORDS';
+
+  @override
+  String get shareMinUnit => 'MIN';
+
+  @override
+  String get shareTonUnit => 'T';
+
+  @override
+  String get sharePrUnit => 'PR';
+
+  @override
+  String shareReps(int n) {
+    return '$n reps';
+  }
+
+  @override
+  String shareTonnesCaps(Object t) {
+    return '$t T';
+  }
+
+  @override
+  String shareSetsCaps(int n) {
+    return '$n SERIES';
+  }
+
+  @override
+  String get shareNewPr => 'NUEVO PR';
+
+  @override
+  String get shareAchievementUnlocked => 'LOGRO DESBLOQUEADO';
+
+  @override
+  String get shareStreakDays => 'DÍAS DE RACHA';
+
+  @override
+  String shareStreakRecord(int record, int week) {
+    return 'Récord: $record · Semana $week';
+  }
+
+  @override
+  String get shareWorkoutTitle => 'Compartir entreno';
+
+  @override
+  String get shareOptionsTitle => 'Opciones';
+
+  @override
+  String get shareAchievementTitle => 'Compartir logro';
+
+  @override
+  String get shareStreakTitle => 'Compartir racha';
+
+  @override
+  String get shareTplPoster => 'Póster';
+
+  @override
+  String get shareTplStats => 'Datos';
+
+  @override
+  String get shareTplMinimal => 'Mínimo';
+
+  @override
+  String get shareTplStreak => 'Racha';
+
+  @override
+  String get sharePost => 'Post 4:5';
+
+  @override
+  String get shareStory => 'Historia 9:16';
+
+  @override
+  String get shareOptionsCta => 'OPCIONES';
+
+  @override
+  String get shareCta => 'COMPARTIR';
+
+  @override
+  String get shareFooter => '1 toque: plantilla · 1 toque: compartir';
+
+  @override
+  String get shareShowWeight => 'Mostrar peso';
+
+  @override
+  String get sharePrBadge => 'Insignia de PR';
+
+  @override
+  String get shareBgLabel => 'FONDO';
+
+  @override
+  String get shareBgVolt => 'Volt';
+
+  @override
+  String get shareBgInk => 'Ink';
+
+  @override
+  String get shareTemplateLabel => 'PLANTILLA';
+
+  @override
+  String get shareSheetTitle => 'COMPARTIR';
+
+  @override
+  String get shareToInstagram => 'Instagram';
+
+  @override
+  String get shareToStories => 'Historias';
+
+  @override
+  String get shareToWhatsapp => 'WhatsApp';
+
+  @override
+  String get shareToX => 'X';
+
+  @override
+  String get shareToSave => 'Guardar';
+
+  @override
+  String get shareToMore => 'Más';
+
+  @override
+  String get shareFondoVolt => 'Fondo Volt';
+
+  @override
+  String get shareFondoInk => 'Fondo Ink';
+
+  @override
+  String get shareAchievementNote => 'Se genera al desbloquear. Sin editar nada.';
+
+  @override
+  String get shareAchievementCta => 'COMPARTIR LOGRO';
+
+  @override
+  String get shareStreakCta => 'COMPARTIR RACHA';
+
+  @override
+  String get shareSaved => 'Imagen guardada en tu galería';
+
+  @override
+  String shareNotInstalled(Object app) {
+    return '$app no está instalada. Prueba con Más.';
+  }
+
+  @override
+  String get shareFailed => 'No se pudo compartir. Prueba con Más.';
 }

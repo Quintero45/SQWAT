@@ -4507,6 +4507,330 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Trae tu historial desde un CSV'**
   String get backupImportSub;
+
+  /// No description provided for @shareMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} MIN'**
+  String shareMinutes(int n);
+
+  /// No description provided for @shareTonnes.
+  ///
+  /// In es, this message translates to:
+  /// **'{t} t'**
+  String shareTonnes(Object t);
+
+  /// No description provided for @shareSets.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} series'**
+  String shareSets(int n);
+
+  /// No description provided for @sharePrLine.
+  ///
+  /// In es, this message translates to:
+  /// **'PR · {name} {kg} KG × {reps}'**
+  String sharePrLine(Object name, Object kg, int reps);
+
+  /// No description provided for @sharePrLineReps.
+  ///
+  /// In es, this message translates to:
+  /// **'PR · {name} · {reps} REPS'**
+  String sharePrLineReps(Object name, int reps);
+
+  /// No description provided for @shareSessionDone.
+  ///
+  /// In es, this message translates to:
+  /// **'SESIÓN COMPLETA'**
+  String get shareSessionDone;
+
+  /// No description provided for @shareDuration.
+  ///
+  /// In es, this message translates to:
+  /// **'DURACIÓN'**
+  String get shareDuration;
+
+  /// No description provided for @shareVolume.
+  ///
+  /// In es, this message translates to:
+  /// **'VOLUMEN'**
+  String get shareVolume;
+
+  /// No description provided for @shareSetsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIES'**
+  String get shareSetsLabel;
+
+  /// No description provided for @shareRecords.
+  ///
+  /// In es, this message translates to:
+  /// **'RÉCORDS'**
+  String get shareRecords;
+
+  /// No description provided for @shareMinUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'MIN'**
+  String get shareMinUnit;
+
+  /// No description provided for @shareTonUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'T'**
+  String get shareTonUnit;
+
+  /// No description provided for @sharePrUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'PR'**
+  String get sharePrUnit;
+
+  /// No description provided for @shareReps.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} reps'**
+  String shareReps(int n);
+
+  /// No description provided for @shareTonnesCaps.
+  ///
+  /// In es, this message translates to:
+  /// **'{t} T'**
+  String shareTonnesCaps(Object t);
+
+  /// No description provided for @shareSetsCaps.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} SERIES'**
+  String shareSetsCaps(int n);
+
+  /// No description provided for @shareNewPr.
+  ///
+  /// In es, this message translates to:
+  /// **'NUEVO PR'**
+  String get shareNewPr;
+
+  /// No description provided for @shareAchievementUnlocked.
+  ///
+  /// In es, this message translates to:
+  /// **'LOGRO DESBLOQUEADO'**
+  String get shareAchievementUnlocked;
+
+  /// No description provided for @shareStreakDays.
+  ///
+  /// In es, this message translates to:
+  /// **'DÍAS DE RACHA'**
+  String get shareStreakDays;
+
+  /// No description provided for @shareStreakRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'Récord: {record} · Semana {week}'**
+  String shareStreakRecord(int record, int week);
+
+  /// No description provided for @shareWorkoutTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir entreno'**
+  String get shareWorkoutTitle;
+
+  /// No description provided for @shareOptionsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones'**
+  String get shareOptionsTitle;
+
+  /// No description provided for @shareAchievementTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir logro'**
+  String get shareAchievementTitle;
+
+  /// No description provided for @shareStreakTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir racha'**
+  String get shareStreakTitle;
+
+  /// No description provided for @shareTplPoster.
+  ///
+  /// In es, this message translates to:
+  /// **'Póster'**
+  String get shareTplPoster;
+
+  /// No description provided for @shareTplStats.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos'**
+  String get shareTplStats;
+
+  /// No description provided for @shareTplMinimal.
+  ///
+  /// In es, this message translates to:
+  /// **'Mínimo'**
+  String get shareTplMinimal;
+
+  /// No description provided for @shareTplStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha'**
+  String get shareTplStreak;
+
+  /// No description provided for @sharePost.
+  ///
+  /// In es, this message translates to:
+  /// **'Post 4:5'**
+  String get sharePost;
+
+  /// No description provided for @shareStory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historia 9:16'**
+  String get shareStory;
+
+  /// No description provided for @shareOptionsCta.
+  ///
+  /// In es, this message translates to:
+  /// **'OPCIONES'**
+  String get shareOptionsCta;
+
+  /// No description provided for @shareCta.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPARTIR'**
+  String get shareCta;
+
+  /// No description provided for @shareFooter.
+  ///
+  /// In es, this message translates to:
+  /// **'1 toque: plantilla · 1 toque: compartir'**
+  String get shareFooter;
+
+  /// No description provided for @shareShowWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar peso'**
+  String get shareShowWeight;
+
+  /// No description provided for @sharePrBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Insignia de PR'**
+  String get sharePrBadge;
+
+  /// No description provided for @shareBgLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'FONDO'**
+  String get shareBgLabel;
+
+  /// No description provided for @shareBgVolt.
+  ///
+  /// In es, this message translates to:
+  /// **'Volt'**
+  String get shareBgVolt;
+
+  /// No description provided for @shareBgInk.
+  ///
+  /// In es, this message translates to:
+  /// **'Ink'**
+  String get shareBgInk;
+
+  /// No description provided for @shareTemplateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'PLANTILLA'**
+  String get shareTemplateLabel;
+
+  /// No description provided for @shareSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPARTIR'**
+  String get shareSheetTitle;
+
+  /// No description provided for @shareToInstagram.
+  ///
+  /// In es, this message translates to:
+  /// **'Instagram'**
+  String get shareToInstagram;
+
+  /// No description provided for @shareToStories.
+  ///
+  /// In es, this message translates to:
+  /// **'Historias'**
+  String get shareToStories;
+
+  /// No description provided for @shareToWhatsapp.
+  ///
+  /// In es, this message translates to:
+  /// **'WhatsApp'**
+  String get shareToWhatsapp;
+
+  /// No description provided for @shareToX.
+  ///
+  /// In es, this message translates to:
+  /// **'X'**
+  String get shareToX;
+
+  /// No description provided for @shareToSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get shareToSave;
+
+  /// No description provided for @shareToMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Más'**
+  String get shareToMore;
+
+  /// No description provided for @shareFondoVolt.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo Volt'**
+  String get shareFondoVolt;
+
+  /// No description provided for @shareFondoInk.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo Ink'**
+  String get shareFondoInk;
+
+  /// No description provided for @shareAchievementNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Se genera al desbloquear. Sin editar nada.'**
+  String get shareAchievementNote;
+
+  /// No description provided for @shareAchievementCta.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPARTIR LOGRO'**
+  String get shareAchievementCta;
+
+  /// No description provided for @shareStreakCta.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPARTIR RACHA'**
+  String get shareStreakCta;
+
+  /// No description provided for @shareSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen guardada en tu galería'**
+  String get shareSaved;
+
+  /// No description provided for @shareNotInstalled.
+  ///
+  /// In es, this message translates to:
+  /// **'{app} no está instalada. Prueba con Más.'**
+  String shareNotInstalled(Object app);
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo compartir. Prueba con Más.'**
+  String get shareFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

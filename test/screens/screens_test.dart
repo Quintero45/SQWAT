@@ -20,6 +20,7 @@ import 'package:sqwat/features/body/presentation/no_space_page.dart';
 import 'package:sqwat/features/library/presentation/exercise_sheet_widgets.dart';
 import 'package:sqwat/features/plans/data/plan_repository.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
+import 'package:sqwat/features/share/application/share_image_service.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 
 import '../helpers/app_harness.dart';
@@ -27,6 +28,7 @@ import '../helpers/import_seed.dart';
 import '../helpers/muscle_seed.dart';
 import '../helpers/progress_seed.dart';
 import '../helpers/progression_seed.dart';
+import '../helpers/share_seed.dart';
 import '../helpers/test_db.dart';
 
 /// Capturas de pantallas completas a 390×844 para comparar con Figma.
@@ -65,6 +67,8 @@ void main() {
     List<Override> overrides = const [],
   }) async {
     var location = location0;
+    // Fecha fija (martes 27 oct, como el Figma): las capturas no cambian de un día a otro.
+    now ??= DateTime(2026, 10, 27, 10);
     final db = await seededDb(t, onboarded: onboarded);
     // Mapas corporales ya leídos: la captura no depende del orden de los tests.
     await t.runAsync(() => BodyMap.preload(rootBundle));
@@ -784,6 +788,92 @@ void main() {
         now: now,
         before: gym(settings: '{"left":true}'),
       );
+    });
+  });
+
+  // ── Fase 4: compartir (F14) ──
+  group('fase 4', () {
+    Future<String?> share(AppDatabase db) async => Routes.shareWorkout(await seedShareSession(db));
+    Future<void> art(WidgetTester t) async {
+      // Icono del logro / SVG: E/S real fuera del reloj falso.
+      for (var i = 0; i < 6; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 120)));
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      await settle(t, rounds: 4);
+    }
+
+    testWidgets('F14-01 elegir plantilla', skip: skip, (t) async {
+      await shot(t, 'F14-01', null, before: share, act: art);
+    });
+    testWidgets('F14-01 a 360 dp', skip: skip, (t) async {
+      await shot(t, 'F14-01_360', null, size: const Size(360, 780), before: share, act: art);
+    });
+    testWidgets('F14-02 opciones (Datos, Ink, sin peso)', skip: skip, (t) async {
+      await shot(
+        t,
+        'F14-02',
+        null,
+        before: share,
+        act: (t) async {
+          await art(t);
+          await t.tap(find.byKey(const Key('share-tpl-stats')));
+          await art(t);
+          await t.tap(find.byKey(const Key('share-options')));
+          await art(t);
+          await t.tap(find.text('Ink'));
+          await art(t);
+          await t.tap(find.byKey(const Key('share-weight')));
+          await art(t);
+        },
+      );
+    });
+    testWidgets('F14-03 hoja de compartir', skip: skip, (t) async {
+      await shot(
+        t,
+        'F14-03',
+        null,
+        before: share,
+        overrides: [
+          shareImageServiceProvider.overrideWithValue(
+            ShareImageService(tempDir: () async => Directory.systemTemp.createTemp('sq')),
+          ),
+        ],
+        act: (t) async {
+          await art(t);
+          await t.tap(find.byKey(const Key('share-go')));
+          await art(t);
+        },
+      );
+    });
+    testWidgets('F14-04 compartir logro', skip: skip, (t) async {
+      await shot(
+        t,
+        'F14-04',
+        Routes.shareAchievement('streak7'),
+        now: now,
+        before: history,
+        act: art,
+      );
+    });
+    testWidgets('F14-04 desde el logro desbloqueado', skip: skip, (t) async {
+      await shot(
+        t,
+        'F14-04_unlock',
+        Routes.achievements,
+        now: now,
+        before: history,
+        act: (t) async {
+          await t.tap(find.text('RACHA 7').last);
+          await t.pump(const Duration(seconds: 2));
+          await t.tap(find.byKey(const Key('unlock-share')));
+          await art(t);
+          expect(find.text('COMPARTIR LOGRO'), findsOneWidget);
+        },
+      );
+    });
+    testWidgets('F14-05 compartir racha', skip: skip, (t) async {
+      await shot(t, 'F14-05', Routes.shareStreak, now: now, before: history, act: art);
     });
   });
 }

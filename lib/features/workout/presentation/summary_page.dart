@@ -219,7 +219,7 @@ class _SummaryPageState extends ConsumerState<SummaryPage> {
                           icon: SqIcons.compartir,
                           variant: SqButtonVariant.secondary,
                           // Compartir llega en una fase posterior: aviso en vez de un toque muerto.
-                          onPressed: () => showSqToast(context, l.comingSoon),
+                          onPressed: () => context.push(Routes.shareWorkout(sessionId)),
                         ),
                       ),
                       Expanded(
