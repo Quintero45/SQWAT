@@ -126,7 +126,6 @@ class _LibraryViewState extends ConsumerState<LibraryView> {
           child: switch (result) {
             AsyncData(:final value) when value.isEmpty => SingleChildScrollView(
               child: SqEmptyState(
-                icon: Icons.search_off,
                 title: l.noResultsTitle,
                 body: l.noResultsBody,
                 actionLabel: f.query.trim().isEmpty ? null : l.createNamed(f.query.trim()),

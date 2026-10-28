@@ -28,8 +28,13 @@ Future<AppDatabase> seededDb(WidgetTester tester, {bool onboarded = true}) async
 }
 
 /// Monta la app completa sobre [db] y navega a [location].
-Future<ProviderContainer> pumpSqwat(WidgetTester tester, AppDatabase db, {String? location}) async {
-  await tester.binding.setSurfaceSize(const Size(400, 860));
+Future<ProviderContainer> pumpSqwat(
+  WidgetTester tester,
+  AppDatabase db, {
+  String? location,
+  Size size = const Size(400, 860),
+}) async {
+  await tester.binding.setSurfaceSize(size);
   final container = ProviderContainer(overrides: [databaseProvider.overrideWithValue(db)]);
   await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const SqwatApp()));
   await settle(tester);

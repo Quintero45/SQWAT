@@ -10,6 +10,8 @@ import '../features/routines/presentation/routine_builder_page.dart';
 import '../features/routines/presentation/routine_detail_page.dart';
 import '../features/routines/presentation/workouts_page.dart';
 import '../features/today/presentation/today_page.dart';
+import '../features/workout/presentation/summary_page.dart';
+import '../features/workout/presentation/workout_page.dart';
 import 'shell_page.dart';
 import 'theme/sqwat_tokens.dart';
 
@@ -27,6 +29,10 @@ abstract final class Routes {
   static String routine(String id) => '/entrenos/rutina/$id';
   static String editRoutine(String id) => '/entrenos/rutina/$id/editar';
   static String exercise(String id) => '/entrenos/ejercicio/$id';
+
+  // Entreno en curso y su resumen (pantalla completa, fuera de las pestañas).
+  static String workout(String sessionId) => '/entreno/$sessionId';
+  static String summary(String sessionId) => '/entreno/$sessionId/resumen';
 }
 
 /// Construye el router.
@@ -61,6 +67,16 @@ GoRouter buildRouter({
     routes: [
       GoRoute(path: '/', builder: (_, _) => const _Splash()),
       GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingPage()),
+      GoRoute(
+        path: '/entreno/:id',
+        builder: (_, s) => WorkoutPage(sessionId: s.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'resumen',
+            builder: (_, s) => SummaryPage(sessionId: s.pathParameters['id']!),
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => ShellPage(shell: shell),
         branches: [

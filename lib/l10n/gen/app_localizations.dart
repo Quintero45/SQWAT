@@ -161,13 +161,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle.
   ///
   /// In es, this message translates to:
-  /// **'REGISTRA.\nSUPERA.\nREPITE.'**
+  /// **'REGISTRA.|SUPERA.|REPITE.'**
   String get onboardingTitle;
 
   /// No description provided for @onboardingFinish.
   ///
   /// In es, this message translates to:
-  /// **'LISTO, A ENTRENAR'**
+  /// **'SIGUIENTE'**
   String get onboardingFinish;
 
   /// No description provided for @placeholderSoon.
@@ -209,7 +209,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingBody.
   ///
   /// In es, this message translates to:
-  /// **'Tus series y tus PRs. Sin cuentas. 100 % local.'**
+  /// **'Tus series y tus PRs. Sin cuentas, 100% local.'**
   String get onboardingBody;
 
   /// No description provided for @onboardingStart.
@@ -221,7 +221,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingLevelCta.
   ///
   /// In es, this message translates to:
-  /// **'SIGUIENTE'**
+  /// **'LISTO, A ENTRENAR'**
   String get onboardingLevelCta;
 
   /// No description provided for @next.
@@ -239,7 +239,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿A QUÉ VIENES?'**
+  /// **'¿A QUÉ|VIENES?'**
   String get goalTitle;
 
   /// No description provided for @goalBody.
@@ -299,13 +299,13 @@ abstract class AppLocalizations {
   /// No description provided for @levelTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿CUÁNTO LLEVAS?'**
+  /// **'¿CUÁNTO|LLEVAS?'**
   String get levelTitle;
 
   /// No description provided for @levelBody.
   ///
   /// In es, this message translates to:
-  /// **'Ajustamos series y descansos a tu nivel.'**
+  /// **'Ajustamos pesos y descansos a tu nivel.'**
   String get levelBody;
 
   /// No description provided for @levelBeginner.
@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @nameTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿CÓMO TE LLAMAMOS?'**
+  /// **'¿CÓMO TE|LLAMAMOS?'**
   String get nameTitle;
 
   /// No description provided for @yourName.
@@ -967,6 +967,762 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Paralelas'**
   String get equipDipBars;
+
+  /// No description provided for @notifTitle1.
+  ///
+  /// In es, this message translates to:
+  /// **'QUE NO SE TE'**
+  String get notifTitle1;
+
+  /// No description provided for @notifTitle2.
+  ///
+  /// In es, this message translates to:
+  /// **'PASE EL DÍA.'**
+  String get notifTitle2;
+
+  /// No description provided for @notifBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Un recordatorio a la hora de tu entreno. Nada más.'**
+  String get notifBody;
+
+  /// No description provided for @notifEnable.
+  ///
+  /// In es, this message translates to:
+  /// **'ACTIVAR RECORDATORIOS'**
+  String get notifEnable;
+
+  /// No description provided for @notNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get notNow;
+
+  /// No description provided for @addSet.
+  ///
+  /// In es, this message translates to:
+  /// **'AÑADIR SERIE'**
+  String get addSet;
+
+  /// No description provided for @change.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar'**
+  String get change;
+
+  /// No description provided for @colKg.
+  ///
+  /// In es, this message translates to:
+  /// **'KG'**
+  String get colKg;
+
+  /// No description provided for @colReps.
+  ///
+  /// In es, this message translates to:
+  /// **'REPS'**
+  String get colReps;
+
+  /// No description provided for @colSet.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIE'**
+  String get colSet;
+
+  /// No description provided for @discardWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar entreno'**
+  String get discardWorkout;
+
+  /// No description provided for @doneLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecha'**
+  String get doneLabel;
+
+  /// No description provided for @dragHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Desliza el peso ← → para ±2,5 kg · Desliza la fila ← para borrar'**
+  String get dragHint;
+
+  /// No description provided for @exerciseOf.
+  ///
+  /// In es, this message translates to:
+  /// **'EJERCICIO {n} DE {total} · {time}'**
+  String exerciseOf(Object n, Object total, Object time);
+
+  /// No description provided for @exercisesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicios'**
+  String get exercisesTitle;
+
+  /// No description provided for @finishBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} de {total} series hechas. Lo que falte no cuenta.'**
+  String finishBody(Object done, Object total);
+
+  /// No description provided for @finishConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'TERMINAR'**
+  String get finishConfirm;
+
+  /// No description provided for @finishQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Terminar entreno?'**
+  String get finishQuestion;
+
+  /// No description provided for @finishWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'TERMINAR ENTRENO'**
+  String get finishWorkout;
+
+  /// No description provided for @firstTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Primera vez: elige tu peso'**
+  String get firstTime;
+
+  /// No description provided for @keepGoing.
+  ///
+  /// In es, this message translates to:
+  /// **'SEGUIR'**
+  String get keepGoing;
+
+  /// No description provided for @markSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar serie {n} como hecha'**
+  String markSet(Object n);
+
+  /// No description provided for @nextExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'SIGUIENTE EJERCICIO'**
+  String get nextExercise;
+
+  /// No description provided for @notes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get notes;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Agarre, sensaciones, ajustes de máquina…'**
+  String get notesHint;
+
+  /// No description provided for @optional.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional'**
+  String get optional;
+
+  /// No description provided for @prDelta.
+  ///
+  /// In es, this message translates to:
+  /// **'+{delta} kg vs tu mejor marca · {set}'**
+  String prDelta(Object delta, Object set);
+
+  /// No description provided for @prE1rm.
+  ///
+  /// In es, this message translates to:
+  /// **'1RM ESTIMADO {kg} KG'**
+  String prE1rm(Object kg);
+
+  /// No description provided for @prMaxKg.
+  ///
+  /// In es, this message translates to:
+  /// **'PESO MÁXIMO {kg} KG'**
+  String prMaxKg(Object kg);
+
+  /// No description provided for @prRepsAt.
+  ///
+  /// In es, this message translates to:
+  /// **'{reps} REPS CON {kg} KG'**
+  String prRepsAt(Object reps, Object kg);
+
+  /// No description provided for @prRow.
+  ///
+  /// In es, this message translates to:
+  /// **'Récord'**
+  String get prRow;
+
+  /// No description provided for @prTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¡RÉCORD!'**
+  String get prTitle;
+
+  /// No description provided for @previousSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Anterior: {value}'**
+  String previousSet(Object value);
+
+  /// No description provided for @restLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCANSO'**
+  String get restLabel;
+
+  /// No description provided for @restNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente: {next}'**
+  String restNext(Object next);
+
+  /// No description provided for @rirN.
+  ///
+  /// In es, this message translates to:
+  /// **'RIR {n}'**
+  String rirN(Object n);
+
+  /// No description provided for @rirQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿CUÁNTAS TE QUEDABAN? (RIR)'**
+  String get rirQuestion;
+
+  /// No description provided for @save.
+  ///
+  /// In es, this message translates to:
+  /// **'GUARDAR'**
+  String get save;
+
+  /// No description provided for @setDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie borrada'**
+  String get setDeleted;
+
+  /// No description provided for @setDoneCta.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIE HECHA · {value}'**
+  String setDoneCta(Object value);
+
+  /// No description provided for @setN.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie {n}'**
+  String setN(Object n);
+
+  /// No description provided for @setTypeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de serie'**
+  String get setTypeTitle;
+
+  /// No description provided for @setTypeDrop.
+  ///
+  /// In es, this message translates to:
+  /// **'Drop set'**
+  String get setTypeDrop;
+
+  /// No description provided for @setTypeDropBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Baja el peso sin descanso'**
+  String get setTypeDropBody;
+
+  /// No description provided for @setTypeFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'Al fallo'**
+  String get setTypeFailure;
+
+  /// No description provided for @setTypeFailureBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta no poder otra rep'**
+  String get setTypeFailureBody;
+
+  /// No description provided for @setTypeNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get setTypeNormal;
+
+  /// No description provided for @setTypeNormalBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta para volumen y récords'**
+  String get setTypeNormalBody;
+
+  /// No description provided for @setTypeWarmup.
+  ///
+  /// In es, this message translates to:
+  /// **'Calentamiento'**
+  String get setTypeWarmup;
+
+  /// No description provided for @setTypeWarmupBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No cuenta para volumen ni récords'**
+  String get setTypeWarmupBody;
+
+  /// No description provided for @setTypeFooter.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca el número de serie para cambiar su tipo.'**
+  String get setTypeFooter;
+
+  /// No description provided for @setTypeOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de la serie {n}'**
+  String setTypeOf(Object n);
+
+  /// No description provided for @skipRest.
+  ///
+  /// In es, this message translates to:
+  /// **'SALTAR'**
+  String get skipRest;
+
+  /// No description provided for @suggestedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerido: sube un poco'**
+  String get suggestedLabel;
+
+  /// No description provided for @supersetTag.
+  ///
+  /// In es, this message translates to:
+  /// **'SUPERSERIE {g}'**
+  String supersetTag(Object g);
+
+  /// No description provided for @upNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente: {name}'**
+  String upNext(Object name);
+
+  /// No description provided for @workoutOptions.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones del entreno'**
+  String get workoutOptions;
+
+  /// No description provided for @copied.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen copiado'**
+  String get copied;
+
+  /// No description provided for @done.
+  ///
+  /// In es, this message translates to:
+  /// **'LISTO'**
+  String get done;
+
+  /// No description provided for @durationLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración'**
+  String get durationLabel;
+
+  /// No description provided for @newPrTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¡NUEVO|RÉCORD!'**
+  String get newPrTitle;
+
+  /// No description provided for @otherPrs.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros récords hoy'**
+  String get otherPrs;
+
+  /// No description provided for @prCardKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'NUEVO PR · {name}'**
+  String prCardKicker(Object name);
+
+  /// No description provided for @sessionDoneKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'SESIÓN COMPLETA · {min} MIN'**
+  String sessionDoneKicker(Object min);
+
+  /// No description provided for @sessionDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'SESIÓN|COMPLETA.'**
+  String get sessionDoneTitle;
+
+  /// No description provided for @setsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Series'**
+  String get setsLabel;
+
+  /// No description provided for @share.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPARTIR'**
+  String get share;
+
+  /// No description provided for @shareText.
+  ///
+  /// In es, this message translates to:
+  /// **'SQWAT · {routine}: {min} min, {kg} kg, {sets} series. Hoy no se negoció nada.'**
+  String shareText(Object routine, Object min, Object kg, Object sets);
+
+  /// No description provided for @streakLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha de {days} días. Sigue así.'**
+  String streakLine(Object days);
+
+  /// No description provided for @volumeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Volumen'**
+  String get volumeLabel;
+
+  /// No description provided for @todayFree.
+  ///
+  /// In es, this message translates to:
+  /// **'ENTRENO LIBRE'**
+  String get todayFree;
+
+  /// No description provided for @todayFreeBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin rutina asignada hoy. Elige una en Entrenos.'**
+  String get todayFreeBody;
+
+  /// No description provided for @hello.
+  ///
+  /// In es, this message translates to:
+  /// **'Hola'**
+  String get hello;
+
+  /// No description provided for @helloName.
+  ///
+  /// In es, this message translates to:
+  /// **'Hola, {name}'**
+  String helloName(Object name);
+
+  /// No description provided for @reminders.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorios'**
+  String get reminders;
+
+  /// No description provided for @todayDay.
+  ///
+  /// In es, this message translates to:
+  /// **'DÍA DE {name}'**
+  String todayDay(Object name);
+
+  /// No description provided for @streakTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} DÍAS'**
+  String streakTitle(Object days);
+
+  /// No description provided for @streakSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha activa. No la sueltes.'**
+  String get streakSub;
+
+  /// No description provided for @inProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'EN CURSO'**
+  String get inProgress;
+
+  /// No description provided for @todayMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{exercises} ejercicios · {min} min · {sets} series'**
+  String todayMeta(Object exercises, Object min, Object sets);
+
+  /// No description provided for @continueWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'CONTINUAR'**
+  String get continueWorkout;
+
+  /// No description provided for @weekVolume.
+  ///
+  /// In es, this message translates to:
+  /// **'Volumen sem.'**
+  String get weekVolume;
+
+  /// No description provided for @prLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Último PR'**
+  String get prLabel;
+
+  /// No description provided for @prOf.
+  ///
+  /// In es, this message translates to:
+  /// **'PR {name}'**
+  String prOf(Object name);
+
+  /// No description provided for @footerTagline.
+  ///
+  /// In es, this message translates to:
+  /// **'Baja hondo, sube fuerte.'**
+  String get footerTagline;
+
+  /// No description provided for @restDayKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'HOY TOCA'**
+  String get restDayKicker;
+
+  /// No description provided for @restDayTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCANSAR.'**
+  String get restDayTitle;
+
+  /// No description provided for @restDayBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El músculo crece cuando paras.'**
+  String get restDayBody;
+
+  /// No description provided for @trainAnyway.
+  ///
+  /// In es, this message translates to:
+  /// **'ENTRENAR IGUAL'**
+  String get trainAnyway;
+
+  /// No description provided for @startWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR'**
+  String get startWorkout;
+
+  /// No description provided for @last7Days.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos 7 días'**
+  String get last7Days;
+
+  /// No description provided for @last12Weeks.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimas 12 semanas'**
+  String get last12Weeks;
+
+  /// No description provided for @last12Months.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos 12 meses'**
+  String get last12Months;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'PROGRESO'**
+  String get progressTitle;
+
+  /// No description provided for @noProgressTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún sin datos'**
+  String get noProgressTitle;
+
+  /// No description provided for @noProgressBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra tu primera sesión y aquí verás cómo subes.'**
+  String get noProgressBody;
+
+  /// No description provided for @week.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana'**
+  String get week;
+
+  /// No description provided for @month.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes'**
+  String get month;
+
+  /// No description provided for @year.
+  ///
+  /// In es, this message translates to:
+  /// **'Año'**
+  String get year;
+
+  /// No description provided for @bestSetOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · MEJOR SERIE'**
+  String bestSetOf(Object name);
+
+  /// No description provided for @todayShort.
+  ///
+  /// In es, this message translates to:
+  /// **'HOY'**
+  String get todayShort;
+
+  /// No description provided for @sessionsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesiones'**
+  String get sessionsLabel;
+
+  /// No description provided for @vsPrevious.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} vs anterior'**
+  String vsPrevious(Object n);
+
+  /// No description provided for @consistency.
+  ///
+  /// In es, this message translates to:
+  /// **'Constancia'**
+  String get consistency;
+
+  /// No description provided for @bestStreakN.
+  ///
+  /// In es, this message translates to:
+  /// **'mejor racha {n} d'**
+  String bestStreakN(Object n);
+
+  /// No description provided for @volumePerDay.
+  ///
+  /// In es, this message translates to:
+  /// **'VOLUMEN POR DÍA'**
+  String get volumePerDay;
+
+  /// No description provided for @unlockedOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} de {total} desbloqueados'**
+  String unlockedOf(Object n, Object total);
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'LOGROS'**
+  String get achievementsTitle;
+
+  /// No description provided for @unlockedOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbloqueado el {date}'**
+  String unlockedOn(Object date);
+
+  /// No description provided for @locked.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloqueado'**
+  String get locked;
+
+  /// No description provided for @lastAchievement.
+  ///
+  /// In es, this message translates to:
+  /// **'ÚLTIMO LOGRO'**
+  String get lastAchievement;
+
+  /// No description provided for @nextAchievement.
+  ///
+  /// In es, this message translates to:
+  /// **'PRÓXIMO LOGRO'**
+  String get nextAchievement;
+
+  /// No description provided for @athlete.
+  ///
+  /// In es, this message translates to:
+  /// **'Atleta'**
+  String get athlete;
+
+  /// No description provided for @levelDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{level} · {days} días/sem'**
+  String levelDays(Object level, Object days);
+
+  /// No description provided for @streakTag.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA {n}'**
+  String streakTag(Object n);
+
+  /// No description provided for @sessionsTag.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} SESIONES'**
+  String sessionsTag(Object n);
+
+  /// No description provided for @settings.
+  ///
+  /// In es, this message translates to:
+  /// **'AJUSTES'**
+  String get settings;
+
+  /// No description provided for @restNotifications.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisos de descanso'**
+  String get restNotifications;
+
+  /// No description provided for @sounds.
+  ///
+  /// In es, this message translates to:
+  /// **'Sonidos'**
+  String get sounds;
+
+  /// No description provided for @vibration.
+  ///
+  /// In es, this message translates to:
+  /// **'Vibración'**
+  String get vibration;
+
+  /// No description provided for @defaultRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso por defecto'**
+  String get defaultRest;
+
+  /// No description provided for @trainingDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Días de entreno'**
+  String get trainingDays;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar datos (CSV)'**
+  String get exportCsv;
+
+  /// No description provided for @localBackup.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia de seguridad local'**
+  String get localBackup;
+
+  /// No description provided for @comingPhase2.
+  ///
+  /// In es, this message translates to:
+  /// **'Llega en la fase 2.'**
+  String get comingPhase2;
+
+  /// No description provided for @profileFooter.
+  ///
+  /// In es, this message translates to:
+  /// **'SQWAT 1.0 · Tus datos viven en este teléfono.'**
+  String get profileFooter;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -21,11 +21,11 @@ class ShellPage extends StatelessWidget {
         // Tocar la pestaña activa vuelve a su raíz.
         onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
         items: [
-          SqNavItem(icon: Icons.today_rounded, label: l.tabToday),
-          SqNavItem(icon: Icons.fitness_center_rounded, label: l.tabWorkouts),
-          SqNavItem(icon: Icons.show_chart_rounded, label: l.tabProgress),
-          SqNavItem(icon: Icons.emoji_events_rounded, label: l.tabAchievements),
-          SqNavItem(icon: Icons.person_rounded, label: l.tabProfile),
+          SqNavItem(icon: SqIcons.inicio, label: l.tabToday),
+          SqNavItem(icon: SqIcons.mancuerna, label: l.tabWorkouts),
+          SqNavItem(icon: SqIcons.progreso, label: l.tabProgress),
+          SqNavItem(icon: SqIcons.trofeo, label: l.tabAchievements),
+          SqNavItem(icon: SqIcons.perfil, label: l.tabProfile),
         ],
       ),
     );

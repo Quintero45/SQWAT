@@ -10,6 +10,8 @@ import 'package:sqwat/features/library/data/exercise_repository.dart';
 import 'package:sqwat/features/onboarding/data/profile_repository.dart';
 import 'package:sqwat/features/onboarding/domain/onboarding_draft.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
+import 'package:sqwat/features/stats/data/stats_repository.dart';
+import 'package:sqwat/features/workout/data/workout_repository.dart';
 
 /// Repositorio FALSO: en tests de widgets no usamos SQLite, sustituimos la
 /// dependencia con `overrideWithValue`. Es el poder de la inyección de dependencias.
@@ -63,6 +65,9 @@ Widget _app({required bool done}) => ProviderScope(
     ),
     routineSummariesProvider.overrideWithValue(const AsyncData([])),
     templatesProvider.overrideWithValue(const AsyncData([])),
+    weekPlanProvider.overrideWithValue(const AsyncData([])),
+    activeSessionProvider.overrideWithValue(const AsyncData(null)),
+    statsProvider.overrideWithValue(const AsyncLoading()),
   ],
   child: const SqwatApp(),
 );
@@ -77,9 +82,8 @@ void main() {
     // "Saltar" guarda valores por defecto y la guarda nos manda a Hoy.
     await t.tap(find.text('SALTAR'));
     await t.pumpAndSettle();
-    expect(find.byType(NavigationDestination), findsNWidgets(5));
-    expect(find.text('Baja hondo, sube fuerte.'), findsOneWidget);
-    expect(find.text('40 ejercicios en tu biblioteca'), findsOneWidget);
+    expect(find.byType(SqNavBar), findsOneWidget);
+    expect(find.text('ENTRENO LIBRE'), findsWidgets);
 
     await t.tap(find.text('Entrenos'));
     await t.pumpAndSettle();

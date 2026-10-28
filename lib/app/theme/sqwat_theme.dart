@@ -12,6 +12,41 @@ export 'sqwat_type.dart';
 extension SqThemeX on BuildContext {
   SqwatColors get sq => Theme.of(this).extension<SqwatColors>()!;
   SqwatType get sqType => Theme.of(this).extension<SqwatType>()!;
+
+  /// "Reducir movimiento" del sistema: si está activo, sin animaciones decorativas.
+  bool get reduceMotion => MediaQuery.maybeDisableAnimationsOf(this) ?? false;
+}
+
+/// Transición de página SQWAT: entra deslizando 24 px desde la derecha con fundido
+/// (docs/04 §4: 250 ms, ease-out). Con "reducir movimiento" solo fundido.
+class SqPageTransitionsBuilder extends PageTransitionsBuilder {
+  const SqPageTransitionsBuilder();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 280);
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+    final fade = FadeTransition(opacity: curved, child: child);
+    if (context.reduceMotion) return fade;
+    return SlideTransition(
+      position: Tween(begin: const Offset(0.08, 0), end: Offset.zero).animate(curved),
+      child: FadeTransition(
+        opacity: Tween<double>(
+          begin: 1,
+          end: 0.6,
+        ).animate(CurvedAnimation(parent: secondaryAnimation, curve: Curves.easeOut)),
+        child: fade,
+      ),
+    );
+  }
 }
 
 abstract final class SqwatTheme {
@@ -59,6 +94,65 @@ abstract final class SqwatTheme {
         elevation: 0,
       ),
       dividerTheme: DividerThemeData(color: c.borderSubtle, thickness: 1),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: SqPageTransitionsBuilder(),
+          TargetPlatform.iOS: SqPageTransitionsBuilder(),
+          TargetPlatform.linux: SqPageTransitionsBuilder(),
+          TargetPlatform.windows: SqPageTransitionsBuilder(),
+        },
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: c.bgRaised,
+        contentTextStyle: type.bodyM.copyWith(color: c.textPrimary, fontWeight: FontWeight.w600),
+        actionTextColor: c.accent,
+        insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(SqRadius.lg),
+          side: BorderSide(color: c.borderStrong),
+        ),
+        elevation: 0,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: c.bgElevated,
+        hintStyle: type.bodyM.copyWith(color: c.textMuted),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        // Figma 02_inputs: 56 alto, radio 12, borde 2 (ink-600 → volt al enfocar).
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(SqRadius.md),
+          borderSide: BorderSide(color: c.borderSubtle, width: 2),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(SqRadius.md),
+          borderSide: BorderSide(color: c.borderSubtle, width: 2),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(SqRadius.md),
+          borderSide: BorderSide(color: c.accent, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(SqRadius.md),
+          borderSide: BorderSide(color: c.danger, width: 2),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? c.textOnAccent : c.textSecondary,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? c.accent : c.bgRaised,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? c.accent : c.borderStrong,
+        ),
+      ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: c.accent,
+        selectionColor: c.accent.withValues(alpha: 0.3),
+        selectionHandleColor: c.accent,
+      ),
       extensions: [c, type],
     );
   }
