@@ -33,7 +33,7 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     final vol = (setLogs.kg * setLogs.reps.cast<double>()).sum();
     final q = selectOnly(setLogs)
       ..addColumns([vol])
-      ..where(setLogs.sessionId.equals(id) & setLogs.isWarmup.equals(false));
+      ..where(setLogs.sessionId.equals(id) & setLogs.setType.equals('warmup').not());
     final volume = (await q.getSingle()).read(vol) ?? 0;
     await (update(sessions)..where((s) => s.id.equals(id))).write(
       SessionsCompanion(endedAt: Value(endedAt), volumeKg: Value(volume)),
@@ -41,8 +41,8 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     return volume;
   });
 
-  Future<PersonalRecord?> recordFor(String exerciseId) =>
-      (select(personalRecords)..where((r) => r.exerciseId.equals(exerciseId))).getSingleOrNull();
+  Future<List<PersonalRecord>> recordsFor(String exerciseId) =>
+      (select(personalRecords)..where((r) => r.exerciseId.equals(exerciseId))).get();
 
   Future<void> upsertRecord(PersonalRecordsCompanion r) =>
       into(personalRecords).insertOnConflictUpdate(r);

@@ -37,7 +37,16 @@ class SetLogs extends Table {
   IntColumn get reps => integer()();
   IntColumn get seconds => integer().nullable()();
   RealColumn get rpe => real().nullable()();
-  BoolColumn get isWarmup => boolean().withDefault(const Constant(false))();
+
+  /// normal · warmup · failure · drop (v2: sustituye a `is_warmup`).
+  /// El calentamiento NO cuenta para volumen ni récords (docs/03).
+  TextColumn get setType => text().withDefault(const Constant('normal'))();
+
+  /// Repeticiones en reserva, opcional: 0, 1, 2 o 3 (= "3+"). NULL = no lo anotaste.
+  IntColumn get rir => integer().nullable()();
+
+  /// Fase 3 (cambiar ejercicio en mitad de la sesión). Ya existe para no migrar luego.
+  TextColumn get swappedFromExerciseId => text().nullable()();
   BoolColumn get isPr => boolean().withDefault(const Constant(false))();
 
   /// 1RM estimado con Epley, cacheado: kg × (1 + reps / 30).
@@ -50,17 +59,28 @@ class SetLogs extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
-/// Caché de récords por ejercicio (derivable de set_logs).
+/// Récords por ejercicio y TIPO (v2): e1rm · max_kg · reps_at_kg.
+/// Es una caché: se puede reconstruir desde set_logs (excluye calentamiento).
 @DataClassName('PersonalRecord')
 class PersonalRecords extends Table {
+  TextColumn get id => text()();
   TextColumn get exerciseId => text().references(Exercises, #id)();
-  RealColumn get bestE1rm => real()();
-  RealColumn get bestKg => real()();
-  IntColumn get bestReps => integer()();
+
+  /// e1rm · max_kg · reps_at_kg
+  TextColumn get kind => text()();
+  RealColumn get value => real()();
+
+  /// Solo para `reps_at_kg` (récord de repeticiones con ese peso).
+  RealColumn get kg => real().nullable()();
   TextColumn get setLogId =>
       text().nullable().references(SetLogs, #id, onDelete: KeyAction.setNull)();
   DateTimeColumn get achievedAt => dateTime()();
 
   @override
-  Set<Column<Object>> get primaryKey => {exerciseId};
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {exerciseId, kind, kg},
+  ];
 }

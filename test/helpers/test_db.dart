@@ -13,6 +13,12 @@ bool _configured = false;
 /// En el PC (no en el teléfono) SQLite debe existir en el sistema. Windows no
 /// trae `sqlite3.dll`, pero sí `winsqlite3.dll` (misma API), así que la usamos.
 AppDatabase newTestDatabase() {
+  configureTestSqlite();
+  return AppDatabase(NativeDatabase.memory());
+}
+
+/// Dice a sqlite3 qué librería del sistema abrir (Windows/Linux). Idempotente.
+void configureTestSqlite() {
   if (!_configured) {
     _configured = true;
     if (Platform.isWindows) {
@@ -36,5 +42,4 @@ AppDatabase newTestDatabase() {
     // Varios AppDatabase en el mismo proceso de test son intencionales.
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   }
-  return AppDatabase(NativeDatabase.memory());
 }

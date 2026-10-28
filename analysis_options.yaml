@@ -9,6 +9,7 @@ analyzer:
     strict-raw-types: true
   exclude:
     - "**/*.g.dart"
+    - "test/generated_migrations/**"
     - "lib/l10n/gen/**"
   errors:
     missing_required_param: error

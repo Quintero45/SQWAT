@@ -6,8 +6,7 @@ part of 'routines_dao.dart';
 mixin _$RoutinesDaoMixin on DatabaseAccessor<AppDatabase> {
   $RoutinesTable get routines => attachedDatabase.routines;
   $ExercisesTable get exercises => attachedDatabase.exercises;
-  $RoutineExercisesTable get routineExercises =>
-      attachedDatabase.routineExercises;
+  $RoutineExercisesTable get routineExercises => attachedDatabase.routineExercises;
   $WeekPlanDaysTable get weekPlanDays => attachedDatabase.weekPlanDays;
   $TemplatesTable get templates => attachedDatabase.templates;
   RoutinesDaoManager get managers => RoutinesDaoManager(this);
@@ -21,10 +20,7 @@ class RoutinesDaoManager {
   $$ExercisesTableTableManager get exercises =>
       $$ExercisesTableTableManager(_db.attachedDatabase, _db.exercises);
   $$RoutineExercisesTableTableManager get routineExercises =>
-      $$RoutineExercisesTableTableManager(
-        _db.attachedDatabase,
-        _db.routineExercises,
-      );
+      $$RoutineExercisesTableTableManager(_db.attachedDatabase, _db.routineExercises);
   $$WeekPlanDaysTableTableManager get weekPlanDays =>
       $$WeekPlanDaysTableTableManager(_db.attachedDatabase, _db.weekPlanDays);
   $$TemplatesTableTableManager get templates =>

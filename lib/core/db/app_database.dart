@@ -43,7 +43,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -54,6 +54,31 @@ class AppDatabase extends _$AppDatabase {
       await into(settingsTable).insert(SettingsTableCompanion.insert());
       for (var d = 1; d <= 7; d++) {
         await into(weekPlanDays).insert(WeekPlanDaysCompanion.insert(weekday: Value(d)));
+      }
+    },
+    // v1 → v2 (docs/03 actualizado): tipos de serie, RIR, ajustes nuevos y récords por tipo.
+    // Aprenderás: NUNCA se borra la BD del usuario; se transforma paso a paso.
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(settingsTable, settingsTable.showRir);
+        await m.addColumn(settingsTable, settingsTable.suggestProgression);
+        await m.addColumn(routineExercises, routineExercises.autoProgress);
+        // set_logs: is_warmup (bool) → set_type (texto). alterTable copia la tabla
+        // y transforma la columna con SQL.
+        await m.alterTable(
+          TableMigration(
+            setLogs,
+            columnTransformer: {
+              setLogs.setType: const CustomExpression<String>(
+                "CASE WHEN is_warmup = 1 THEN 'warmup' ELSE 'normal' END",
+              ),
+            },
+            newColumns: [setLogs.setType, setLogs.rir, setLogs.swappedFromExerciseId],
+          ),
+        );
+        // personal_records es una caché: cambiar su forma = recrearla.
+        await m.deleteTable('personal_records');
+        await m.createTable(personalRecords);
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

@@ -47,6 +47,12 @@ class SettingsTable extends Table {
   TextColumn get theme => text().withDefault(const Constant('dark'))();
   TextColumn get locale => text().nullable()();
   IntColumn get streakFreezesMonth => integer().withDefault(const Constant(1))();
+
+  /// v2: mostrar chips de RIR en el logger (opcional, nunca obligatorio).
+  BoolColumn get showRir => boolean().withDefault(const Constant(true))();
+
+  /// v2: prellenar la serie con la mejora sugerida (+2,5 kg o +1 rep).
+  BoolColumn get suggestProgression => boolean().withDefault(const Constant(true))();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override

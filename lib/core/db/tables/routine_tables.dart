@@ -37,6 +37,9 @@ class RoutineExercises extends Table {
   IntColumn get supersetGroup => integer().nullable()();
   TextColumn get notes => text().nullable()();
 
+  /// v2 (se usa en Fase 3): sugerir progresión automática para este ejercicio.
+  BoolColumn get autoProgress => boolean().withDefault(const Constant(true))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

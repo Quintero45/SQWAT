@@ -100,7 +100,7 @@ void main() {
           setIndex: i,
           kg: kg,
           reps: reps,
-          isWarmup: Value(warm),
+          setType: Value(warm ? 'warmup' : 'normal'),
           doneAt: t0.add(Duration(minutes: i)),
         ),
       );
