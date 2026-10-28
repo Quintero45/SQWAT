@@ -389,8 +389,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteRoutineQ => '¿Eliminar rutina?';
 
   @override
-  String deleteRoutineInPlan(String name, String days) {
-    return '“$name” está en tu semana ($days). También se quitará de esos días.';
+  String deleteRoutineInPlan(Object days) {
+    return 'Está en tu semana ($days).';
   }
 
   @override
@@ -1096,4 +1096,71 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get achievementContinue => 'Seguir';
+
+  @override
+  String get menuDuplicate => 'Duplicar';
+
+  @override
+  String get oneTap => '1 toque';
+
+  @override
+  String get copyToDays => 'Copiar a otros días';
+
+  @override
+  String get startNow => 'Empezar ahora';
+
+  @override
+  String get changeRoutine => 'Cambiar rutina';
+
+  @override
+  String get markRest => 'Marcar descanso';
+
+  @override
+  String get clearDay => 'Dejar sin asignar';
+
+  @override
+  String get withUndo => 'con deshacer';
+
+  @override
+  String get deleteMenu => 'Eliminar';
+
+  @override
+  String get copyToDaysTitle => 'COPIAR A OTROS DÍAS';
+
+  @override
+  String get copyHint => 'Toca los días. Se copia tal cual.';
+
+  @override
+  String alreadyHave(Object days) {
+    return '$days ya tienen esta rutina';
+  }
+
+  @override
+  String copyToDay(Object day) {
+    return 'COPIAR A $day';
+  }
+
+  @override
+  String copyToNDays(int n) {
+    return 'COPIAR A $n DÍAS';
+  }
+
+  @override
+  String get copyPickDays => 'ELIGE DÍAS';
+
+  @override
+  String routineDuplicated(Object name) {
+    return '“$name” duplicada';
+  }
+
+  @override
+  String copiedToDays(Object days) {
+    return 'Copiada a $days';
+  }
+
+  @override
+  String get confirmOnlyHere => 'Solo pedimos confirmación en este caso.';
+
+  @override
+  String get deleteRoutineQBig => '¿ELIMINAR RUTINA?';
 }

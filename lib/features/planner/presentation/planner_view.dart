@@ -8,6 +8,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../routines/data/routine_repository.dart';
 import '../../routines/presentation/templates_view.dart';
+import 'day_menu.dart';
 
 /// Planificador semanal simple F03-06/07 (tarea 1.14): cada día de L a D tiene
 /// una rutina, "Descanso" o nada. Un toque abre la hoja para elegir.
@@ -55,11 +56,20 @@ class PlannerView extends ConsumerWidget {
                 child: InkWell(
                   key: Key('day-${d.weekday}'),
                   borderRadius: BorderRadius.circular(SqRadius.md),
-                  onTap: () => showSqSheet<void>(
-                    context,
-                    title: l.weekdayLong(d.weekday),
-                    child: _AssignSheet(weekday: d.weekday),
-                  ),
+                  onTap: () {
+                    SqFeedback.tap();
+                    void assign() => showSqSheet<void>(
+                      context,
+                      title: l.weekdayLong(d.weekday),
+                      child: _AssignSheet(weekday: d.weekday),
+                    );
+                    if (r == null) return assign();
+                    showSqSheet<void>(
+                      context,
+                      title: r.routine.name.toUpperCase(),
+                      child: DayMenu(weekday: d.weekday, routine: r.routine, onChange: assign),
+                    );
+                  },
                   child: Container(
                     padding: const EdgeInsets.all(SqSpace.m),
                     decoration: BoxDecoration(

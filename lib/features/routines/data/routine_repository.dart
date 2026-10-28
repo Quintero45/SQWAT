@@ -125,6 +125,19 @@ class RoutineRepository {
       );
 
   /// Borrado SUAVE: la fila sigue ahí, por eso DESHACER es instantáneo (F03-16).
+  /// Duplica una rutina (F03-14 "Duplicar · 1 toque"). Devuelve el id nuevo.
+  Future<String> duplicate(String id) async {
+    final d = await loadDraft(id);
+    return saveDraft(RoutineDraft(name: await _uniqueName(d.name), items: d.items));
+  }
+
+  /// Copia la rutina a más días (F03-15): solo añade, nunca quita.
+  Future<void> copyToDays(String routineId, Iterable<int> weekdays) async {
+    for (final d in weekdays) {
+      await assignDay(d, routineId: routineId);
+    }
+  }
+
   Future<void> delete(String id) => _db.routinesDao.softDelete(id);
   Future<void> restore(String id) => _db.routinesDao.restore(id);
 

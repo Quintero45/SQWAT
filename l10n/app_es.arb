@@ -221,15 +221,10 @@
     }
   },
   "deleteRoutineQ": "¿Eliminar rutina?",
-  "deleteRoutineInPlan": "“{name}” está en tu semana ({days}). También se quitará de esos días.",
+  "deleteRoutineInPlan": "Está en tu semana ({days}).",
   "@deleteRoutineInPlan": {
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "days": {
-        "type": "String"
-      }
+      "days": {}
     }
   },
   "setsReps": "{sets} × {reps} · {rest} s",
@@ -656,5 +651,51 @@
   "freezeAvailable": "Comodín de este mes: disponible. Se usa solo si fallas un día.",
   "freezeUsed": "Comodín de este mes: ya usado.",
   "achievementUnlocked": "LOGRO DESBLOQUEADO",
-  "achievementContinue": "Seguir"
+  "achievementContinue": "Seguir",
+  "menuDuplicate": "Duplicar",
+  "oneTap": "1 toque",
+  "copyToDays": "Copiar a otros días",
+  "startNow": "Empezar ahora",
+  "changeRoutine": "Cambiar rutina",
+  "markRest": "Marcar descanso",
+  "clearDay": "Dejar sin asignar",
+  "withUndo": "con deshacer",
+  "deleteMenu": "Eliminar",
+  "copyToDaysTitle": "COPIAR A OTROS DÍAS",
+  "copyHint": "Toca los días. Se copia tal cual.",
+  "alreadyHave": "{days} ya tienen esta rutina",
+  "@alreadyHave": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "copyToDay": "COPIAR A {day}",
+  "@copyToDay": {
+    "placeholders": {
+      "day": {}
+    }
+  },
+  "copyToNDays": "COPIAR A {n} DÍAS",
+  "@copyToNDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "copyPickDays": "ELIGE DÍAS",
+  "routineDuplicated": "“{name}” duplicada",
+  "@routineDuplicated": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "copiedToDays": "Copiada a {days}",
+  "@copiedToDays": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "confirmOnlyHere": "Solo pedimos confirmación en este caso.",
+  "deleteRoutineQBig": "¿ELIMINAR RUTINA?"
 }

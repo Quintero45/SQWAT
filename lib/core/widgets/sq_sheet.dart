@@ -54,5 +54,6 @@ Future<T?> showSqSheet<T>(BuildContext context, {required Widget child, String? 
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
+      useRootNavigator: true,
       builder: (_) => SqSheet(title: title, child: child),
     );

@@ -208,5 +208,46 @@ void main() {
         },
       );
     });
+    Future<void> week(WidgetTester t, List<String> keys) async {
+      await openWorkoutsSection(t, 'Semana');
+      for (final k in keys) {
+        await t.tap(find.byKey(Key(k)));
+        await settle(t, rounds: 3);
+      }
+    }
+
+    testWidgets('F03-14$sfx menú del día', skip: skip, (t) async {
+      await shot(
+        t,
+        'F03-14$sfx',
+        Routes.workouts,
+        size: size,
+        now: now,
+        before: history,
+        act: (t) => week(t, ['day-1']),
+      );
+    });
+    testWidgets('F03-15$sfx copiar a otros días', skip: skip, (t) async {
+      await shot(
+        t,
+        'F03-15$sfx',
+        Routes.workouts,
+        size: size,
+        now: now,
+        before: history,
+        act: (t) => week(t, ['day-1', 'menu-copy', 'copy-day-3']),
+      );
+    });
+    testWidgets('F03-17$sfx confirmar eliminar', skip: skip, (t) async {
+      await shot(
+        t,
+        'F03-17$sfx',
+        Routes.workouts,
+        size: size,
+        now: now,
+        before: history,
+        act: (t) => week(t, ['day-1', 'menu-delete']),
+      );
+    });
   }
 }

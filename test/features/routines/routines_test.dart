@@ -116,6 +116,57 @@ void main() {
     expect(textCi('Cuerpo completo A'), findsOneWidget);
     await tearDownApp(t, c, db);
   });
+
+  testWidgets('menú del día: copiar a otros días (F03-15) y duplicar (F03-14)', (t) async {
+    final db = await seededDb(t);
+    final c = await pumpSqwat(t, db, location: Routes.workouts, size: const Size(390, 844));
+    await openWorkoutsSection(t, 'Plantillas');
+    await t.tap(textCi('Cuerpo completo 3 días'));
+    await settle(t, rounds: 4);
+    await openWorkoutsSection(t, 'Semana');
+    await t.tap(find.byKey(const Key('day-1')));
+    await settle(t);
+    await t.tap(textCi('Cuerpo completo A').last);
+    await settle(t, rounds: 3);
+
+    // Día con rutina → menú.
+    await t.tap(find.byKey(const Key('day-1')));
+    await settle(t);
+    expect(textCi('Copiar a otros días'), findsOneWidget);
+    await t.tap(find.byKey(const Key('menu-copy')));
+    await settle(t, rounds: 3);
+    expect(textCi('L ya tienen esta rutina'), findsOneWidget);
+    await t.tap(find.byKey(const Key('copy-day-1'))); // fijo: ya la tiene
+    await t.tap(find.byKey(const Key('copy-day-6')));
+    await settle(t);
+    expect(textCi('COPIAR A SÁBADO'), findsOneWidget);
+    await t.tap(find.byKey(const Key('copy-day-4')));
+    await settle(t);
+    expect(textCi('COPIAR A 2 DÍAS'), findsOneWidget);
+    await t.tap(find.byKey(const Key('copy-cta')));
+    await settle(t, rounds: 3);
+    late List<int> days;
+    late int routines;
+    await t.runAsync(() async {
+      days = [
+        for (final d in await db.routinesDao.weekPlan())
+          if (d.routineId != null) d.weekday,
+      ];
+    });
+    expect(days, [1, 4, 6]);
+
+    await t.tap(find.byKey(const Key('day-4')));
+    await settle(t);
+    await t.tap(find.byKey(const Key('menu-duplicate')));
+    await settle(t, rounds: 3);
+    await t.runAsync(() async {
+      routines = (await db.routinesDao.activeNames())
+          .where((n) => n.startsWith('Cuerpo completo A'))
+          .length;
+    });
+    expect(routines, 2);
+    await tearDownApp(t, c, db);
+  });
 }
 
 String _anyMin(WidgetTester t) {

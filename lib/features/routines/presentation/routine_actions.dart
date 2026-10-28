@@ -22,25 +22,9 @@ Future<bool> deleteRoutineWithUndo(BuildContext context, WidgetRef ref, Routine 
   if (days.isNotEmpty && context.mounted) {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        icon: Icon(Icons.warning_amber, color: ctx.sq.danger),
-        title: Text(l.deleteRoutineQ),
-        content: Text(l.deleteRoutineInPlan(routine.name, days.map(l.weekdayLong).join(', '))),
-        actions: [
-          SqButton(
-            label: l.cancel,
-            variant: SqButtonVariant.ghost,
-            expand: false,
-            onPressed: () => Navigator.pop(ctx, false),
-          ),
-          SqButton(
-            label: l.delete,
-            variant: SqButtonVariant.danger,
-            expand: false,
-            onPressed: () => Navigator.pop(ctx, true),
-          ),
-        ],
-      ),
+      barrierColor: const Color(0x99000000),
+      builder: (ctx) =>
+          _ConfirmDeleteInPlan(body: l.deleteRoutineInPlan(days.map(l.weekdayShort).join(', '))),
     );
     if (ok != true) return false;
   }
@@ -66,4 +50,70 @@ Future<bool> deleteRoutineWithUndo(BuildContext context, WidgetRef ref, Routine 
       ),
     );
   return true;
+}
+
+/// F03-17: tarjeta oscura con icono de alerta, ELIMINAR (rojo) y CANCELAR (borde Volt).
+class _ConfirmDeleteInPlan extends StatelessWidget {
+  const _ConfirmDeleteInPlan({required this.body});
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.sq;
+    return Dialog(
+      backgroundColor: c.bgElevated,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: c.borderSubtle),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: c.danger.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: SqIcon(SqIcons.alerta, color: c.danger),
+            ),
+            const SizedBox(height: 20),
+            Text(l.deleteRoutineQBig, style: context.sqType.displayM.copyWith(fontSize: 30)),
+            const SizedBox(height: 8),
+            Text(body, style: context.sqType.bodyM.copyWith(color: c.textPrimary)),
+            const SizedBox(height: 4),
+            Text(l.confirmOnlyHere, style: context.sqType.bodyM.copyWith(color: c.textMuted)),
+            const SizedBox(height: 22),
+            SqButton(
+              key: const Key('confirm-delete'),
+              label: l.delete,
+              variant: SqButtonVariant.danger,
+              size: SqButtonSize.m,
+              onPressed: () => Navigator.pop(context, true),
+            ),
+            const SizedBox(height: 8),
+            SqPressable(
+              onTap: () => Navigator.pop(context, false),
+              child: Container(
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(17),
+                  border: Border.all(color: c.accent, width: 2),
+                ),
+                child: Text(l.cancel, style: context.sqType.title.copyWith(color: c.accent)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

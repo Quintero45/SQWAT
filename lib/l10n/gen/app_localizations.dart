@@ -767,8 +767,8 @@ abstract class AppLocalizations {
   /// No description provided for @deleteRoutineInPlan.
   ///
   /// In es, this message translates to:
-  /// **'“{name}” está en tu semana ({days}). También se quitará de esos días.'**
-  String deleteRoutineInPlan(String name, String days);
+  /// **'Está en tu semana ({days}).'**
+  String deleteRoutineInPlan(Object days);
 
   /// No description provided for @setsReps.
   ///
@@ -1969,6 +1969,120 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Seguir'**
   String get achievementContinue;
+
+  /// No description provided for @menuDuplicate.
+  ///
+  /// In es, this message translates to:
+  /// **'Duplicar'**
+  String get menuDuplicate;
+
+  /// No description provided for @oneTap.
+  ///
+  /// In es, this message translates to:
+  /// **'1 toque'**
+  String get oneTap;
+
+  /// No description provided for @copyToDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar a otros días'**
+  String get copyToDays;
+
+  /// No description provided for @startNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar ahora'**
+  String get startNow;
+
+  /// No description provided for @changeRoutine.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar rutina'**
+  String get changeRoutine;
+
+  /// No description provided for @markRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar descanso'**
+  String get markRest;
+
+  /// No description provided for @clearDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejar sin asignar'**
+  String get clearDay;
+
+  /// No description provided for @withUndo.
+  ///
+  /// In es, this message translates to:
+  /// **'con deshacer'**
+  String get withUndo;
+
+  /// No description provided for @deleteMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get deleteMenu;
+
+  /// No description provided for @copyToDaysTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'COPIAR A OTROS DÍAS'**
+  String get copyToDaysTitle;
+
+  /// No description provided for @copyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca los días. Se copia tal cual.'**
+  String get copyHint;
+
+  /// No description provided for @alreadyHave.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} ya tienen esta rutina'**
+  String alreadyHave(Object days);
+
+  /// No description provided for @copyToDay.
+  ///
+  /// In es, this message translates to:
+  /// **'COPIAR A {day}'**
+  String copyToDay(Object day);
+
+  /// No description provided for @copyToNDays.
+  ///
+  /// In es, this message translates to:
+  /// **'COPIAR A {n} DÍAS'**
+  String copyToNDays(int n);
+
+  /// No description provided for @copyPickDays.
+  ///
+  /// In es, this message translates to:
+  /// **'ELIGE DÍAS'**
+  String get copyPickDays;
+
+  /// No description provided for @routineDuplicated.
+  ///
+  /// In es, this message translates to:
+  /// **'“{name}” duplicada'**
+  String routineDuplicated(Object name);
+
+  /// No description provided for @copiedToDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiada a {days}'**
+  String copiedToDays(Object days);
+
+  /// No description provided for @confirmOnlyHere.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo pedimos confirmación en este caso.'**
+  String get confirmOnlyHere;
+
+  /// No description provided for @deleteRoutineQBig.
+  ///
+  /// In es, this message translates to:
+  /// **'¿ELIMINAR RUTINA?'**
+  String get deleteRoutineQBig;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
