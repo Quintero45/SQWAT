@@ -7,6 +7,8 @@ import '../features/notifications/data/notif_repository.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/splash/splash_overlay.dart';
 import '../features/theme/data/theme_prefs.dart';
+import '../features/widgets/deep_links.dart';
+import '../features/widgets/home_widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'router.dart';
 
@@ -29,6 +31,10 @@ class SqwatApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Reprograma recordatorios, racha y resumen cuando cambian sus datos (2.7).
     ref.watch(notificationSchedulerProvider);
+    // 4.7: widgets de inicio al día y deep links desde widgets / notificaciones.
+    ref
+      ..watch(homeWidgetSyncProvider)
+      ..watch(deepLinksProvider);
     final tp = ref.watch(themePrefsProvider).value ?? const ThemePrefs();
     return MaterialApp.router(
       onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,

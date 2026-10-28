@@ -34,6 +34,32 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/share").setMethodCallHandler { call, result ->
             ShareHandler.handle(this, call, result)
         }
+        // Canal "sqwat/link": deep links de widgets y notificaciones (sqwat://open?to=/ruta).
+        link = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/link").apply {
+            setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "initial" -> { result.success(pendingLink); pendingLink = null }
+                    "refreshWidgets" -> { SqWidgets.refreshAll(this@MainActivity); result.success(true) }
+                    else -> result.notImplemented()
+                }
+            }
+        }
+        pendingLink = linkOf(intent)
+        // Canal "sqwat/rest": descanso nativo fiel a F17-04/05 (RestService).
+        val rest = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/rest")
+        RestService.sink = { a -> runOnUiThread { rest.invokeMethod("action", a) } }
+        rest.setMethodCallHandler { call, result ->
+            try {
+                when (call.method) {
+                    "show" -> { RestService.show(this, call.arguments as Map<*, *>); result.success(true) }
+                    "stop" -> { RestService.stop(this); result.success(true) }
+                    "pr" -> { PrNotif.show(this, call.arguments as Map<*, *>); result.success(true) }
+                    else -> result.notImplemented()
+                }
+            } catch (e: Exception) {
+                result.error("rest", e.message, null)
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/files").setMethodCallHandler { call, result ->
             if (pending != null) {
                 result.error("busy", "Selector ya abierto", null); return@setMethodCallHandler
@@ -61,6 +87,27 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    private var link: MethodChannel? = null
+    private var pendingLink: String? = null
+
+    private fun linkOf(i: Intent?): String? {
+        val u = i?.data ?: return null
+        if (u.scheme != "sqwat") return null
+        return u.getQueryParameter("to")
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val to = linkOf(intent) ?: return
+        val ch = link
+        if (ch != null) ch.invokeMethod("open", to) else pendingLink = to
+    }
+
+    override fun onDestroy() {
+        RestService.sink = null
+        super.onDestroy()
     }
 
     @Deprecated("Deprecated in Java")

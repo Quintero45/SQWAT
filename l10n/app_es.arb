@@ -1732,5 +1732,37 @@
   "restRecoveryPlan": "PLAN DE RECUPERACIÓN",
   "restSleepRow": "Sueño",
   "restSleepEmpty": "Toca para registrar",
-  "restSeeRecovery": "VER RECUPERACIÓN"
+  "restSeeRecovery": "VER RECUPERACIÓN",
+  "widgetMeta": "{n} ej · {min} min",
+  "@widgetMeta": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetVolume": "{t} t esta semana · {delta}",
+  "@widgetVolume": {
+    "placeholders": {
+      "t": {},
+      "delta": {}
+    }
+  },
+  "widgetActiveMeta": "{min} min · {sets} series",
+  "@widgetActiveMeta": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetContinue": "CONTINUAR",
+  "prNotifKicker": "NUEVO PR",
+  "prNotifView": "VER"
 }

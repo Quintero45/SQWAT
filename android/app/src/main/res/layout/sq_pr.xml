@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F16-03: notificación de nuevo PR con COMPARTIR / VER. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@drawable/sq_n_card" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/sq_w_prbox" android:padding="12dp">
+        <ImageView android:layout_width="34dp" android:layout_height="34dp"
+            android:src="@drawable/sq_trophy" android:tint="#0A110D"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:layout_marginStart="12dp"
+            android:orientation="vertical">
+            <TextView android:id="@+id/sq_pr_k" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="NUEVO PR" android:letterSpacing="0.14"
+                android:textColor="#0A110D" android:textSize="10sp" android:fontFamily="@font/sq_bold"/>
+            <TextView android:id="@+id/sq_pr" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="SENTADILLA 125 × 5"
+                android:textColor="#0A110D" android:textSize="21sp" android:maxLines="1"
+                android:ellipsize="end" android:fontFamily="@font/sq_display" android:textStyle="bold|italic"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:orientation="horizontal">
+        <TextView android:id="@+id/sq_pr_share" android:layout_width="wrap_content"
+            android:layout_height="36dp" android:gravity="center" android:paddingStart="14dp"
+            android:paddingEnd="14dp" android:minWidth="96dp" android:text="COMPARTIR"
+            android:background="@drawable/sq_n_btn_volt" android:textColor="#0A110D"
+            android:textSize="12sp" android:fontFamily="@font/sq_bold"/>
+        <TextView android:id="@+id/sq_pr_view" android:layout_width="wrap_content"
+            android:layout_height="36dp" android:layout_marginStart="8dp" android:gravity="center"
+            android:minWidth="76dp" android:text="VER" android:background="@drawable/sq_n_btn"
+            android:textColor="#F2F5F0" android:textSize="12sp" android:fontFamily="@font/sq_bold"/>
+    </LinearLayout>
+</LinearLayout>

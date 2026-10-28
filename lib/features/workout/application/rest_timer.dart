@@ -90,8 +90,12 @@ class RestTimer extends Notifier<RestState?> {
     return null;
   }
 
-  void start(int seconds, {required String title, required String next}) {
+  /// "Pierna y empuje · 24 min · 9 series" para la notificación "en curso".
+  String _session = '';
+
+  void start(int seconds, {required String title, required String next, String session = ''}) {
     if (seconds <= 0) return;
+    _session = session;
     final now = clock();
     state = RestState(
       endsAt: now.add(Duration(seconds: seconds)),
@@ -115,6 +119,9 @@ class RestTimer extends Notifier<RestState?> {
         body: '${s.title}\nSiguiente: ${s.next}',
         totalSec: s.totalSec,
         remainingSec: s.remainingSec,
+        exercise: s.title,
+        next: s.next,
+        session: _session,
       ),
     );
   }

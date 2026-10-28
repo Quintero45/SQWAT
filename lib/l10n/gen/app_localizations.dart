@@ -5125,6 +5125,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'VER RECUPERACIÓN'**
   String get restSeeRecovery;
+
+  /// No description provided for @widgetMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} ej · {min} min'**
+  String widgetMeta(int n, int min);
+
+  /// No description provided for @widgetVolume.
+  ///
+  /// In es, this message translates to:
+  /// **'{t} t esta semana · {delta}'**
+  String widgetVolume(Object t, Object delta);
+
+  /// No description provided for @widgetActiveMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{min} min · {sets} series'**
+  String widgetActiveMeta(int min, int sets);
+
+  /// No description provided for @widgetContinue.
+  ///
+  /// In es, this message translates to:
+  /// **'CONTINUAR'**
+  String get widgetContinue;
+
+  /// No description provided for @prNotifKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'NUEVO PR'**
+  String get prNotifKicker;
+
+  /// No description provided for @prNotifView.
+  ///
+  /// In es, this message translates to:
+  /// **'VER'**
+  String get prNotifView;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

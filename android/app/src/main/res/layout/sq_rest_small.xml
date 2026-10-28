@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:background="@drawable/sq_n_card" android:paddingStart="12dp" android:paddingEnd="12dp"
+    android:paddingTop="6dp" android:paddingBottom="6dp">
+    <TextView android:id="@+id/sq_count" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="1:12" android:textColor="#F2F5F0"
+        android:textSize="28sp" android:includeFontPadding="false"
+        android:fontFamily="@font/sq_display" android:textStyle="bold|italic"/>
+    <TextView android:id="@+id/sq_ex" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:layout_marginStart="12dp"
+        android:text="Press banca · serie 4 de 4" android:textColor="#F2F5F0" android:textSize="12sp"
+        android:maxLines="1" android:ellipsize="end" android:fontFamily="@font/sq_semi"/>
+    <TextView android:id="@+id/sq_next" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="82,5 × 8"
+        android:textColor="#C6FF3D" android:textSize="16sp" android:fontFamily="@font/sq_display"
+        android:textStyle="bold|italic"/>
+</LinearLayout>

@@ -1,4 +1,4 @@
 /// Versión de la app (igual que `version:` en pubspec.yaml). La usa la copia de
 /// seguridad para no restaurar archivos creados por una versión más nueva.
-const appVersion = '0.3.0';
+const appVersion = '0.4.0';
 const appBuild = 4;

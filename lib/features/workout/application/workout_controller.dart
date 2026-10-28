@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/feedback/sq_feedback.dart';
+import '../../../core/notifications/notifications.dart';
 import '../../tools/application/pending_warmup.dart';
 import '../data/workout_repository.dart';
 import '../domain/pr_detector.dart';
@@ -467,6 +468,8 @@ class WorkoutController extends Notifier<WorkoutState?> {
     _setSlot(ex, i, slot.copyWith(loggedId: () => r.id, isPr: r.hits.isNotEmpty, suggested: false));
     if (r.hits.isNotEmpty) {
       unawaited(SqFeedback.pr());
+      _sessionPr =
+          '${e.plan.name.toUpperCase()} ${nextSetLabel(slot.kg, slot.reps).replaceAll(' kg', '')}';
       state = state!.copyWith(
         pr: () => PrNotice(exercise: e.plan.name, kg: slot.kg, reps: slot.reps, hits: r.hits),
       );
@@ -526,6 +529,9 @@ class WorkoutController extends Notifier<WorkoutState?> {
           e.plan.restSec,
           title: '${target.plan.name} · serie ${target.activeSlot + 1} de ${target.slots.length}',
           next: nextSetLabel(slot.kg, slot.reps),
+          session:
+              '${s.title} · ${DateTime.now().difference(s.startedAt).inMinutes} min · '
+              '${s.doneSets} series',
         );
   }
 
@@ -596,6 +602,9 @@ class WorkoutController extends Notifier<WorkoutState?> {
 
   void setNote(int ex, String note) => _setExercise(ex, state!.exercises[ex].copyWith(note: note));
 
+  /// Último PR de la sesión: al terminar se avisa con COMPARTIR (F16-03).
+  String? _sessionPr;
+
   Future<SessionSummary> finish() async {
     ref.read(restTimerProvider.notifier).skip();
     final s = state!;
@@ -609,7 +618,12 @@ class WorkoutController extends Notifier<WorkoutState?> {
       await _repo.discard(sessionId);
       return summary;
     }
-    return _repo.finish(sessionId);
+    final summary = await _repo.finish(sessionId);
+    final pr = _sessionPr;
+    if (pr != null) {
+      unawaited(ref.read(notificationsProvider).showPr(headline: pr, sessionId: sessionId));
+    }
+    return summary;
   }
 }
 

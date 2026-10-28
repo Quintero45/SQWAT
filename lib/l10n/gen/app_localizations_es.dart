@@ -2886,4 +2886,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get restSeeRecovery => 'VER RECUPERACIÓN';
+
+  @override
+  String widgetMeta(int n, int min) {
+    return '$n ej · $min min';
+  }
+
+  @override
+  String widgetVolume(Object t, Object delta) {
+    return '$t t esta semana · $delta';
+  }
+
+  @override
+  String widgetActiveMeta(int min, int sets) {
+    return '$min min · $sets series';
+  }
+
+  @override
+  String get widgetContinue => 'CONTINUAR';
+
+  @override
+  String get prNotifKicker => 'NUEVO PR';
+
+  @override
+  String get prNotifView => 'VER';
 }

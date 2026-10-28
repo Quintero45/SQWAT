@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'dart:ui' show Color, IsolateNameServer;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -53,10 +54,16 @@ abstract class SqNotifications {
     required String body,
     int totalSec = 0,
     int remainingSec = 0,
+    String exercise = '',
+    String next = '',
+    String session = '',
   });
   Future<void> showRestDone({required String title, required String body});
   Future<void> cancelRest();
   Stream<RestAction> get actions;
+
+  /// F16-03: "NUEVO PR" con COMPARTIR (arte del entreno) y VER (récords).
+  Future<void> showPr({required String headline, required String sessionId});
 
   /// "Fin del descanso" en F16-04: si está apagado no se muestra nada del descanso.
   bool restEnabled = true;
@@ -81,12 +88,18 @@ class NoopNotifications implements SqNotifications {
     required String body,
     int totalSec = 0,
     int remainingSec = 0,
+    String exercise = '',
+    String next = '',
+    String session = '',
   }) async => shown.add('rest:$title|$body');
   @override
   Future<void> showRestDone({required String title, required String body}) async =>
       shown.add('done:$title');
   @override
   Future<void> cancelRest() async => shown.add('cancel');
+  @override
+  Future<void> showPr({required String headline, required String sessionId}) async =>
+      shown.add('pr:$headline|$sessionId');
   @override
   Stream<RestAction> get actions => _ctrl.stream;
 
@@ -103,6 +116,8 @@ class NoopNotifications implements SqNotifications {
   /// Simula que el usuario toca un botón de la notificación.
   void emit(RestAction a) => _ctrl.add(a);
 }
+
+String _clock(int sec) => '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
 
 const _portName = 'sqwat_rest_actions';
 const _restId = 7;
@@ -195,6 +210,10 @@ class LocalNotifications implements SqNotifications {
   final _port = ReceivePort();
   bool _ready = false;
 
+  /// Vista nativa del descanso (RestService.kt). Si falla, plan B con el plugin.
+  static const _rest = MethodChannel('sqwat/rest');
+  bool _native = true;
+
   AndroidFlutterLocalNotificationsPlugin? get _android =>
       _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
@@ -205,6 +224,12 @@ class LocalNotifications implements SqNotifications {
     IsolateNameServer.removePortNameMapping(_portName);
     IsolateNameServer.registerPortWithName(_port.sendPort, _portName);
     _port.listen((i) => _ctrl.add(RestAction.values[i as int]));
+    _rest.setMethodCallHandler((call) async {
+      if (call.method == 'action') {
+        final a = _parse(call.arguments as String?);
+        if (a != null) _ctrl.add(a);
+      }
+    });
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@drawable/ic_stat_sqwat'),
@@ -262,9 +287,33 @@ class LocalNotifications implements SqNotifications {
     required String body,
     int totalSec = 0,
     int remainingSec = 0,
+    String exercise = '',
+    String next = '',
+    String session = '',
   }) async {
     if (!restEnabled) return;
     await init();
+    if (_native) {
+      try {
+        await _rest.invokeMethod<bool>('show', {
+          'endsAt': endsAt.millisecondsSinceEpoch,
+          'total': totalSec,
+          'exercise': exercise.isEmpty ? body : exercise,
+          'next': next.replaceAll(' kg', ''),
+          'nextKicker': 'SIGUIENTE',
+          'of': 'DE ${_clock(totalSec)}',
+          'sub': '−15 S',
+          'add': '+15 S',
+          'skip': 'SALTAR',
+          'session': session,
+          'header': 'Descanso',
+        });
+        return;
+      } catch (e) {
+        debugPrint('rest nativo: $e');
+        _native = false;
+      }
+    }
     final details = AndroidNotificationDetails(
       _channelRest,
       'Descanso entre series',
@@ -354,8 +403,29 @@ class LocalNotifications implements SqNotifications {
   }
 
   @override
+  Future<void> showPr({required String headline, required String sessionId}) async {
+    await init();
+    try {
+      await _rest.invokeMethod<bool>('pr', {
+        'headline': headline,
+        'session': sessionId,
+        'kicker': 'NUEVO PR',
+        'share': 'COMPARTIR',
+        'view': 'VER',
+      });
+    } catch (e) {
+      debugPrint('pr: $e');
+    }
+  }
+
+  @override
   Future<void> cancelRest() async {
     if (!_ready) return;
+    if (_native) {
+      try {
+        await _rest.invokeMethod<bool>('stop');
+      } catch (_) {}
+    }
     _fgsStarted = false;
     try {
       await _android?.stopForegroundService();
