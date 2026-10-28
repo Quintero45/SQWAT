@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app/theme/sqwat_theme.dart';
+import '../feedback/sq_feedback.dart';
+import 'sq_icon.dart';
 
 /// Stepper ± (hoja 02). Mantener pulsado repite el cambio.
 ///
@@ -58,59 +60,88 @@ class _SqStepperState extends State<SqStepper> {
 
   String get _text {
     final v = widget.value;
-    final s = v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
-    return widget.unit == null ? s : '$s ${widget.unit}';
+    return v == v.roundToDouble()
+        ? v.toInt().toString()
+        : v.toStringAsFixed(1).replaceAll('.', ',');
   }
 
-  Widget _btn(IconData icon, int dir, String semantic) {
+  Widget _btn(String icon, int dir, String semantic) {
     final c = context.sq;
+    final plus = dir > 0;
     return Semantics(
       button: true,
       label: semantic,
       child: GestureDetector(
-        onTap: () => _change(dir),
+        onTap: () {
+          SqFeedback.tap();
+          _change(dir);
+        },
         onLongPressStart: (_) => _startRepeat(dir),
         onLongPressEnd: (_) => _stopRepeat(),
         child: Container(
           width: 48,
-          height: 48,
+          height: 52,
+          alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: c.bgRaised,
-            borderRadius: BorderRadius.circular(SqRadius.md),
+            color: plus ? c.accent : c.bgRaised,
+            borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, color: c.textPrimary),
+          child: SqIcon(icon, color: plus ? c.textOnAccent : c.textPrimary),
         ),
       ),
     );
   }
 
+  /// Figma `stepper`: 64 alto, radio 14, borde 2; − ink-700, + Volt; valor display 30.
   @override
   Widget build(BuildContext context) {
     final c = context.sq;
     return Container(
-      padding: const EdgeInsets.all(SqSpace.s),
+      height: 64,
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: c.bgElevated,
-        borderRadius: BorderRadius.circular(SqRadius.md),
-        border: Border.all(color: c.borderSubtle),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: c.borderSubtle, width: 2),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _btn(Icons.remove, -1, 'Disminuir ${widget.label}'),
+          _btn(SqIcons.menos, -1, 'Disminuir ${widget.label}'),
           Semantics(
-            label: '${widget.label}, $_text',
+            label: '${widget.label}, $_text${widget.unit == null ? '' : ' ${widget.unit}'}',
             excludeSemantics: true,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 96),
-              child: Text(
-                _text,
-                textAlign: TextAlign.center,
-                style: context.sqType.title.copyWith(fontSize: 32),
+              constraints: const BoxConstraints(minWidth: 100),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AnimatedSwitcher(
+                    duration: context.reduceMotion
+                        ? Duration.zero
+                        : const Duration(milliseconds: 160),
+                    transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
+                    child: Text(
+                      _text,
+                      key: ValueKey(_text),
+                      textAlign: TextAlign.center,
+                      style: context.sqType.title.copyWith(fontSize: 30, height: 1),
+                    ),
+                  ),
+                  if (widget.unit != null)
+                    Text(
+                      widget.unit!.toUpperCase(),
+                      style: context.sqType.caps.copyWith(
+                        fontSize: 10,
+                        letterSpacing: 1,
+                        color: c.textSecondary,
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
-          _btn(Icons.add, 1, 'Aumentar ${widget.label}'),
+          _btn(SqIcons.mas, 1, 'Aumentar ${widget.label}'),
         ],
       ),
     );

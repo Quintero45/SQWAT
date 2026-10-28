@@ -94,11 +94,11 @@ void main() {
         currentIndex: 0,
         onTap: (_) {},
         items: const [
-          SqNavItem(icon: Icons.today, label: 'Hoy'),
-          SqNavItem(icon: Icons.fitness_center, label: 'Entrenos'),
-          SqNavItem(icon: Icons.show_chart, label: 'Progreso'),
-          SqNavItem(icon: Icons.emoji_events, label: 'Logros'),
-          SqNavItem(icon: Icons.person, label: 'Perfil'),
+          SqNavItem(icon: SqIcons.inicio, label: 'Hoy'),
+          SqNavItem(icon: SqIcons.mancuerna, label: 'Entrenos'),
+          SqNavItem(icon: SqIcons.progreso, label: 'Progreso'),
+          SqNavItem(icon: SqIcons.trofeo, label: 'Logros'),
+          SqNavItem(icon: SqIcons.perfil, label: 'Perfil'),
         ],
       ),
       size: const Size(400, 160),
@@ -133,7 +133,7 @@ void main() {
         actionLabel: 'Crear rutina',
         onAction: () {},
       ),
-      size: const Size(400, 420),
+      size: const Size(400, 560),
     );
   });
 }

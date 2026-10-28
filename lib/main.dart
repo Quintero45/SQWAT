@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,14 +9,35 @@ import 'core/db/app_database.dart';
 import 'core/db/db_providers.dart';
 import 'core/db/open_connection.dart';
 import 'core/db/seed/seed_loader.dart';
+import 'core/feedback/audio_player.dart';
+import 'core/feedback/feedback_settings.dart';
+import 'core/feedback/sq_feedback.dart';
+import 'core/notifications/notifications.dart';
 
-/// Arranque: abre la BD, aplica el seed (solo si hace falta) e inyecta la BD.
-/// Mientras tanto Android muestra el splash nativo color Ink.
+/// Arranque: abre la BD, aplica el seed (solo si hace falta), carga los ajustes de
+/// sonido/vibración, prepara las notificaciones e inyecta todo.
+/// Mientras tanto Android muestra el splash nativo (F01-01).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final db = AppDatabase(openAppConnection());
   await SeedLoader(db, () => rootBundle.loadString('assets/seed/seed_v1.json')).run();
+  await loadFeedbackSettings(db);
+  SqFeedback.player = AudioplayersSoundPlayer();
+  final SqNotifications notifications = Platform.isAndroid
+      ? LocalNotifications()
+      : NoopNotifications();
+  try {
+    await notifications.init();
+  } on Object catch (e) {
+    debugPrint('notifications init: $e');
+  }
   runApp(
-    ProviderScope(overrides: [databaseProvider.overrideWithValue(db)], child: const SqwatApp()),
+    ProviderScope(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        notificationsProvider.overrideWithValue(notifications),
+      ],
+      child: const SqwatApp(),
+    ),
   );
 }

@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/sqwat_theme.dart';
+import '../feedback/sq_feedback.dart';
+import 'sq_icon.dart';
 
 enum SqButtonVariant { primary, secondary, ghost, danger }
 
 enum SqButtonSize {
   l(56),
   m(48),
-  s(36);
+  s(40);
 
   const SqButtonSize(this.height);
   final double height;
 }
 
-/// Botón del sistema de diseño (hoja 01).
+/// Botón del sistema de diseño (Figma, hoja 01).
 ///
-/// Aprenderás: un widget reutilizable recibe "variantes" por parámetro en vez
-/// de copiar estilos en cada pantalla. `onPressed == null` = deshabilitado.
+/// Radio 14 · etiqueta Barlow Condensed Black Italic 20 · el primario lleva una
+/// franja diagonal oscura (12 %) en el extremo derecho. `onPressed == null` =
+/// deshabilitado (fondo ink-800, texto apagado, borde ink-600).
 class SqButton extends StatefulWidget {
   const SqButton({
     required this.label,
@@ -33,7 +36,9 @@ class SqButton extends StatefulWidget {
   final VoidCallback? onPressed;
   final SqButtonVariant variant;
   final SqButtonSize size;
-  final IconData? icon;
+
+  /// Nombre de un [SqIcons].
+  final String? icon;
   final bool loading;
   final bool expand;
 
@@ -46,35 +51,54 @@ class _SqButtonState extends State<SqButton> {
 
   bool get _enabled => widget.onPressed != null && !widget.loading;
 
+  void _set(bool v) {
+    if (_pressed != v) setState(() => _pressed = v);
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.sq;
-    final (Color bg, Color fg, Color? border) = switch (widget.variant) {
+    final disabled = widget.onPressed == null;
+    var (Color bg, Color fg, Color? border) = switch (widget.variant) {
       SqButtonVariant.primary => (_pressed ? c.accentPressed : c.accent, c.textOnAccent, null),
-      SqButtonVariant.secondary => (c.bgRaised, c.textPrimary, c.borderSubtle),
-      SqButtonVariant.ghost => (Colors.transparent, c.accent, null),
-      SqButtonVariant.danger => (c.danger, c.textOnAccent, null),
-    };
-    final label = Text(
-      widget.label.toUpperCase(),
-      style: context.sqType.label.copyWith(
-        color: fg,
-        fontSize: widget.size == SqButtonSize.s ? 13 : 16,
+      SqButtonVariant.secondary => (
+        _pressed ? c.borderSubtle : c.bgRaised,
+        c.textPrimary,
+        c.borderStrong,
       ),
-    );
+      SqButtonVariant.ghost => (_pressed ? c.bgBrand : Colors.transparent, c.accent, c.accent),
+      SqButtonVariant.danger => (
+        _pressed ? const Color(0xFFC83C4A) : c.danger,
+        c.textOnAccent,
+        null,
+      ),
+    };
+    if (disabled) {
+      (bg, fg, border) = widget.variant == SqButtonVariant.ghost
+          ? (Colors.transparent, c.textMuted, c.borderSubtle)
+          : (c.bgElevated, c.textMuted, c.borderSubtle);
+    }
+    final small = widget.size == SqButtonSize.s;
     final child = widget.loading
         ? SizedBox.square(
-            dimension: 20,
+            dimension: 22,
             child: CircularProgressIndicator(strokeWidth: 2.5, color: fg),
           )
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (widget.icon != null) ...[
-                Icon(widget.icon, color: fg, size: 20),
+                SqIcon(widget.icon!, size: small ? 18 : 22, color: fg),
                 const SizedBox(width: SqSpace.s),
               ],
-              label,
+              Flexible(
+                child: Text(
+                  widget.label.toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.sqType.button.copyWith(color: fg, fontSize: small ? 17 : 20),
+                ),
+              ),
             ],
           );
 
@@ -84,30 +108,136 @@ class _SqButtonState extends State<SqButton> {
       label: widget.label,
       excludeSemantics: true,
       child: GestureDetector(
-        onTapDown: _enabled ? (_) => setState(() => _pressed = true) : null,
-        onTapUp: _enabled ? (_) => setState(() => _pressed = false) : null,
-        onTapCancel: () => setState(() => _pressed = false),
-        onTap: _enabled ? widget.onPressed : null,
+        behavior: HitTestBehavior.opaque,
+        onTapDown: _enabled ? (_) => _set(true) : null,
+        onTapUp: _enabled ? (_) => _set(false) : null,
+        onTapCancel: () => _set(false),
+        onTap: _enabled
+            ? () {
+                SqFeedback.tap();
+                widget.onPressed!();
+              }
+            : null,
         // Escala 0,97 al pulsar (80 ms) — docs/04 §4.
         child: AnimatedScale(
-          scale: _pressed ? 0.97 : 1,
+          scale: _pressed && !context.reduceMotion ? 0.97 : 1,
           duration: SqMotion.press,
           curve: Curves.easeOut,
-          child: Opacity(
-            opacity: widget.onPressed == null ? 0.4 : 1,
-            child: Container(
-              height: widget.size.height,
-              width: widget.expand ? double.infinity : null,
-              padding: const EdgeInsets.symmetric(horizontal: SqSpace.xl),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: bg,
-                borderRadius: BorderRadius.circular(
-                  widget.size == SqButtonSize.l ? SqRadius.xl : SqRadius.md,
-                ),
-                border: border == null ? null : Border.all(color: border),
+          child: AnimatedContainer(
+            duration: SqMotion.press,
+            height: widget.size.height,
+            width: widget.expand ? double.infinity : null,
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(14),
+              border: border == null ? null : Border.all(color: border, width: 2),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  if (widget.variant == SqButtonVariant.primary && !disabled)
+                    Positioned.fill(child: CustomPaint(painter: _Sheen(c.textOnAccent))),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: small ? SqSpace.l : SqSpace.xl),
+                    child: child,
+                  ),
+                ],
               ),
-              child: child,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Franja diagonal del botón primario (polígono de Figma, opacidad 0,12).
+class _Sheen extends CustomPainter {
+  const _Sheen(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final w = s.width;
+    final h = s.height;
+    final p = Path()
+      ..moveTo(w - 34, 0)
+      ..lineTo(w - 14, 0)
+      ..lineTo(w, 14)
+      ..lineTo(w, h - 14)
+      ..lineTo(w - 14, h)
+      ..lineTo(w - 54, h)
+      ..close();
+    canvas.drawPath(p, Paint()..color = color.withValues(alpha: 0.12));
+  }
+
+  @override
+  bool shouldRepaint(_Sheen old) => old.color != color;
+}
+
+/// Botón redondo de icono (Figma `iconbtn`): 48 px (44 en barras superiores).
+class SqIconButton extends StatefulWidget {
+  const SqIconButton({
+    required this.icon,
+    required this.onPressed,
+    required this.tooltip,
+    super.key,
+    this.size = 48,
+    this.selected = false,
+  });
+
+  final String icon;
+  final VoidCallback? onPressed;
+  final String tooltip;
+  final double size;
+  final bool selected;
+
+  @override
+  State<SqIconButton> createState() => _SqIconButtonState();
+}
+
+class _SqIconButtonState extends State<SqIconButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sq;
+    final enabled = widget.onPressed != null;
+    final (Color bg, Color fg) = !enabled
+        ? (c.bgElevated, c.textMuted)
+        : widget.selected
+        ? (c.accent, c.textOnAccent)
+        : _pressed
+        ? (c.borderSubtle, c.accent)
+        : (c.bgRaised, c.textPrimary);
+    return Tooltip(
+      message: widget.tooltip,
+      child: Semantics(
+        button: true,
+        label: widget.tooltip,
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
+          onTapUp: enabled ? (_) => setState(() => _pressed = false) : null,
+          onTapCancel: () => setState(() => _pressed = false),
+          onTap: enabled
+              ? () {
+                  SqFeedback.tap();
+                  widget.onPressed!();
+                }
+              : null,
+          child: AnimatedScale(
+            scale: _pressed && !context.reduceMotion ? 0.92 : 1,
+            duration: SqMotion.press,
+            child: AnimatedContainer(
+              duration: SqMotion.press,
+              width: widget.size,
+              height: widget.size,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+              child: SqIcon(widget.icon, color: fg),
             ),
           ),
         ),

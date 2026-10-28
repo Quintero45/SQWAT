@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/sqwat_theme.dart';
 
-/// Contenido de una hoja inferior con asa (hoja 09).
+/// Hoja inferior (Figma `sheet`): ink-900, radio 28, asa 44×5, título display 32.
 class SqSheet extends StatelessWidget {
   const SqSheet({required this.child, super.key, this.title});
 
@@ -14,8 +14,8 @@ class SqSheet extends StatelessWidget {
     final c = context.sq;
     return Container(
       decoration: BoxDecoration(
-        color: c.bgElevated,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(SqRadius.xl)),
+        color: c.bgSurface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         border: Border(top: BorderSide(color: c.borderSubtle)),
       ),
       padding: const EdgeInsets.fromLTRB(SqSpace.screen, SqSpace.m, SqSpace.screen, SqSpace.screen),
@@ -27,17 +27,17 @@ class SqSheet extends StatelessWidget {
           children: [
             Center(
               child: Container(
-                width: 40,
-                height: 4,
+                width: 44,
+                height: 5,
                 decoration: BoxDecoration(
                   color: c.borderStrong,
                   borderRadius: BorderRadius.circular(SqRadius.pill),
                 ),
               ),
             ),
-            const SizedBox(height: SqSpace.l),
+            const SizedBox(height: SqSpace.xl),
             if (title != null) ...[
-              Text(title!.toUpperCase(), style: context.sqType.title),
+              Text(title!.toUpperCase(), style: context.sqType.displayM.copyWith(fontSize: 32)),
               const SizedBox(height: SqSpace.l),
             ],
             child,
