@@ -1229,4 +1229,102 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tonUnit => 't';
+
+  @override
+  String get bodyKicker => 'MEDIDAS CORPORALES';
+
+  @override
+  String get tabWeight => 'Peso';
+
+  @override
+  String get tabMeasures => 'Medidas';
+
+  @override
+  String get tabPhotos => 'Fotos';
+
+  @override
+  String get weightTitle => 'PESO';
+
+  @override
+  String get measuresTitle => 'MEDIDAS';
+
+  @override
+  String get photosTitle => 'FOTOS';
+
+  @override
+  String get currentLabel => 'ACTUAL';
+
+  @override
+  String trend30(Object delta) {
+    return '$delta KG / 30 D';
+  }
+
+  @override
+  String get todayWord => 'Hoy';
+
+  @override
+  String get todayUpper => 'HOY';
+
+  @override
+  String get monthsShort => 'ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic';
+
+  @override
+  String get logWeight => 'REGISTRAR PESO';
+
+  @override
+  String get logWeightTitle => 'Tu peso de hoy';
+
+  @override
+  String get logMeasures => 'REGISTRAR MEDIDAS';
+
+  @override
+  String get logMeasuresTitle => 'Medidas de hoy';
+
+  @override
+  String get saveBig => 'GUARDAR';
+
+  @override
+  String get noWeightTitle => 'Aún no te has pesado';
+
+  @override
+  String get noWeightBody =>
+      'Pésate en ayunas, 2–3 veces por semana. La línea muestra tu media de 7 días.';
+
+  @override
+  String lastMeasure(Object date) {
+    return 'Última medición: $date · cada 2 semanas';
+  }
+
+  @override
+  String get noMeasures => 'Mide cintura, pecho, brazo, muslo, cadera y cuello cada 2 semanas.';
+
+  @override
+  String get partCintura => 'CINTURA';
+
+  @override
+  String get partPecho => 'PECHO';
+
+  @override
+  String get partBrazo => 'BRAZO';
+
+  @override
+  String get partMuslo => 'MUSLO';
+
+  @override
+  String get partCadera => 'CADERA';
+
+  @override
+  String get partCuello => 'CUELLO';
+
+  @override
+  String get weightDeleted => 'Registro borrado';
+
+  @override
+  String get bodyEntry => 'Medidas corporales';
+
+  @override
+  String get bodyEntryHint => 'Peso, medidas y fotos';
+
+  @override
+  String get trendHint => 'Media de 7 días';
 }

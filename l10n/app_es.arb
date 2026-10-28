@@ -732,5 +732,46 @@
   "musclesWorked": "MÚSCULOS TRABAJADOS",
   "saveRoutineBig": "GUARDAR RUTINA",
   "minUnit": "min",
-  "tonUnit": "t"
+  "tonUnit": "t",
+  "bodyKicker": "MEDIDAS CORPORALES",
+  "tabWeight": "Peso",
+  "tabMeasures": "Medidas",
+  "tabPhotos": "Fotos",
+  "weightTitle": "PESO",
+  "measuresTitle": "MEDIDAS",
+  "photosTitle": "FOTOS",
+  "currentLabel": "ACTUAL",
+  "trend30": "{delta} KG / 30 D",
+  "@trend30": {
+    "placeholders": {
+      "delta": {}
+    }
+  },
+  "todayWord": "Hoy",
+  "todayUpper": "HOY",
+  "monthsShort": "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic",
+  "logWeight": "REGISTRAR PESO",
+  "logWeightTitle": "Tu peso de hoy",
+  "logMeasures": "REGISTRAR MEDIDAS",
+  "logMeasuresTitle": "Medidas de hoy",
+  "saveBig": "GUARDAR",
+  "noWeightTitle": "Aún no te has pesado",
+  "noWeightBody": "Pésate en ayunas, 2–3 veces por semana. La línea muestra tu media de 7 días.",
+  "lastMeasure": "Última medición: {date} · cada 2 semanas",
+  "@lastMeasure": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "noMeasures": "Mide cintura, pecho, brazo, muslo, cadera y cuello cada 2 semanas.",
+  "partCintura": "CINTURA",
+  "partPecho": "PECHO",
+  "partBrazo": "BRAZO",
+  "partMuslo": "MUSLO",
+  "partCadera": "CADERA",
+  "partCuello": "CUELLO",
+  "weightDeleted": "Registro borrado",
+  "bodyEntry": "Medidas corporales",
+  "bodyEntryHint": "Peso, medidas y fotos",
+  "trendHint": "Media de 7 días"
 }

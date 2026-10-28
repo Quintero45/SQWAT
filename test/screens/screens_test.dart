@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/app.dart';
 import 'package:sqwat/app/router.dart';
 import 'package:sqwat/core/db/app_database.dart';
+import 'package:sqwat/features/body/data/body_repository.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 
@@ -249,6 +250,60 @@ void main() {
         size: size,
         now: now,
         before: (db) async => Routes.routineSummary(await benchRoutine(db)),
+        act: (t) => t.pump(const Duration(seconds: 1)),
+      );
+    });
+
+    Future<String?> body(AppDatabase db) async {
+      await history(db);
+      final r = BodyRepository(db);
+      // Sep → oct bajando de ~84 a 82,4 con ruido diario.
+      const noise = [0.3, -0.2, 0.1, 0.4, -0.3, 0.0, 0.2, -0.1];
+      for (var i = 0; i <= 56; i += 2) {
+        final d = DateTime(2026, 9).add(Duration(days: i));
+        await r.addWeight(d, 84.2 - i * 0.03 + noise[i ~/ 2 % noise.length]);
+      }
+      await r.addWeight(DateTime(2026, 10, 13), 82.8);
+      await r.addWeight(DateTime(2026, 10, 20), 82.6);
+      await r.addWeight(DateTime(2026, 10, 27), 82.4);
+      await r.addMeasurements(DateTime(2026, 10, 6), {
+        'cintura': 84,
+        'pecho': 102.5,
+        'brazo': 37.5,
+        'muslo': 60.2,
+        'cadera': 98.5,
+        'cuello': 40,
+      });
+      await r.addMeasurements(DateTime(2026, 10, 20), {
+        'cintura': 82,
+        'pecho': 104,
+        'brazo': 38.5,
+        'muslo': 61,
+        'cadera': 98,
+        'cuello': 40,
+      });
+      return null;
+    }
+
+    testWidgets('F07-01$sfx peso corporal', skip: skip, (t) async {
+      await shot(
+        t,
+        'F07-01$sfx',
+        Routes.body(),
+        size: size,
+        now: now,
+        before: body,
+        act: (t) => t.pump(const Duration(seconds: 1)),
+      );
+    });
+    testWidgets('F07-02$sfx medidas', skip: skip, (t) async {
+      await shot(
+        t,
+        'F07-02$sfx',
+        Routes.body('measures'),
+        size: size,
+        now: now,
+        before: body,
         act: (t) => t.pump(const Duration(seconds: 1)),
       );
     });

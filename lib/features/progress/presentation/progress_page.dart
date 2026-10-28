@@ -92,6 +92,8 @@ class ProgressPage extends ConsumerWidget {
                 actionLabel: l.startWorkout,
                 onAction: () => context.go(Routes.workouts),
               ),
+              const SizedBox(height: 24),
+              const BodyEntryCard(),
             ],
           ),
         ),
@@ -213,6 +215,8 @@ class ProgressPage extends ConsumerWidget {
                 _PrList(stats.bestLifts.take(5).toList()),
                 const SizedBox(height: 16),
               ],
+              const BodyEntryCard(),
+              const SizedBox(height: 16),
               _MonthCalendar(
                 now: now,
                 trained: {
@@ -385,6 +389,46 @@ class _History extends StatelessWidget {
                 ],
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Acceso a F07 (peso, medidas, fotos) desde Progreso.
+class BodyEntryCard extends StatelessWidget {
+  const BodyEntryCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.sq;
+    return SqCard(
+      key: const Key('body-entry'),
+      onTap: () => context.push(Routes.body()),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: c.accent.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            alignment: Alignment.center,
+            child: SqIcon(SqIcons.bascula, color: c.accent),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.bodyEntry, style: context.sqType.title.copyWith(fontSize: 18)),
+                Text(l.bodyEntryHint, style: context.sqType.bodyM.copyWith(color: c.textSecondary)),
+              ],
+            ),
+          ),
+          SqIcon(SqIcons.chevron, color: c.textMuted),
         ],
       ),
     );

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/achievements/presentation/achievements_page.dart';
+import '../features/body/presentation/body_page.dart';
 import '../features/library/presentation/exercise_detail_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/profile/presentation/profile_page.dart';
@@ -23,6 +24,7 @@ abstract final class Routes {
   static const today = '/hoy';
   static const workouts = '/entrenos';
   static const progress = '/progreso';
+  static String body([String tab = 'weight']) => '/progreso/cuerpo?tab=$tab';
   static const achievements = '/logros';
   static const profile = '/perfil';
   static const streak = '/logros/racha';
@@ -123,7 +125,25 @@ GoRouter buildRouter({
               ),
             ],
           ),
-          _branch(Routes.progress, const ProgressPage()),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.progress,
+                builder: (_, _) => const ProgressPage(),
+                routes: [
+                  GoRoute(
+                    path: 'cuerpo',
+                    builder: (_, s) => BodyPage(
+                      initial: BodyTab.values.firstWhere(
+                        (t) => t.name == s.uri.queryParameters['tab'],
+                        orElse: () => BodyTab.weight,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(

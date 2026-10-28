@@ -52,6 +52,20 @@ extension DomainLabels on AppLocalizations {
   };
 
   /// L M X J V S D (1 = lunes).
+  String monthShort(int m) => monthsShort.split(',')[m - 1];
+
+  /// "20 oct".
+  String dayMonth(DateTime d) => '${d.day} ${monthShort(d.month)}';
+
+  String bodyPart(String p) => switch (p) {
+    'cintura' => partCintura,
+    'pecho' => partPecho,
+    'brazo' => partBrazo,
+    'muslo' => partMuslo,
+    'cadera' => partCadera,
+    _ => partCuello,
+  };
+
   String weekdayShort(int d) => weekdaysShort.split(',')[d - 1];
   String weekdayLong(int d) => weekdaysLong.split(',')[d - 1];
 }

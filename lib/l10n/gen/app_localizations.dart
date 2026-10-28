@@ -2203,6 +2203,192 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'t'**
   String get tonUnit;
+
+  /// No description provided for @bodyKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'MEDIDAS CORPORALES'**
+  String get bodyKicker;
+
+  /// No description provided for @tabWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso'**
+  String get tabWeight;
+
+  /// No description provided for @tabMeasures.
+  ///
+  /// In es, this message translates to:
+  /// **'Medidas'**
+  String get tabMeasures;
+
+  /// No description provided for @tabPhotos.
+  ///
+  /// In es, this message translates to:
+  /// **'Fotos'**
+  String get tabPhotos;
+
+  /// No description provided for @weightTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'PESO'**
+  String get weightTitle;
+
+  /// No description provided for @measuresTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'MEDIDAS'**
+  String get measuresTitle;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'FOTOS'**
+  String get photosTitle;
+
+  /// No description provided for @currentLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'ACTUAL'**
+  String get currentLabel;
+
+  /// No description provided for @trend30.
+  ///
+  /// In es, this message translates to:
+  /// **'{delta} KG / 30 D'**
+  String trend30(Object delta);
+
+  /// No description provided for @todayWord.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get todayWord;
+
+  /// No description provided for @todayUpper.
+  ///
+  /// In es, this message translates to:
+  /// **'HOY'**
+  String get todayUpper;
+
+  /// No description provided for @monthsShort.
+  ///
+  /// In es, this message translates to:
+  /// **'ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic'**
+  String get monthsShort;
+
+  /// No description provided for @logWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'REGISTRAR PESO'**
+  String get logWeight;
+
+  /// No description provided for @logWeightTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu peso de hoy'**
+  String get logWeightTitle;
+
+  /// No description provided for @logMeasures.
+  ///
+  /// In es, this message translates to:
+  /// **'REGISTRAR MEDIDAS'**
+  String get logMeasures;
+
+  /// No description provided for @logMeasuresTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Medidas de hoy'**
+  String get logMeasuresTitle;
+
+  /// No description provided for @saveBig.
+  ///
+  /// In es, this message translates to:
+  /// **'GUARDAR'**
+  String get saveBig;
+
+  /// No description provided for @noWeightTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no te has pesado'**
+  String get noWeightTitle;
+
+  /// No description provided for @noWeightBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Pésate en ayunas, 2–3 veces por semana. La línea muestra tu media de 7 días.'**
+  String get noWeightBody;
+
+  /// No description provided for @lastMeasure.
+  ///
+  /// In es, this message translates to:
+  /// **'Última medición: {date} · cada 2 semanas'**
+  String lastMeasure(Object date);
+
+  /// No description provided for @noMeasures.
+  ///
+  /// In es, this message translates to:
+  /// **'Mide cintura, pecho, brazo, muslo, cadera y cuello cada 2 semanas.'**
+  String get noMeasures;
+
+  /// No description provided for @partCintura.
+  ///
+  /// In es, this message translates to:
+  /// **'CINTURA'**
+  String get partCintura;
+
+  /// No description provided for @partPecho.
+  ///
+  /// In es, this message translates to:
+  /// **'PECHO'**
+  String get partPecho;
+
+  /// No description provided for @partBrazo.
+  ///
+  /// In es, this message translates to:
+  /// **'BRAZO'**
+  String get partBrazo;
+
+  /// No description provided for @partMuslo.
+  ///
+  /// In es, this message translates to:
+  /// **'MUSLO'**
+  String get partMuslo;
+
+  /// No description provided for @partCadera.
+  ///
+  /// In es, this message translates to:
+  /// **'CADERA'**
+  String get partCadera;
+
+  /// No description provided for @partCuello.
+  ///
+  /// In es, this message translates to:
+  /// **'CUELLO'**
+  String get partCuello;
+
+  /// No description provided for @weightDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro borrado'**
+  String get weightDeleted;
+
+  /// No description provided for @bodyEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Medidas corporales'**
+  String get bodyEntry;
+
+  /// No description provided for @bodyEntryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso, medidas y fotos'**
+  String get bodyEntryHint;
+
+  /// No description provided for @trendHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Media de 7 días'**
+  String get trendHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
