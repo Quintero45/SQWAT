@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
+import '../../../core/notifications/notifications.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_draft.dart';
 
-/// Onboarding F01 (tarea 1.9): Bienvenida → Objetivo → Nivel y días → Nombre y unidades.
+/// Onboarding F01 (tareas 1.9 + 1.20): Bienvenida → Objetivo → Nivel y días →
+/// Nombre y unidades → Permiso de notificaciones. Fiel a Figma F01-02…06.
 ///
 /// Aprenderás:
-/// - "Formularios sin formularios": cada paso es UNA pregunta con opciones
-///   grandes; no hay campos obligatorios salvo elegir.
+/// - Cada paso es UNA pregunta con opciones grandes; nada obligatorio salvo elegir.
 /// - El borrador vive en [onboardingDraftProvider]; la BD solo se toca al final.
 /// - "Saltar" guarda los valores por defecto: nadie se queda bloqueado.
-/// - El permiso de notificaciones (F01-06) llega con el temporizador (tarea 1.20).
+/// - El permiso de notificaciones (Android 13+) se pide con contexto, nunca de golpe.
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
 
@@ -24,83 +24,182 @@ class OnboardingPage extends ConsumerStatefulWidget {
 }
 
 class _OnboardingPageState extends ConsumerState<OnboardingPage> {
-  static const _steps = 4;
   int _step = 0;
   bool _saving = false;
 
-  Future<void> _finish() async {
+  Future<void> _finish({bool askNotifications = false}) async {
     setState(() => _saving = true);
+    if (askNotifications) await ref.read(notificationsProvider).requestPermission();
     // Al guardar, la guarda del router nos lleva sola a Hoy.
     await ref
         .read(onboardingControllerProvider.notifier)
         .complete(ref.read(onboardingDraftProvider));
   }
 
-  void _next() => _step == _steps - 1 ? _finish() : setState(() => _step++);
+  void _next() => setState(() => _step++);
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final c = context.sq;
     final draft = ref.watch(onboardingDraftProvider);
     void update(OnboardingDraft Function(OnboardingDraft) f) =>
         ref.read(onboardingDraftProvider.notifier).update(f);
 
-    final (Widget body, String cta) = switch (_step) {
-      0 => (const _Welcome(), l.onboardingStart),
-      1 => (_GoalStep(draft: draft, onChanged: update), l.next),
-      2 => (_LevelStep(draft: draft, onChanged: update), l.onboardingLevelCta),
-      _ => (_NameStep(draft: draft, onChanged: update), l.onboardingFinish),
+    final Widget page = switch (_step) {
+      0 => _Frame(
+        step: 0,
+        onSkip: _saving ? null : _finish,
+        header: _Header(
+          kicker: l.onboardingKicker,
+          title: l.onboardingTitle,
+          body: l.onboardingBody,
+        ),
+        background: const _WelcomeHero(),
+        cta: SqButton(label: l.onboardingStart, onPressed: _next),
+      ),
+      1 => _Frame(
+        step: 1,
+        onSkip: _saving ? null : _finish,
+        header: _Header(kicker: l.stepOf(2, 3), title: l.goalTitle, body: l.goalBody),
+        body: _GoalStep(draft: draft, onChanged: update),
+        cta: SqButton(label: l.next, onPressed: _next),
+      ),
+      2 => _Frame(
+        step: 2,
+        onSkip: _saving ? null : _finish,
+        header: _Header(kicker: l.stepOf(3, 3), title: l.levelTitle, body: l.levelBody),
+        body: _LevelStep(draft: draft, onChanged: update),
+        cta: SqButton(label: l.onboardingLevelCta, onPressed: _next),
+      ),
+      3 => _Frame(
+        step: 3,
+        onSkip: null,
+        header: _Header(kicker: l.almostDone, title: l.nameTitle),
+        body: _NameStep(draft: draft, onChanged: update),
+        cta: SqButton(label: l.onboardingFinish, onPressed: _next),
+      ),
+      _ => _NotificationsStep(
+        saving: _saving,
+        onEnable: () => _finish(askNotifications: true),
+        onLater: _finish,
+      ),
     };
 
     return PopScope(
       canPop: _step == 0,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _step--);
+        if (!didPop && !_saving) setState(() => _step--);
       },
       child: Scaffold(
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(SqSpace.screen),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    for (var i = 0; i < _steps; i++)
-                      Expanded(
-                        child: Container(
-                          height: 4,
-                          margin: const EdgeInsets.only(right: SqSpace.xs),
-                          decoration: BoxDecoration(
-                            color: i <= _step ? c.accent : c.bgRaised,
-                            borderRadius: BorderRadius.circular(SqRadius.pill),
-                          ),
-                        ),
-                      ),
-                    const SizedBox(width: SqSpace.m),
-                    SqButton(
-                      label: l.skip.toUpperCase(),
-                      variant: SqButtonVariant.ghost,
-                      size: SqButtonSize.s,
-                      expand: false,
-                      onPressed: _saving ? null : _finish,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: SqSpace.l),
-                Expanded(child: SingleChildScrollView(child: body)),
-                const SizedBox(height: SqSpace.l),
-                SqButton(label: cta, loading: _saving, onPressed: _saving ? null : _next),
-              ],
+        resizeToAvoidBottomInset: _step == 3,
+        body: AnimatedSwitcher(
+          duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 260),
+          switchInCurve: Curves.easeOutCubic,
+          transitionBuilder: (child, a) => FadeTransition(
+            opacity: a,
+            child: SlideTransition(
+              position: Tween(begin: const Offset(0.06, 0), end: Offset.zero).animate(a),
+              child: child,
             ),
           ),
+          child: KeyedSubtree(key: ValueKey(_step), child: page),
         ),
       ),
     );
   }
 }
 
+/// Marco común F01-02…05: 3 segmentos de progreso + SALTAR, cabecera, cuerpo y CTA abajo.
+class _Frame extends StatelessWidget {
+  const _Frame({
+    required this.step,
+    required this.header,
+    required this.cta,
+    required this.onSkip,
+    this.body,
+    this.background,
+  });
+
+  final int step;
+  final Widget header;
+  final Widget? body;
+  final Widget? background;
+  final Widget cta;
+  final VoidCallback? onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.sq;
+    return Stack(
+      children: [
+        ?background,
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 24,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < 3; i++)
+                        AnimatedContainer(
+                          duration: SqMotion.tab,
+                          width: 32,
+                          height: 5,
+                          margin: const EdgeInsets.only(right: 8),
+                          decoration: BoxDecoration(
+                            color: i <= step ? c.accent : c.bgRaised,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                        ),
+                      const Spacer(),
+                      if (onSkip != null)
+                        Semantics(
+                          button: true,
+                          child: InkWell(
+                            onTap: onSkip,
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Text(
+                                l.skip.toUpperCase(),
+                                style: context.sqType.caps.copyWith(
+                                  fontSize: 13,
+                                  letterSpacing: 1,
+                                  color: c.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 26),
+                header,
+                if (body != null)
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.only(top: 24),
+                      child: body,
+                    ),
+                  )
+                else
+                  const Spacer(),
+                const SizedBox(height: 16),
+                cta,
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Antetítulo Volt + título display de 56 en varias líneas (`|` separa líneas) + subtítulo.
 class _Header extends StatelessWidget {
   const _Header({required this.kicker, required this.title, this.body});
 
@@ -114,34 +213,47 @@ class _Header extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(kicker.toUpperCase(), style: context.sqType.label.copyWith(color: c.accent)),
-        const SizedBox(height: SqSpace.s),
-        Text(title, style: context.sqType.displayL),
+        Text(kicker.toUpperCase(), style: context.sqType.kicker.copyWith(color: c.accent)),
+        const SizedBox(height: 12),
+        Text(title.split('|').join('\n'), style: context.sqType.displayL.copyWith(height: 54 / 56)),
         if (body != null) ...[
-          const SizedBox(height: SqSpace.s),
-          Text(body!, style: context.sqType.bodyM.copyWith(color: c.textSecondary)),
+          const SizedBox(height: 10),
+          Text(
+            body!,
+            style: context.sqType.bodyM.copyWith(
+              fontWeight: FontWeight.w600,
+              color: c.textSecondary,
+            ),
+          ),
         ],
-        const SizedBox(height: SqSpace.xl),
       ],
     );
   }
 }
 
-class _Welcome extends StatelessWidget {
-  const _Welcome();
+/// F01-02: banda Volt diagonal con el wordmark sangrado (recortado del SVG de Figma).
+class _WelcomeHero extends StatelessWidget {
+  const _WelcomeHero();
 
   @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _Header(kicker: l.onboardingKicker, title: l.onboardingTitle, body: l.onboardingBody),
-        const SizedBox(height: SqSpace.xxl),
-        Center(child: SvgPicture.asset('assets/brand/sqwat_symbol.svg', height: 140)),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Positioned(
+    left: 0,
+    right: 0,
+    bottom: 144,
+    child: AspectRatio(
+      aspectRatio: 390 / 370,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: context.reduceMotion ? 1 : 0, end: 1),
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeOutCubic,
+        builder: (_, t, child) => Opacity(
+          opacity: t,
+          child: Transform.translate(offset: Offset(0, 40 * (1 - t)), child: child),
+        ),
+        child: const SqArtwork(SqArt.welcomeHero, fit: BoxFit.fill),
+      ),
+    ),
+  );
 }
 
 class _GoalStep extends StatelessWidget {
@@ -154,24 +266,26 @@ class _GoalStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final options = [
-      ('fuerza', l.goalStrength, l.goalStrengthSub, Icons.fitness_center),
-      ('musculo', l.goalMuscle, l.goalMuscleSub, Icons.bolt),
-      ('constancia', l.goalConsistency, l.goalConsistencySub, Icons.local_fire_department),
-      ('grasa', l.goalFat, l.goalFatSub, Icons.favorite_border),
+      ('fuerza', l.goalStrength, l.goalStrengthSub, SqIcons.mancuerna),
+      ('musculo', l.goalMuscle, l.goalMuscleSub, SqIcons.energia),
+      ('constancia', l.goalConsistency, l.goalConsistencySub, SqIcons.racha),
+      ('grasa', l.goalFat, l.goalFatSub, SqIcons.corazon),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Header(kicker: l.stepOf(1, 3), title: l.goalTitle, body: l.goalBody),
-        for (final (id, title, sub, icon) in options) ...[
-          SqOptionCard(
-            title: title,
-            subtitle: sub,
-            icon: icon,
-            selected: draft.goal == id,
-            onTap: () => onChanged((d) => d.copyWith(goal: id)),
+        for (final (i, (id, title, sub, icon)) in options.indexed) ...[
+          SqStagger(
+            index: i,
+            child: SqOptionCard(
+              title: title,
+              subtitle: sub,
+              icon: icon,
+              selected: draft.goal == id,
+              onTap: () => onChanged((d) => d.copyWith(goal: id)),
+            ),
           ),
-          const SizedBox(height: SqSpace.m),
+          const SizedBox(height: 14),
         ],
       ],
     );
@@ -196,33 +310,35 @@ class _LevelStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Header(kicker: l.stepOf(2, 3), title: l.levelTitle, body: l.levelBody),
-        for (final (id, title, sub, bars) in options) ...[
-          SqOptionCard(
-            title: title,
-            subtitle: sub,
-            selected: draft.level == id,
-            trailing: _Bars(filled: bars, onAccent: draft.level == id),
-            onTap: () => onChanged((d) => d.copyWith(level: id)),
+        for (final (i, (id, title, sub, bars)) in options.indexed) ...[
+          SqStagger(
+            index: i,
+            child: SqOptionCard(
+              title: title,
+              subtitle: sub,
+              selected: draft.level == id,
+              trailing: _Bars(filled: bars, onAccent: draft.level == id),
+              onTap: () => onChanged((d) => d.copyWith(level: id)),
+            ),
           ),
-          const SizedBox(height: SqSpace.m),
+          const SizedBox(height: 14),
         ],
-        const SizedBox(height: SqSpace.m),
-        Text(l.daysPerWeek.toUpperCase(), style: context.sqType.label.copyWith(color: c.textMuted)),
-        const SizedBox(height: SqSpace.s),
+        const SizedBox(height: 14),
+        SqSectionLabel(l.daysPerWeek),
+        const SizedBox(height: 10),
         Row(
           children: [
-            for (var d = 1; d <= 7; d++)
+            for (var d = 1; d <= 7; d++) ...[
+              if (d > 1) const SizedBox(width: 6),
               Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(right: SqSpace.xs),
-                  child: SqChip(
-                    label: '$d',
-                    selected: draft.daysPerWeek == d,
-                    onTap: () => onChanged((x) => x.copyWith(daysPerWeek: d)),
-                  ),
+                child: _DayBox(
+                  label: '$d',
+                  selected: draft.daysPerWeek == d,
+                  onTap: () => onChanged((x) => x.copyWith(daysPerWeek: d)),
+                  color: c,
                 ),
               ),
+            ],
           ],
         ),
       ],
@@ -230,6 +346,48 @@ class _LevelStep extends StatelessWidget {
   }
 }
 
+/// Caja de día (Figma `Day/N`): 43×44, radio 10, número display 22.
+class _DayBox extends StatelessWidget {
+  const _DayBox({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.color,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final SqwatColors color;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    selected: selected,
+    button: true,
+    child: SqPressable(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: SqMotion.tab,
+        height: 44,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: selected ? color.accent : color.bgElevated,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: selected ? color.accent : color.borderSubtle),
+        ),
+        child: Text(
+          label,
+          style: context.sqType.title.copyWith(
+            fontSize: 22,
+            color: selected ? color.textOnAccent : color.textPrimary,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Barras de nivel (Figma `Level`): 3 barras de 10 de ancho que crecen.
 class _Bars extends StatelessWidget {
   const _Bars({required this.filled, required this.onAccent});
 
@@ -242,16 +400,16 @@ class _Bars extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        for (var i = 1; i <= 3; i++)
+        for (var j = 0; j < 3; j++)
           Container(
-            width: 6,
-            height: 8.0 + i * 6,
-            margin: const EdgeInsets.only(left: 3),
+            width: 10,
+            height: 18.0 + j * 12,
+            margin: const EdgeInsets.only(left: 4),
             decoration: BoxDecoration(
-              color: i <= filled
+              color: j < filled
                   ? (onAccent ? c.textOnAccent : c.accent)
-                  : (onAccent ? c.textOnAccent.withValues(alpha: 0.25) : c.bgRaised),
-              borderRadius: BorderRadius.circular(2),
+                  : (onAccent ? c.accentPressed : c.bgRaised),
+              borderRadius: BorderRadius.circular(3),
             ),
           ),
       ],
@@ -289,42 +447,34 @@ class _NameStepState extends State<_NameStep> {
     final shown = d.bodyweightKg == null
         ? null
         : (lb ? d.bodyweightKg! / kgPerLb : d.bodyweightKg!);
-    Text label(String s) =>
-        Text(s.toUpperCase(), style: context.sqType.label.copyWith(color: c.textMuted));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Header(kicker: l.almostDone, title: l.nameTitle),
-        label(l.yourName),
-        const SizedBox(height: SqSpace.s),
+        Text(
+          l.yourName.toUpperCase(),
+          style: context.sqType.caps.copyWith(fontSize: 12, color: c.textSecondary),
+        ),
+        const SizedBox(height: 10),
         TextField(
           key: const Key('onboarding-name'),
           controller: _name,
           textCapitalization: TextCapitalization.words,
+          style: context.sqType.bodyL,
           decoration: InputDecoration(hintText: l.nameHint),
           onChanged: (v) => widget.onChanged((x) => x.copyWith(name: v)),
         ),
-        const SizedBox(height: SqSpace.xl),
-        label(l.units),
-        const SizedBox(height: SqSpace.s),
-        Row(
-          children: [
-            for (final u in ['kg', 'lb'])
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(right: SqSpace.s),
-                  child: SqChip(
-                    label: u.toUpperCase(),
-                    selected: d.units == u,
-                    onTap: () => widget.onChanged((x) => x.copyWith(units: u)),
-                  ),
-                ),
-              ),
-          ],
+        const SizedBox(height: 28),
+        SqSectionLabel(l.units),
+        const SizedBox(height: 12),
+        SqSegmented<String>(
+          options: const ['kg', 'lb'],
+          selected: d.units,
+          labelOf: (u) => u.toUpperCase(),
+          onChanged: (u) => widget.onChanged((x) => x.copyWith(units: u)),
         ),
-        const SizedBox(height: SqSpace.xl),
-        label(l.bodyweightOptional),
-        const SizedBox(height: SqSpace.s),
+        const SizedBox(height: 28),
+        SqSectionLabel(l.bodyweightOptional),
+        const SizedBox(height: 12),
         Align(
           alignment: Alignment.centerLeft,
           child: SqStepper(
@@ -337,9 +487,105 @@ class _NameStepState extends State<_NameStep> {
                 widget.onChanged((x) => x.copyWith(bodyweightKg: () => lb ? v * kgPerLb : v)),
           ),
         ),
-        const SizedBox(height: SqSpace.s),
-        Text(l.bodyweightHelp, style: context.sqType.bodyM.copyWith(color: c.textMuted)),
+        const SizedBox(height: 12),
+        Text(
+          l.bodyweightHelp,
+          style: context.sqType.bodyM.copyWith(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: c.textMuted,
+          ),
+        ),
       ],
     );
   }
+}
+
+/// F01-06: panel moss diagonal + ilustración de la notificación (recortada de Figma).
+class _NotificationsStep extends StatelessWidget {
+  const _NotificationsStep({required this.saving, required this.onEnable, required this.onLater});
+
+  final bool saving;
+  final VoidCallback onEnable;
+  final VoidCallback onLater;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.sq;
+    final title = context.sqType.displayM.copyWith(fontSize: 44);
+    return Stack(
+      children: [
+        Positioned.fill(child: CustomPaint(painter: _MossSlab(c.bgBrand))),
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+            child: Column(
+              children: [
+                const Spacer(flex: 2),
+                const SqArtwork(SqArt.notifications, width: 251, height: 190),
+                const Spacer(flex: 3),
+                Text(l.notifTitle1, textAlign: TextAlign.center, style: title),
+                Text(
+                  l.notifTitle2,
+                  textAlign: TextAlign.center,
+                  style: title.copyWith(color: c.accent),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  l.notifBody,
+                  textAlign: TextAlign.center,
+                  style: context.sqType.bodyM.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: c.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                SqButton(
+                  label: l.notifEnable,
+                  icon: SqIcons.notificacion,
+                  loading: saving,
+                  onPressed: saving ? null : onEnable,
+                ),
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: saving ? null : onLater,
+                  child: Text(
+                    l.notNow,
+                    style: context.sqType.bodyM.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: c.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Polígono moss de F01-06 (0,140 → 390,100 → 390,520 → 0,560 sobre 390×844).
+class _MossSlab extends CustomPainter {
+  const _MossSlab(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final k = s.height / 844;
+    final p = Path()
+      ..moveTo(0, 140 * k)
+      ..lineTo(s.width, 100 * k)
+      ..lineTo(s.width, 520 * k)
+      ..lineTo(0, 560 * k)
+      ..close();
+    canvas.drawPath(p, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_MossSlab old) => old.color != color;
 }

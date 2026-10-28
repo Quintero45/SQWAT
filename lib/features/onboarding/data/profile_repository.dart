@@ -48,3 +48,11 @@ class ProfileRepository {
 final profileRepositoryProvider = Provider<ProfileRepository>(
   (ref) => ProfileRepository(ref.watch(databaseProvider)),
 );
+
+final profileProvider = StreamProvider<UserProfile>(
+  (ref) => ref.watch(profileRepositoryProvider).watchProfile(),
+);
+
+final settingsProvider = StreamProvider<AppSettings>(
+  (ref) => ref.watch(profileRepositoryProvider).watchSettings(),
+);
