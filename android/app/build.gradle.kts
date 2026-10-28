@@ -1,4 +1,4 @@
-﻿import java.util.Properties
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -52,6 +52,17 @@ android {
 
     buildTypes {
         release {
+            // Con --target-platform, empaquetar solo esas ABI (si no, plugins como
+            // sqlite3/jni dejan .so de otras ABI sin libflutter y la app crashea allí).
+            (project.findProperty("target-platform") as String?)?.let { tp ->
+                ndk {
+                    abiFilters.clear()
+                    abiFilters += tp.split(",").map {
+                        mapOf("android-arm" to "armeabi-v7a", "android-arm64" to "arm64-v8a",
+                              "android-x64" to "x86_64")[it.trim()] ?: it.trim()
+                    }
+                }
+            }
             // Sin key.properties se firma con la clave debug (instalable igualmente).
             signingConfig = if (keyProps.isNotEmpty()) signingConfigs.getByName("release")
                 else signingConfigs.getByName("debug")
