@@ -1,0 +1,205 @@
+import 'package:drift/drift.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/db/app_database.dart';
+import '../../../core/db/db_providers.dart';
+import '../domain/stats.dart';
+
+/// Rango del selector de Progreso (F06-01).
+enum StatsRange { week, month, year }
+
+/// Todo lo que pintan Hoy, Progreso y Logros, calculado de una vez.
+class StatsSnapshot {
+  const StatsSnapshot({
+    required this.sessions,
+    required this.streak,
+    required this.bestStreak,
+    required this.trainedThisWeek,
+    required this.weekVolumeKg,
+    required this.prevWeekVolumeKg,
+    required this.lastPr,
+    required this.prCount,
+    required this.firstPrAt,
+    required this.bestLifts,
+    required this.dailyVolume,
+  });
+
+  final List<SessionStat> sessions;
+  final int streak;
+  final int bestStreak;
+
+  /// Días de la semana actual con entreno (1 = lunes … 7).
+  final Set<int> trainedThisWeek;
+  final double weekVolumeKg;
+  final double prevWeekVolumeKg;
+  final ({String name, double kg, double? delta})? lastPr;
+  final int prCount;
+  final DateTime? firstPrAt;
+  final List<BestLift> bestLifts;
+
+  /// Volumen por día de esta semana (lunes…domingo).
+  final List<double> dailyVolume;
+
+  int get sessionCount => sessions.length;
+
+  List<Achievement> get achievements => computeAchievements(
+    sessions: sessions,
+    prCount: prCount,
+    firstPrAt: firstPrAt,
+    maxLiftKg: bestLifts.fold(0, (m, b) => b.maxKg > m ? b.maxKg : m),
+    bestStreak: bestStreak,
+  );
+
+  int sessionsIn(DateTime from, DateTime to) =>
+      sessions.where((s) => !s.startedAt.isBefore(from) && s.startedAt.isBefore(to)).length;
+}
+
+/// Lecturas agregadas para las pantallas de estadísticas (SQL hace las sumas).
+class StatsRepository {
+  StatsRepository(this._db, {DateTime Function()? clock}) : _now = clock ?? DateTime.now;
+
+  final AppDatabase _db;
+  final DateTime Function() _now;
+
+  Stream<StatsSnapshot> watch() => _db
+      .customSelect(
+        'SELECT COUNT(*) c FROM sessions WHERE ended_at IS NOT NULL',
+        readsFrom: {_db.sessions, _db.setLogs, _db.personalRecords},
+      )
+      .watch()
+      .asyncMap((_) => load());
+
+  Future<StatsSnapshot> load() async {
+    final now = _now();
+    final rows = await _db
+        .customSelect(
+          'SELECT s.started_at, s.volume_kg, '
+          '(SELECT COUNT(*) FROM set_logs l WHERE l.session_id = s.id) n '
+          'FROM sessions s WHERE s.ended_at IS NOT NULL ORDER BY s.started_at',
+          readsFrom: {_db.sessions, _db.setLogs},
+        )
+        .get();
+    final sessions = [
+      for (final r in rows)
+        SessionStat(
+          startedAt: _db.typeMapping.read(DriftSqlType.dateTime, r.data['started_at'])!,
+          volumeKg: r.read<double>('volume_kg'),
+          sets: r.read<int>('n'),
+        ),
+    ];
+    final days = sessions.map((s) => s.startedAt);
+    final ws = weekStart(now);
+    final pws = ws.subtract(const Duration(days: 7));
+    double vol(DateTime a, DateTime b) => sessions
+        .where((s) => !s.startedAt.isBefore(a) && s.startedAt.isBefore(b))
+        .fold(0, (x, s) => x + s.volumeKg);
+    final daily = List<double>.filled(7, 0);
+    for (final s in sessions.where((s) => !s.startedAt.isBefore(ws))) {
+      daily[s.startedAt.weekday - 1] += s.volumeKg;
+    }
+
+    final best = await _db
+        .customSelect(
+          'SELECT r.exercise_id, e.name_es, r.value FROM personal_records r '
+          "JOIN exercises e ON e.id = r.exercise_id WHERE r.kind = 'max_kg' "
+          'ORDER BY r.value DESC',
+          readsFrom: {_db.personalRecords, _db.exercises},
+        )
+        .get();
+    final prAgg = await _db
+        .customSelect(
+          'SELECT COUNT(*) c, MIN(done_at) f FROM set_logs WHERE is_pr = 1',
+          readsFrom: {_db.setLogs},
+        )
+        .getSingle();
+    final last = await _db
+        .customSelect(
+          'SELECT e.name_es, l.kg, l.exercise_id, l.done_at FROM set_logs l '
+          'JOIN exercises e ON e.id = l.exercise_id WHERE l.is_pr = 1 '
+          'ORDER BY l.done_at DESC LIMIT 1',
+          readsFrom: {_db.setLogs, _db.exercises},
+        )
+        .getSingleOrNull();
+    ({String name, double kg, double? delta})? lastPr;
+    if (last != null) {
+      final prev = await _db
+          .customSelect(
+            "SELECT MAX(kg) m FROM set_logs WHERE exercise_id = ? AND set_type != 'warmup' "
+            'AND done_at < ?',
+            variables: [
+              Variable.withString(last.read<String>('exercise_id')),
+              Variable(last.data['done_at']),
+            ],
+          )
+          .getSingle();
+      final p = prev.read<double?>('m');
+      final kg = last.read<double>('kg');
+      lastPr = (name: last.read<String>('name_es'), kg: kg, delta: p == null ? null : kg - p);
+    }
+    final f = prAgg.data['f'];
+    return StatsSnapshot(
+      sessions: sessions,
+      streak: streakDays(days, now),
+      bestStreak: bestStreak(days),
+      trainedThisWeek: {
+        for (final s in sessions.where((s) => !s.startedAt.isBefore(ws))) s.startedAt.weekday,
+      },
+      weekVolumeKg: vol(ws, ws.add(const Duration(days: 7))),
+      prevWeekVolumeKg: vol(pws, ws),
+      lastPr: lastPr,
+      prCount: prAgg.read<int>('c'),
+      firstPrAt: f == null ? null : _db.typeMapping.read(DriftSqlType.dateTime, f),
+      bestLifts: [
+        for (final b in best)
+          BestLift(
+            exerciseId: b.read<String>('exercise_id'),
+            name: b.read<String>('name_es'),
+            maxKg: b.read<double>('value'),
+          ),
+      ],
+      dailyVolume: daily,
+    );
+  }
+
+  /// Mejor serie (kg) por sesión de un ejercicio dentro del rango (para la gráfica).
+  Future<List<({DateTime at, double kg})>> bestSetSeries(String exerciseId, DateTime from) async {
+    final rows = await _db
+        .customSelect(
+          'SELECT s.started_at, MAX(l.kg) kg FROM set_logs l JOIN sessions s ON s.id = l.session_id '
+          "WHERE l.exercise_id = ? AND l.set_type != 'warmup' AND s.started_at >= ? "
+          'GROUP BY s.id ORDER BY s.started_at',
+          variables: [Variable.withString(exerciseId), Variable<DateTime>(from)],
+          readsFrom: {_db.setLogs, _db.sessions},
+        )
+        .get();
+    return [
+      for (final r in rows)
+        (
+          at: _db.typeMapping.read(DriftSqlType.dateTime, r.data['started_at'])!,
+          kg: r.read<double>('kg'),
+        ),
+    ];
+  }
+
+  /// Ejercicio con más series registradas (protagonista de la gráfica).
+  Future<({String id, String name})?> topExercise() async {
+    final r = await _db
+        .customSelect(
+          'SELECT l.exercise_id, e.name_es FROM set_logs l JOIN exercises e ON e.id = l.exercise_id '
+          "WHERE l.set_type != 'warmup' GROUP BY l.exercise_id ORDER BY COUNT(*) DESC LIMIT 1",
+          readsFrom: {_db.setLogs},
+        )
+        .getSingleOrNull();
+    return r == null ? null : (id: r.read<String>('exercise_id'), name: r.read<String>('name_es'));
+  }
+
+  DateTime now() => _now();
+}
+
+final statsRepositoryProvider = Provider<StatsRepository>(
+  (ref) => StatsRepository(ref.watch(databaseProvider)),
+);
+
+final statsProvider = StreamProvider<StatsSnapshot>(
+  (ref) => ref.watch(statsRepositoryProvider).watch(),
+);

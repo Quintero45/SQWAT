@@ -1,0 +1,427 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/db/app_database.dart';
+import '../../../core/feedback/sq_feedback.dart';
+import '../data/workout_repository.dart';
+import '../domain/pr_detector.dart';
+import '../domain/progression.dart';
+import '../domain/set_type.dart';
+import 'rest_timer.dart';
+
+/// Una fila del logger (F17-01): lo planeado y, si ya se hizo, su id en la BD.
+class SetSlot {
+  const SetSlot({
+    required this.kg,
+    required this.reps,
+    this.type = SetType.normal,
+    this.loggedId,
+    this.rir,
+    this.isPr = false,
+    this.suggested = false,
+    this.previous,
+  });
+
+  final double kg;
+  final int reps;
+  final SetType type;
+  final String? loggedId;
+  final int? rir;
+  final bool isPr;
+
+  /// Los valores vienen de la sugerencia (se pintan en Volt hasta que los toques).
+  final bool suggested;
+
+  /// "80 kg × 8" de la sesión anterior (misma posición), si existe.
+  final PrevSet? previous;
+
+  bool get done => loggedId != null;
+
+  SetSlot copyWith({
+    double? kg,
+    int? reps,
+    SetType? type,
+    String? Function()? loggedId,
+    int? Function()? rir,
+    bool? isPr,
+    bool? suggested,
+  }) => SetSlot(
+    kg: kg ?? this.kg,
+    reps: reps ?? this.reps,
+    type: type ?? this.type,
+    loggedId: loggedId != null ? loggedId() : this.loggedId,
+    rir: rir != null ? rir() : this.rir,
+    isPr: isPr ?? this.isPr,
+    suggested: suggested ?? this.suggested,
+    previous: previous,
+  );
+}
+
+class ExerciseLog {
+  const ExerciseLog({
+    required this.plan,
+    required this.slots,
+    required this.suggestion,
+    this.note = '',
+  });
+
+  final PlannedExercise plan;
+  final List<SetSlot> slots;
+  final Suggestion suggestion;
+  final String note;
+
+  bool get complete => slots.isNotEmpty && slots.every((s) => s.done);
+  int get doneCount => slots.where((s) => s.done).length;
+
+  /// Índice de la primera serie sin hacer (o -1).
+  int get activeSlot => slots.indexWhere((s) => !s.done);
+
+  ExerciseLog copyWith({List<SetSlot>? slots, String? note}) => ExerciseLog(
+    plan: plan,
+    slots: slots ?? this.slots,
+    suggestion: suggestion,
+    note: note ?? this.note,
+  );
+}
+
+/// Aviso de récord que pinta el logger (F17-06).
+class PrNotice {
+  const PrNotice({
+    required this.exercise,
+    required this.kg,
+    required this.reps,
+    required this.hits,
+  });
+  final String exercise;
+  final double kg;
+  final int reps;
+  final List<PrHit> hits;
+
+  PrHit get headline => hits.firstWhere((h) => h.kind == PrKind.e1rm, orElse: () => hits.first);
+}
+
+class WorkoutState {
+  const WorkoutState({
+    required this.sessionId,
+    required this.title,
+    required this.startedAt,
+    required this.exercises,
+    this.current = 0,
+    this.rirFor,
+    this.pr,
+    this.loading = false,
+  });
+
+  final String sessionId;
+  final String title;
+  final DateTime startedAt;
+  final List<ExerciseLog> exercises;
+  final int current;
+
+  /// Serie recién hecha que muestra la tarjeta RIR: (ejercicio, serie).
+  final (int, int)? rirFor;
+  final PrNotice? pr;
+  final bool loading;
+
+  ExerciseLog? get exercise => exercises.isEmpty ? null : exercises[current];
+  int get totalSets => exercises.fold(0, (a, e) => a + e.slots.length);
+  int get doneSets => exercises.fold(0, (a, e) => a + e.doneCount);
+  double get progress => totalSets == 0 ? 0 : doneSets / totalSets;
+  bool get allDone => exercises.isNotEmpty && exercises.every((e) => e.complete);
+
+  WorkoutState copyWith({
+    List<ExerciseLog>? exercises,
+    int? current,
+    (int, int)? Function()? rirFor,
+    PrNotice? Function()? pr,
+    bool? loading,
+  }) => WorkoutState(
+    sessionId: sessionId,
+    title: title,
+    startedAt: startedAt,
+    exercises: exercises ?? this.exercises,
+    current: current ?? this.current,
+    rirFor: rirFor != null ? rirFor() : this.rirFor,
+    pr: pr != null ? pr() : this.pr,
+    loading: loading ?? this.loading,
+  );
+}
+
+/// Cerebro del logger (tareas 1.16–1.19). Una instancia por sesión.
+///
+/// Aprenderás:
+/// - El estado es INMUTABLE: cada toque crea uno nuevo (`copyWith`), y Riverpod
+///   repinta solo lo que cambió.
+/// - "✓ en un toque": la fila ya trae kg/reps sugeridos; confirmar = guardar.
+/// - Superserie: tras una serie de A pasas a B sin descanso; el descanso llega al
+///   cerrar la ronda.
+class WorkoutController extends Notifier<WorkoutState?> {
+  WorkoutController(this.sessionId);
+
+  final String sessionId;
+
+  WorkoutRepository get _repo => ref.read(workoutRepositoryProvider);
+
+  @override
+  WorkoutState? build() {
+    unawaited(_load());
+    return null;
+  }
+
+  Future<void> _load() async {
+    final s = await _repo.session(sessionId);
+    final plan = await _repo.plan(sessionId);
+    final title = await _repo.routineName(s.routineId) ?? 'Entreno libre';
+    final logged = await _repo.watchSets(sessionId).first;
+    final exercises = <ExerciseLog>[];
+    for (final p in plan) {
+      exercises.add(await _buildLog(p, logged.where((l) => l.exerciseId == p.exerciseId).toList()));
+    }
+    // Ejercicios registrados que no estaban en la rutina (sesión reanudada).
+    for (final id in logged.map((l) => l.exerciseId).toSet()) {
+      if (plan.any((p) => p.exerciseId == id)) continue;
+      final p = PlannedExercise(
+        exerciseId: id,
+        name: await _repo.exerciseName(id),
+        sets: 0,
+        reps: 10,
+        restSec: 90,
+      );
+      exercises.add(await _buildLog(p, logged.where((l) => l.exerciseId == id).toList()));
+    }
+    var current = exercises.indexWhere((e) => !e.complete);
+    if (current < 0) current = 0;
+    state = WorkoutState(
+      sessionId: sessionId,
+      title: title,
+      startedAt: s.startedAt,
+      exercises: exercises,
+      current: current,
+    );
+  }
+
+  Future<ExerciseLog> _buildLog(PlannedExercise p, List<SetLog> logged) async {
+    final prev = await _repo.previousSets(p.exerciseId, excludeSession: sessionId);
+    final sug = Progression.suggest(previous: prev, targetReps: p.reps, plannedKg: p.kg);
+    final count = p.sets > logged.length ? p.sets : logged.length;
+    final work = prev.where((s) => s.type.countsForStats).toList();
+    final slots = <SetSlot>[];
+    for (var i = 0; i < count; i++) {
+      final PrevSet? pv = i < prev.length ? prev[i] : (work.isEmpty ? null : work.last);
+      if (i < logged.length) {
+        final l = logged[i];
+        slots.add(
+          SetSlot(
+            kg: l.kg,
+            reps: l.reps,
+            type: SetType.fromCode(l.setType),
+            loggedId: l.id,
+            rir: l.rir,
+            isPr: l.isPr,
+            previous: pv,
+          ),
+        );
+      } else {
+        slots.add(SetSlot(kg: sug.kg, reps: sug.reps, suggested: sug.isIncrease, previous: pv));
+      }
+    }
+    return ExerciseLog(plan: p, slots: slots, suggestion: sug);
+  }
+
+  void _setExercise(int i, ExerciseLog e) {
+    final s = state!;
+    state = s.copyWith(exercises: [...s.exercises]..[i] = e);
+  }
+
+  void _setSlot(int ex, int i, SetSlot slot) {
+    final e = state!.exercises[ex];
+    _setExercise(ex, e.copyWith(slots: [...e.slots]..[i] = slot));
+  }
+
+  void select(int i) {
+    final s = state;
+    if (s == null || i < 0 || i >= s.exercises.length) return;
+    state = s.copyWith(current: i, rirFor: () => null);
+  }
+
+  void setKg(int ex, int i, double kg) {
+    final slot = state!.exercises[ex].slots[i];
+    _setSlot(ex, i, slot.copyWith(kg: kg < 0 ? 0 : Progression.roundKg(kg), suggested: false));
+  }
+
+  void setReps(int ex, int i, int reps) {
+    final slot = state!.exercises[ex].slots[i];
+    _setSlot(ex, i, slot.copyWith(reps: reps < 0 ? 0 : reps, suggested: false));
+  }
+
+  /// Cambia el tipo (tocar el número de serie → hoja F17-02). Si ya está guardada, se re-registra.
+  Future<void> setType(int ex, int i, SetType type) async {
+    final slot = state!.exercises[ex].slots[i];
+    _setSlot(ex, i, slot.copyWith(type: type));
+    if (slot.done) {
+      await _repo.deleteSet(slot.loggedId!);
+      final e = state!.exercises[ex];
+      final r = await _repo.logSet(
+        sessionId: sessionId,
+        exerciseId: e.plan.exerciseId,
+        setIndex: i,
+        kg: slot.kg,
+        reps: slot.reps,
+        type: type,
+        rir: slot.rir,
+        supersetGroup: e.plan.supersetGroup,
+      );
+      _setSlot(
+        ex,
+        i,
+        state!.exercises[ex].slots[i].copyWith(loggedId: () => r.id, isPr: r.hits.isNotEmpty),
+      );
+    }
+  }
+
+  /// ✓ — guarda la serie al momento. Devuelve los récords batidos.
+  Future<List<PrHit>> complete(int ex, int i) async {
+    final s = state!;
+    final e = s.exercises[ex];
+    final slot = e.slots[i];
+    if (slot.done) return const [];
+    final r = await _repo.logSet(
+      sessionId: sessionId,
+      exerciseId: e.plan.exerciseId,
+      setIndex: i,
+      kg: slot.kg,
+      reps: slot.reps,
+      type: slot.type,
+      supersetGroup: e.plan.supersetGroup,
+    );
+    _setSlot(ex, i, slot.copyWith(loggedId: () => r.id, isPr: r.hits.isNotEmpty, suggested: false));
+    if (r.hits.isNotEmpty) {
+      unawaited(SqFeedback.pr());
+      state = state!.copyWith(
+        pr: () => PrNotice(exercise: e.plan.name, kg: slot.kg, reps: slot.reps, hits: r.hits),
+      );
+    } else {
+      unawaited(SqFeedback.setDone());
+    }
+    state = state!.copyWith(rirFor: () => (ex, i));
+    _afterSet(ex);
+    return r.hits;
+  }
+
+  /// Completa la serie activa del ejercicio actual (botón grande del pie).
+  Future<List<PrHit>> completeActive() async {
+    final s = state;
+    if (s == null || s.exercise == null) return const [];
+    final i = s.exercise!.activeSlot;
+    if (i < 0) return const [];
+    return complete(s.current, i);
+  }
+
+  /// Superserie y descanso tras una serie.
+  void _afterSet(int ex) {
+    final s = state!;
+    final e = s.exercises[ex];
+    final g = e.plan.supersetGroup;
+    var nextEx = e.complete ? s.exercises.indexWhere((x) => !x.complete) : ex;
+    if (g != null) {
+      final members = [
+        for (var k = 0; k < s.exercises.length; k++)
+          if (s.exercises[k].plan.supersetGroup == g) k,
+      ];
+      final pos = members.indexOf(ex);
+      // Siguiente miembro que aún no hizo esta ronda → pasa a él SIN descanso.
+      for (var step = 1; step < members.length; step++) {
+        final k = members[(pos + step) % members.length];
+        final o = s.exercises[k];
+        if (!o.complete && o.doneCount < e.doneCount) {
+          state = s.copyWith(current: k);
+          ref.read(restTimerProvider.notifier).skip();
+          return;
+        }
+      }
+      // Ronda cerrada: descanso y vuelta al primer miembro con series pendientes.
+      final first = members.where((k) => !s.exercises[k].complete).firstOrNull;
+      if (first != null) nextEx = first;
+    }
+    if (nextEx < 0) {
+      ref.read(restTimerProvider.notifier).skip();
+      return;
+    }
+    final target = s.exercises[nextEx];
+    final slot = target.slots[target.activeSlot];
+    if (nextEx != ex) state = s.copyWith(current: nextEx);
+    ref
+        .read(restTimerProvider.notifier)
+        .start(
+          e.plan.restSec,
+          title: '${target.plan.name} · serie ${target.activeSlot + 1} de ${target.slots.length}',
+          next: '${fmtKg(slot.kg)} × ${slot.reps}',
+        );
+  }
+
+  Future<void> setRir(int? rir) async {
+    final s = state;
+    final at = s?.rirFor;
+    if (s == null || at == null) return;
+    final slot = s.exercises[at.$1].slots[at.$2];
+    state = s.copyWith(rirFor: () => null);
+    if (rir == null || !slot.done) return;
+    await _repo.setRir(slot.loggedId!, rir);
+    _setSlot(at.$1, at.$2, slot.copyWith(rir: () => rir));
+  }
+
+  void dismissPr() => state = state?.copyWith(pr: () => null);
+
+  void addSet(int ex) {
+    final e = state!.exercises[ex];
+    final last = e.slots.isEmpty ? null : e.slots.last;
+    _setExercise(
+      ex,
+      e.copyWith(
+        slots: [
+          ...e.slots,
+          SetSlot(kg: last?.kg ?? e.suggestion.kg, reps: last?.reps ?? e.suggestion.reps),
+        ],
+      ),
+    );
+  }
+
+  /// Borra una serie (deslizar). Devuelve una función para DESHACER.
+  Future<Future<void> Function()> removeSet(int ex, int i) async {
+    final e = state!.exercises[ex];
+    final slot = e.slots[i];
+    SetLog? row;
+    if (slot.done) row = await _repo.deleteSet(slot.loggedId!);
+    final now = state!.exercises[ex];
+    _setExercise(ex, now.copyWith(slots: [...now.slots]..removeAt(i)));
+    unawaited(SqFeedback.warn());
+    return () async {
+      if (row != null) await _repo.restoreSet(row);
+      final cur = state!.exercises[ex];
+      final at = i > cur.slots.length ? cur.slots.length : i;
+      _setExercise(ex, cur.copyWith(slots: [...cur.slots]..insert(at, slot)));
+    };
+  }
+
+  void setNote(int ex, String note) => _setExercise(ex, state!.exercises[ex].copyWith(note: note));
+
+  Future<SessionSummary> finish() async {
+    ref.read(restTimerProvider.notifier).skip();
+    final s = state!;
+    final notes = [
+      for (final e in s.exercises)
+        if (e.note.trim().isNotEmpty) '${e.plan.name}: ${e.note.trim()}',
+    ].join('\n');
+    if (notes.isNotEmpty) await _repo.saveNotes(sessionId, notes);
+    if (s.doneSets == 0) {
+      final summary = await _repo.summary(sessionId);
+      await _repo.discard(sessionId);
+      return summary;
+    }
+    return _repo.finish(sessionId);
+  }
+}
+
+final workoutControllerProvider = NotifierProvider.autoDispose
+    .family<WorkoutController, WorkoutState?, String>(WorkoutController.new);
