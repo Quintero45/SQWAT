@@ -8,6 +8,8 @@ import 'package:sqwat/core/db/app_database.dart';
 import 'package:sqwat/core/widgets/widgets.dart';
 import 'package:sqwat/features/library/data/exercise_repository.dart';
 import 'package:sqwat/features/onboarding/data/profile_repository.dart';
+import 'package:sqwat/features/onboarding/domain/onboarding_draft.dart';
+import 'package:sqwat/features/routines/data/routine_repository.dart';
 
 /// Repositorio FALSO: en tests de widgets no usamos SQLite, sustituimos la
 /// dependencia con `overrideWithValue`. Es el poder de la inyección de dependencias.
@@ -24,13 +26,16 @@ class FakeProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<void> completeOnboarding({String? goal, String? level, int? daysPerWeek}) async {
+  Future<void> completeOnboarding([OnboardingDraft draft = const OnboardingDraft()]) async {
     _done = true;
     _ctrl.add(true);
   }
 
   @override
   Stream<AppSettings> watchSettings() => const Stream.empty();
+
+  @override
+  Stream<UserProfile> watchProfile() => const Stream.empty();
 }
 
 Widget _app({required bool done}) => ProviderScope(
@@ -56,6 +61,8 @@ Widget _app({required bool done}) => ProviderScope(
         ),
       ),
     ),
+    routineSummariesProvider.overrideWithValue(const AsyncData([])),
+    templatesProvider.overrideWithValue(const AsyncData([])),
   ],
   child: const SqwatApp(),
 );
@@ -64,10 +71,11 @@ void main() {
   testWidgets('sin onboarding: la guarda lleva a Bienvenida y al terminar va a Hoy', (t) async {
     await t.pumpWidget(_app(done: false));
     await t.pumpAndSettle();
-    expect(find.text('BIENVENIDO A SQWAT'), findsOneWidget);
+    expect(find.text('REGISTRA.\nSUPERA.\nREPITE.'), findsOneWidget);
     expect(find.byType(SqNavBar), findsNothing);
 
-    await t.tap(find.text('EMPEZAR'));
+    // "Saltar" guarda valores por defecto y la guarda nos manda a Hoy.
+    await t.tap(find.text('SALTAR'));
     await t.pumpAndSettle();
     expect(find.byType(NavigationDestination), findsNWidgets(5));
     expect(find.text('Baja hondo, sube fuerte.'), findsOneWidget);
@@ -82,6 +90,6 @@ void main() {
     await t.pumpWidget(_app(done: true));
     await t.pumpAndSettle();
     expect(find.byType(SqNavBar), findsOneWidget);
-    expect(find.text('BIENVENIDO A SQWAT'), findsNothing);
+    expect(find.text('REGISTRA.\nSUPERA.\nREPITE.'), findsNothing);
   });
 }

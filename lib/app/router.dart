@@ -2,12 +2,16 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/achievements/presentation/achievements_page.dart';
+import '../features/library/presentation/exercise_detail_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/progress/presentation/progress_page.dart';
+import '../features/routines/presentation/routine_builder_page.dart';
+import '../features/routines/presentation/routine_detail_page.dart';
 import '../features/routines/presentation/workouts_page.dart';
 import '../features/today/presentation/today_page.dart';
 import 'shell_page.dart';
+import 'theme/sqwat_tokens.dart';
 
 /// Rutas con nombre: así nadie escribe '/hoy' a mano en las pantallas.
 abstract final class Routes {
@@ -17,6 +21,12 @@ abstract final class Routes {
   static const progress = '/progreso';
   static const achievements = '/logros';
   static const profile = '/perfil';
+
+  // Subrutas de Entrenos (se abren encima, sin barra inferior).
+  static const newRoutine = '/entrenos/rutina/nueva';
+  static String routine(String id) => '/entrenos/rutina/$id';
+  static String editRoutine(String id) => '/entrenos/rutina/$id/editar';
+  static String exercise(String id) => '/entrenos/ejercicio/$id';
 }
 
 /// Construye el router.
@@ -29,27 +39,65 @@ abstract final class Routes {
 GoRouter buildRouter({
   required bool? Function() onboardingDone,
   required Listenable refresh,
-  String initialLocation = Routes.today,
+  String initialLocation = '/',
 }) {
+  // Navegador raíz: las pantallas de detalle lo usan para tapar la barra inferior.
+  final rootNavigatorKey = GlobalKey<NavigatorState>();
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: initialLocation,
     refreshListenable: refresh,
     redirect: (context, state) {
       final done = onboardingDone();
-      if (done == null) return null; // aún cargando: no movemos al usuario
-      final inOnboarding = state.matchedLocation == Routes.onboarding;
+      // Aún cargando el perfil: nos quedamos en '/' (pantalla vacía color Ink).
+      // Así no se monta la barra inferior para luego quitarla si toca onboarding.
+      if (done == null) return null;
+      final loc = state.matchedLocation;
+      final inOnboarding = loc == Routes.onboarding;
       if (!done && !inOnboarding) return Routes.onboarding;
-      if (done && inOnboarding) return Routes.today;
+      if (done && (inOnboarding || loc == '/')) return Routes.today;
       return null;
     },
     routes: [
-      GoRoute(path: '/', redirect: (_, _) => Routes.today),
+      GoRoute(path: '/', builder: (_, _) => const _Splash()),
       GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingPage()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => ShellPage(shell: shell),
         branches: [
           _branch(Routes.today, const TodayPage()),
-          _branch(Routes.workouts, const WorkoutsPage()),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.workouts,
+                builder: (_, _) => const WorkoutsPage(),
+                routes: [
+                  // 'nueva' va ANTES que ':id' para que no se interprete como un id.
+                  GoRoute(
+                    path: 'rutina/nueva',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const RoutineBuilderPage(),
+                  ),
+                  GoRoute(
+                    path: 'rutina/:id',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, s) => RoutineDetailPage(routineId: s.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'editar',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, s) => RoutineBuilderPage(routineId: s.pathParameters['id']),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'ejercicio/:id',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, s) => ExerciseDetailPage(exerciseId: s.pathParameters['id']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
           _branch(Routes.progress, const ProgressPage()),
           _branch(Routes.achievements, const AchievementsPage()),
           _branch(Routes.profile, const ProfilePage()),
@@ -62,3 +110,11 @@ GoRouter buildRouter({
 StatefulShellBranch _branch(String path, Widget page) => StatefulShellBranch(
   routes: [GoRoute(path: path, builder: (_, _) => page)],
 );
+
+/// Pantalla de espera mientras se lee el perfil (unos milisegundos).
+class _Splash extends StatelessWidget {
+  const _Splash();
+
+  @override
+  Widget build(BuildContext context) => const ColoredBox(color: SqPalette.ink950);
+}
