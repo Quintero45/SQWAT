@@ -38,6 +38,8 @@ flutter:
   assets:
     - assets/brand/
     - assets/seed/
+    - assets/icons/
+    - assets/figma/
   # Fuentes empaquetadas: la app funciona sin internet (antes usaba google_fonts).
   fonts:
     - family: BarlowCondensed
