@@ -2743,6 +2743,186 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Hasta'**
   String get notifQuietTo;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia de seguridad'**
+  String get backupTitle;
+
+  /// No description provided for @backupLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Última copia'**
+  String get backupLast;
+
+  /// No description provided for @backupNever.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay copias'**
+  String get backupNever;
+
+  /// No description provided for @backupToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy · {time}'**
+  String backupToday(Object time);
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear copia ahora'**
+  String get backupCreate;
+
+  /// No description provided for @backupCreateSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Guarda un archivo en tu teléfono'**
+  String get backupCreateSub;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar copia'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoreSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Reemplaza los datos actuales'**
+  String get backupRestoreSub;
+
+  /// No description provided for @backupCsv.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar CSV'**
+  String get backupCsv;
+
+  /// No description provided for @backupCsvSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Series, sesiones y medidas'**
+  String get backupCsvSub;
+
+  /// No description provided for @backupAuto.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia automática semanal'**
+  String get backupAuto;
+
+  /// No description provided for @backupAutoSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Domingos 22:00'**
+  String get backupAutoSub;
+
+  /// No description provided for @backupNoCloud.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin nube: tú controlas tus datos.'**
+  String get backupNoCloud;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia guardada'**
+  String get backupSaved;
+
+  /// No description provided for @csvSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'CSV exportado'**
+  String get csvSaved;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese archivo no es una copia de SQWAT.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupTooNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta copia es de una versión más nueva de SQWAT. Actualiza la app para restaurarla.'**
+  String get backupTooNew;
+
+  /// No description provided for @backupConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Restaurar esta copia?'**
+  String get backupConfirmTitle;
+
+  /// No description provided for @backupConfirmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se reemplazarán todos tus datos actuales por los de la copia ({date}).'**
+  String backupConfirmBody(Object date);
+
+  /// No description provided for @backupConfirmOk.
+  ///
+  /// In es, this message translates to:
+  /// **'RESTAURAR'**
+  String get backupConfirmOk;
+
+  /// No description provided for @restoringTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurando'**
+  String get restoringTitle;
+
+  /// No description provided for @restoringProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct}% · {done} de {total} sesiones'**
+  String restoringProgress(Object pct, Object done, Object total);
+
+  /// No description provided for @restoreStepVerified.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivo verificado'**
+  String get restoreStepVerified;
+
+  /// No description provided for @restoreStepRoutines.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutinas y ejercicios'**
+  String get restoreStepRoutines;
+
+  /// No description provided for @restoreStepSessions.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesiones y series'**
+  String get restoreStepSessions;
+
+  /// No description provided for @restoreStepBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Medidas y fotos'**
+  String get restoreStepBody;
+
+  /// No description provided for @restoringDontClose.
+  ///
+  /// In es, this message translates to:
+  /// **'No cierres la app.'**
+  String get restoringDontClose;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia restaurada'**
+  String get restoreDone;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo restaurar. Tus datos no se han tocado.'**
+  String get restoreFailed;
+
+  /// No description provided for @backupDateDay.
+  ///
+  /// In es, this message translates to:
+  /// **'{day} · {time}'**
+  String backupDateDay(Object day, Object time);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'app/app.dart';
 import 'core/db/app_database.dart';
@@ -15,6 +17,7 @@ import 'core/feedback/feedback_settings.dart';
 import 'core/feedback/sq_feedback.dart';
 import 'core/notifications/notifications.dart';
 import 'features/achievements/data/achievements_repository.dart';
+import 'features/backup/data/backup_service.dart';
 
 /// Arranque: abre la BD, aplica el seed (solo si hace falta), carga los ajustes de
 /// sonido/vibración, prepara las notificaciones e inyecta todo.
@@ -31,6 +34,15 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('achievements backfill: $e');
   }
+  // Copia automática semanal (2.8), sin bloquear el arranque.
+  unawaited(
+    maybeAutoBackup(db, getApplicationSupportDirectory, DateTime.now()).catchError((
+      Object e,
+    ) {
+      debugPrint('auto backup: $e');
+      return null;
+    }),
+  );
   SqFeedback.player = AudioplayersSoundPlayer();
   SqFeedback.vibrator = PackageVibrator();
   final SqNotifications notifications = Platform.isAndroid

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/achievements/presentation/achievements_page.dart';
+import '../features/backup/presentation/backup_page.dart';
 import '../features/body/presentation/body_page.dart';
 import '../features/library/presentation/exercise_detail_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
@@ -30,6 +31,7 @@ abstract final class Routes {
   static const profile = '/perfil';
   static const streak = '/logros/racha';
   static const notifications = '/perfil/notificaciones';
+  static const backup = '/perfil/copia';
 
   // Subrutas de Entrenos (se abren encima, sin barra inferior).
   static const newRoutine = '/entrenos/rutina/nueva';
@@ -171,6 +173,11 @@ GoRouter buildRouter({
                     path: 'notificaciones',
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (_, _) => const NotificationsPage(),
+                  ),
+                  GoRoute(
+                    path: 'copia',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const BackupPage(),
                   ),
                 ],
               ),

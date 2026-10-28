@@ -115,12 +115,12 @@ class ProfilePage extends ConsumerWidget {
       SqSettingRow(
         icon: SqIcons.ajustes,
         label: l.exportCsv,
-        onTap: () => showSqToast(context, l.comingPhase2, kind: SqToastKind.info),
+        onTap: () => context.push(Routes.backup),
       ),
       SqSettingRow(
         icon: SqIcons.info,
         label: l.localBackup,
-        onTap: () => showSqToast(context, l.comingPhase2, kind: SqToastKind.info),
+        onTap: () => context.push(Routes.backup),
       ),
     ];
 

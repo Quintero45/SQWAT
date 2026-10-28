@@ -1524,4 +1524,103 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notifQuietTo => 'Hasta';
+
+  @override
+  String get backupTitle => 'Copia de seguridad';
+
+  @override
+  String get backupLast => 'Última copia';
+
+  @override
+  String get backupNever => 'Aún no hay copias';
+
+  @override
+  String backupToday(Object time) {
+    return 'Hoy · $time';
+  }
+
+  @override
+  String get backupCreate => 'Crear copia ahora';
+
+  @override
+  String get backupCreateSub => 'Guarda un archivo en tu teléfono';
+
+  @override
+  String get backupRestore => 'Restaurar copia';
+
+  @override
+  String get backupRestoreSub => 'Reemplaza los datos actuales';
+
+  @override
+  String get backupCsv => 'Exportar CSV';
+
+  @override
+  String get backupCsvSub => 'Series, sesiones y medidas';
+
+  @override
+  String get backupAuto => 'Copia automática semanal';
+
+  @override
+  String get backupAutoSub => 'Domingos 22:00';
+
+  @override
+  String get backupNoCloud => 'Sin nube: tú controlas tus datos.';
+
+  @override
+  String get backupSaved => 'Copia guardada';
+
+  @override
+  String get csvSaved => 'CSV exportado';
+
+  @override
+  String get backupInvalid => 'Ese archivo no es una copia de SQWAT.';
+
+  @override
+  String get backupTooNew =>
+      'Esta copia es de una versión más nueva de SQWAT. Actualiza la app para restaurarla.';
+
+  @override
+  String get backupConfirmTitle => '¿Restaurar esta copia?';
+
+  @override
+  String backupConfirmBody(Object date) {
+    return 'Se reemplazarán todos tus datos actuales por los de la copia ($date).';
+  }
+
+  @override
+  String get backupConfirmOk => 'RESTAURAR';
+
+  @override
+  String get restoringTitle => 'Restaurando';
+
+  @override
+  String restoringProgress(Object pct, Object done, Object total) {
+    return '$pct% · $done de $total sesiones';
+  }
+
+  @override
+  String get restoreStepVerified => 'Archivo verificado';
+
+  @override
+  String get restoreStepRoutines => 'Rutinas y ejercicios';
+
+  @override
+  String get restoreStepSessions => 'Sesiones y series';
+
+  @override
+  String get restoreStepBody => 'Medidas y fotos';
+
+  @override
+  String get restoringDontClose => 'No cierres la app.';
+
+  @override
+  String get restoreDone => 'Copia restaurada';
+
+  @override
+  String get restoreFailed => 'No se pudo restaurar. Tus datos no se han tocado.';
+
+  @override
+  String backupDateDay(Object day, Object time) {
+    return '$day · $time';
+  }
 }

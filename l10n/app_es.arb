@@ -888,5 +888,58 @@
   "notifWeeklyBody": "Mira tu semana: entrenos, volumen y PR.",
   "notifActWeekly": "VER RESUMEN",
   "notifQuietFrom": "Desde",
-  "notifQuietTo": "Hasta"
+  "notifQuietTo": "Hasta",
+  "backupTitle": "Copia de seguridad",
+  "backupLast": "Última copia",
+  "backupNever": "Aún no hay copias",
+  "backupToday": "Hoy · {time}",
+  "@backupToday": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "backupCreate": "Crear copia ahora",
+  "backupCreateSub": "Guarda un archivo en tu teléfono",
+  "backupRestore": "Restaurar copia",
+  "backupRestoreSub": "Reemplaza los datos actuales",
+  "backupCsv": "Exportar CSV",
+  "backupCsvSub": "Series, sesiones y medidas",
+  "backupAuto": "Copia automática semanal",
+  "backupAutoSub": "Domingos 22:00",
+  "backupNoCloud": "Sin nube: tú controlas tus datos.",
+  "backupSaved": "Copia guardada",
+  "csvSaved": "CSV exportado",
+  "backupInvalid": "Ese archivo no es una copia de SQWAT.",
+  "backupTooNew": "Esta copia es de una versión más nueva de SQWAT. Actualiza la app para restaurarla.",
+  "backupConfirmTitle": "¿Restaurar esta copia?",
+  "backupConfirmBody": "Se reemplazarán todos tus datos actuales por los de la copia ({date}).",
+  "@backupConfirmBody": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "backupConfirmOk": "RESTAURAR",
+  "restoringTitle": "Restaurando",
+  "restoringProgress": "{pct}% · {done} de {total} sesiones",
+  "@restoringProgress": {
+    "placeholders": {
+      "pct": {},
+      "done": {},
+      "total": {}
+    }
+  },
+  "restoreStepVerified": "Archivo verificado",
+  "restoreStepRoutines": "Rutinas y ejercicios",
+  "restoreStepSessions": "Sesiones y series",
+  "restoreStepBody": "Medidas y fotos",
+  "restoringDontClose": "No cierres la app.",
+  "restoreDone": "Copia restaurada",
+  "restoreFailed": "No se pudo restaurar. Tus datos no se han tocado.",
+  "backupDateDay": "{day} · {time}",
+  "@backupDateDay": {
+    "placeholders": {
+      "day": {},
+      "time": {}
+    }
+  }
 }

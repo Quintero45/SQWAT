@@ -2,13 +2,17 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/app.dart';
 import 'package:sqwat/app/router.dart';
 import 'package:sqwat/core/db/app_database.dart';
+import 'package:sqwat/features/backup/data/backup_service.dart';
+import 'package:sqwat/features/backup/presentation/restoring_page.dart';
 import 'package:sqwat/features/body/data/body_repository.dart';
 import 'package:sqwat/features/body/presentation/no_space_page.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
@@ -351,6 +355,57 @@ void main() {
         now: now,
         act: (t) async {
           await t.drag(find.byType(ListView), const Offset(0, -900));
+          await t.pump(const Duration(seconds: 1));
+        },
+      );
+    });
+
+    testWidgets('F09-03$sfx copia y restaurar', skip: skip, (t) async {
+      await shot(
+        t,
+        'F09-03$sfx',
+        Routes.backup,
+        size: size,
+        now: DateTime(2026, 10, 27, 10),
+        before: (db) async {
+          await db
+              .into(db.appMetaTable)
+              .insertOnConflictUpdate(
+                AppMetaTableCompanion(
+                  key: const Value('last_backup'),
+                  value: Value(
+                    jsonEncode({
+                      'at': '2026-10-27T09:12:00',
+                      'name': 'sqwat_backup_2026-10-27.sqwat',
+                      'bytes': 1887437,
+                    }),
+                  ),
+                ),
+              );
+          await db
+              .into(db.appMetaTable)
+              .insertOnConflictUpdate(
+                const AppMetaTableCompanion(key: Value('auto_backup'), value: Value('1')),
+              );
+          return null;
+        },
+      );
+    });
+    testWidgets('F10-05$sfx restaurando', skip: skip, (t) async {
+      await shot(
+        t,
+        'F10-05$sfx',
+        Routes.backup,
+        size: size,
+        now: now,
+        act: (t) async {
+          final never = Completer<void>();
+          unawaited(
+            showRestoring(t.element(find.byType(Scaffold).first), (p) {
+              p(RestoreStep.sessions, .68, 412, 604);
+              return never.future;
+            }),
+          );
           await t.pump(const Duration(seconds: 1));
         },
       );

@@ -1,6 +1,68 @@
-﻿package com.miller.sqwat
+package com.miller.sqwat
 
+import android.app.Activity
+import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterActivity()
+/**
+ * Canal "sqwat/files": guardar y abrir archivos con el selector del sistema (SAF).
+ * Así el usuario elige Descargas, Google Drive u otra app sin permisos de almacenamiento.
+ */
+class MainActivity : FlutterActivity() {
+    private var pending: MethodChannel.Result? = null
+    private var pendingBytes: ByteArray? = null
 
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/files").setMethodCallHandler { call, result ->
+            if (pending != null) {
+                result.error("busy", "Selector ya abierto", null); return@setMethodCallHandler
+            }
+            when (call.method) {
+                "save" -> {
+                    pending = result
+                    pendingBytes = call.argument<ByteArray>("bytes")
+                    val i = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = call.argument<String>("mime") ?: "application/octet-stream"
+                        putExtra(Intent.EXTRA_TITLE, call.argument<String>("name"))
+                    }
+                    startActivityForResult(i, REQ_SAVE)
+                }
+                "open" -> {
+                    pending = result
+                    val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "*/*"
+                    }
+                    startActivityForResult(i, REQ_OPEN)
+                }
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQ_SAVE && requestCode != REQ_OPEN) return
+        val r = pending ?: return
+        pending = null
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) { r.success(null); pendingBytes = null; return }
+        try {
+            if (requestCode == REQ_SAVE) {
+                contentResolver.openOutputStream(uri, "wt")!!.use { it.write(pendingBytes) }
+                r.success(true)
+            } else {
+                r.success(contentResolver.openInputStream(uri)!!.use { it.readBytes() })
+            }
+        } catch (e: Exception) {
+            r.error("io", e.message, null)
+        } finally { pendingBytes = null }
+    }
+
+    companion object { const val REQ_SAVE = 41; const val REQ_OPEN = 42 }
+}
