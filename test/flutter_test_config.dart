@@ -3,12 +3,14 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqwat/features/splash/splash_overlay.dart';
 
 /// Se ejecuta antes de cada archivo de test.
 /// Carga las fuentes reales para que los goldens se vean como la app
 /// (por defecto flutter_test dibuja cuadros con la fuente "Ahem").
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
+  SplashOverlay.enabled = false; // test/features/splash lo vuelve a encender.
   Future<void> load(String family, List<String> files) async {
     final loader = FontLoader(family);
     for (final f in files) {

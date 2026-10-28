@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/onboarding/application/onboarding_controller.dart';
+import '../features/splash/splash_overlay.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'router.dart';
 import 'theme/sqwat_theme.dart';
@@ -38,6 +39,8 @@ class SqwatApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(routerProvider),
+      // F01-01: splash animado en cada arranque en frío, encima de la ruta inicial.
+      builder: (_, child) => SplashOverlay(child: child ?? const SizedBox()),
     );
   }
 }
