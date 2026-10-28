@@ -1099,5 +1099,104 @@
     }
   },
   "planFinished": "¡Plan terminado!",
-  "and": " y "
+  "and": " y ",
+  "toolsKicker": "Calcula sin salir del entreno",
+  "toolsTitle": "Herramientas",
+  "toolOneRm": "1RM",
+  "toolOneRmHint": "Estima tu máximo",
+  "toolPlates": "Discos",
+  "toolPlatesHint": "Qué poner en la barra",
+  "toolWarmup": "Calentamiento",
+  "toolWarmupHint": "Series de aproximación",
+  "toolRest": "Descanso",
+  "toolRestHint": "Temporizador libre",
+  "toolsLast": "ÚLTIMO CÁLCULO",
+  "toolsLastOneRm": "{sets} → 1RM {kg} kg",
+  "@toolsLastOneRm": {
+    "placeholders": {
+      "sets": {},
+      "kg": {}
+    }
+  },
+  "oneRmTitle": "Calculadora 1RM",
+  "oneRmEstimated": "1RM ESTIMADO",
+  "oneRmEpley": "Epley",
+  "oneRmBrzycki": "Brzycki",
+  "oneRmPercents": "PORCENTAJES",
+  "oneRmReps": "{min, plural, =1{1 rep} other{{min} reps}}",
+  "@oneRmReps": {
+    "placeholders": {
+      "min": {}
+    }
+  },
+  "oneRmRepsRange": "{min}–{max} reps",
+  "@oneRmRepsRange": {
+    "placeholders": {
+      "min": {},
+      "max": {}
+    }
+  },
+  "oneRmUse": "USAR EN MI RUTINA",
+  "oneRmUseTitle": "¿EN QUÉ EJERCICIO?",
+  "oneRmUseEmpty": "Aún no tienes rutinas con ejercicios.",
+  "oneRmUsed": "{name}: {kg} kg",
+  "@oneRmUsed": {
+    "placeholders": {
+      "name": {},
+      "kg": {}
+    }
+  },
+  "kgUnit": "kg",
+  "repsUnit": "reps",
+  "platesTitle": "Calculadora de discos",
+  "platesBar": "BARRA",
+  "platesPerSide": "POR LADO",
+  "platesQuick": "RÁPIDO",
+  "platesAvailable": "Discos disponibles: {list}",
+  "@platesAvailable": {
+    "placeholders": {
+      "list": {}
+    }
+  },
+  "platesOnlyBar": "Solo la barra",
+  "platesNotExact": "Con tus discos: {kg} kg",
+  "@platesNotExact": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "platesEditTitle": "MIS DISCOS",
+  "platesEditHint": "Toca para quitar o poner. Número = discos por lado.",
+  "platesTarget": "Peso total",
+  "warmupTitle": "Calentamiento",
+  "warmupTarget": "OBJETIVO",
+  "warmupWork": "TRABAJO",
+  "warmupSets": "{count, plural, =1{1 serie} other{{count} series}}",
+  "@warmupSets": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "warmupScheme": "ESQUEMA",
+  "warmupShort": "Corto",
+  "warmupStandard": "Estándar",
+  "warmupLong": "Largo",
+  "warmupAdd": "AÑADIR AL ENTRENO",
+  "warmupAdded": "{count, plural, =1{1 serie de calentamiento añadida} other{{count} series de calentamiento añadidas}}",
+  "@warmupAdded": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "warmupNoSession": "Empieza un entreno para añadirlas.",
+  "warmupBarLetter": "B",
+  "restToolTitle": "Descanso",
+  "restToolStart": "EMPEZAR",
+  "restToolPause": "PAUSAR",
+  "restToolResume": "SEGUIR",
+  "restToolReset": "Reiniciar",
+  "restToolDone": "¡A por la siguiente!",
+  "tools": "Herramientas",
+  "minus15": "−15 s",
+  "plus15": "+15 s"
 }

@@ -3361,6 +3361,342 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **' y '**
   String get and;
+
+  /// No description provided for @toolsKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Calcula sin salir del entreno'**
+  String get toolsKicker;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Herramientas'**
+  String get toolsTitle;
+
+  /// No description provided for @toolOneRm.
+  ///
+  /// In es, this message translates to:
+  /// **'1RM'**
+  String get toolOneRm;
+
+  /// No description provided for @toolOneRmHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Estima tu máximo'**
+  String get toolOneRmHint;
+
+  /// No description provided for @toolPlates.
+  ///
+  /// In es, this message translates to:
+  /// **'Discos'**
+  String get toolPlates;
+
+  /// No description provided for @toolPlatesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué poner en la barra'**
+  String get toolPlatesHint;
+
+  /// No description provided for @toolWarmup.
+  ///
+  /// In es, this message translates to:
+  /// **'Calentamiento'**
+  String get toolWarmup;
+
+  /// No description provided for @toolWarmupHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Series de aproximación'**
+  String get toolWarmupHint;
+
+  /// No description provided for @toolRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso'**
+  String get toolRest;
+
+  /// No description provided for @toolRestHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Temporizador libre'**
+  String get toolRestHint;
+
+  /// No description provided for @toolsLast.
+  ///
+  /// In es, this message translates to:
+  /// **'ÚLTIMO CÁLCULO'**
+  String get toolsLast;
+
+  /// No description provided for @toolsLastOneRm.
+  ///
+  /// In es, this message translates to:
+  /// **'{sets} → 1RM {kg} kg'**
+  String toolsLastOneRm(Object sets, Object kg);
+
+  /// No description provided for @oneRmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Calculadora 1RM'**
+  String get oneRmTitle;
+
+  /// No description provided for @oneRmEstimated.
+  ///
+  /// In es, this message translates to:
+  /// **'1RM ESTIMADO'**
+  String get oneRmEstimated;
+
+  /// No description provided for @oneRmEpley.
+  ///
+  /// In es, this message translates to:
+  /// **'Epley'**
+  String get oneRmEpley;
+
+  /// No description provided for @oneRmBrzycki.
+  ///
+  /// In es, this message translates to:
+  /// **'Brzycki'**
+  String get oneRmBrzycki;
+
+  /// No description provided for @oneRmPercents.
+  ///
+  /// In es, this message translates to:
+  /// **'PORCENTAJES'**
+  String get oneRmPercents;
+
+  /// No description provided for @oneRmReps.
+  ///
+  /// In es, this message translates to:
+  /// **'{min, plural, =1{1 rep} other{{min} reps}}'**
+  String oneRmReps(num min);
+
+  /// No description provided for @oneRmRepsRange.
+  ///
+  /// In es, this message translates to:
+  /// **'{min}–{max} reps'**
+  String oneRmRepsRange(Object min, Object max);
+
+  /// No description provided for @oneRmUse.
+  ///
+  /// In es, this message translates to:
+  /// **'USAR EN MI RUTINA'**
+  String get oneRmUse;
+
+  /// No description provided for @oneRmUseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿EN QUÉ EJERCICIO?'**
+  String get oneRmUseTitle;
+
+  /// No description provided for @oneRmUseEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes rutinas con ejercicios.'**
+  String get oneRmUseEmpty;
+
+  /// No description provided for @oneRmUsed.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}: {kg} kg'**
+  String oneRmUsed(Object name, Object kg);
+
+  /// No description provided for @kgUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'kg'**
+  String get kgUnit;
+
+  /// No description provided for @repsUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'reps'**
+  String get repsUnit;
+
+  /// No description provided for @platesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Calculadora de discos'**
+  String get platesTitle;
+
+  /// No description provided for @platesBar.
+  ///
+  /// In es, this message translates to:
+  /// **'BARRA'**
+  String get platesBar;
+
+  /// No description provided for @platesPerSide.
+  ///
+  /// In es, this message translates to:
+  /// **'POR LADO'**
+  String get platesPerSide;
+
+  /// No description provided for @platesQuick.
+  ///
+  /// In es, this message translates to:
+  /// **'RÁPIDO'**
+  String get platesQuick;
+
+  /// No description provided for @platesAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Discos disponibles: {list}'**
+  String platesAvailable(Object list);
+
+  /// No description provided for @platesOnlyBar.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo la barra'**
+  String get platesOnlyBar;
+
+  /// No description provided for @platesNotExact.
+  ///
+  /// In es, this message translates to:
+  /// **'Con tus discos: {kg} kg'**
+  String platesNotExact(Object kg);
+
+  /// No description provided for @platesEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'MIS DISCOS'**
+  String get platesEditTitle;
+
+  /// No description provided for @platesEditHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para quitar o poner. Número = discos por lado.'**
+  String get platesEditHint;
+
+  /// No description provided for @platesTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso total'**
+  String get platesTarget;
+
+  /// No description provided for @warmupTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Calentamiento'**
+  String get warmupTitle;
+
+  /// No description provided for @warmupTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'OBJETIVO'**
+  String get warmupTarget;
+
+  /// No description provided for @warmupWork.
+  ///
+  /// In es, this message translates to:
+  /// **'TRABAJO'**
+  String get warmupWork;
+
+  /// No description provided for @warmupSets.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 serie} other{{count} series}}'**
+  String warmupSets(num count);
+
+  /// No description provided for @warmupScheme.
+  ///
+  /// In es, this message translates to:
+  /// **'ESQUEMA'**
+  String get warmupScheme;
+
+  /// No description provided for @warmupShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Corto'**
+  String get warmupShort;
+
+  /// No description provided for @warmupStandard.
+  ///
+  /// In es, this message translates to:
+  /// **'Estándar'**
+  String get warmupStandard;
+
+  /// No description provided for @warmupLong.
+  ///
+  /// In es, this message translates to:
+  /// **'Largo'**
+  String get warmupLong;
+
+  /// No description provided for @warmupAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'AÑADIR AL ENTRENO'**
+  String get warmupAdd;
+
+  /// No description provided for @warmupAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 serie de calentamiento añadida} other{{count} series de calentamiento añadidas}}'**
+  String warmupAdded(num count);
+
+  /// No description provided for @warmupNoSession.
+  ///
+  /// In es, this message translates to:
+  /// **'Empieza un entreno para añadirlas.'**
+  String get warmupNoSession;
+
+  /// No description provided for @warmupBarLetter.
+  ///
+  /// In es, this message translates to:
+  /// **'B'**
+  String get warmupBarLetter;
+
+  /// No description provided for @restToolTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso'**
+  String get restToolTitle;
+
+  /// No description provided for @restToolStart.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR'**
+  String get restToolStart;
+
+  /// No description provided for @restToolPause.
+  ///
+  /// In es, this message translates to:
+  /// **'PAUSAR'**
+  String get restToolPause;
+
+  /// No description provided for @restToolResume.
+  ///
+  /// In es, this message translates to:
+  /// **'SEGUIR'**
+  String get restToolResume;
+
+  /// No description provided for @restToolReset.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar'**
+  String get restToolReset;
+
+  /// No description provided for @restToolDone.
+  ///
+  /// In es, this message translates to:
+  /// **'¡A por la siguiente!'**
+  String get restToolDone;
+
+  /// No description provided for @tools.
+  ///
+  /// In es, this message translates to:
+  /// **'Herramientas'**
+  String get tools;
+
+  /// No description provided for @minus15.
+  ///
+  /// In es, this message translates to:
+  /// **'−15 s'**
+  String get minus15;
+
+  /// No description provided for @plus15.
+  ///
+  /// In es, this message translates to:
+  /// **'+15 s'**
+  String get plus15;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

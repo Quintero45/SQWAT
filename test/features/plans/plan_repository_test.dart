@@ -56,7 +56,13 @@ void main() {
     expect(all.map((p) => p.daysPerWeek), unorderedEquals([3, 4, 6]));
     final w = await plans.weeks('upper_lower_4');
     expect(w.length, 8);
-    expect([for (final x in w) if (x.isDeload) x.idx], [4, 8]);
+    expect(
+      [
+        for (final x in w)
+          if (x.isDeload) x.idx,
+      ],
+      [4, 8],
+    );
   });
 
   test('empezar un plan crea rutinas y escribe la semana; abandonar lo deshace', () async {

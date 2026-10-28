@@ -1873,4 +1873,206 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get and => ' y ';
+
+  @override
+  String get toolsKicker => 'Calcula sin salir del entreno';
+
+  @override
+  String get toolsTitle => 'Herramientas';
+
+  @override
+  String get toolOneRm => '1RM';
+
+  @override
+  String get toolOneRmHint => 'Estima tu máximo';
+
+  @override
+  String get toolPlates => 'Discos';
+
+  @override
+  String get toolPlatesHint => 'Qué poner en la barra';
+
+  @override
+  String get toolWarmup => 'Calentamiento';
+
+  @override
+  String get toolWarmupHint => 'Series de aproximación';
+
+  @override
+  String get toolRest => 'Descanso';
+
+  @override
+  String get toolRestHint => 'Temporizador libre';
+
+  @override
+  String get toolsLast => 'ÚLTIMO CÁLCULO';
+
+  @override
+  String toolsLastOneRm(Object sets, Object kg) {
+    return '$sets → 1RM $kg kg';
+  }
+
+  @override
+  String get oneRmTitle => 'Calculadora 1RM';
+
+  @override
+  String get oneRmEstimated => '1RM ESTIMADO';
+
+  @override
+  String get oneRmEpley => 'Epley';
+
+  @override
+  String get oneRmBrzycki => 'Brzycki';
+
+  @override
+  String get oneRmPercents => 'PORCENTAJES';
+
+  @override
+  String oneRmReps(num min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other: '$min reps',
+      one: '1 rep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oneRmRepsRange(Object min, Object max) {
+    return '$min–$max reps';
+  }
+
+  @override
+  String get oneRmUse => 'USAR EN MI RUTINA';
+
+  @override
+  String get oneRmUseTitle => '¿EN QUÉ EJERCICIO?';
+
+  @override
+  String get oneRmUseEmpty => 'Aún no tienes rutinas con ejercicios.';
+
+  @override
+  String oneRmUsed(Object name, Object kg) {
+    return '$name: $kg kg';
+  }
+
+  @override
+  String get kgUnit => 'kg';
+
+  @override
+  String get repsUnit => 'reps';
+
+  @override
+  String get platesTitle => 'Calculadora de discos';
+
+  @override
+  String get platesBar => 'BARRA';
+
+  @override
+  String get platesPerSide => 'POR LADO';
+
+  @override
+  String get platesQuick => 'RÁPIDO';
+
+  @override
+  String platesAvailable(Object list) {
+    return 'Discos disponibles: $list';
+  }
+
+  @override
+  String get platesOnlyBar => 'Solo la barra';
+
+  @override
+  String platesNotExact(Object kg) {
+    return 'Con tus discos: $kg kg';
+  }
+
+  @override
+  String get platesEditTitle => 'MIS DISCOS';
+
+  @override
+  String get platesEditHint => 'Toca para quitar o poner. Número = discos por lado.';
+
+  @override
+  String get platesTarget => 'Peso total';
+
+  @override
+  String get warmupTitle => 'Calentamiento';
+
+  @override
+  String get warmupTarget => 'OBJETIVO';
+
+  @override
+  String get warmupWork => 'TRABAJO';
+
+  @override
+  String warmupSets(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count series',
+      one: '1 serie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get warmupScheme => 'ESQUEMA';
+
+  @override
+  String get warmupShort => 'Corto';
+
+  @override
+  String get warmupStandard => 'Estándar';
+
+  @override
+  String get warmupLong => 'Largo';
+
+  @override
+  String get warmupAdd => 'AÑADIR AL ENTRENO';
+
+  @override
+  String warmupAdded(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count series de calentamiento añadidas',
+      one: '1 serie de calentamiento añadida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get warmupNoSession => 'Empieza un entreno para añadirlas.';
+
+  @override
+  String get warmupBarLetter => 'B';
+
+  @override
+  String get restToolTitle => 'Descanso';
+
+  @override
+  String get restToolStart => 'EMPEZAR';
+
+  @override
+  String get restToolPause => 'PAUSAR';
+
+  @override
+  String get restToolResume => 'SEGUIR';
+
+  @override
+  String get restToolReset => 'Reiniciar';
+
+  @override
+  String get restToolDone => '¡A por la siguiente!';
+
+  @override
+  String get tools => 'Herramientas';
+
+  @override
+  String get minus15 => '−15 s';
+
+  @override
+  String get plus15 => '+15 s';
 }

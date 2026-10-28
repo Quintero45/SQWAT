@@ -130,6 +130,14 @@ class TodayPage extends ConsumerWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 16),
+              SqEntryTile(
+                key: const Key('today-tools'),
+                icon: SqIcons.temporizador,
+                title: l.toolsTitle,
+                hint: l.toolsKicker,
+                onTap: () => context.go(Routes.tools),
+              ),
               const SizedBox(height: 28),
               Text(
                 l.footerTagline,

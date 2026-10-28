@@ -533,4 +533,27 @@ void main() {
       await shot(t, 'F11-03', Routes.activePlan, size: size, now: now, before: enrolled);
     });
   });
+
+  group('F12 herramientas', () {
+    const size = Size(360, 800);
+    final now = DateTime(2026, 10, 29, 10);
+    testWidgets('F12-01 hub', skip: skip, (t) async {
+      await shot(t, 'F12-01', Routes.tools, size: size, now: now);
+    });
+    testWidgets('F12-02 1rm', skip: skip, (t) async {
+      await shot(t, 'F12-02', Routes.toolOneRm, size: size, now: now);
+    });
+    testWidgets('F12-03 discos', skip: skip, (t) async {
+      await shot(t, 'F12-03', Routes.toolPlates(100), size: size, now: now);
+    });
+    testWidgets('F12-04 calentamiento', skip: skip, (t) async {
+      await shot(
+        t,
+        'F12-04',
+        Routes.toolWarmup(exerciseId: 'squat_back', kg: 100, reps: 5, sets: 3),
+        size: size,
+        now: now,
+      );
+    });
+  });
 }

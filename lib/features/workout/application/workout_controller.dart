@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/feedback/sq_feedback.dart';
+import '../../tools/application/pending_warmup.dart';
 import '../data/workout_repository.dart';
 import '../domain/pr_detector.dart';
 import '../domain/progression.dart';
@@ -165,8 +166,36 @@ class WorkoutController extends Notifier<WorkoutState?> {
 
   @override
   WorkoutState? build() {
+    ref.listen(pendingWarmupProvider, (_, w) {
+      if (w != null) _applyWarmup();
+    });
     unawaited(_load());
     return null;
+  }
+
+  /// Inserta las series de calentamiento pendientes (F12-04) antes de la primera
+  /// serie sin hacer del ejercicio. Devuelve cuántas se añadieron.
+  int _applyWarmup() {
+    final w = ref.read(pendingWarmupProvider);
+    final s = state;
+    if (w == null || s == null || w.sessionId != sessionId) return 0;
+    final ex = s.exercises.indexWhere((e) => e.plan.exerciseId == w.exerciseId);
+    if (ex < 0) return 0;
+    final e = s.exercises[ex];
+    var at = e.slots.indexWhere((x) => !x.done);
+    if (at < 0) at = e.slots.length;
+    _setExercise(
+      ex,
+      e.copyWith(
+        slots: [...e.slots]
+          ..insertAll(at, [
+            for (final x in w.sets) SetSlot(kg: x.kg, reps: x.reps, type: SetType.warmup),
+          ]),
+      ),
+    );
+    state = state!.copyWith(current: ex);
+    ref.read(pendingWarmupProvider.notifier).clear();
+    return w.sets.length;
   }
 
   Future<void> _load() async {
@@ -199,6 +228,7 @@ class WorkoutController extends Notifier<WorkoutState?> {
       exercises: exercises,
       current: current,
     );
+    _applyWarmup();
   }
 
   Future<ExerciseLog> _buildLog(PlannedExercise p, List<SetLog> logged) async {

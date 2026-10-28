@@ -161,12 +161,10 @@ void main() {
     final st = await db.profileDao.getSettings();
     expect((st.defaultRestSec, st.accent), (150, 'ember'));
     // Ajustes nuevos de progresión (F17-12): conservadores por defecto.
-    expect((st.progressionRule, st.incUpperKg, st.incLowerKg, st.incDumbbellKg), (
-      'all_reps',
-      2.5,
-      5.0,
-      2.0,
-    ));
+    expect(
+      (st.progressionRule, st.incUpperKg, st.incLowerKg, st.incDumbbellKg),
+      ('all_reps', 2.5, 5.0, 2.0),
+    );
     expect(st.deloadAfterFails, isTrue);
     // Tablas nuevas: vacías (los planes semilla los pone PlanSeeder al arrancar).
     expect(await db.select(db.plans).get(), isEmpty);

@@ -18,6 +18,7 @@ import '../features/routines/presentation/workouts_page.dart';
 import '../features/streak/presentation/streak_page.dart';
 import '../features/theme/presentation/theme_page.dart';
 import '../features/today/presentation/today_page.dart';
+import '../features/tools/presentation/tools_pages.dart';
 import '../features/workout/presentation/summary_page.dart';
 import '../features/workout/presentation/workout_page.dart';
 import 'shell_page.dart';
@@ -46,6 +47,27 @@ abstract final class Routes {
   static String routineSummary(String id) => '/entrenos/rutina/$id/resumen';
   static String editRoutine(String id) => '/entrenos/rutina/$id/editar';
   static String exercise(String id) => '/entrenos/ejercicio/$id';
+  static const tools = '/hoy/herramientas';
+  static const toolOneRm = '/hoy/herramientas/1rm';
+  static const toolRest = '/hoy/herramientas/descanso';
+  static String toolPlates([double? kg]) =>
+      '/hoy/herramientas/discos${kg == null ? '' : '?kg=${kg.toString()}'}';
+  static String toolWarmup({
+    String? exerciseId,
+    double? kg,
+    int? reps,
+    int? sets,
+    String? sessionId,
+  }) => Uri(
+    path: '/hoy/herramientas/calentamiento',
+    queryParameters: {
+      'ex': ?exerciseId,
+      if (kg != null) 'kg': '$kg',
+      if (reps != null) 'reps': '$reps',
+      if (sets != null) 'sets': '$sets',
+      'session': ?sessionId,
+    },
+  ).toString().replaceAll(RegExp(r'\?$'), '');
   static const plans = '/entrenos/planes';
   static const activePlan = '/entrenos/planes/activo';
   static String plan(String id) => '/entrenos/planes/$id';
@@ -100,7 +122,53 @@ GoRouter buildRouter({
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => ShellPage(shell: shell),
         branches: [
-          _branch(Routes.today, const TodayPage()),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.today,
+                builder: (_, _) => const TodayPage(),
+                routes: [
+                  GoRoute(
+                    path: 'herramientas',
+                    builder: (_, _) => const ToolsPage(),
+                    routes: [
+                      GoRoute(
+                        path: '1rm',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, _) => const OneRmPage(),
+                      ),
+                      GoRoute(
+                        path: 'discos',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, s) => PlatesPage(
+                          initialKg: double.tryParse(s.uri.queryParameters['kg'] ?? ''),
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'calentamiento',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, s) {
+                          final q = s.uri.queryParameters;
+                          return WarmupPage(
+                            exerciseId: q['ex'],
+                            kg: double.tryParse(q['kg'] ?? ''),
+                            reps: int.tryParse(q['reps'] ?? ''),
+                            sets: int.tryParse(q['sets'] ?? ''),
+                            sessionId: q['session'],
+                          );
+                        },
+                      ),
+                      GoRoute(
+                        path: 'descanso',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, _) => const RestToolPage(),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -219,10 +287,6 @@ GoRouter buildRouter({
     ],
   );
 }
-
-StatefulShellBranch _branch(String path, Widget page) => StatefulShellBranch(
-  routes: [GoRoute(path: path, builder: (_, _) => page)],
-);
 
 /// Pantalla de espera mientras se lee el perfil (unos milisegundos).
 class _Splash extends StatelessWidget {

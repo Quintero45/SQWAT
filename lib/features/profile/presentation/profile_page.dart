@@ -117,6 +117,12 @@ class ProfilePage extends ConsumerWidget {
         onTap: () => _editRest(context, ref, settings?.defaultRestSec ?? 90),
       ),
       SqSettingRow(
+        key: const Key('profile-tools'),
+        icon: SqIcons.bascula,
+        label: l.tools,
+        onTap: () => context.go(Routes.tools),
+      ),
+      SqSettingRow(
         icon: SqIcons.calendario,
         label: l.trainingDays,
         trailing: value(days.isEmpty ? '—' : days),

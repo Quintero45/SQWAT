@@ -3,7 +3,8 @@ import 'package:sqwat/features/plans/domain/plan_engine.dart';
 import 'package:sqwat/features/workout/domain/progression.dart';
 import 'package:sqwat/features/workout/domain/set_type.dart';
 
-PrevSet _s(double kg, int reps, [SetType t = SetType.normal]) => PrevSet(kg: kg, reps: reps, type: t);
+PrevSet _s(double kg, int reps, [SetType t = SetType.normal]) =>
+    PrevSet(kg: kg, reps: reps, type: t);
 
 void main() {
   test('weekFor cuenta semanas desde el lunes de inicio', () {

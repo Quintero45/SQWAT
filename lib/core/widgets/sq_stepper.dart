@@ -20,6 +20,7 @@ class SqStepper extends StatefulWidget {
     this.min = 0,
     this.max = 9999,
     this.unit,
+    this.dense = false,
   });
 
   final double value;
@@ -29,6 +30,9 @@ class SqStepper extends StatefulWidget {
   final double min;
   final double max;
   final String? unit;
+
+  /// Versión estrecha (dos en una fila, F12-02): botones de 40 y valor de 56.
+  final bool dense;
 
   @override
   State<SqStepper> createState() => _SqStepperState();
@@ -79,7 +83,7 @@ class _SqStepperState extends State<SqStepper> {
         onLongPressStart: (_) => _startRepeat(dir),
         onLongPressEnd: (_) => _stopRepeat(),
         child: Container(
-          width: 48,
+          width: widget.dense ? 40 : 48,
           height: 52,
           alignment: Alignment.center,
           decoration: BoxDecoration(
@@ -112,7 +116,7 @@ class _SqStepperState extends State<SqStepper> {
             label: '${widget.label}, $_text${widget.unit == null ? '' : ' ${widget.unit}'}',
             excludeSemantics: true,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 100),
+              constraints: BoxConstraints(minWidth: widget.dense ? 56 : 100),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

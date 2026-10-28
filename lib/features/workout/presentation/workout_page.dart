@@ -130,6 +130,18 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
             onTap: () => Navigator.pop(context, 'notes'),
           ),
           SqSettingRow(
+            key: const Key('menu-warmup'),
+            icon: SqIcons.energia,
+            label: l.toolWarmup,
+            onTap: () => Navigator.pop(context, 'warmup'),
+          ),
+          SqSettingRow(
+            key: const Key('menu-plates'),
+            icon: SqIcons.mancuerna,
+            label: l.toolPlates,
+            onTap: () => Navigator.pop(context, 'plates'),
+          ),
+          SqSettingRow(
             icon: SqIcons.check,
             label: l.finishWorkout,
             onTap: () => Navigator.pop(context, 'finish'),
@@ -151,6 +163,22 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
           child: _NotesSheet(initial: ex.note, exercise: ex.plan.name),
         );
         if (note != null) _ctl.setNote(s.current, note);
+      case 'warmup':
+        final work = ex.slots.where((x) => x.type.countsForStats).map((x) => x.kg);
+        await context.push(
+          Routes.toolWarmup(
+            exerciseId: ex.plan.exerciseId,
+            kg: work.isEmpty ? ex.suggestion.kg : work.reduce((a, b) => a > b ? a : b),
+            reps: ex.suggestion.reps,
+            sets: ex.slots.where((x) => x.type.countsForStats).length,
+            sessionId: widget.sessionId,
+          ),
+        );
+      case 'plates':
+        final kg = ex.slots.isEmpty
+            ? ex.suggestion.kg
+            : ex.slots[ex.activeSlot < 0 ? ex.slots.length - 1 : ex.activeSlot].kg;
+        await context.push(Routes.toolPlates(kg));
       case 'finish':
         await _finish(s);
       case 'discard':
@@ -188,6 +216,7 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
         onBack: () => context.canPop() ? context.pop() : context.go(Routes.today),
         actions: [
           SqIconButton(
+            key: const Key('workout-menu'),
             icon: SqIcons.ajustes,
             size: 44,
             tooltip: l.workoutOptions,
