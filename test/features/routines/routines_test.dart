@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/router.dart';
+import 'package:sqwat/core/db/app_database.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/test_db.dart';
@@ -40,16 +41,45 @@ void main() {
       lessThan(t.getTopLeft(textCi('Sentadilla trasera')).dy),
     );
 
+    // F03-12: ajustes avanzados del primero (rango 8–12, 75 s, superserie, nota).
+    await t.tap(find.byKey(const Key('adv-0')));
+    await settle(t);
+    expect(textCi('AJUSTES AVANZADOS'), findsOneWidget);
+    await t.tap(find.byKey(const Key('range-8')));
+    await t.tap(find.byKey(const Key('rest-75')));
+    await t.tap(find.byKey(const Key('superset-true')));
+    await t.tap(find.byKey(const Key('w-base')));
+    await t.enterText(find.byKey(const Key('note-0')), 'pausa abajo');
+    await t.pump();
+
     await t.tap(textCi('GUARDAR RUTINA'));
+    await settle(t, rounds: 4);
+    // F03-13: resumen con días, series y músculos.
+    expect(textCi('MÚSCULOS TRABAJADOS'), findsOneWidget);
+    expect(textCi('PIERNA PESADA'), findsOneWidget);
+    await t.tap(find.byKey(const Key('sum-day-3')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('summary-save')));
     await settle(t, rounds: 4);
     expect(textCi('Pierna pesada'), findsWidgets);
 
     late List<String> order;
+    late List<RoutineExercise> rows;
+    late List<int> days;
     await t.runAsync(() async {
       final r = (await db.routinesDao.watchSummaries().first).single.routine;
-      order = (await db.routinesDao.watchItems(r.id).first).map((i) => i.exercise.id).toList();
+      final items = await db.routinesDao.watchItems(r.id).first;
+      order = items.map((i) => i.exercise.id).toList();
+      rows = items.map((i) => i.item).toList();
+      days = await db.routinesDao.daysUsing(r.id);
     });
     expect(order, ['deadlift_romanian', 'squat_back']);
+    expect((rows[0].repMin, rows[0].repMax, rows[0].reps, rows[0].restSec), (8, 12, 12, 75));
+    expect(rows[0].supersetGroup, isNotNull);
+    expect(rows[1].supersetGroup, rows[0].supersetGroup);
+    expect(rows[0].weightKg, 20);
+    expect(rows[0].notes, 'pausa abajo');
+    expect(days, [3]);
     await tearDownApp(t, c, db);
   });
 

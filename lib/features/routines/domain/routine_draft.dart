@@ -11,6 +11,12 @@ class DraftItem {
     this.sets = 3,
     this.reps = 10,
     this.restSec = 90,
+    this.weightKg,
+    this.repMin,
+    this.repMax,
+    this.supersetNext = false,
+    this.notes,
+    this.lastKg,
   });
 
   /// Clave estable para ReorderableListView (el mismo ejercicio puede ir 2 veces).
@@ -21,14 +27,58 @@ class DraftItem {
   final int reps;
   final int restSec;
 
-  DraftItem copyWith({int? sets, int? reps, int? restSec}) => DraftItem(
+  /// Ajustes avanzados (F03-12), todos opcionales.
+  final double? weightKg;
+  final int? repMin;
+  final int? repMax;
+
+  /// Superserie con el siguiente ejercicio.
+  final bool supersetNext;
+  final String? notes;
+
+  /// "Última vez: 82,5 kg" (solo lectura, del historial).
+  final double? lastKg;
+
+  static const _keep = Object();
+
+  DraftItem copyWith({
+    int? sets,
+    int? reps,
+    int? restSec,
+    Object? weightKg = _keep,
+    Object? repMin = _keep,
+    Object? repMax = _keep,
+    bool? supersetNext,
+    Object? notes = _keep,
+    Object? lastKg = _keep,
+  }) => DraftItem(
     key: key,
     exerciseId: exerciseId,
     exerciseName: exerciseName,
     sets: sets ?? this.sets,
     reps: reps ?? this.reps,
     restSec: restSec ?? this.restSec,
+    weightKg: identical(weightKg, _keep) ? this.weightKg : weightKg as double?,
+    repMin: identical(repMin, _keep) ? this.repMin : repMin as int?,
+    repMax: identical(repMax, _keep) ? this.repMax : repMax as int?,
+    supersetNext: supersetNext ?? this.supersetNext,
+    notes: identical(notes, _keep) ? this.notes : notes as String?,
+    lastKg: identical(lastKg, _keep) ? this.lastKg : lastKg as double?,
   );
+}
+
+/// Grupos de superserie a partir de "con siguiente": A→B→C comparten número.
+List<int?> supersetGroups(List<DraftItem> items) {
+  final out = List<int?>.filled(items.length, null);
+  var g = 0;
+  for (var i = 0; i < items.length; i++) {
+    final linkedPrev = i > 0 && items[i - 1].supersetNext;
+    if (items[i].supersetNext && i < items.length - 1 || linkedPrev) {
+      if (!linkedPrev) g++;
+      out[i] = g;
+    }
+  }
+  return out;
 }
 
 class RoutineDraft {

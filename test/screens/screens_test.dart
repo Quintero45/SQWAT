@@ -216,6 +216,43 @@ void main() {
       }
     }
 
+    Future<String> benchRoutine(AppDatabase db) async {
+      await history(db);
+      for (final r in await db.routinesDao.watchSummaries().first) {
+        final items = await db.routinesDao.watchItems(r.routine.id).first;
+        if (items.any((i) => i.exercise.id == 'bench_press')) return r.routine.id;
+      }
+      return (await db.routinesDao.watchSummaries().first).first.routine.id;
+    }
+
+    testWidgets('F03-12$sfx ajustes avanzados', skip: skip, (t) async {
+      await shot(
+        t,
+        'F03-12$sfx',
+        null,
+        size: size,
+        now: now,
+        before: (db) async => Routes.editRoutine(await benchRoutine(db)),
+        act: (t) async {
+          await t.tap(find.byKey(const Key('adv-0')));
+          await settle(t, rounds: 3);
+          await t.tap(find.byKey(const Key('range-6')));
+          await settle(t);
+        },
+      );
+    });
+    testWidgets('F03-13$sfx resumen de rutina', skip: skip, (t) async {
+      await shot(
+        t,
+        'F03-13$sfx',
+        null,
+        size: size,
+        now: now,
+        before: (db) async => Routes.routineSummary(await benchRoutine(db)),
+        act: (t) => t.pump(const Duration(seconds: 1)),
+      );
+    });
+
     testWidgets('F03-14$sfx menú del día', skip: skip, (t) async {
       await shot(
         t,

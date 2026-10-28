@@ -1163,4 +1163,70 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteRoutineQBig => '¿ELIMINAR RUTINA?';
+
+  @override
+  String get advancedSettings => 'AJUSTES AVANZADOS';
+
+  @override
+  String get weightLabel => 'PESO';
+
+  @override
+  String get repRange => 'RANGO DE REPS';
+
+  @override
+  String get advRest => 'DESCANSO';
+
+  @override
+  String get supersetLabel => 'SUPERSERIE';
+
+  @override
+  String get supersetNo => 'No';
+
+  @override
+  String get supersetNext => 'Con siguiente';
+
+  @override
+  String get noteHint => 'Nota: agarre, tempo, pausa…';
+
+  @override
+  String lastTime(Object kg) {
+    return 'Última vez: $kg kg';
+  }
+
+  @override
+  String restPill(Object s) {
+    return '$s s';
+  }
+
+  @override
+  String restPillMin(Object m) {
+    return '$m min';
+  }
+
+  @override
+  String get removeExercise => 'Quitar ejercicio';
+
+  @override
+  String get summaryTitle => 'Resumen';
+
+  @override
+  String get sumDuration => 'DURACIÓN';
+
+  @override
+  String get sumSets => 'SERIES';
+
+  @override
+  String get volumeEst => 'VOLUMEN EST.';
+
+  @override
+  String get musclesWorked => 'MÚSCULOS TRABAJADOS';
+
+  @override
+  String get saveRoutineBig => 'GUARDAR RUTINA';
+
+  @override
+  String get minUnit => 'min';
+
+  @override
+  String get tonUnit => 't';
 }

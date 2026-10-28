@@ -8,6 +8,7 @@ import '../features/profile/presentation/profile_page.dart';
 import '../features/progress/presentation/progress_page.dart';
 import '../features/routines/presentation/routine_builder_page.dart';
 import '../features/routines/presentation/routine_detail_page.dart';
+import '../features/routines/presentation/routine_summary_page.dart';
 import '../features/routines/presentation/workouts_page.dart';
 import '../features/streak/presentation/streak_page.dart';
 import '../features/today/presentation/today_page.dart';
@@ -29,6 +30,7 @@ abstract final class Routes {
   // Subrutas de Entrenos (se abren encima, sin barra inferior).
   static const newRoutine = '/entrenos/rutina/nueva';
   static String routine(String id) => '/entrenos/rutina/$id';
+  static String routineSummary(String id) => '/entrenos/rutina/$id/resumen';
   static String editRoutine(String id) => '/entrenos/rutina/$id/editar';
   static String exercise(String id) => '/entrenos/ejercicio/$id';
 
@@ -100,6 +102,11 @@ GoRouter buildRouter({
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (_, s) => RoutineDetailPage(routineId: s.pathParameters['id']!),
                     routes: [
+                      GoRoute(
+                        path: 'resumen',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, s) => RoutineSummaryPage(routineId: s.pathParameters['id']!),
+                      ),
                       GoRoute(
                         path: 'editar',
                         parentNavigatorKey: rootNavigatorKey,

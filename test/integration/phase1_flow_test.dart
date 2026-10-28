@@ -47,7 +47,7 @@ void main() {
     await settle(t);
     await t.tap(textCi('GUARDAR RUTINA')); // 4
     await settle(t, rounds: 4);
-    await t.tap(find.text('EMPEZAR')); // 5
+    await t.tap(textCi('EMPEZAR AHORA')); // 5 (desde el resumen F03-13)
     await settle(t, rounds: 4);
     expect(_startsWith('EJERCICIO 1 DE 1'), findsOneWidget);
 

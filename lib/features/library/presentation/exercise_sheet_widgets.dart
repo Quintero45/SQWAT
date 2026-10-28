@@ -513,6 +513,31 @@ class BodyMap extends StatelessWidget {
   }
 }
 
+/// Frente y espalda sin marco ni leyenda (para tarjetas como F03-13).
+class BodyMapPair extends StatelessWidget {
+  const BodyMapPair({required this.muscles, super.key});
+  final List<ExerciseMuscle> muscles;
+
+  @override
+  Widget build(BuildContext context) {
+    final roles = {for (final m in muscles) m.muscle: m.role};
+    Widget side(String asset) => Expanded(
+      child: AspectRatio(
+        aspectRatio: 0.5,
+        child: FutureBuilder<String>(
+          future: DefaultAssetBundle.of(context).loadString(asset),
+          builder: (_, s) =>
+              s.hasData ? SvgPicture.string(BodyMap.recolor(s.data!, roles)) : const SizedBox(),
+        ),
+      ),
+    );
+    return Row(
+      spacing: 10,
+      children: [side('assets/exercises/body_front.svg'), side('assets/exercises/body_back.svg')],
+    );
+  }
+}
+
 /// Fila "Cuádriceps ······ 40%" con barra (principal Volt, secundario verde).
 class MusclePctRow extends StatelessWidget {
   const MusclePctRow({required this.muscle, super.key});

@@ -69,11 +69,12 @@ class RoutineRepository {
   Future<RoutineDraft> loadDraft(String id) async {
     final r = await _db.routinesDao.routineById(id);
     final items = await _db.routinesDao.itemsOf(id);
+    final last = await lastKgByExercise(items.map((i) => i.exercise.id));
     return RoutineDraft(
       id: id,
       name: r?.name ?? '',
       items: [
-        for (final it in items)
+        for (final (n, it) in items.indexed)
           DraftItem(
             key: it.item.id,
             exerciseId: it.exercise.id,
@@ -81,14 +82,42 @@ class RoutineRepository {
             sets: it.item.sets,
             reps: it.item.reps,
             restSec: it.item.restSec,
+            weightKg: it.item.weightKg,
+            repMin: it.item.repMin,
+            repMax: it.item.repMax,
+            supersetNext:
+                it.item.supersetGroup != null &&
+                n + 1 < items.length &&
+                items[n + 1].item.supersetGroup == it.item.supersetGroup,
+            notes: it.item.notes,
+            lastKg: last[it.exercise.id],
           ),
       ],
     );
   }
 
+  /// Mejor kg de la última sesión de cada ejercicio ("Última vez", F03-12).
+  Future<Map<String, double>> lastKgByExercise(Iterable<String> ids) async {
+    final out = <String, double>{};
+    for (final id in ids.toSet()) {
+      final r = await _db
+          .customSelect(
+            'SELECT MAX(l.kg) kg FROM set_logs l WHERE l.exercise_id = ? '
+            "AND l.set_type != 'warmup' AND l.session_id = (SELECT l2.session_id FROM set_logs l2 "
+            'WHERE l2.exercise_id = ? ORDER BY l2.done_at DESC LIMIT 1)',
+            variables: [Variable.withString(id), Variable.withString(id)],
+          )
+          .getSingle();
+      final kg = r.read<double?>('kg');
+      if (kg != null) out[id] = kg;
+    }
+    return out;
+  }
+
   /// Guarda el borrador (crear o editar) en una transacción. Devuelve el id.
   Future<String> saveDraft(RoutineDraft d) async {
     final id = d.id ?? _uuid.v4();
+    final groups = supersetGroups(d.items);
     await _db.routinesDao.replaceRoutine(
       RoutinesCompanion(
         id: Value(id),
@@ -105,6 +134,11 @@ class RoutineRepository {
             sets: Value(it.sets),
             reps: Value(it.reps),
             restSec: Value(it.restSec),
+            weightKg: Value(it.weightKg),
+            repMin: Value(it.repMin),
+            repMax: Value(it.repMax),
+            supersetGroup: Value(groups[i]),
+            notes: Value(it.notes?.trim().isEmpty ?? true ? null : it.notes!.trim()),
           ),
       ],
     );

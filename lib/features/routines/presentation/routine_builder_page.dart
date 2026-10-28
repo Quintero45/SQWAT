@@ -6,7 +6,9 @@ import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../workout/domain/progression.dart';
 import '../application/routine_builder_controller.dart';
+import 'advanced_settings.dart';
 import 'exercise_picker_sheet.dart';
 
 /// Constructor de rutina en UNA pantalla (F03-08, tarea 1.12): nombre, ejercicios
@@ -22,6 +24,7 @@ class RoutineBuilderPage extends ConsumerStatefulWidget {
 }
 
 class _RoutineBuilderPageState extends ConsumerState<RoutineBuilderPage> {
+  String? _open;
   final _name = TextEditingController();
   bool _saving = false;
 
@@ -37,7 +40,7 @@ class _RoutineBuilderPageState extends ConsumerState<RoutineBuilderPage> {
     if (!mounted) return;
     // Al crear vamos al detalle; al editar volvemos a donde estábamos.
     if (widget.routineId == null) {
-      context.pushReplacement(Routes.routine(id));
+      context.pushReplacement(Routes.routineSummary(id));
     } else {
       context.pop();
     }
@@ -104,14 +107,17 @@ class _RoutineBuilderPageState extends ConsumerState<RoutineBuilderPage> {
                     ),
                     itemBuilder: (context, i) {
                       final it = draft.items[i];
-                      return Container(
-                        key: ValueKey(it.key),
+                      final open = _open == it.key;
+                      final card = Container(
                         margin: const EdgeInsets.only(bottom: SqSpace.s),
                         padding: const EdgeInsets.all(SqSpace.m),
                         decoration: BoxDecoration(
                           color: c.bgElevated,
                           borderRadius: BorderRadius.circular(SqRadius.md),
-                          border: Border.all(color: c.borderSubtle),
+                          border: Border.all(
+                            color: open ? c.accent : c.borderSubtle,
+                            width: open ? 1.5 : 1,
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,15 +130,32 @@ class _RoutineBuilderPageState extends ConsumerState<RoutineBuilderPage> {
                                 ),
                                 const SizedBox(width: SqSpace.s),
                                 Expanded(
-                                  child: Text(
-                                    it.exerciseName.toUpperCase(),
-                                    style: context.sqType.title.copyWith(fontSize: 18),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        it.exerciseName.toUpperCase(),
+                                        style: context.sqType.title.copyWith(fontSize: 18),
+                                      ),
+                                      if (it.lastKg != null)
+                                        Text(
+                                          l.lastTime(fmtKg(it.lastKg!)),
+                                          style: context.sqType.bodyM.copyWith(
+                                            color: c.textSecondary,
+                                          ),
+                                        ),
+                                    ],
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: l.remove,
-                                  onPressed: () => ctrl.remove(i),
-                                  icon: Icon(Icons.close, color: c.textMuted),
+                                  key: Key('adv-$i'),
+                                  tooltip: l.advancedSettings,
+                                  onPressed: () => setState(() => _open = open ? null : it.key),
+                                  icon: AnimatedRotation(
+                                    turns: open ? 0.25 : 0,
+                                    duration: const Duration(milliseconds: 180),
+                                    child: Icon(Icons.chevron_right, color: c.textMuted),
+                                  ),
                                 ),
                               ],
                             ),
@@ -164,6 +187,25 @@ class _RoutineBuilderPageState extends ConsumerState<RoutineBuilderPage> {
                             ),
                           ],
                         ),
+                      );
+                      return Column(
+                        key: ValueKey(it.key),
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          card,
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutCubic,
+                            child: open
+                                ? AdvancedSettings(
+                                    index: i,
+                                    item: it,
+                                    ctrl: ctrl,
+                                    isLast: i == draft.items.length - 1,
+                                  )
+                                : const SizedBox(width: double.infinity),
+                          ),
+                        ],
                       );
                     },
                   ),

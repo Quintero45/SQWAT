@@ -697,5 +697,40 @@
     }
   },
   "confirmOnlyHere": "Solo pedimos confirmación en este caso.",
-  "deleteRoutineQBig": "¿ELIMINAR RUTINA?"
+  "deleteRoutineQBig": "¿ELIMINAR RUTINA?",
+  "advancedSettings": "AJUSTES AVANZADOS",
+  "weightLabel": "PESO",
+  "repRange": "RANGO DE REPS",
+  "advRest": "DESCANSO",
+  "supersetLabel": "SUPERSERIE",
+  "supersetNo": "No",
+  "supersetNext": "Con siguiente",
+  "noteHint": "Nota: agarre, tempo, pausa…",
+  "lastTime": "Última vez: {kg} kg",
+  "@lastTime": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "restPill": "{s} s",
+  "@restPill": {
+    "placeholders": {
+      "s": {}
+    }
+  },
+  "restPillMin": "{m} min",
+  "@restPillMin": {
+    "placeholders": {
+      "m": {}
+    }
+  },
+  "removeExercise": "Quitar ejercicio",
+  "summaryTitle": "Resumen",
+  "sumDuration": "DURACIÓN",
+  "sumSets": "SERIES",
+  "volumeEst": "VOLUMEN EST.",
+  "musclesWorked": "MÚSCULOS TRABAJADOS",
+  "saveRoutineBig": "GUARDAR RUTINA",
+  "minUnit": "min",
+  "tonUnit": "t"
 }

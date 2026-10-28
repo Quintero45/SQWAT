@@ -2083,6 +2083,126 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'¿ELIMINAR RUTINA?'**
   String get deleteRoutineQBig;
+
+  /// No description provided for @advancedSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'AJUSTES AVANZADOS'**
+  String get advancedSettings;
+
+  /// No description provided for @weightLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'PESO'**
+  String get weightLabel;
+
+  /// No description provided for @repRange.
+  ///
+  /// In es, this message translates to:
+  /// **'RANGO DE REPS'**
+  String get repRange;
+
+  /// No description provided for @advRest.
+  ///
+  /// In es, this message translates to:
+  /// **'DESCANSO'**
+  String get advRest;
+
+  /// No description provided for @supersetLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'SUPERSERIE'**
+  String get supersetLabel;
+
+  /// No description provided for @supersetNo.
+  ///
+  /// In es, this message translates to:
+  /// **'No'**
+  String get supersetNo;
+
+  /// No description provided for @supersetNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Con siguiente'**
+  String get supersetNext;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Nota: agarre, tempo, pausa…'**
+  String get noteHint;
+
+  /// No description provided for @lastTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Última vez: {kg} kg'**
+  String lastTime(Object kg);
+
+  /// No description provided for @restPill.
+  ///
+  /// In es, this message translates to:
+  /// **'{s} s'**
+  String restPill(Object s);
+
+  /// No description provided for @restPillMin.
+  ///
+  /// In es, this message translates to:
+  /// **'{m} min'**
+  String restPillMin(Object m);
+
+  /// No description provided for @removeExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar ejercicio'**
+  String get removeExercise;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen'**
+  String get summaryTitle;
+
+  /// No description provided for @sumDuration.
+  ///
+  /// In es, this message translates to:
+  /// **'DURACIÓN'**
+  String get sumDuration;
+
+  /// No description provided for @sumSets.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIES'**
+  String get sumSets;
+
+  /// No description provided for @volumeEst.
+  ///
+  /// In es, this message translates to:
+  /// **'VOLUMEN EST.'**
+  String get volumeEst;
+
+  /// No description provided for @musclesWorked.
+  ///
+  /// In es, this message translates to:
+  /// **'MÚSCULOS TRABAJADOS'**
+  String get musclesWorked;
+
+  /// No description provided for @saveRoutineBig.
+  ///
+  /// In es, this message translates to:
+  /// **'GUARDAR RUTINA'**
+  String get saveRoutineBig;
+
+  /// No description provided for @minUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'min'**
+  String get minUnit;
+
+  /// No description provided for @tonUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'t'**
+  String get tonUnit;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

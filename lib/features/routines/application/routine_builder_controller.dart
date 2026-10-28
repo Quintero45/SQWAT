@@ -33,6 +33,9 @@ class RoutineBuilderController extends Notifier<RoutineDraft> {
   /// Añade ejercicios con las series/reps/descanso por defecto del usuario.
   Future<void> addExercises(List<Exercise> exercises) async {
     final settings = await ref.read(profileRepositoryProvider).watchSettings().first;
+    final last = await ref
+        .read(routineRepositoryProvider)
+        .lastKgByExercise(exercises.map((e) => e.id));
     state = state.copyWith(loading: false).add([
       for (final e in exercises)
         DraftItem(
@@ -42,6 +45,7 @@ class RoutineBuilderController extends Notifier<RoutineDraft> {
           sets: settings.defaultSets,
           reps: settings.defaultReps,
           restSec: settings.defaultRestSec,
+          lastKg: last[e.id],
         ),
     ]);
   }
@@ -57,6 +61,22 @@ class RoutineBuilderController extends Notifier<RoutineDraft> {
     final idx = steps.indexOf(it.restSec);
     return it.copyWith(restSec: steps[(idx + 1) % steps.length]);
   });
+
+  // ── Ajustes avanzados (F03-12) ──
+  void setWeight(int i, double? kg) =>
+      state = state.update(i, (it) => it.copyWith(weightKg: kg == null || kg <= 0 ? null : kg));
+
+  /// Rango de reps: las reps objetivo pasan al máximo del rango.
+  void setRange(int i, int min, int max) => state = state.update(
+    i,
+    (it) => it.repMin == min && it.repMax == max
+        ? it.copyWith(repMin: null, repMax: null)
+        : it.copyWith(repMin: min, repMax: max, reps: max),
+  );
+  void setRest(int i, int sec) => state = state.update(i, (it) => it.copyWith(restSec: sec));
+  void setSuperset(int i, {required bool next}) =>
+      state = state.update(i, (it) => it.copyWith(supersetNext: next));
+  void setNotes(int i, String notes) => state = state.update(i, (it) => it.copyWith(notes: notes));
 
   Future<String> save() => ref.read(routineRepositoryProvider).saveDraft(state);
 }

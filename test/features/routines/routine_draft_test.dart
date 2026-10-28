@@ -22,4 +22,18 @@ void main() {
     expect(d.removeAt(0).totalSets, 3);
     expect(d.update(1, (i) => i.copyWith(sets: 5)).totalSets, 9);
   });
+
+  test('supersetGroups encadena "con siguiente" y el último no abre grupo', () {
+    DraftItem it(bool next) =>
+        DraftItem(key: '$next', exerciseId: 'x', exerciseName: 'x', supersetNext: next);
+    expect(supersetGroups([it(true), it(false), it(false), it(true), it(true), it(false)]), [
+      1,
+      1,
+      null,
+      2,
+      2,
+      2,
+    ]);
+    expect(supersetGroups([it(false), it(true)]), [null, null]);
+  });
 }
