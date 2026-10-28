@@ -1290,5 +1290,32 @@
   "gymPlatesFoot": "Por lado · toca fuera para cerrar",
   "gymAllDone": "¡ENTRENO COMPLETO!",
   "gymBodyweight": "Peso corporal",
-  "gymExit": "Salir del modo gimnasio"
+  "gymExit": "Salir del modo gimnasio",
+  "swapTitle": "CAMBIAR EJERCICIO",
+  "swapSub": "Mismo músculo y equipo disponible",
+  "swapToday": "Solo hoy",
+  "swapAlways": "Siempre",
+  "swapBest": "MEJOR",
+  "swapSearch": "Buscar otro ejercicio…",
+  "swapFoot": "1 toque cambia. Peso sugerido según tu historial.",
+  "swapEmpty": "No hay alternativas parecidas. Busca otro ejercicio.",
+  "swapDone": "Cambiado a {name}",
+  "@swapDone": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "swapDoneAlways": "Cambiado a {name} también en la rutina",
+  "@swapDoneAlways": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "swapTooltip": "Cambiar ejercicio",
+  "swappedFromTag": "EN LUGAR DE {name}",
+  "@swappedFromTag": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

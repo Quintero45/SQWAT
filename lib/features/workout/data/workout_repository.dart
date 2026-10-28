@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -20,7 +22,15 @@ class PlannedExercise {
     this.supersetGroup,
     this.notes,
     this.fromPlan = false,
+    this.swappedFrom,
+    this.position,
   });
+
+  /// Posición en la rutina (null: ejercicio añadido/registrado fuera de la rutina).
+  final int? position;
+
+  /// Ejercicio original de la rutina si se cambió "solo hoy" (F17-08).
+  final String? swappedFrom;
 
   /// El peso lo decide el plan (semana y descarga): no se aplica la sugerencia.
   final bool fromPlan;
@@ -143,20 +153,91 @@ class WorkoutRepository {
     }
     double? load(double? kg) =>
         kg == null || pct == 100 ? kg : ((kg * pct / 100) / 2.5).round() * 2.5;
-    return [
-      for (final it in items)
-        PlannedExercise(
-          exerciseId: it.exercise.id,
-          name: it.exercise.nameEs,
-          sets: it.item.sets,
-          reps: it.item.reps,
-          restSec: it.item.restSec,
-          kg: load(it.item.weightKg),
-          supersetGroup: it.item.supersetGroup,
-          notes: it.item.notes,
-          fromPlan: s.planSessionId != null,
+    final swaps = await this.swaps(sessionId);
+    final out = <PlannedExercise>[];
+    for (final (pos, it) in items.indexed) {
+      final sw = swaps[pos];
+      if (sw == null) {
+        out.add(
+          PlannedExercise(
+            exerciseId: it.exercise.id,
+            name: it.exercise.nameEs,
+            sets: it.item.sets,
+            reps: it.item.reps,
+            restSec: it.item.restSec,
+            kg: load(it.item.weightKg),
+            supersetGroup: it.item.supersetGroup,
+            notes: it.item.notes,
+            fromPlan: s.planSessionId != null,
+            position: pos,
+          ),
+        );
+      } else {
+        // Cambio "solo hoy": el peso sale del historial del nuevo ejercicio.
+        out.add(
+          PlannedExercise(
+            exerciseId: sw.exerciseId,
+            name: await exerciseName(sw.exerciseId),
+            sets: sw.sets,
+            reps: it.item.reps,
+            restSec: it.item.restSec,
+            supersetGroup: it.item.supersetGroup,
+            swappedFrom: it.exercise.id,
+            position: pos,
+          ),
+        );
+      }
+    }
+    return out;
+  }
+
+  static String _swapKey(String sessionId) => 'session.swaps.$sessionId';
+
+  /// Cambios "solo hoy" de la sesión: posición en la rutina → (ejercicio, series que quedan).
+  Future<Map<int, ({String exerciseId, int sets})>> swaps(String sessionId) async {
+    final v = await _db.profileDao.getMeta(_swapKey(sessionId));
+    if (v == null) return const {};
+    final m = jsonDecode(v) as Map<String, dynamic>;
+    return {
+      for (final e in m.entries)
+        int.parse(e.key): (
+          exerciseId: (e.value as Map<String, dynamic>)['ex'] as String,
+          sets: (e.value as Map<String, dynamic>)['sets'] as int,
         ),
-    ];
+    };
+  }
+
+  /// Cambia el ejercicio en la posición [position] de la rutina de la sesión.
+  /// - [always] = false: solo en esta sesión (app_meta).
+  /// - [always] = true: también en la rutina (las próximas sesiones ya lo traen).
+  /// Las series ya hechas se quedan con el ejercicio original.
+  Future<void> swapExercise({
+    required String sessionId,
+    required int position,
+    required String toExerciseId,
+    required int remainingSets,
+    required bool always,
+  }) async {
+    final s = await session(sessionId);
+    final current = Map<int, ({String exerciseId, int sets})>.of(await swaps(sessionId));
+    current[position] = (exerciseId: toExerciseId, sets: remainingSets);
+    await _db.profileDao.setMeta(
+      _swapKey(sessionId),
+      jsonEncode({
+        for (final e in current.entries)
+          '${e.key}': {'ex': e.value.exerciseId, 'sets': e.value.sets},
+      }),
+    );
+    if (always && s.routineId != null) {
+      final items = await _db.routinesDao.itemsOf(s.routineId!);
+      if (position < items.length) {
+        await (_db.update(
+          _db.routineExercises,
+        )..where((r) => r.id.equals(items[position].item.id))).write(
+          RoutineExercisesCompanion(exerciseId: Value(toExerciseId), weightKg: const Value(null)),
+        );
+      }
+    }
   }
 
   Future<String> exerciseName(String id) async =>
@@ -204,6 +285,7 @@ class WorkoutRepository {
     int? rir,
     int? supersetGroup,
     int? restTakenSec,
+    String? swappedFrom,
   }) => _db.transaction(() async {
     final current = await records(exerciseId);
     final hits = PrDetector.detect(kg: kg, reps: reps, type: type, current: current);
@@ -223,6 +305,7 @@ class WorkoutRepository {
         e1rm: Value(type.countsForStats ? Progression.e1rm(kg, reps) : 0),
         supersetGroup: Value(supersetGroup),
         restTakenSec: Value(restTakenSec),
+        swappedFromExerciseId: Value(swappedFrom),
         doneAt: at,
       ),
     );

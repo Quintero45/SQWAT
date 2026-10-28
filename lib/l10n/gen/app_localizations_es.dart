@@ -2213,4 +2213,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gymExit => 'Salir del modo gimnasio';
+
+  @override
+  String get swapTitle => 'CAMBIAR EJERCICIO';
+
+  @override
+  String get swapSub => 'Mismo músculo y equipo disponible';
+
+  @override
+  String get swapToday => 'Solo hoy';
+
+  @override
+  String get swapAlways => 'Siempre';
+
+  @override
+  String get swapBest => 'MEJOR';
+
+  @override
+  String get swapSearch => 'Buscar otro ejercicio…';
+
+  @override
+  String get swapFoot => '1 toque cambia. Peso sugerido según tu historial.';
+
+  @override
+  String get swapEmpty => 'No hay alternativas parecidas. Busca otro ejercicio.';
+
+  @override
+  String swapDone(Object name) {
+    return 'Cambiado a $name';
+  }
+
+  @override
+  String swapDoneAlways(Object name) {
+    return 'Cambiado a $name también en la rutina';
+  }
+
+  @override
+  String get swapTooltip => 'Cambiar ejercicio';
+
+  @override
+  String swappedFromTag(Object name) {
+    return 'EN LUGAR DE $name';
+  }
 }

@@ -557,6 +557,39 @@ void main() {
     });
   });
 
+  group('F17 entrenar mejor', () {
+    const size = Size(360, 800);
+    final now = DateTime(2026, 10, 29, 10);
+    testWidgets('F17-08 cambiar ejercicio', skip: skip, (t) async {
+      await shot(
+        t,
+        'F17-08',
+        null,
+        size: size,
+        now: now,
+        before: (db) async {
+          await db.routinesDao
+              .insertRoutineWithItems(RoutinesCompanion.insert(id: 'sw', name: 'Pecho'), [
+                RoutineExercisesCompanion.insert(
+                  id: 'sw-0',
+                  routineId: 'sw',
+                  exerciseId: 'bench_press',
+                  position: 0,
+                  sets: const Value(4),
+                  reps: const Value(8),
+                  weightKg: const Value(60),
+                ),
+              ]);
+          return Routes.workout(await WorkoutRepository(db).start('sw'));
+        },
+        act: (t) async {
+          await t.tap(find.byKey(const Key('swap-pill')));
+          await settle(t, rounds: 5);
+        },
+      );
+    });
+  });
+
   group('F13 modo gimnasio', () {
     const size = Size(360, 800);
     final now = DateTime(2026, 10, 29, 10);

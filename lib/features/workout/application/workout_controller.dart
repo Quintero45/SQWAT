@@ -204,12 +204,28 @@ class WorkoutController extends Notifier<WorkoutState?> {
     final title = await _repo.routineName(s.routineId) ?? 'Entreno libre';
     final logged = await _repo.watchSets(sessionId).first;
     final exercises = <ExerciseLog>[];
+    final shown = <String>{};
     for (final p in plan) {
+      // Cambio de ejercicio (F17-08): las series ya hechas del original se quedan
+      // justo antes, como un ejercicio terminado.
+      final from = p.swappedFrom;
+      if (from != null && !shown.contains(from) && logged.any((l) => l.exerciseId == from)) {
+        shown.add(from);
+        final old = PlannedExercise(
+          exerciseId: from,
+          name: await _repo.exerciseName(from),
+          sets: 0,
+          reps: p.reps,
+          restSec: p.restSec,
+        );
+        exercises.add(await _buildLog(old, logged.where((l) => l.exerciseId == from).toList()));
+      }
+      shown.add(p.exerciseId);
       exercises.add(await _buildLog(p, logged.where((l) => l.exerciseId == p.exerciseId).toList()));
     }
     // Ejercicios registrados que no estaban en la rutina (sesión reanudada).
     for (final id in logged.map((l) => l.exerciseId).toSet()) {
-      if (plan.any((p) => p.exerciseId == id)) continue;
+      if (shown.contains(id)) continue;
       final p = PlannedExercise(
         exerciseId: id,
         name: await _repo.exerciseName(id),
@@ -326,6 +342,7 @@ class WorkoutController extends Notifier<WorkoutState?> {
       reps: slot.reps,
       type: slot.type,
       supersetGroup: e.plan.supersetGroup,
+      swappedFrom: e.plan.swappedFrom,
     );
     _setSlot(ex, i, slot.copyWith(loggedId: () => r.id, isPr: r.hits.isNotEmpty, suggested: false));
     if (r.hits.isNotEmpty) {
@@ -401,6 +418,27 @@ class WorkoutController extends Notifier<WorkoutState?> {
     if (rir == null || !slot.done) return;
     await _repo.setRir(slot.loggedId!, rir);
     _setSlot(at.$1, at.$2, slot.copyWith(rir: () => rir));
+  }
+
+  /// Cambia el ejercicio [ex] por [toExerciseId] (máquina ocupada, F17-08).
+  /// Conserva las series hechas; las pendientes pasan al nuevo ejercicio.
+  Future<void> swap(int ex, String toExerciseId, {required bool always}) async {
+    final e = state!.exercises[ex];
+    final pos = e.plan.position;
+    if (pos == null || e.plan.exerciseId == toExerciseId) return;
+    final remaining = e.slots.where((x) => !x.done).length;
+    await _repo.swapExercise(
+      sessionId: sessionId,
+      position: pos,
+      toExerciseId: toExerciseId,
+      remainingSets: remaining < 1 ? 1 : remaining,
+      always: always,
+    );
+    await _load();
+    final i = state!.exercises.indexWhere(
+      (x) => x.plan.position == pos && x.plan.exerciseId == toExerciseId,
+    );
+    if (i >= 0) state = state!.copyWith(current: i);
   }
 
   void dismissPr() => state = state?.copyWith(pr: () => null);

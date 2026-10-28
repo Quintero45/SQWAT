@@ -15,6 +15,7 @@ import '../data/workout_repository.dart';
 import '../domain/pr_detector.dart';
 import '../domain/progression.dart';
 import '../domain/set_type.dart';
+import 'swap_sheet.dart';
 import 'workout_widgets.dart';
 
 /// Registro del entreno (Figma F04-01 / F17-01).
@@ -105,6 +106,35 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
       child: _SetTypeSheet(current: current),
     );
     if (t != null && t != current) await _ctl.setType(ex, i, t);
+  }
+
+  Future<void> _pickExercise() async {
+    final s = ref.read(workoutControllerProvider(widget.sessionId));
+    if (s == null) return;
+    final i = await showSqSheet<int>(
+      context,
+      title: AppLocalizations.of(context).exercisesTitle,
+      child: _ExercisePicker(state: s),
+    );
+    if (i != null) _ctl.select(i);
+  }
+
+  /// F17-08 · Cambiar ejercicio: conserva las series hechas.
+  Future<void> _swap(WorkoutState s) async {
+    final l = AppLocalizations.of(context);
+    final ex = s.exercise!;
+    final pick = await showSqSheet<SwapChoice>(
+      context,
+      child: SwapSheet(
+        exerciseId: ex.plan.exerciseId,
+        exclude: {for (final e in s.exercises) e.plan.exerciseId},
+      ),
+    );
+    if (pick == null || !mounted) return;
+    unawaited(SqFeedback.cta());
+    await _ctl.swap(s.current, pick.id, always: pick.always);
+    if (!mounted) return;
+    showSqToast(context, pick.always ? l.swapDoneAlways(pick.name) : l.swapDone(pick.name));
   }
 
   Future<void> _remove(int ex, int i) async {
@@ -250,26 +280,24 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: AnimatedSwitcher(
-                      duration: context.reduceMotion ? Duration.zero : SqMotion.tab,
-                      child: Text(
-                        ex.plan.name.toUpperCase(),
-                        key: ValueKey(s.current),
-                        style: context.sqType.displayL.copyWith(fontSize: 44, height: 0.95),
+                    child: GestureDetector(
+                      key: const Key('exercise-title'),
+                      onTap: _pickExercise,
+                      child: AnimatedSwitcher(
+                        duration: context.reduceMotion ? Duration.zero : SqMotion.tab,
+                        child: Text(
+                          ex.plan.name.toUpperCase(),
+                          key: ValueKey(s.current),
+                          style: context.sqType.displayL.copyWith(fontSize: 44, height: 0.95),
+                        ),
                       ),
                     ),
                   ),
                   const SizedBox(width: 12),
                   _ChangePill(
+                    key: const Key('swap-pill'),
                     label: l.change,
-                    onTap: () async {
-                      final i = await showSqSheet<int>(
-                        context,
-                        title: l.exercisesTitle,
-                        child: _ExercisePicker(state: s),
-                      );
-                      if (i != null) _ctl.select(i);
-                    },
+                    onTap: ex.plan.position == null || ex.complete ? _pickExercise : () => _swap(s),
                   ),
                 ],
               ),
@@ -375,7 +403,7 @@ class _ElapsedState extends State<_Elapsed> {
 }
 
 class _ChangePill extends StatelessWidget {
-  const _ChangePill({required this.label, required this.onTap});
+  const _ChangePill({required this.label, required this.onTap, super.key});
   final String label;
   final VoidCallback onTap;
 

@@ -3937,6 +3937,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Salir del modo gimnasio'**
   String get gymExit;
+
+  /// No description provided for @swapTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'CAMBIAR EJERCICIO'**
+  String get swapTitle;
+
+  /// No description provided for @swapSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Mismo músculo y equipo disponible'**
+  String get swapSub;
+
+  /// No description provided for @swapToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo hoy'**
+  String get swapToday;
+
+  /// No description provided for @swapAlways.
+  ///
+  /// In es, this message translates to:
+  /// **'Siempre'**
+  String get swapAlways;
+
+  /// No description provided for @swapBest.
+  ///
+  /// In es, this message translates to:
+  /// **'MEJOR'**
+  String get swapBest;
+
+  /// No description provided for @swapSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar otro ejercicio…'**
+  String get swapSearch;
+
+  /// No description provided for @swapFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'1 toque cambia. Peso sugerido según tu historial.'**
+  String get swapFoot;
+
+  /// No description provided for @swapEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay alternativas parecidas. Busca otro ejercicio.'**
+  String get swapEmpty;
+
+  /// No description provided for @swapDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiado a {name}'**
+  String swapDone(Object name);
+
+  /// No description provided for @swapDoneAlways.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiado a {name} también en la rutina'**
+  String swapDoneAlways(Object name);
+
+  /// No description provided for @swapTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar ejercicio'**
+  String get swapTooltip;
+
+  /// No description provided for @swappedFromTag.
+  ///
+  /// In es, this message translates to:
+  /// **'EN LUGAR DE {name}'**
+  String swappedFromTag(Object name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
