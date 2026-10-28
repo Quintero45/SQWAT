@@ -11,12 +11,278 @@
   "startSet": "EMPEZAR SERIE",
   "start": "EMPEZAR",
   "skip": "Saltar",
-  "onboardingTitle": "BIENVENIDO A SQWAT",
-  "onboardingFinish": "EMPEZAR",
+  "onboardingTitle": "REGISTRA.\nSUPERA.\nREPITE.",
+  "onboardingFinish": "LISTO, A ENTRENAR",
   "placeholderSoon": "Esta pantalla llega en el próximo bloque de la fase 1.",
   "exercisesLoaded": "{count} ejercicios en tu biblioteca",
-  "@exercisesLoaded": {"placeholders": {"count": {"type": "int"}}},
+  "@exercisesLoaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "emptyRoutinesTitle": "AÚN NO HAY RUTINAS",
   "emptyRoutinesBody": "Crea tu primera rutina o usa una plantilla.",
-  "createRoutine": "CREAR RUTINA"
+  "createRoutine": "CREAR RUTINA",
+  "onboardingKicker": "Bienvenido",
+  "onboardingBody": "Tus series y tus PRs. Sin cuentas. 100 % local.",
+  "onboardingStart": "EMPEZAR",
+  "onboardingLevelCta": "SIGUIENTE",
+  "next": "SIGUIENTE",
+  "stepOf": "Paso {n} de {total}",
+  "@stepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "goalTitle": "¿A QUÉ VIENES?",
+  "goalBody": "Elige uno. Lo puedes cambiar luego.",
+  "goalStrength": "Ganar fuerza",
+  "goalStrengthSub": "Más kilos en la barra",
+  "goalMuscle": "Ganar músculo",
+  "goalMuscleSub": "Volumen y constancia",
+  "goalConsistency": "Ser constante",
+  "goalConsistencySub": "No romper la racha",
+  "goalFat": "Perder grasa",
+  "goalFatSub": "Moverte más cada semana",
+  "levelTitle": "¿CUÁNTO LLEVAS?",
+  "levelBody": "Ajustamos series y descansos a tu nivel.",
+  "levelBeginner": "Novato",
+  "levelBeginnerSub": "Menos de 6 meses",
+  "levelIntermediate": "Intermedio",
+  "levelIntermediateSub": "6 meses – 2 años",
+  "levelAdvanced": "Avanzado",
+  "levelAdvancedSub": "Más de 2 años",
+  "daysPerWeek": "Días por semana",
+  "almostDone": "Casi listo",
+  "nameTitle": "¿CÓMO TE LLAMAMOS?",
+  "yourName": "Tu nombre",
+  "nameHint": "Opcional",
+  "units": "Unidades",
+  "bodyweightOptional": "Peso corporal (opcional)",
+  "bodyweight": "Peso corporal",
+  "bodyweightHelp": "Lo usamos para ejercicios con tu peso.",
+  "sectionWeek": "Semana",
+  "sectionRoutines": "Rutinas",
+  "sectionTemplates": "Plantillas",
+  "sectionLibrary": "Biblioteca",
+  "searchExercises": "Buscar ejercicio…",
+  "filters": "Filtros",
+  "all": "Todos",
+  "clear": "LIMPIAR",
+  "showCount": "VER {count}",
+  "@showCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "muscleGroup": "Músculo",
+  "equipment": "Equipo",
+  "type": "Tipo",
+  "noResultsTitle": "Nada con ese nombre",
+  "noResultsBody": "Créalo con un toque y quedará en tu biblioteca.",
+  "createNamed": "CREAR “{name}”",
+  "@createNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseCount": "{count, plural, =1{1 ejercicio} other{{count} ejercicios}}",
+  "@exerciseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "custom": "PROPIO",
+  "favorite": "Marcar favorito",
+  "unfavorite": "Quitar de favoritos",
+  "tabSummary": "Resumen",
+  "tabTechnique": "Técnica y errores",
+  "tabMuscles": "Músculos",
+  "whatIsIt": "Qué es",
+  "whatFor": "Para qué sirve",
+  "benefits": "Beneficios",
+  "howTo": "Cómo hacerlo",
+  "commonMistakes": "Lo que no debes hacer",
+  "primary": "Principales",
+  "secondary": "Secundarios",
+  "noSheetTitle": "Este ejercicio aún no tiene guía",
+  "noSheetBody": "Pronto añadiremos su técnica. Mientras, puedes usarlo en tus rutinas.",
+  "notFound": "No encontrado",
+  "addToRoutine": "AÑADIR A RUTINA",
+  "noRoutinesYet": "Aún no tienes rutinas. Crea una en Entrenos.",
+  "addedTo": "{exercise} añadido a {routine}",
+  "@addedTo": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "newRoutine": "Nueva rutina",
+  "editRoutine": "Editar rutina",
+  "routineNameHint": "Nombre (p. ej. Pierna pesada)",
+  "routineStats": "{exercises} ejercicios · {sets} series · ~{minutes} min",
+  "@routineStats": {
+    "placeholders": {
+      "exercises": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "addExercises": "AÑADIR EJERCICIOS",
+  "addN": "AÑADIR {count}",
+  "@addN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remove": "Quitar",
+  "sets": "Series",
+  "reps": "Reps",
+  "exercises": "Ejercicios",
+  "minutes": "Min",
+  "restSeconds": "{seconds} s descanso",
+  "@restSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "restTapToChange": "Toca para cambiar el descanso",
+  "saveRoutine": "GUARDAR RUTINA",
+  "routineCardSub": "{exercises, plural, =1{1 ejercicio} other{{exercises} ejercicios}} · {sets} series",
+  "@routineCardSub": {
+    "placeholders": {
+      "exercises": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "orStartWithTemplate": "O empieza con una plantilla · 1 toque",
+  "useTemplate": "USAR PLANTILLA",
+  "templateAdded": "{name}: {count, plural, =1{1 rutina creada} other{{count} rutinas creadas}}",
+  "@templateAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysPerWeekN": "{count} días/semana",
+  "@daysPerWeekN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "edit": "Editar",
+  "more": "Más opciones",
+  "delete": "ELIMINAR",
+  "cancel": "CANCELAR",
+  "undo": "DESHACER",
+  "routineDeleted": "“{name}” eliminada",
+  "@routineDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRoutineQ": "¿Eliminar rutina?",
+  "deleteRoutineInPlan": "“{name}” está en tu semana ({days}). También se quitará de esos días.",
+  "@deleteRoutineInPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setsReps": "{sets} × {reps} · {rest} s",
+  "@setsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      },
+      "rest": {
+        "type": "int"
+      }
+    }
+  },
+  "weekTrainings": "{count, plural, =0{Sin entrenos asignados} =1{1 entreno esta semana} other{{count} entrenos esta semana}}",
+  "@weekTrainings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rest": "Descanso",
+  "tapToAssign": "Toca para asignar",
+  "unassigned": "Sin asignar",
+  "todayTag": "HOY",
+  "weekdaysShort": "L,M,X,J,V,S,D",
+  "weekdaysLong": "Lunes,Martes,Miércoles,Jueves,Viernes,Sábado,Domingo",
+  "typeCompound": "Compuesto",
+  "typeIsolation": "Aislado",
+  "muscleChest": "Pecho",
+  "muscleShoulders": "Hombros",
+  "muscleBiceps": "Bíceps",
+  "muscleTriceps": "Tríceps",
+  "muscleAbs": "Abdomen",
+  "muscleLats": "Dorsales",
+  "muscleTraps": "Trapecio",
+  "muscleLowerBack": "Lumbar",
+  "muscleGlutes": "Glúteos",
+  "muscleQuads": "Cuádriceps",
+  "muscleHamstrings": "Isquios",
+  "muscleAdductors": "Aductores",
+  "muscleCalves": "Pantorrillas",
+  "equipBarbell": "Barra",
+  "equipDumbbell": "Mancuerna",
+  "equipMachine": "Máquina",
+  "equipCable": "Polea",
+  "equipBodyweight": "Peso corporal",
+  "equipKettlebell": "Kettlebell",
+  "equipBench": "Banco",
+  "equipRack": "Rack",
+  "equipPullupBar": "Barra fija",
+  "equipDipBars": "Paralelas"
 }
