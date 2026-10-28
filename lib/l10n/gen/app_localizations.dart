@@ -3697,6 +3697,246 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'+15 s'**
   String get plus15;
+
+  /// No description provided for @gymMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo gimnasio'**
+  String get gymMode;
+
+  /// No description provided for @gymTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'MODO GIMNASIO'**
+  String get gymTitle;
+
+  /// No description provided for @gymSetOf.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIE {n} DE {total}'**
+  String gymSetOf(Object n, Object total);
+
+  /// No description provided for @gymDone.
+  ///
+  /// In es, this message translates to:
+  /// **'HECHO'**
+  String get gymDone;
+
+  /// No description provided for @gymNext.
+  ///
+  /// In es, this message translates to:
+  /// **'SIGUIENTE'**
+  String get gymNext;
+
+  /// No description provided for @gymNextLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · {sets} × {reps}'**
+  String gymNextLine(Object name, Object sets, Object reps);
+
+  /// No description provided for @gymFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'TERMINAR'**
+  String get gymFinish;
+
+  /// No description provided for @gymPrev.
+  ///
+  /// In es, this message translates to:
+  /// **'Anterior: {list}'**
+  String gymPrev(Object list);
+
+  /// No description provided for @gymPlatesLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{list} por lado'**
+  String gymPlatesLine(Object list);
+
+  /// No description provided for @gymSee.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver'**
+  String get gymSee;
+
+  /// No description provided for @gymRightHand.
+  ///
+  /// In es, this message translates to:
+  /// **'Mano derecha'**
+  String get gymRightHand;
+
+  /// No description provided for @gymLeftHand.
+  ///
+  /// In es, this message translates to:
+  /// **'Mano izquierda'**
+  String get gymLeftHand;
+
+  /// No description provided for @gymHand.
+  ///
+  /// In es, this message translates to:
+  /// **'MANO'**
+  String get gymHand;
+
+  /// No description provided for @gymLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Izquierda'**
+  String get gymLeft;
+
+  /// No description provided for @gymRight.
+  ///
+  /// In es, this message translates to:
+  /// **'Derecha'**
+  String get gymRight;
+
+  /// No description provided for @gymScreenOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Pantalla siempre encendida'**
+  String get gymScreenOn;
+
+  /// No description provided for @gymScreenOnHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo en modo gimnasio'**
+  String get gymScreenOnHint;
+
+  /// No description provided for @gymVibration.
+  ///
+  /// In es, this message translates to:
+  /// **'Vibración'**
+  String get gymVibration;
+
+  /// No description provided for @gymVibrationHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Al terminar serie y descanso'**
+  String get gymVibrationHint;
+
+  /// No description provided for @gymSound.
+  ///
+  /// In es, this message translates to:
+  /// **'Sonido'**
+  String get gymSound;
+
+  /// No description provided for @gymSoundHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pitido 3-2-1 al final'**
+  String get gymSoundHint;
+
+  /// No description provided for @gymAutoLock.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloqueo automático'**
+  String get gymAutoLock;
+
+  /// No description provided for @gymAutoLockHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Tras marcar HECHO'**
+  String get gymAutoLockHint;
+
+  /// No description provided for @gymReady.
+  ///
+  /// In es, this message translates to:
+  /// **'LISTO'**
+  String get gymReady;
+
+  /// No description provided for @gymRestKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · SERIE {n} HECHA'**
+  String gymRestKicker(Object name, Object n);
+
+  /// No description provided for @gymRestOf.
+  ///
+  /// In es, this message translates to:
+  /// **'DE {clock}'**
+  String gymRestOf(Object clock);
+
+  /// No description provided for @gymSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'SALTAR'**
+  String get gymSkip;
+
+  /// No description provided for @gymRestNext.
+  ///
+  /// In es, this message translates to:
+  /// **'SIGUIENTE · {label}'**
+  String gymRestNext(Object label);
+
+  /// No description provided for @gymRestNextSet.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIE {n} · {kg} × {reps}'**
+  String gymRestNextSet(Object n, Object kg, Object reps);
+
+  /// No description provided for @gymLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'PANTALLA BLOQUEADA'**
+  String get gymLocked;
+
+  /// No description provided for @gymLockHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantén pulsado 1 s para desbloquear'**
+  String get gymLockHint;
+
+  /// No description provided for @gymLockPocket.
+  ///
+  /// In es, this message translates to:
+  /// **'Los toques del bolsillo no cuentan series.'**
+  String get gymLockPocket;
+
+  /// No description provided for @gymLock.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloquear pantalla'**
+  String get gymLock;
+
+  /// No description provided for @gymSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes del modo'**
+  String get gymSettings;
+
+  /// No description provided for @gymPlatesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'DISCOS'**
+  String get gymPlatesTitle;
+
+  /// No description provided for @gymPlatesMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{kg} KG · BARRA {bar}'**
+  String gymPlatesMeta(Object kg, Object bar);
+
+  /// No description provided for @gymPlatesFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'Por lado · toca fuera para cerrar'**
+  String get gymPlatesFoot;
+
+  /// No description provided for @gymAllDone.
+  ///
+  /// In es, this message translates to:
+  /// **'¡ENTRENO COMPLETO!'**
+  String get gymAllDone;
+
+  /// No description provided for @gymBodyweight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso corporal'**
+  String get gymBodyweight;
+
+  /// No description provided for @gymExit.
+  ///
+  /// In es, this message translates to:
+  /// **'Salir del modo gimnasio'**
+  String get gymExit;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

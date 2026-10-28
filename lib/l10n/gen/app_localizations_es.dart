@@ -2075,4 +2075,142 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get plus15 => '+15 s';
+
+  @override
+  String get gymMode => 'Modo gimnasio';
+
+  @override
+  String get gymTitle => 'MODO GIMNASIO';
+
+  @override
+  String gymSetOf(Object n, Object total) {
+    return 'SERIE $n DE $total';
+  }
+
+  @override
+  String get gymDone => 'HECHO';
+
+  @override
+  String get gymNext => 'SIGUIENTE';
+
+  @override
+  String gymNextLine(Object name, Object sets, Object reps) {
+    return '$name · $sets × $reps';
+  }
+
+  @override
+  String get gymFinish => 'TERMINAR';
+
+  @override
+  String gymPrev(Object list) {
+    return 'Anterior: $list';
+  }
+
+  @override
+  String gymPlatesLine(Object list) {
+    return '$list por lado';
+  }
+
+  @override
+  String get gymSee => 'Ver';
+
+  @override
+  String get gymRightHand => 'Mano derecha';
+
+  @override
+  String get gymLeftHand => 'Mano izquierda';
+
+  @override
+  String get gymHand => 'MANO';
+
+  @override
+  String get gymLeft => 'Izquierda';
+
+  @override
+  String get gymRight => 'Derecha';
+
+  @override
+  String get gymScreenOn => 'Pantalla siempre encendida';
+
+  @override
+  String get gymScreenOnHint => 'Solo en modo gimnasio';
+
+  @override
+  String get gymVibration => 'Vibración';
+
+  @override
+  String get gymVibrationHint => 'Al terminar serie y descanso';
+
+  @override
+  String get gymSound => 'Sonido';
+
+  @override
+  String get gymSoundHint => 'Pitido 3-2-1 al final';
+
+  @override
+  String get gymAutoLock => 'Bloqueo automático';
+
+  @override
+  String get gymAutoLockHint => 'Tras marcar HECHO';
+
+  @override
+  String get gymReady => 'LISTO';
+
+  @override
+  String gymRestKicker(Object name, Object n) {
+    return '$name · SERIE $n HECHA';
+  }
+
+  @override
+  String gymRestOf(Object clock) {
+    return 'DE $clock';
+  }
+
+  @override
+  String get gymSkip => 'SALTAR';
+
+  @override
+  String gymRestNext(Object label) {
+    return 'SIGUIENTE · $label';
+  }
+
+  @override
+  String gymRestNextSet(Object n, Object kg, Object reps) {
+    return 'SERIE $n · $kg × $reps';
+  }
+
+  @override
+  String get gymLocked => 'PANTALLA BLOQUEADA';
+
+  @override
+  String get gymLockHint => 'Mantén pulsado 1 s para desbloquear';
+
+  @override
+  String get gymLockPocket => 'Los toques del bolsillo no cuentan series.';
+
+  @override
+  String get gymLock => 'Bloquear pantalla';
+
+  @override
+  String get gymSettings => 'Ajustes del modo';
+
+  @override
+  String get gymPlatesTitle => 'DISCOS';
+
+  @override
+  String gymPlatesMeta(Object kg, Object bar) {
+    return '$kg KG · BARRA $bar';
+  }
+
+  @override
+  String get gymPlatesFoot => 'Por lado · toca fuera para cerrar';
+
+  @override
+  String get gymAllDone => '¡ENTRENO COMPLETO!';
+
+  @override
+  String get gymBodyweight => 'Peso corporal';
+
+  @override
+  String get gymExit => 'Salir del modo gimnasio';
 }

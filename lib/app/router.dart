@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../features/achievements/presentation/achievements_page.dart';
 import '../features/backup/presentation/backup_page.dart';
 import '../features/body/presentation/body_page.dart';
+import '../features/gym/presentation/gym_page.dart';
 import '../features/library/presentation/exercise_detail_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
@@ -75,6 +76,7 @@ abstract final class Routes {
   // Entreno en curso y su resumen (pantalla completa, fuera de las pestañas).
   static String workout(String sessionId) => '/entreno/$sessionId';
   static String summary(String sessionId) => '/entreno/$sessionId/resumen';
+  static String gym(String sessionId) => '/entreno/$sessionId/gimnasio';
 }
 
 /// Construye el router.
@@ -116,6 +118,10 @@ GoRouter buildRouter({
           GoRoute(
             path: 'resumen',
             builder: (_, s) => SummaryPage(sessionId: s.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'gimnasio',
+            builder: (_, s) => GymPage(sessionId: s.pathParameters['id']!),
           ),
         ],
       ),

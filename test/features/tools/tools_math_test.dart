@@ -22,9 +22,9 @@ void main() {
     expect(OneRm.half(OneRm.estimate(125, 5) * 0.95), 138.5);
   });
 
-  test('discos: menos discos posible; sin discos de 15 → 25 + 10 + 5 (Figma)', () {
+  test('discos: 100 kg → 25 + 10 + 5 como Figma; el 15 solo si hace falta', () {
     final r = Plates.solve(100, 20, gym);
-    expect(r.perSide, [(25.0, 1), (15.0, 1)]);
+    expect(r.perSide, [(25.0, 1), (10.0, 1), (5.0, 1)]);
     final no15 = [
       for (final p in gym)
         if (p.kg != 15) p,
@@ -32,7 +32,7 @@ void main() {
     expect(Plates.solve(100, 20, no15).perSide, [(25.0, 1), (10.0, 1), (5.0, 1)]);
     expect(r.exact, isTrue);
     expect(Plates.solve(140, 20, gym).perSide, [(25.0, 2), (10.0, 1)]);
-    expect(Plates.solve(100, 15, gym).perSide, [(25.0, 1), (15.0, 1), (2.5, 1)]);
+    expect(Plates.solve(100, 15, gym).perSide, [(25.0, 1), (10.0, 1), (5.0, 1), (2.5, 1)]);
     expect(Plates.solve(62.5, 20, gym).perSide, [(20.0, 1), (1.25, 1)]);
     expect(Plates.solve(20, 20, gym).perSide, isEmpty);
     expect(Plates.solve(101, 20, gym).exact, isFalse);

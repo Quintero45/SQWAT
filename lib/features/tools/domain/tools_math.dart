@@ -73,7 +73,19 @@ class PlateResult {
 }
 
 abstract final class Plates {
+  /// Como en Figma (100 kg → 25 + 10 + 5): primero se intenta sin discos de 15 kg
+  /// (los menos habituales en un gimnasio); si así no sale exacto, se usan todos.
   static PlateResult solve(double target, double bar, List<PlateStock> stock) {
+    final no15 = _greedy(target, bar, [
+      for (final p in stock)
+        if (p.kg != 15) p,
+    ]);
+    if (no15.exact || !stock.any((p) => p.kg == 15 && p.perSide > 0)) return no15;
+    final all = _greedy(target, bar, stock);
+    return all.exact || all.loaded > no15.loaded ? all : no15;
+  }
+
+  static PlateResult _greedy(double target, double bar, List<PlateStock> stock) {
     var side = (target - bar) / 2;
     final out = <(double, int)>[];
     if (side > 0) {

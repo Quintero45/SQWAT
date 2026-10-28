@@ -216,6 +216,13 @@ class _WorkoutPageState extends ConsumerState<WorkoutPage> {
         onBack: () => context.canPop() ? context.pop() : context.go(Routes.today),
         actions: [
           SqIconButton(
+            key: const Key('workout-gym'),
+            icon: SqIcons.sol,
+            size: 44,
+            tooltip: l.gymMode,
+            onPressed: () => context.push(Routes.gym(widget.sessionId)),
+          ),
+          SqIconButton(
             key: const Key('workout-menu'),
             icon: SqIcons.ajustes,
             size: 44,

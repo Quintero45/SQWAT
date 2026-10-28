@@ -2,6 +2,7 @@ package com.miller.sqwat
 
 import android.app.Activity
 import android.content.Intent
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -16,6 +17,17 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Canal "sqwat/screen": pantalla siempre encendida SOLO en modo gimnasio (F13-05).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/screen").setMethodCallHandler { call, result ->
+            if (call.method == "keepOn") {
+                if (call.argument<Boolean>("on") == true) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+                result.success(null)
+            } else result.notImplemented()
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "sqwat/files").setMethodCallHandler { call, result ->
             if (pending != null) {
                 result.error("busy", "Selector ya abierto", null); return@setMethodCallHandler

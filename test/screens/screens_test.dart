@@ -556,4 +556,96 @@ void main() {
       );
     });
   });
+
+  group('F13 modo gimnasio', () {
+    const size = Size(360, 800);
+    final now = DateTime(2026, 10, 29, 10);
+    Future<String?> Function(AppDatabase db) gym({String? settings}) => (db) async {
+      await db.routinesDao
+          .insertRoutineWithItems(RoutinesCompanion.insert(id: 'gym', name: 'Pierna'), [
+            RoutineExercisesCompanion.insert(
+              id: 'gym-0',
+              routineId: 'gym',
+              exerciseId: 'squat_back',
+              position: 0,
+              sets: const Value(4),
+              reps: const Value(5),
+              weightKg: const Value(100),
+            ),
+            RoutineExercisesCompanion.insert(
+              id: 'gym-1',
+              routineId: 'gym',
+              exerciseId: 'leg_press',
+              position: 1,
+              sets: const Value(3),
+              reps: const Value(10),
+              weightKg: const Value(160),
+            ),
+          ]);
+      if (settings != null) await db.profileDao.setMeta('gym.settings', settings);
+      return Routes.gym(await WorkoutRepository(db).start('gym'));
+    };
+    Future<void> tap(WidgetTester t, String key) async {
+      await t.tap(find.byKey(Key(key)));
+      await settle(t, rounds: 3);
+    }
+
+    testWidgets('F13-01 serie activa', skip: skip, (t) async {
+      await shot(t, 'F13-01', null, size: size, now: now, before: gym());
+    });
+    testWidgets('F13-02 descanso', skip: skip, (t) async {
+      await shot(
+        t,
+        'F13-02',
+        null,
+        size: size,
+        now: now,
+        before: gym(settings: '{"autoLock":false}'),
+        act: (t) => tap(t, 'gym-done'),
+      );
+    });
+    testWidgets('F13-03 bloqueo', skip: skip, (t) async {
+      await shot(
+        t,
+        'F13-03',
+        null,
+        size: size,
+        now: now,
+        before: gym(),
+        act: (t) => tap(t, 'gym-lock'),
+      );
+    });
+    testWidgets('F13-04 discos', skip: skip, (t) async {
+      await shot(
+        t,
+        'F13-04',
+        null,
+        size: size,
+        now: now,
+        before: gym(),
+        act: (t) => tap(t, 'gym-plates'),
+      );
+    });
+    testWidgets('F13-05 ajustes', skip: skip, (t) async {
+      await shot(
+        t,
+        'F13-05',
+        null,
+        size: size,
+        now: now,
+        before: gym(),
+        act: (t) => tap(t, 'gym-settings'),
+      );
+    });
+    testWidgets('F13-06 zurdo', skip: skip, (t) async {
+      await shot(
+        t,
+        'F13-06',
+        null,
+        size: size,
+        now: now,
+        before: gym(settings: '{"left":true}'),
+      );
+    });
+  });
 }

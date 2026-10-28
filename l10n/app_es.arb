@@ -1198,5 +1198,97 @@
   "restToolDone": "¡A por la siguiente!",
   "tools": "Herramientas",
   "minus15": "−15 s",
-  "plus15": "+15 s"
+  "plus15": "+15 s",
+  "gymMode": "Modo gimnasio",
+  "gymTitle": "MODO GIMNASIO",
+  "gymSetOf": "SERIE {n} DE {total}",
+  "@gymSetOf": {
+    "placeholders": {
+      "n": {},
+      "total": {}
+    }
+  },
+  "gymDone": "HECHO",
+  "gymNext": "SIGUIENTE",
+  "gymNextLine": "{name} · {sets} × {reps}",
+  "@gymNextLine": {
+    "placeholders": {
+      "name": {},
+      "sets": {},
+      "reps": {}
+    }
+  },
+  "gymFinish": "TERMINAR",
+  "gymPrev": "Anterior: {list}",
+  "@gymPrev": {
+    "placeholders": {
+      "list": {}
+    }
+  },
+  "gymPlatesLine": "{list} por lado",
+  "@gymPlatesLine": {
+    "placeholders": {
+      "list": {}
+    }
+  },
+  "gymSee": "Ver",
+  "gymRightHand": "Mano derecha",
+  "gymLeftHand": "Mano izquierda",
+  "gymHand": "MANO",
+  "gymLeft": "Izquierda",
+  "gymRight": "Derecha",
+  "gymScreenOn": "Pantalla siempre encendida",
+  "gymScreenOnHint": "Solo en modo gimnasio",
+  "gymVibration": "Vibración",
+  "gymVibrationHint": "Al terminar serie y descanso",
+  "gymSound": "Sonido",
+  "gymSoundHint": "Pitido 3-2-1 al final",
+  "gymAutoLock": "Bloqueo automático",
+  "gymAutoLockHint": "Tras marcar HECHO",
+  "gymReady": "LISTO",
+  "gymRestKicker": "{name} · SERIE {n} HECHA",
+  "@gymRestKicker": {
+    "placeholders": {
+      "name": {},
+      "n": {}
+    }
+  },
+  "gymRestOf": "DE {clock}",
+  "@gymRestOf": {
+    "placeholders": {
+      "clock": {}
+    }
+  },
+  "gymSkip": "SALTAR",
+  "gymRestNext": "SIGUIENTE · {label}",
+  "@gymRestNext": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "gymRestNextSet": "SERIE {n} · {kg} × {reps}",
+  "@gymRestNextSet": {
+    "placeholders": {
+      "n": {},
+      "kg": {},
+      "reps": {}
+    }
+  },
+  "gymLocked": "PANTALLA BLOQUEADA",
+  "gymLockHint": "Mantén pulsado 1 s para desbloquear",
+  "gymLockPocket": "Los toques del bolsillo no cuentan series.",
+  "gymLock": "Bloquear pantalla",
+  "gymSettings": "Ajustes del modo",
+  "gymPlatesTitle": "DISCOS",
+  "gymPlatesMeta": "{kg} KG · BARRA {bar}",
+  "@gymPlatesMeta": {
+    "placeholders": {
+      "kg": {},
+      "bar": {}
+    }
+  },
+  "gymPlatesFoot": "Por lado · toca fuera para cerrar",
+  "gymAllDone": "¡ENTRENO COMPLETO!",
+  "gymBodyweight": "Peso corporal",
+  "gymExit": "Salir del modo gimnasio"
 }

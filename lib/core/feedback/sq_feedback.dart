@@ -121,6 +121,9 @@ abstract final class SqFeedback {
     await Future.wait([_haptic('pr'), _sound(SqSound.pr)]);
   }
 
+  /// Pitido de cuenta atrás 3-2-1 (modo gimnasio).
+  static Future<void> countdown() => _sound(SqSound.tap);
+
   /// Aviso (borrar, error).
   static Future<void> warn() => _haptic('warn');
 
