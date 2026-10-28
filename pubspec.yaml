@@ -68,3 +68,21 @@ flutter:
           weight: 700
         - asset: assets/fonts/Manrope-ExtraBold.ttf
           weight: 800
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: false
+  image_path: "assets/brand/sqwat_icon_1024.png"
+  min_sdk_android: 24
+  adaptive_icon_background: "assets/brand/sqwat_adaptive_background_1024.png"
+  adaptive_icon_foreground: "assets/brand/sqwat_adaptive_foreground_1024.png"
+  adaptive_icon_monochrome: "assets/brand/sqwat_monochrome_1024.png"
+
+flutter_native_splash:
+  color: "#070B09"
+  image: "assets/brand/sqwat_splash_1152.png"
+  android_12:
+    color: "#070B09"
+    image: "assets/brand/sqwat_splash_1152.png"
+  ios: false
+  web: false
