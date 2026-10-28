@@ -8,6 +8,7 @@ import '../../../core/utils/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../onboarding/data/profile_repository.dart';
+import '../../stats/data/muscle_volume.dart';
 import '../../stats/data/stats_repository.dart';
 import '../../workout/domain/progression.dart';
 
@@ -216,6 +217,14 @@ class ProgressPage extends ConsumerWidget {
                 title: l.progressHistoryTile,
                 hint: l.progressHistoryHint(stats?.sessions.length ?? 0),
                 onTap: () => context.go(Routes.history),
+              ),
+              const SizedBox(height: 8),
+              SqEntryTile(
+                key: const Key('entry-muscles'),
+                icon: SqIcons.mancuerna,
+                title: l.musclesTile,
+                hint: l.musclesTileHint(ref.watch(muscleWeekProvider(0)).value?.total ?? 0),
+                onTap: () => context.go(Routes.muscleSets),
               ),
               const SizedBox(height: 8),
               const BodyEntryCard(),

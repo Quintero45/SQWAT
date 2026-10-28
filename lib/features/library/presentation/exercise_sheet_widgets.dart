@@ -425,9 +425,30 @@ class MistakeCard extends StatelessWidget {
 /// músculo es `<g id="m_<id>" fill=… stroke=…>`, así que basta con cambiar
 /// esos dos atributos del grupo.
 class BodyMap extends StatelessWidget {
-  const BodyMap({required this.muscles, super.key});
+  static final Map<String, String> _svgCache = {};
+
+  /// SVG del cuerpo ya leído (para pintar sin parpadeo).
+  static String? cached(String asset) => _svgCache[asset];
+
+  static Future<String> load(BuildContext context, String asset) async =>
+      _svgCache[asset] ??= await DefaultAssetBundle.of(context).loadString(asset);
+
+  /// Precarga ambos lados (pruebas y arranque).
+  static Future<void> preload(AssetBundle bundle) async {
+    for (final a in const ['assets/exercises/body_front.svg', 'assets/exercises/body_back.svg']) {
+      _svgCache[a] ??= await bundle.loadString(a);
+    }
+  }
+
+  const BodyMap({required this.muscles, super.key, this.roleMap, this.legend});
 
   final List<ExerciseMuscle> muscles;
+
+  /// Rol ya calculado por músculo (series por semana F17-09) en vez de [muscles].
+  final Map<String, String>? roleMap;
+
+  /// Textos de la leyenda (principal, secundario, sin trabajo).
+  final List<String>? legend;
 
   static const primaryColor = '#C6FF3D';
   static const secondaryColor = '#4FB884';
@@ -451,14 +472,16 @@ class BodyMap extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = context.sq;
-    final roles = {for (final m in muscles) m.muscle: m.role};
+    final roles = roleMap ?? {for (final m in muscles) m.muscle: m.role};
+    final lg = legend ?? [l.mapLegendPrimary, l.mapLegendSecondary, l.mapLegendNone];
     Widget side(String asset, String label) => Expanded(
       child: Column(
         children: [
           AspectRatio(
             aspectRatio: 0.5,
             child: FutureBuilder<String>(
-              future: DefaultAssetBundle.of(context).loadString(asset),
+              future: BodyMap.load(context, asset),
+              initialData: BodyMap.cached(asset),
               builder: (_, s) => s.hasData
                   ? SvgPicture.string(recolor(s.data!, roles), key: Key('map-$label'))
                   : const SizedBox(),
@@ -503,9 +526,9 @@ class BodyMap extends StatelessWidget {
         Wrap(
           spacing: 18,
           children: [
-            dot(const Color(0xFFC6FF3D), l.mapLegendPrimary),
-            dot(const Color(0xFF4FB884), l.mapLegendSecondary),
-            dot(const Color(0xFF22342A), l.mapLegendNone),
+            dot(const Color(0xFFC6FF3D), lg[0]),
+            dot(const Color(0xFF4FB884), lg[1]),
+            dot(const Color(0xFF22342A), lg[2]),
           ],
         ),
       ],
@@ -525,7 +548,8 @@ class BodyMapPair extends StatelessWidget {
       child: AspectRatio(
         aspectRatio: 0.5,
         child: FutureBuilder<String>(
-          future: DefaultAssetBundle.of(context).loadString(asset),
+          future: BodyMap.load(context, asset),
+          initialData: BodyMap.cached(asset),
           builder: (_, s) =>
               s.hasData ? SvgPicture.string(BodyMap.recolor(s.data!, roles)) : const SizedBox(),
         ),

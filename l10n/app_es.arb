@@ -1374,5 +1374,27 @@
     "placeholders": {
       "kg": {}
     }
+  },
+  "musclesTitle": "Series por músculo",
+  "musclesThisWeek": "Esta semana",
+  "musclesLastWeek": "Semana pasada",
+  "musclesLegendHigh": "10+ series",
+  "musclesLegendMid": "5–9",
+  "musclesLegendLow": "Menos de 5",
+  "musclesCardTitle": "SERIES POR MÚSCULO · SEMANA",
+  "musclesLow": "{muscle} bajo esta semana. Hoy suma {n} series.",
+  "@musclesLow": {
+    "placeholders": {
+      "muscle": {},
+      "n": {}
+    }
+  },
+  "musclesEmpty": "Aún no hay series esta semana. Entrena y verás tu mapa.",
+  "musclesTile": "Series por músculo",
+  "musclesTileHint": "{n} series esta semana",
+  "@musclesTileHint": {
+    "placeholders": {
+      "n": {}
+    }
   }
 }

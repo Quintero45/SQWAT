@@ -8,7 +8,9 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../../routines/data/routine_repository.dart';
+import '../../stats/data/muscle_volume.dart';
 import '../../stats/data/stats_repository.dart';
+import '../../stats/presentation/muscle_sets_page.dart';
 import '../../workout/data/workout_repository.dart';
 import '../../workout/domain/progression.dart';
 import '../../workout/presentation/start_workout.dart';
@@ -104,6 +106,9 @@ class TodayPage extends ConsumerWidget {
                     : startWorkout(context, ref, planned.routine.id),
               ),
               const SizedBox(height: 16),
+              const TodayMuscleCard(),
+              if (ref.watch(muscleWeekProvider(0)).value?.total case final n? when n > 0)
+                const SizedBox(height: 16),
               Row(
                 spacing: 16,
                 children: [

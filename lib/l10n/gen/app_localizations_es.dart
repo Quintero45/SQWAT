@@ -2342,4 +2342,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String progAccepted(Object kg) {
     return 'Subida aceptada: $kg kg';
   }
+
+  @override
+  String get musclesTitle => 'Series por músculo';
+
+  @override
+  String get musclesThisWeek => 'Esta semana';
+
+  @override
+  String get musclesLastWeek => 'Semana pasada';
+
+  @override
+  String get musclesLegendHigh => '10+ series';
+
+  @override
+  String get musclesLegendMid => '5–9';
+
+  @override
+  String get musclesLegendLow => 'Menos de 5';
+
+  @override
+  String get musclesCardTitle => 'SERIES POR MÚSCULO · SEMANA';
+
+  @override
+  String musclesLow(Object muscle, Object n) {
+    return '$muscle bajo esta semana. Hoy suma $n series.';
+  }
+
+  @override
+  String get musclesEmpty => 'Aún no hay series esta semana. Entrena y verás tu mapa.';
+
+  @override
+  String get musclesTile => 'Series por músculo';
+
+  @override
+  String musclesTileHint(Object n) {
+    return '$n series esta semana';
+  }
 }

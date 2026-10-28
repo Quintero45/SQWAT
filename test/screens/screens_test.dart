@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/app.dart';
 import 'package:sqwat/app/router.dart';
@@ -15,17 +16,28 @@ import 'package:sqwat/features/backup/data/backup_service.dart';
 import 'package:sqwat/features/backup/presentation/restoring_page.dart';
 import 'package:sqwat/features/body/data/body_repository.dart';
 import 'package:sqwat/features/body/presentation/no_space_page.dart';
+import 'package:sqwat/features/library/presentation/exercise_sheet_widgets.dart';
 import 'package:sqwat/features/plans/data/plan_repository.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 
 import '../helpers/app_harness.dart';
+import '../helpers/muscle_seed.dart';
 import '../helpers/progress_seed.dart';
 import '../helpers/progression_seed.dart';
 import '../helpers/test_db.dart';
 
 /// Capturas de pantallas completas a 390×844 para comparar con Figma.
 /// Regenerar: flutter test test/screens --update-goldens --tags screens
+Future<void> _loadSvgs(WidgetTester t) async {
+  // Los SVG del mapa se leen con loadString (E/S real): dejar que terminen.
+  for (var i = 0; i < 6; i++) {
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+    await t.pump(const Duration(milliseconds: 50));
+  }
+  await settle(t, rounds: 4);
+}
+
 void main() {
   final skip = !Platform.environment.containsKey('SQWAT_SHOTS');
   Future<void> shot(
@@ -586,6 +598,36 @@ void main() {
         act: (t) async {
           await t.tap(find.byKey(const Key('swap-pill')));
           await settle(t, rounds: 5);
+        },
+      );
+    });
+    testWidgets('F17-09 series por musculo', skip: skip, (t) async {
+      await shot(
+        t,
+        'F17-09',
+        Routes.muscleSets,
+        size: size,
+        now: now,
+        act: _loadSvgs,
+        before: (db) async {
+          await BodyMap.preload(rootBundle);
+          await seedMuscleWeek(db);
+          return null;
+        },
+      );
+    });
+    testWidgets('F17-10 hoy con series por musculo', skip: skip, (t) async {
+      await shot(
+        t,
+        'F17-10',
+        Routes.today,
+        size: size,
+        now: now,
+        act: _loadSvgs,
+        before: (db) async {
+          await BodyMap.preload(rootBundle);
+          await seedMuscleWeek(db);
+          return null;
         },
       );
     });

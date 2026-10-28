@@ -4159,6 +4159,72 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Subida aceptada: {kg} kg'**
   String progAccepted(Object kg);
+
+  /// No description provided for @musclesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Series por músculo'**
+  String get musclesTitle;
+
+  /// No description provided for @musclesThisWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana'**
+  String get musclesThisWeek;
+
+  /// No description provided for @musclesLastWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana pasada'**
+  String get musclesLastWeek;
+
+  /// No description provided for @musclesLegendHigh.
+  ///
+  /// In es, this message translates to:
+  /// **'10+ series'**
+  String get musclesLegendHigh;
+
+  /// No description provided for @musclesLegendMid.
+  ///
+  /// In es, this message translates to:
+  /// **'5–9'**
+  String get musclesLegendMid;
+
+  /// No description provided for @musclesLegendLow.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos de 5'**
+  String get musclesLegendLow;
+
+  /// No description provided for @musclesCardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'SERIES POR MÚSCULO · SEMANA'**
+  String get musclesCardTitle;
+
+  /// No description provided for @musclesLow.
+  ///
+  /// In es, this message translates to:
+  /// **'{muscle} bajo esta semana. Hoy suma {n} series.'**
+  String musclesLow(Object muscle, Object n);
+
+  /// No description provided for @musclesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay series esta semana. Entrena y verás tu mapa.'**
+  String get musclesEmpty;
+
+  /// No description provided for @musclesTile.
+  ///
+  /// In es, this message translates to:
+  /// **'Series por músculo'**
+  String get musclesTile;
+
+  /// No description provided for @musclesTileHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} series esta semana'**
+  String musclesTileHint(Object n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

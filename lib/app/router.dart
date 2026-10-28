@@ -16,6 +16,7 @@ import '../features/routines/presentation/routine_builder_page.dart';
 import '../features/routines/presentation/routine_detail_page.dart';
 import '../features/routines/presentation/routine_summary_page.dart';
 import '../features/routines/presentation/workouts_page.dart';
+import '../features/stats/presentation/muscle_sets_page.dart';
 import '../features/streak/presentation/streak_page.dart';
 import '../features/theme/presentation/theme_page.dart';
 import '../features/today/presentation/today_page.dart';
@@ -35,6 +36,7 @@ abstract final class Routes {
   static String body([String tab = 'weight']) => '/progreso/cuerpo?tab=$tab';
   static const prs = '/progreso/prs';
   static const calendar = '/progreso/calendario';
+  static const muscleSets = '/progreso/musculos';
   static const history = '/progreso/historial';
   static const achievements = '/logros';
   static const profile = '/perfil';
@@ -235,6 +237,7 @@ GoRouter buildRouter({
                 builder: (_, _) => const ProgressPage(),
                 routes: [
                   GoRoute(path: 'prs', builder: (_, _) => const PrsPage()),
+                  GoRoute(path: 'musculos', builder: (_, _) => const MuscleSetsPage()),
                   GoRoute(path: 'calendario', builder: (_, _) => const CalendarPage()),
                   GoRoute(path: 'historial', builder: (_, _) => const HistoryPage()),
                   GoRoute(
