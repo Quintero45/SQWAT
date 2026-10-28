@@ -65,3 +65,43 @@ rutina está en la semana (F03-17); planificador semanal simple (F03-06).
 
 **Pendiente / desviaciones:** ilustraciones de demo y mapa muscular dibujado (ahora barras con %);
 notificaciones F01-06 → tarea 1.20; botón "Empezar" del detalle de rutina → 1.16.
+
+## Fidelidad, icono, movimiento y sonido
+
+- Pantallas rehechas contra los PNG de Figma a 390×844: Hoy F02-01/02, logger F17-01 (F04-01),
+  resumen F17-07, Progreso F06-01, Logros F08-01, Perfil F09-01. Capturas en `test/screens/goldens`
+  (`SQWAT_SHOTS=1 flutter test test/screens --update-goldens`), ver `docs/fidelidad_fase1.md`.
+- Icono adaptativo (fondo volt + símbolo ink + capa monocromo para Android 13 "iconos temáticos"),
+  etiqueta "SQWAT", splash nativo Ink (Android 12+ incluido) e icono de notificación `ic_stat_sqwat`.
+  Se regeneran con `dart run flutter_launcher_icons` y `dart run flutter_native_splash:create`.
+- Movimiento: `SqStagger`, `SqEnter`, `SqCountUp`, confeti de PR. Todo respeta "reducir movimiento".
+- Sonidos generados por script (`tool/`) + hápticos; se desactivan en Perfil (Sonidos / Vibración).
+
+## Bloque C (1.15–1.21) y cierre de fase (1.22–1.26)
+
+**Qué hay:** Hoy con EMPEZAR / CONTINUAR; logger con ✓ en 1 toque, anterior + sugerencia (+2,5 kg o
++1 rep), tipos de serie C/N/F/D tocando el número, RIR opcional, notas, cambiar ejercicio, borrar
+serie con DESHACER; descanso basado en `endsAt` con notificación persistente (cronómetro nativo,
++15 s / SALTAR) en un servicio en primer plano; PR al marcar la serie (vibración, sonido, confeti) y
+resumen. Progreso con récords, calendario del mes e historial. Errores globales (F10). Test de
+integración del flujo entero. Firma release con `android/key.properties`.
+
+**Aprenderás aquí:**
+- *Temporizador por `endsAt`*: se guarda la hora de fin, no un contador; si Android mata la app, al
+  volver se recalcula lo que queda. La notificación usa `chronometerCountDown`.
+- *Permisos Android 13+* (`POST_NOTIFICATIONS`) y *servicio en primer plano* tipo `specialUse`
+  (Android 14 exige declarar el tipo y el motivo en el manifiesto).
+- *Desugaring* (`desugar_jdk_libs`): las notificaciones usan APIs de Java 8 de fechas en Android 7.
+- *`sealed class Result`*: el `switch` obliga a tratar éxito y error.
+- *Gotcha de tests*: con la app montada, `runAsync` + una transacción Drift puede colgarse; prepara
+  los datos **antes** de `pumpWidget`.
+
+**Firma release (1.26):** crea el keystore una vez (fuera del repo) con
+`keytool -genkey -v -keystore %USERPROFILE%\sqwat-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias sqwat`
+y un `android/key.properties` (ignorado por git) con `storeFile`, `storePassword`, `keyAlias`,
+`keyPassword`. Sin ese archivo el release se firma con la clave debug (instalable, no publicable).
+**Guarda una copia del .jks**: sin él no podrás actualizar la app firmada.
+
+**Pendiente / desviaciones:** UI para crear superseries en el constructor (el logger ya las
+muestra); exportar CSV / copia local → fase 2; la pantalla de error F10 no venía en el Figma
+exportado (se diseñó con los tokens).
