@@ -11,8 +11,8 @@
   "startSet": "EMPEZAR SERIE",
   "start": "EMPEZAR",
   "skip": "Saltar",
-  "onboardingTitle": "REGISTRA.\nSUPERA.\nREPITE.",
-  "onboardingFinish": "LISTO, A ENTRENAR",
+  "onboardingTitle": "REGISTRA.|SUPERA.|REPITE.",
+  "onboardingFinish": "SIGUIENTE",
   "placeholderSoon": "Esta pantalla llega en el próximo bloque de la fase 1.",
   "exercisesLoaded": "{count} ejercicios en tu biblioteca",
   "@exercisesLoaded": {
@@ -26,9 +26,9 @@
   "emptyRoutinesBody": "Crea tu primera rutina o usa una plantilla.",
   "createRoutine": "CREAR RUTINA",
   "onboardingKicker": "Bienvenido",
-  "onboardingBody": "Tus series y tus PRs. Sin cuentas. 100 % local.",
+  "onboardingBody": "Tus series y tus PRs. Sin cuentas, 100% local.",
   "onboardingStart": "EMPEZAR",
-  "onboardingLevelCta": "SIGUIENTE",
+  "onboardingLevelCta": "LISTO, A ENTRENAR",
   "next": "SIGUIENTE",
   "stepOf": "Paso {n} de {total}",
   "@stepOf": {
@@ -41,7 +41,7 @@
       }
     }
   },
-  "goalTitle": "¿A QUÉ VIENES?",
+  "goalTitle": "¿A QUÉ|VIENES?",
   "goalBody": "Elige uno. Lo puedes cambiar luego.",
   "goalStrength": "Ganar fuerza",
   "goalStrengthSub": "Más kilos en la barra",
@@ -51,8 +51,8 @@
   "goalConsistencySub": "No romper la racha",
   "goalFat": "Perder grasa",
   "goalFatSub": "Moverte más cada semana",
-  "levelTitle": "¿CUÁNTO LLEVAS?",
-  "levelBody": "Ajustamos series y descansos a tu nivel.",
+  "levelTitle": "¿CUÁNTO|LLEVAS?",
+  "levelBody": "Ajustamos pesos y descansos a tu nivel.",
   "levelBeginner": "Novato",
   "levelBeginnerSub": "Menos de 6 meses",
   "levelIntermediate": "Intermedio",
@@ -61,7 +61,7 @@
   "levelAdvancedSub": "Más de 2 años",
   "daysPerWeek": "Días por semana",
   "almostDone": "Casi listo",
-  "nameTitle": "¿CÓMO TE LLAMAMOS?",
+  "nameTitle": "¿CÓMO TE|LLAMAMOS?",
   "yourName": "Tu nombre",
   "nameHint": "Opcional",
   "units": "Unidades",
@@ -284,5 +284,315 @@
   "equipBench": "Banco",
   "equipRack": "Rack",
   "equipPullupBar": "Barra fija",
-  "equipDipBars": "Paralelas"
+  "equipDipBars": "Paralelas",
+  "notifTitle1": "QUE NO SE TE",
+  "notifTitle2": "PASE EL DÍA.",
+  "notifBody": "Un recordatorio a la hora de tu entreno. Nada más.",
+  "notifEnable": "ACTIVAR RECORDATORIOS",
+  "notNow": "Ahora no",
+  "addSet": "AÑADIR SERIE",
+  "change": "Cambiar",
+  "colKg": "KG",
+  "colReps": "REPS",
+  "colSet": "SERIE",
+  "discardWorkout": "Descartar entreno",
+  "doneLabel": "Hecha",
+  "dragHint": "Desliza el peso ← → para ±2,5 kg · Desliza la fila ← para borrar",
+  "exerciseOf": "EJERCICIO {n} DE {total} · {time}",
+  "@exerciseOf": {
+    "placeholders": {
+      "n": {},
+      "total": {},
+      "time": {}
+    }
+  },
+  "exercisesTitle": "Ejercicios",
+  "finishBody": "{done} de {total} series hechas. Lo que falte no cuenta.",
+  "@finishBody": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "finishConfirm": "TERMINAR",
+  "finishQuestion": "¿Terminar entreno?",
+  "finishWorkout": "TERMINAR ENTRENO",
+  "firstTime": "Primera vez: elige tu peso",
+  "keepGoing": "SEGUIR",
+  "markSet": "Marcar serie {n} como hecha",
+  "@markSet": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "nextExercise": "SIGUIENTE EJERCICIO",
+  "notes": "Notas",
+  "notesHint": "Agarre, sensaciones, ajustes de máquina…",
+  "optional": "Opcional",
+  "prDelta": "+{delta} kg vs tu mejor marca · {set}",
+  "@prDelta": {
+    "placeholders": {
+      "delta": {},
+      "set": {}
+    }
+  },
+  "prE1rm": "1RM ESTIMADO {kg} KG",
+  "@prE1rm": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "prMaxKg": "PESO MÁXIMO {kg} KG",
+  "@prMaxKg": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "prRepsAt": "{reps} REPS CON {kg} KG",
+  "@prRepsAt": {
+    "placeholders": {
+      "reps": {},
+      "kg": {}
+    }
+  },
+  "prRow": "Récord",
+  "prTitle": "¡RÉCORD!",
+  "previousSet": "Anterior: {value}",
+  "@previousSet": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "restLabel": "DESCANSO",
+  "restNext": "Siguiente: {next}",
+  "@restNext": {
+    "placeholders": {
+      "next": {}
+    }
+  },
+  "rirN": "RIR {n}",
+  "@rirN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "rirQuestion": "¿CUÁNTAS TE QUEDABAN? (RIR)",
+  "save": "GUARDAR",
+  "setDeleted": "Serie borrada",
+  "setDoneCta": "SERIE HECHA · {value}",
+  "@setDoneCta": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "setN": "Serie {n}",
+  "@setN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "setTypeTitle": "Tipo de serie",
+  "setTypeDrop": "Drop set",
+  "setTypeDropBody": "Baja el peso sin descanso",
+  "setTypeFailure": "Al fallo",
+  "setTypeFailureBody": "Hasta no poder otra rep",
+  "setTypeNormal": "Normal",
+  "setTypeNormalBody": "Cuenta para volumen y récords",
+  "setTypeWarmup": "Calentamiento",
+  "setTypeWarmupBody": "No cuenta para volumen ni récords",
+  "setTypeFooter": "Toca el número de serie para cambiar su tipo.",
+  "setTypeOf": "Tipo de la serie {n}",
+  "@setTypeOf": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "skipRest": "SALTAR",
+  "suggestedLabel": "Sugerido: sube un poco",
+  "supersetTag": "SUPERSERIE {g}",
+  "@supersetTag": {
+    "placeholders": {
+      "g": {}
+    }
+  },
+  "upNext": "Siguiente: {name}",
+  "@upNext": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "workoutOptions": "Opciones del entreno",
+  "copied": "Resumen copiado",
+  "done": "LISTO",
+  "durationLabel": "Duración",
+  "newPrTitle": "¡NUEVO|RÉCORD!",
+  "otherPrs": "Otros récords hoy",
+  "prCardKicker": "NUEVO PR · {name}",
+  "@prCardKicker": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "sessionDoneKicker": "SESIÓN COMPLETA · {min} MIN",
+  "@sessionDoneKicker": {
+    "placeholders": {
+      "min": {}
+    }
+  },
+  "sessionDoneTitle": "SESIÓN|COMPLETA.",
+  "setsLabel": "Series",
+  "share": "COMPARTIR",
+  "shareText": "SQWAT · {routine}: {min} min, {kg} kg, {sets} series. Hoy no se negoció nada.",
+  "@shareText": {
+    "placeholders": {
+      "routine": {},
+      "min": {},
+      "kg": {},
+      "sets": {}
+    }
+  },
+  "streakLine": "Racha de {days} días. Sigue así.",
+  "@streakLine": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "volumeLabel": "Volumen",
+  "todayFree": "ENTRENO LIBRE",
+  "todayFreeBody": "Sin rutina asignada hoy. Elige una en Entrenos.",
+  "hello": "Hola",
+  "helloName": "Hola, {name}",
+  "@helloName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "reminders": "Recordatorios",
+  "todayDay": "DÍA DE {name}",
+  "@todayDay": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "streakTitle": "{days} DÍAS",
+  "@streakTitle": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "streakSub": "Racha activa. No la sueltes.",
+  "inProgress": "EN CURSO",
+  "todayMeta": "{exercises} ejercicios · {min} min · {sets} series",
+  "@todayMeta": {
+    "placeholders": {
+      "exercises": {},
+      "min": {},
+      "sets": {}
+    }
+  },
+  "continueWorkout": "CONTINUAR",
+  "weekVolume": "Volumen sem.",
+  "prLabel": "Último PR",
+  "prOf": "PR {name}",
+  "@prOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "footerTagline": "Baja hondo, sube fuerte.",
+  "restDayKicker": "HOY TOCA",
+  "restDayTitle": "DESCANSAR.",
+  "restDayBody": "El músculo crece cuando paras.",
+  "trainAnyway": "ENTRENAR IGUAL",
+  "startWorkout": "EMPEZAR",
+  "last7Days": "Últimos 7 días",
+  "last12Weeks": "Últimas 12 semanas",
+  "last12Months": "Últimos 12 meses",
+  "progressTitle": "PROGRESO",
+  "noProgressTitle": "Aún sin datos",
+  "noProgressBody": "Registra tu primera sesión y aquí verás cómo subes.",
+  "week": "Semana",
+  "month": "Mes",
+  "year": "Año",
+  "bestSetOf": "{name} · MEJOR SERIE",
+  "@bestSetOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "todayShort": "HOY",
+  "sessionsLabel": "Sesiones",
+  "vsPrevious": "{n} vs anterior",
+  "@vsPrevious": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "consistency": "Constancia",
+  "bestStreakN": "mejor racha {n} d",
+  "@bestStreakN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "volumePerDay": "VOLUMEN POR DÍA",
+  "unlockedOf": "{n} de {total} desbloqueados",
+  "@unlockedOf": {
+    "placeholders": {
+      "n": {},
+      "total": {}
+    }
+  },
+  "achievementsTitle": "LOGROS",
+  "unlockedOn": "Desbloqueado el {date}",
+  "@unlockedOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "locked": "Bloqueado",
+  "lastAchievement": "ÚLTIMO LOGRO",
+  "nextAchievement": "PRÓXIMO LOGRO",
+  "athlete": "Atleta",
+  "levelDays": "{level} · {days} días/sem",
+  "@levelDays": {
+    "placeholders": {
+      "level": {},
+      "days": {}
+    }
+  },
+  "streakTag": "RACHA {n}",
+  "@streakTag": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "sessionsTag": "{n} SESIONES",
+  "@sessionsTag": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "settings": "AJUSTES",
+  "restNotifications": "Avisos de descanso",
+  "sounds": "Sonidos",
+  "vibration": "Vibración",
+  "defaultRest": "Descanso por defecto",
+  "trainingDays": "Días de entreno",
+  "exportCsv": "Exportar datos (CSV)",
+  "localBackup": "Copia de seguridad local",
+  "comingPhase2": "Llega en la fase 2.",
+  "profileFooter": "SQWAT 1.0 · Tus datos viven en este teléfono.",
+  "progressPrs": "TUS RÉCORDS",
+  "progressCalendar": "CALENDARIO",
+  "progressHistory": "HISTORIAL",
+  "historySets": "{n} series",
+  "@historySets": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "errorTitle": "ALGO FALLÓ",
+  "errorBody": "No perdiste nada: tus series ya están guardadas. Prueba otra vez.",
+  "retry": "REINTENTAR"
 }

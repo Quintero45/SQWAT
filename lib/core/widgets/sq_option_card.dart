@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/sqwat_theme.dart';
+import 'sq_controls.dart';
+import 'sq_icon.dart';
+import 'sq_motion.dart';
 
-/// Tarjeta de opción grande, una sola elección (F01-03/04): icono, título, subtítulo
-/// y check. Toda la tarjeta es tocable (≥ 56 dp, se usa con guantes/sudor).
+/// Tarjeta de opción grande (Figma F01-03 `Option`): 78 alto, radio 16; seleccionada
+/// Volt con caja de icono ink. Toda la tarjeta es tocable.
 class SqOptionCard extends StatelessWidget {
   const SqOptionCard({
     required this.title,
@@ -17,7 +20,9 @@ class SqOptionCard extends StatelessWidget {
 
   final String title;
   final String? subtitle;
-  final IconData? icon;
+
+  /// Nombre de un [SqIcons].
+  final String? icon;
   final bool selected;
   final VoidCallback onTap;
   final Widget? trailing;
@@ -29,58 +34,58 @@ class SqOptionCard extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
-      child: Material(
-        color: selected ? c.accent : c.bgElevated,
-        borderRadius: BorderRadius.circular(SqRadius.lg),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(SqRadius.lg),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 64),
-            padding: const EdgeInsets.symmetric(horizontal: SqSpace.l, vertical: SqSpace.m),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(SqRadius.lg),
-              border: Border.all(color: selected ? c.accent : c.borderSubtle),
-            ),
-            child: Row(
-              children: [
-                if (icon != null) ...[
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: selected ? c.textOnAccent.withValues(alpha: 0.12) : c.bgRaised,
-                      borderRadius: BorderRadius.circular(SqRadius.sm),
-                    ),
-                    child: Icon(icon, size: 20, color: selected ? c.textOnAccent : c.accent),
+      child: SqPressable(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: SqMotion.tab,
+          curve: Curves.easeOutCubic,
+          constraints: const BoxConstraints(minHeight: 78),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: selected ? c.accent : c.bgElevated,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: selected ? c.accent : c.borderSubtle),
+          ),
+          child: Row(
+            children: [
+              if (icon != null) ...[
+                AnimatedContainer(
+                  duration: SqMotion.tab,
+                  width: 48,
+                  height: 48,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: selected ? c.textOnAccent : c.bgRaised,
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  const SizedBox(width: SqSpace.m),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title.toUpperCase(),
-                        style: context.sqType.title.copyWith(fontSize: 20, color: fg),
-                      ),
-                      if (subtitle != null)
-                        Text(
-                          subtitle!,
-                          style: context.sqType.bodyM.copyWith(
-                            color: selected ? c.textOnAccent : c.textSecondary,
-                          ),
-                        ),
-                    ],
-                  ),
+                  child: SqIcon(icon!, color: c.accent),
                 ),
-                trailing ??
-                    Icon(
-                      selected ? Icons.check_box : Icons.check_box_outline_blank,
-                      color: selected ? c.textOnAccent : c.borderStrong,
-                    ),
+                const SizedBox(width: 16),
               ],
-            ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title.toUpperCase(),
+                      style: context.sqType.title.copyWith(fontSize: 26, color: fg),
+                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle!,
+                        style: context.sqType.bodyM.copyWith(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: selected ? c.textOnAccent : c.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              trailing ?? SqCheckbox(value: selected, inverted: true),
+            ],
           ),
         ),
       ),

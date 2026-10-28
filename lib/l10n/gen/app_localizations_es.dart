@@ -42,10 +42,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get skip => 'Saltar';
 
   @override
-  String get onboardingTitle => 'REGISTRA.\nSUPERA.\nREPITE.';
+  String get onboardingTitle => 'REGISTRA.|SUPERA.|REPITE.';
 
   @override
-  String get onboardingFinish => 'LISTO, A ENTRENAR';
+  String get onboardingFinish => 'SIGUIENTE';
 
   @override
   String get placeholderSoon => 'Esta pantalla llega en el próximo bloque de la fase 1.';
@@ -68,13 +68,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingKicker => 'Bienvenido';
 
   @override
-  String get onboardingBody => 'Tus series y tus PRs. Sin cuentas. 100 % local.';
+  String get onboardingBody => 'Tus series y tus PRs. Sin cuentas, 100% local.';
 
   @override
   String get onboardingStart => 'EMPEZAR';
 
   @override
-  String get onboardingLevelCta => 'SIGUIENTE';
+  String get onboardingLevelCta => 'LISTO, A ENTRENAR';
 
   @override
   String get next => 'SIGUIENTE';
@@ -85,7 +85,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get goalTitle => '¿A QUÉ VIENES?';
+  String get goalTitle => '¿A QUÉ|VIENES?';
 
   @override
   String get goalBody => 'Elige uno. Lo puedes cambiar luego.';
@@ -115,10 +115,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goalFatSub => 'Moverte más cada semana';
 
   @override
-  String get levelTitle => '¿CUÁNTO LLEVAS?';
+  String get levelTitle => '¿CUÁNTO|LLEVAS?';
 
   @override
-  String get levelBody => 'Ajustamos series y descansos a tu nivel.';
+  String get levelBody => 'Ajustamos pesos y descansos a tu nivel.';
 
   @override
   String get levelBeginner => 'Novato';
@@ -145,7 +145,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get almostDone => 'Casi listo';
 
   @override
-  String get nameTitle => '¿CÓMO TE LLAMAMOS?';
+  String get nameTitle => '¿CÓMO TE|LLAMAMOS?';
 
   @override
   String get yourName => 'Tu nombre';
@@ -502,4 +502,469 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get equipDipBars => 'Paralelas';
+
+  @override
+  String get notifTitle1 => 'QUE NO SE TE';
+
+  @override
+  String get notifTitle2 => 'PASE EL DÍA.';
+
+  @override
+  String get notifBody => 'Un recordatorio a la hora de tu entreno. Nada más.';
+
+  @override
+  String get notifEnable => 'ACTIVAR RECORDATORIOS';
+
+  @override
+  String get notNow => 'Ahora no';
+
+  @override
+  String get addSet => 'AÑADIR SERIE';
+
+  @override
+  String get change => 'Cambiar';
+
+  @override
+  String get colKg => 'KG';
+
+  @override
+  String get colReps => 'REPS';
+
+  @override
+  String get colSet => 'SERIE';
+
+  @override
+  String get discardWorkout => 'Descartar entreno';
+
+  @override
+  String get doneLabel => 'Hecha';
+
+  @override
+  String get dragHint => 'Desliza el peso ← → para ±2,5 kg · Desliza la fila ← para borrar';
+
+  @override
+  String exerciseOf(Object n, Object total, Object time) {
+    return 'EJERCICIO $n DE $total · $time';
+  }
+
+  @override
+  String get exercisesTitle => 'Ejercicios';
+
+  @override
+  String finishBody(Object done, Object total) {
+    return '$done de $total series hechas. Lo que falte no cuenta.';
+  }
+
+  @override
+  String get finishConfirm => 'TERMINAR';
+
+  @override
+  String get finishQuestion => '¿Terminar entreno?';
+
+  @override
+  String get finishWorkout => 'TERMINAR ENTRENO';
+
+  @override
+  String get firstTime => 'Primera vez: elige tu peso';
+
+  @override
+  String get keepGoing => 'SEGUIR';
+
+  @override
+  String markSet(Object n) {
+    return 'Marcar serie $n como hecha';
+  }
+
+  @override
+  String get nextExercise => 'SIGUIENTE EJERCICIO';
+
+  @override
+  String get notes => 'Notas';
+
+  @override
+  String get notesHint => 'Agarre, sensaciones, ajustes de máquina…';
+
+  @override
+  String get optional => 'Opcional';
+
+  @override
+  String prDelta(Object delta, Object set) {
+    return '+$delta kg vs tu mejor marca · $set';
+  }
+
+  @override
+  String prE1rm(Object kg) {
+    return '1RM ESTIMADO $kg KG';
+  }
+
+  @override
+  String prMaxKg(Object kg) {
+    return 'PESO MÁXIMO $kg KG';
+  }
+
+  @override
+  String prRepsAt(Object reps, Object kg) {
+    return '$reps REPS CON $kg KG';
+  }
+
+  @override
+  String get prRow => 'Récord';
+
+  @override
+  String get prTitle => '¡RÉCORD!';
+
+  @override
+  String previousSet(Object value) {
+    return 'Anterior: $value';
+  }
+
+  @override
+  String get restLabel => 'DESCANSO';
+
+  @override
+  String restNext(Object next) {
+    return 'Siguiente: $next';
+  }
+
+  @override
+  String rirN(Object n) {
+    return 'RIR $n';
+  }
+
+  @override
+  String get rirQuestion => '¿CUÁNTAS TE QUEDABAN? (RIR)';
+
+  @override
+  String get save => 'GUARDAR';
+
+  @override
+  String get setDeleted => 'Serie borrada';
+
+  @override
+  String setDoneCta(Object value) {
+    return 'SERIE HECHA · $value';
+  }
+
+  @override
+  String setN(Object n) {
+    return 'Serie $n';
+  }
+
+  @override
+  String get setTypeTitle => 'Tipo de serie';
+
+  @override
+  String get setTypeDrop => 'Drop set';
+
+  @override
+  String get setTypeDropBody => 'Baja el peso sin descanso';
+
+  @override
+  String get setTypeFailure => 'Al fallo';
+
+  @override
+  String get setTypeFailureBody => 'Hasta no poder otra rep';
+
+  @override
+  String get setTypeNormal => 'Normal';
+
+  @override
+  String get setTypeNormalBody => 'Cuenta para volumen y récords';
+
+  @override
+  String get setTypeWarmup => 'Calentamiento';
+
+  @override
+  String get setTypeWarmupBody => 'No cuenta para volumen ni récords';
+
+  @override
+  String get setTypeFooter => 'Toca el número de serie para cambiar su tipo.';
+
+  @override
+  String setTypeOf(Object n) {
+    return 'Tipo de la serie $n';
+  }
+
+  @override
+  String get skipRest => 'SALTAR';
+
+  @override
+  String get suggestedLabel => 'Sugerido: sube un poco';
+
+  @override
+  String supersetTag(Object g) {
+    return 'SUPERSERIE $g';
+  }
+
+  @override
+  String upNext(Object name) {
+    return 'Siguiente: $name';
+  }
+
+  @override
+  String get workoutOptions => 'Opciones del entreno';
+
+  @override
+  String get copied => 'Resumen copiado';
+
+  @override
+  String get done => 'LISTO';
+
+  @override
+  String get durationLabel => 'Duración';
+
+  @override
+  String get newPrTitle => '¡NUEVO|RÉCORD!';
+
+  @override
+  String get otherPrs => 'Otros récords hoy';
+
+  @override
+  String prCardKicker(Object name) {
+    return 'NUEVO PR · $name';
+  }
+
+  @override
+  String sessionDoneKicker(Object min) {
+    return 'SESIÓN COMPLETA · $min MIN';
+  }
+
+  @override
+  String get sessionDoneTitle => 'SESIÓN|COMPLETA.';
+
+  @override
+  String get setsLabel => 'Series';
+
+  @override
+  String get share => 'COMPARTIR';
+
+  @override
+  String shareText(Object routine, Object min, Object kg, Object sets) {
+    return 'SQWAT · $routine: $min min, $kg kg, $sets series. Hoy no se negoció nada.';
+  }
+
+  @override
+  String streakLine(Object days) {
+    return 'Racha de $days días. Sigue así.';
+  }
+
+  @override
+  String get volumeLabel => 'Volumen';
+
+  @override
+  String get todayFree => 'ENTRENO LIBRE';
+
+  @override
+  String get todayFreeBody => 'Sin rutina asignada hoy. Elige una en Entrenos.';
+
+  @override
+  String get hello => 'Hola';
+
+  @override
+  String helloName(Object name) {
+    return 'Hola, $name';
+  }
+
+  @override
+  String get reminders => 'Recordatorios';
+
+  @override
+  String todayDay(Object name) {
+    return 'DÍA DE $name';
+  }
+
+  @override
+  String streakTitle(Object days) {
+    return '$days DÍAS';
+  }
+
+  @override
+  String get streakSub => 'Racha activa. No la sueltes.';
+
+  @override
+  String get inProgress => 'EN CURSO';
+
+  @override
+  String todayMeta(Object exercises, Object min, Object sets) {
+    return '$exercises ejercicios · $min min · $sets series';
+  }
+
+  @override
+  String get continueWorkout => 'CONTINUAR';
+
+  @override
+  String get weekVolume => 'Volumen sem.';
+
+  @override
+  String get prLabel => 'Último PR';
+
+  @override
+  String prOf(Object name) {
+    return 'PR $name';
+  }
+
+  @override
+  String get footerTagline => 'Baja hondo, sube fuerte.';
+
+  @override
+  String get restDayKicker => 'HOY TOCA';
+
+  @override
+  String get restDayTitle => 'DESCANSAR.';
+
+  @override
+  String get restDayBody => 'El músculo crece cuando paras.';
+
+  @override
+  String get trainAnyway => 'ENTRENAR IGUAL';
+
+  @override
+  String get startWorkout => 'EMPEZAR';
+
+  @override
+  String get last7Days => 'Últimos 7 días';
+
+  @override
+  String get last12Weeks => 'Últimas 12 semanas';
+
+  @override
+  String get last12Months => 'Últimos 12 meses';
+
+  @override
+  String get progressTitle => 'PROGRESO';
+
+  @override
+  String get noProgressTitle => 'Aún sin datos';
+
+  @override
+  String get noProgressBody => 'Registra tu primera sesión y aquí verás cómo subes.';
+
+  @override
+  String get week => 'Semana';
+
+  @override
+  String get month => 'Mes';
+
+  @override
+  String get year => 'Año';
+
+  @override
+  String bestSetOf(Object name) {
+    return '$name · MEJOR SERIE';
+  }
+
+  @override
+  String get todayShort => 'HOY';
+
+  @override
+  String get sessionsLabel => 'Sesiones';
+
+  @override
+  String vsPrevious(Object n) {
+    return '$n vs anterior';
+  }
+
+  @override
+  String get consistency => 'Constancia';
+
+  @override
+  String bestStreakN(Object n) {
+    return 'mejor racha $n d';
+  }
+
+  @override
+  String get volumePerDay => 'VOLUMEN POR DÍA';
+
+  @override
+  String unlockedOf(Object n, Object total) {
+    return '$n de $total desbloqueados';
+  }
+
+  @override
+  String get achievementsTitle => 'LOGROS';
+
+  @override
+  String unlockedOn(Object date) {
+    return 'Desbloqueado el $date';
+  }
+
+  @override
+  String get locked => 'Bloqueado';
+
+  @override
+  String get lastAchievement => 'ÚLTIMO LOGRO';
+
+  @override
+  String get nextAchievement => 'PRÓXIMO LOGRO';
+
+  @override
+  String get athlete => 'Atleta';
+
+  @override
+  String levelDays(Object level, Object days) {
+    return '$level · $days días/sem';
+  }
+
+  @override
+  String streakTag(Object n) {
+    return 'RACHA $n';
+  }
+
+  @override
+  String sessionsTag(Object n) {
+    return '$n SESIONES';
+  }
+
+  @override
+  String get settings => 'AJUSTES';
+
+  @override
+  String get restNotifications => 'Avisos de descanso';
+
+  @override
+  String get sounds => 'Sonidos';
+
+  @override
+  String get vibration => 'Vibración';
+
+  @override
+  String get defaultRest => 'Descanso por defecto';
+
+  @override
+  String get trainingDays => 'Días de entreno';
+
+  @override
+  String get exportCsv => 'Exportar datos (CSV)';
+
+  @override
+  String get localBackup => 'Copia de seguridad local';
+
+  @override
+  String get comingPhase2 => 'Llega en la fase 2.';
+
+  @override
+  String get profileFooter => 'SQWAT 1.0 · Tus datos viven en este teléfono.';
+
+  @override
+  String get progressPrs => 'TUS RÉCORDS';
+
+  @override
+  String get progressCalendar => 'CALENDARIO';
+
+  @override
+  String get progressHistory => 'HISTORIAL';
+
+  @override
+  String historySets(Object n) {
+    return '$n series';
+  }
+
+  @override
+  String get errorTitle => 'ALGO FALLÓ';
+
+  @override
+  String get errorBody => 'No perdiste nada: tus series ya están guardadas. Prueba otra vez.';
+
+  @override
+  String get retry => 'REINTENTAR';
 }

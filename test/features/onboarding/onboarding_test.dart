@@ -21,7 +21,7 @@ void main() {
     });
   });
 
-  testWidgets('recorre los 4 pasos, guarda todo y entra a Hoy', (t) async {
+  testWidgets('recorre los 5 pasos, guarda todo y entra a Hoy', (t) async {
     final db = await seededDb(t, onboarded: false);
     final c = await pumpSqwat(t, db);
 
@@ -29,24 +29,29 @@ void main() {
     await t.tap(find.text('EMPEZAR'));
     await settle(t);
 
-    expect(find.text('¿A QUÉ VIENES?'), findsOneWidget);
+    expect(find.text('¿A QUÉ\nVIENES?'), findsOneWidget);
     await t.tap(find.text('GANAR FUERZA'));
     await t.pump();
     await t.tap(find.text('SIGUIENTE'));
     await settle(t);
 
-    expect(find.text('¿CUÁNTO LLEVAS?'), findsOneWidget);
+    expect(find.text('¿CUÁNTO\nLLEVAS?'), findsOneWidget);
     await t.tap(find.text('INTERMEDIO'));
     await t.tap(find.text('4'));
+    await t.pump();
+    await t.tap(find.text('LISTO, A ENTRENAR'));
+    await settle(t);
+
+    expect(find.text('¿CÓMO TE\nLLAMAMOS?'), findsOneWidget);
+    await t.enterText(find.byKey(const Key('onboarding-name')), '  Miller ');
+    await t.tap(find.text('LB'));
     await t.pump();
     await t.tap(find.text('SIGUIENTE'));
     await settle(t);
 
-    expect(find.text('¿CÓMO TE LLAMAMOS?'), findsOneWidget);
-    await t.enterText(find.byKey(const Key('onboarding-name')), '  Miller ');
-    await t.tap(find.text('LB'));
-    await t.pump();
-    await t.tap(find.text('LISTO, A ENTRENAR'));
+    // F01-06: permiso de notificaciones (en tests es un no-op).
+    expect(find.text('ACTIVAR RECORDATORIOS'), findsOneWidget);
+    await t.tap(find.text('Ahora no'));
     await settle(t, rounds: 4);
 
     late final ({String? name, String goal, String? level, int? days, String units, bool done}) p;

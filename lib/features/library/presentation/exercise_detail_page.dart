@@ -84,7 +84,7 @@ class ExerciseDetailPage extends ConsumerWidget {
               padding: const EdgeInsets.all(SqSpace.screen),
               child: SqButton(
                 label: l.addToRoutine,
-                icon: Icons.add,
+                icon: SqIcons.mas,
                 onPressed: () => showSqSheet<void>(
                   context,
                   title: l.addToRoutine,
@@ -181,7 +181,7 @@ class _GenericEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return SqEmptyState(icon: Icons.menu_book, title: l.noSheetTitle, body: l.noSheetBody);
+    return SqEmptyState(art: SqArt.emptyPrs, title: l.noSheetTitle, body: l.noSheetBody);
   }
 }
 

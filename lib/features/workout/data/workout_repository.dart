@@ -1,0 +1,333 @@
+import 'package:drift/drift.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../../core/db/app_database.dart';
+import '../../../core/db/db_providers.dart';
+import '../domain/pr_detector.dart';
+import '../domain/progression.dart';
+import '../domain/set_type.dart';
+
+/// Un ejercicio dentro de la sesión activa (lo que pinta el logger).
+class PlannedExercise {
+  const PlannedExercise({
+    required this.exerciseId,
+    required this.name,
+    required this.sets,
+    required this.reps,
+    required this.restSec,
+    this.kg,
+    this.supersetGroup,
+    this.notes,
+  });
+
+  final String exerciseId;
+  final String name;
+  final int sets;
+  final int reps;
+  final int restSec;
+  final double? kg;
+  final int? supersetGroup;
+  final String? notes;
+}
+
+/// Resultado de guardar una serie.
+class LoggedSet {
+  const LoggedSet({required this.id, required this.hits});
+  final String id;
+  final List<PrHit> hits;
+}
+
+/// Récord batido en una sesión, con nombre para el resumen.
+class SessionPr {
+  const SessionPr({
+    required this.exerciseName,
+    required this.kg,
+    required this.reps,
+    required this.e1rm,
+    required this.previousE1rm,
+  });
+  final String exerciseName;
+  final double kg;
+  final int reps;
+  final double e1rm;
+  final double? previousE1rm;
+}
+
+class SessionSummary {
+  const SessionSummary({
+    required this.sessionId,
+    required this.routineName,
+    required this.duration,
+    required this.volumeKg,
+    required this.sets,
+    required this.prs,
+  });
+  final String sessionId;
+  final String? routineName;
+  final Duration duration;
+  final double volumeKg;
+  final int sets;
+  final List<SessionPr> prs;
+}
+
+/// Repositorio del entrenamiento activo (tareas 1.16–1.19).
+///
+/// Aprenderás:
+/// - **Escritura incremental**: cada serie se guarda EN EL MOMENTO. Si el móvil se
+///   apaga a mitad, no pierdes nada y Hoy ofrece "Continuar".
+/// - Los récords son una caché: tras borrar una serie se reconstruyen desde set_logs.
+/// - Ids deterministas en `personal_records` (`ejercicio:tipo:kg`) → upsert limpio.
+class WorkoutRepository {
+  WorkoutRepository(this._db, {Uuid uuid = const Uuid(), DateTime Function()? clock})
+    : _uuid = uuid,
+      _now = clock ?? DateTime.now;
+
+  final AppDatabase _db;
+  final Uuid _uuid;
+  final DateTime Function() _now;
+
+  DateTime now() => _now();
+
+  Future<Session?> activeSession() => _db.sessionsDao.activeSession();
+
+  Stream<Session?> watchActiveSession() =>
+      (_db.select(_db.sessions)
+            ..where((s) => s.endedAt.isNull())
+            ..orderBy([(s) => OrderingTerm.desc(s.startedAt)])
+            ..limit(1))
+          .watchSingleOrNull();
+
+  /// Empieza una sesión desde una rutina (o vacía). Si ya hay una en curso, la devuelve.
+  Future<String> start(String? routineId) async {
+    final active = await activeSession();
+    if (active != null) return active.id;
+    final id = _uuid.v4();
+    await _db.sessionsDao.startSession(
+      SessionsCompanion.insert(id: id, routineId: Value(routineId), startedAt: _now()),
+    );
+    return id;
+  }
+
+  Future<Session> session(String id) =>
+      (_db.select(_db.sessions)..where((s) => s.id.equals(id))).getSingle();
+
+  Future<String?> routineName(String? routineId) async =>
+      routineId == null ? null : (await _db.routinesDao.routineById(routineId))?.name;
+
+  /// Plan de la sesión a partir de la rutina, con la sugerencia ya aplicada como kg.
+  Future<List<PlannedExercise>> plan(String sessionId) async {
+    final s = await session(sessionId);
+    if (s.routineId == null) return const [];
+    final items = await _db.routinesDao.itemsOf(s.routineId!);
+    return [
+      for (final it in items)
+        PlannedExercise(
+          exerciseId: it.exercise.id,
+          name: it.exercise.nameEs,
+          sets: it.item.sets,
+          reps: it.item.reps,
+          restSec: it.item.restSec,
+          kg: it.item.weightKg,
+          supersetGroup: it.item.supersetGroup,
+          notes: it.item.notes,
+        ),
+    ];
+  }
+
+  Future<String> exerciseName(String id) async =>
+      (await (_db.select(_db.exercises)..where((e) => e.id.equals(id))).getSingle()).nameEs;
+
+  /// Series de la ÚLTIMA sesión (terminada o no, distinta de la actual) con ese ejercicio.
+  Future<List<PrevSet>> previousSets(String exerciseId, {String? excludeSession}) async {
+    final rows = await _db
+        .customSelect(
+          'SELECT l.kg, l.reps, l.set_type FROM set_logs l '
+          'WHERE l.exercise_id = ?1 AND l.session_id = ('
+          '  SELECT l2.session_id FROM set_logs l2 '
+          '  WHERE l2.exercise_id = ?1 AND l2.session_id != ?2 '
+          '  ORDER BY l2.done_at DESC LIMIT 1) '
+          'ORDER BY l.set_index',
+          variables: [Variable.withString(exerciseId), Variable.withString(excludeSession ?? '')],
+          readsFrom: {_db.setLogs},
+        )
+        .get();
+    return [
+      for (final r in rows)
+        PrevSet(
+          kg: r.read<double>('kg'),
+          reps: r.read<int>('reps'),
+          type: SetType.fromCode(r.read<String>('set_type')),
+        ),
+    ];
+  }
+
+  Stream<List<SetLog>> watchSets(String sessionId) => _db.sessionsDao.watchSets(sessionId);
+
+  Future<List<PrRecord>> records(String exerciseId) async => [
+    for (final r in await _db.sessionsDao.recordsFor(exerciseId))
+      PrRecord(kind: PrKind.fromCode(r.kind), value: r.value, kg: r.kg),
+  ];
+
+  /// Guarda una serie, detecta récords y actualiza la caché (todo en una transacción).
+  Future<LoggedSet> logSet({
+    required String sessionId,
+    required String exerciseId,
+    required int setIndex,
+    required double kg,
+    required int reps,
+    SetType type = SetType.normal,
+    int? rir,
+    int? supersetGroup,
+    int? restTakenSec,
+  }) => _db.transaction(() async {
+    final current = await records(exerciseId);
+    final hits = PrDetector.detect(kg: kg, reps: reps, type: type, current: current);
+    final id = _uuid.v4();
+    final at = _now();
+    await _db.sessionsDao.logSet(
+      SetLogsCompanion.insert(
+        id: id,
+        sessionId: sessionId,
+        exerciseId: exerciseId,
+        setIndex: setIndex,
+        kg: kg,
+        reps: reps,
+        setType: Value(type.code),
+        rir: Value(rir),
+        isPr: Value(hits.isNotEmpty),
+        e1rm: Value(type.countsForStats ? Progression.e1rm(kg, reps) : 0),
+        supersetGroup: Value(supersetGroup),
+        restTakenSec: Value(restTakenSec),
+        doneAt: at,
+      ),
+    );
+    for (final r in PrDetector.updated(kg: kg, reps: reps, type: type, current: current)) {
+      await _upsertRecord(exerciseId, r, id, at);
+    }
+    return LoggedSet(id: id, hits: hits);
+  });
+
+  Future<void> _upsertRecord(String exerciseId, PrRecord r, String? setId, DateTime at) =>
+      _db.sessionsDao.upsertRecord(
+        PersonalRecordsCompanion.insert(
+          id: '$exerciseId:${r.kind.code}:${r.kg ?? ''}',
+          exerciseId: exerciseId,
+          kind: r.kind.code,
+          value: r.value,
+          kg: Value(r.kg),
+          setLogId: Value(setId),
+          achievedAt: at,
+        ),
+      );
+
+  /// Cambia el RIR de una serie ya guardada (la tarjeta RIR aparece DESPUÉS del ✓).
+  Future<void> setRir(String setId, int? rir) => (_db.update(
+    _db.setLogs,
+  )..where((l) => l.id.equals(setId))).write(SetLogsCompanion(rir: Value(rir)));
+
+  Future<SetLog?> setById(String id) =>
+      (_db.select(_db.setLogs)..where((l) => l.id.equals(id))).getSingleOrNull();
+
+  /// Borra una serie (deslizar). Devuelve la fila para poder DESHACER.
+  Future<SetLog?> deleteSet(String id) => _db.transaction(() async {
+    final row = await setById(id);
+    if (row == null) return null;
+    await (_db.delete(_db.setLogs)..where((l) => l.id.equals(id))).go();
+    await rebuildRecords(row.exerciseId);
+    return row;
+  });
+
+  Future<void> restoreSet(SetLog row) => _db.transaction(() async {
+    await _db.into(_db.setLogs).insert(row);
+    await rebuildRecords(row.exerciseId);
+  });
+
+  /// Reconstruye los récords de un ejercicio desde cero (sin calentamiento).
+  Future<void> rebuildRecords(String exerciseId) async {
+    await (_db.delete(_db.personalRecords)..where((r) => r.exerciseId.equals(exerciseId))).go();
+    final sets =
+        await (_db.select(_db.setLogs)
+              ..where((l) => l.exerciseId.equals(exerciseId) & l.setType.equals('warmup').not())
+              ..orderBy([(l) => OrderingTerm.asc(l.doneAt)]))
+            .get();
+    var current = <PrRecord>[];
+    for (final s in sets) {
+      final up = PrDetector.updated(
+        kg: s.kg,
+        reps: s.reps,
+        type: SetType.fromCode(s.setType),
+        current: current,
+      );
+      for (final r in up) {
+        current = [...current.where((c) => !(c.kind == r.kind && c.kg == r.kg)), r];
+        await _upsertRecord(exerciseId, r, s.id, s.doneAt);
+      }
+    }
+  }
+
+  /// Termina la sesión y prepara el resumen (F04-02 / F17-07).
+  Future<SessionSummary> finish(String sessionId) async {
+    final end = _now();
+    final volume = await _db.sessionsDao.finishSession(sessionId, end);
+    return summary(sessionId, volumeKg: volume);
+  }
+
+  Future<SessionSummary> summary(String sessionId, {double? volumeKg}) async {
+    final s = await session(sessionId);
+    final sets = await (_db.select(_db.setLogs)..where((l) => l.sessionId.equals(sessionId))).get();
+    final prs = <SessionPr>[];
+    final byExercise = <String, SetLog>{};
+    for (final l in sets.where((l) => l.isPr)) {
+      final b = byExercise[l.exerciseId];
+      if (b == null || l.e1rm > b.e1rm) byExercise[l.exerciseId] = l;
+    }
+    for (final l in byExercise.values) {
+      final prev = await _db
+          .customSelect(
+            'SELECT MAX(e1rm) m FROM set_logs WHERE exercise_id = ? AND session_id != ? '
+            "AND set_type != 'warmup'",
+            variables: [Variable.withString(l.exerciseId), Variable.withString(sessionId)],
+          )
+          .getSingle();
+      prs.add(
+        SessionPr(
+          exerciseName: await exerciseName(l.exerciseId),
+          kg: l.kg,
+          reps: l.reps,
+          e1rm: l.e1rm,
+          previousE1rm: prev.read<double?>('m'),
+        ),
+      );
+    }
+    prs.sort((a, b) => (b.e1rm - (b.previousE1rm ?? 0)).compareTo(a.e1rm - (a.previousE1rm ?? 0)));
+    return SessionSummary(
+      sessionId: sessionId,
+      routineName: await routineName(s.routineId),
+      duration: (s.endedAt ?? _now()).difference(s.startedAt),
+      volumeKg:
+          volumeKg ??
+          sets
+              .where((l) => SetType.fromCode(l.setType).countsForStats)
+              .fold<double>(0, (a, l) => a + l.kg * l.reps),
+      sets: sets.length,
+      prs: prs,
+    );
+  }
+
+  Future<void> saveNotes(String sessionId, String notes) => (_db.update(
+    _db.sessions,
+  )..where((s) => s.id.equals(sessionId))).write(SessionsCompanion(notes: Value(notes)));
+
+  /// Descarta una sesión sin series (o si el usuario lo pide).
+  Future<void> discard(String sessionId) =>
+      (_db.delete(_db.sessions)..where((s) => s.id.equals(sessionId))).go();
+}
+
+final workoutRepositoryProvider = Provider<WorkoutRepository>(
+  (ref) => WorkoutRepository(ref.watch(databaseProvider)),
+);
+
+final activeSessionProvider = StreamProvider<Session?>(
+  (ref) => ref.watch(workoutRepositoryProvider).watchActiveSession(),
+);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/sqwat_theme.dart';
+import 'sq_icon.dart';
 
 /// Stepper compacto para filas de lista (series · reps en el constructor, F03-08).
 /// Botones de 40 dp: más pequeño que [SqStepper] pero sigue siendo cómodo.
@@ -20,7 +21,7 @@ class SqMiniStepper extends StatelessWidget {
   final int min;
   final int max;
 
-  Widget _btn(BuildContext context, IconData icon, int delta, String semantic) {
+  Widget _btn(BuildContext context, String icon, int delta, String semantic) {
     final c = context.sq;
     final next = value + delta;
     final enabled = next >= min && next <= max;
@@ -37,7 +38,8 @@ class SqMiniStepper extends StatelessWidget {
             color: c.bgRaised,
             borderRadius: BorderRadius.circular(SqRadius.sm),
           ),
-          child: Icon(icon, size: 18, color: enabled ? c.textPrimary : c.textMuted),
+          alignment: Alignment.center,
+          child: SqIcon(icon, size: 18, color: enabled ? c.textPrimary : c.textMuted),
         ),
       ),
     );
@@ -52,7 +54,7 @@ class SqMiniStepper extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _btn(context, Icons.remove, -1, 'Disminuir $label'),
+            _btn(context, SqIcons.menos, -1, 'Disminuir $label'),
             Semantics(
               label: '$label, $value',
               excludeSemantics: true,
@@ -65,7 +67,7 @@ class SqMiniStepper extends StatelessWidget {
                 ),
               ),
             ),
-            _btn(context, Icons.add, 1, 'Aumentar $label'),
+            _btn(context, SqIcons.mas, 1, 'Aumentar $label'),
           ],
         ),
         const SizedBox(height: 2),

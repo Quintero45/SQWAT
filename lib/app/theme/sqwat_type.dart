@@ -14,6 +14,9 @@ class SqwatType extends ThemeExtension<SqwatType> {
     required this.bodyL,
     required this.bodyM,
     required this.label,
+    required this.button,
+    required this.kicker,
+    required this.caps,
   });
 
   final TextStyle displayXl;
@@ -23,6 +26,15 @@ class SqwatType extends ThemeExtension<SqwatType> {
   final TextStyle bodyL;
   final TextStyle bodyM;
   final TextStyle label;
+
+  /// Etiqueta de botón: Barlow Black Italic 20, tracking 0,6 (Figma `btn`).
+  final TextStyle button;
+
+  /// Antetítulo Volt sobre los títulos grandes: Manrope 800, 13, tracking 2.
+  final TextStyle kicker;
+
+  /// Mayúsculas pequeñas de tarjetas/secciones: Manrope 800, 11, tracking 1,2.
+  final TextStyle caps;
 
   static const display = 'BarlowCondensed';
   static const body = 'Manrope';
@@ -51,6 +63,21 @@ class SqwatType extends ThemeExtension<SqwatType> {
       letterSpacing: 1.2,
       color: c,
     ),
+    button: _display(20, c).copyWith(letterSpacing: 0.6, height: 1),
+    kicker: TextStyle(
+      fontFamily: body,
+      fontSize: 13,
+      fontWeight: FontWeight.w800,
+      letterSpacing: 2,
+      color: c,
+    ),
+    caps: TextStyle(
+      fontFamily: body,
+      fontSize: 11,
+      fontWeight: FontWeight.w800,
+      letterSpacing: 1.2,
+      color: c,
+    ),
   );
 
   @override
@@ -68,6 +95,9 @@ class SqwatType extends ThemeExtension<SqwatType> {
       bodyL: l(bodyL, other.bodyL),
       bodyM: l(bodyM, other.bodyM),
       label: l(label, other.label),
+      button: l(button, other.button),
+      kicker: l(kicker, other.kicker),
+      caps: l(caps, other.caps),
     );
   }
 }
