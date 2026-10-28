@@ -37,6 +37,17 @@ class ExercisesDao extends DatabaseAccessor<AppDatabase> with _$ExercisesDaoMixi
     return q.map((r) => r.readTable(exercises)).get();
   }
 
+  /// Todas las relaciones músculo (para filtrar la biblioteca sin N consultas).
+  Stream<List<ExerciseMuscle>> watchAllMuscles() => select(exerciseMuscles).watch();
+
+  Stream<Exercise?> watchById(String id) =>
+      (select(exercises)..where((e) => e.id.equals(id))).watchSingleOrNull();
+
+  Future<void> insertCustom(ExercisesCompanion e) => into(exercises).insert(e);
+
+  Future<bool> slugExists(String slug) async =>
+      (await (select(exercises)..where((e) => e.slug.equals(slug))).getSingleOrNull()) != null;
+
   Future<Exercise?> byId(String id) =>
       (select(exercises)..where((e) => e.id.equals(id))).getSingleOrNull();
 
