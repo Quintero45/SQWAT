@@ -1957,6 +1957,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Comodín de este mes: ya usado.'**
   String get freezeUsed;
+
+  /// No description provided for @achievementUnlocked.
+  ///
+  /// In es, this message translates to:
+  /// **'LOGRO DESBLOQUEADO'**
+  String get achievementUnlocked;
+
+  /// No description provided for @achievementContinue.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir'**
+  String get achievementContinue;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

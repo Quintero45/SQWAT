@@ -14,6 +14,7 @@ import 'core/feedback/audio_player.dart';
 import 'core/feedback/feedback_settings.dart';
 import 'core/feedback/sq_feedback.dart';
 import 'core/notifications/notifications.dart';
+import 'features/achievements/data/achievements_repository.dart';
 
 /// Arranque: abre la BD, aplica el seed (solo si hace falta), carga los ajustes de
 /// sonido/vibración, prepara las notificaciones e inyecta todo.
@@ -24,6 +25,12 @@ Future<void> main() async {
   final db = AppDatabase(openAppConnection());
   await SeedLoader(db, () => rootBundle.loadString('assets/seed/seed_v1.json')).run();
   await loadFeedbackSettings(db);
+  // Logros ya merecidos (p. ej. al actualizar desde 0.1): se guardan sin modal.
+  try {
+    await AchievementsRepository(db).sync(seen: true);
+  } on Object catch (e) {
+    debugPrint('achievements backfill: $e');
+  }
   SqFeedback.player = AudioplayersSoundPlayer();
   SqFeedback.vibrator = PackageVibrator();
   final SqNotifications notifications = Platform.isAndroid

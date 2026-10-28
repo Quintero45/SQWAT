@@ -1090,4 +1090,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get freezeUsed => 'Comodín de este mes: ya usado.';
+
+  @override
+  String get achievementUnlocked => 'LOGRO DESBLOQUEADO';
+
+  @override
+  String get achievementContinue => 'Seguir';
 }

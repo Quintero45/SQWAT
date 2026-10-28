@@ -654,5 +654,7 @@
   "ruleMiss": "Saltarte un día de entreno la rompe.",
   "ruleFreeze": "1 comodín por mes para salvarla.",
   "freezeAvailable": "Comodín de este mes: disponible. Se usa solo si fallas un día.",
-  "freezeUsed": "Comodín de este mes: ya usado."
+  "freezeUsed": "Comodín de este mes: ya usado.",
+  "achievementUnlocked": "LOGRO DESBLOQUEADO",
+  "achievementContinue": "Seguir"
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../achievements/presentation/unlock_modal.dart';
 import '../../stats/data/stats_repository.dart';
 import '../data/workout_repository.dart';
 import '../domain/progression.dart';
@@ -16,13 +19,37 @@ final _summaryProvider = FutureProvider.autoDispose.family<SessionSummary, Strin
 );
 
 /// Resumen de sesión (Figma F04-02 sin récord / F17-07 con récord).
-class SummaryPage extends ConsumerWidget {
+class SummaryPage extends ConsumerStatefulWidget {
   const SummaryPage({required this.sessionId, super.key});
 
   final String sessionId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SummaryPage> createState() => _SummaryPageState();
+}
+
+class _SummaryPageState extends ConsumerState<SummaryPage> {
+  String get sessionId => widget.sessionId;
+
+  Timer? _celebrate;
+
+  @override
+  void initState() {
+    super.initState();
+    // Los logros nuevos se celebran sobre el resumen (F08-03), tras su animación.
+    _celebrate = Timer(const Duration(milliseconds: 900), () {
+      if (mounted) celebrateAchievements(context, ref);
+    });
+  }
+
+  @override
+  void dispose() {
+    _celebrate?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final c = context.sq;
     final l = AppLocalizations.of(context);
     final sum = ref.watch(_summaryProvider(sessionId)).value;

@@ -68,6 +68,20 @@ void main() {
     await settle(t, rounds: 6);
     expect(find.text('SESIÓN\nCOMPLETA.'), findsOneWidget);
 
+    // F08-03: el primer entreno desbloquea PRIMERA SESIÓN (una sola vez).
+    await t.pump(const Duration(seconds: 1));
+    await settle(t, rounds: 6);
+    expect(find.text('LOGRO DESBLOQUEADO'), findsOneWidget);
+    // Puede haber varios a la vez (p. ej. PRIMER PR): se muestran en cola.
+    var sawFirst = false;
+    for (var i = 0; i < 5 && find.text('Seguir').evaluate().isNotEmpty; i++) {
+      sawFirst |= find.text('PRIMERA SESIÓN').evaluate().isNotEmpty;
+      await t.tap(find.text('Seguir').last);
+      await settle(t, rounds: 4);
+    }
+    expect(sawFirst, isTrue);
+    expect(find.text('LOGRO DESBLOQUEADO'), findsNothing);
+
     late Session? active;
     await t.runAsync(() async => active = await c.read(workoutRepositoryProvider).activeSession());
     expect(active, isNull);

@@ -104,3 +104,26 @@ class _PolyPainter extends CustomPainter {
   @override
   bool shouldRepaint(_PolyPainter o) => o.color != color || o.points != points;
 }
+
+/// Hexágono de punta arriba de las insignias de logros (F08-01 / F08-03).
+class SqHexagon extends CustomPainter {
+  const SqHexagon({required this.color});
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final q = s.height * 14 / 58;
+    final p = Path()
+      ..moveTo(s.width / 2, 0)
+      ..lineTo(s.width, q)
+      ..lineTo(s.width, s.height - q)
+      ..lineTo(s.width / 2, s.height)
+      ..lineTo(0, s.height - q)
+      ..lineTo(0, q)
+      ..close();
+    canvas.drawPath(p, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(SqHexagon o) => o.color != color;
+}

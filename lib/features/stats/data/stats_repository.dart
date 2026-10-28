@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/utils/clock.dart';
+import '../../achievements/domain/catalog.dart';
 import '../../streak/domain/streak.dart';
 import '../domain/stats.dart';
 
@@ -25,6 +26,8 @@ class StatsSnapshot {
     required this.bestLifts,
     required this.dailyVolume,
     this.streakResult,
+    this.facts,
+    this.stored = const {},
   });
 
   final List<SessionStat> sessions;
@@ -48,13 +51,27 @@ class StatsSnapshot {
 
   int get sessionCount => sessions.length;
 
-  List<Achievement> get achievements => computeAchievements(
-    sessions: sessions,
-    prCount: prCount,
-    firstPrAt: firstPrAt,
-    maxLiftKg: bestLifts.fold(0, (m, b) => b.maxKg > m ? b.maxKg : m),
-    bestStreak: bestStreak,
-  );
+  /// Hechos para el catálogo de logros (NULL en estados de carga).
+  final AchievementFacts? facts;
+
+  /// Logros ya guardados en BD: id → fecha de desbloqueo.
+  final Map<String, DateTime> stored;
+
+  /// Catálogo completo con su estado (guardado manda; si no, lo calculado).
+  List<Achievement> get achievements {
+    final computed = facts == null ? const <String, DateTime>{} : evaluateAchievements(facts!);
+    return [
+      for (final d in achievementCatalog)
+        Achievement(
+          id: d.id,
+          title: d.title,
+          description: d.description,
+          icon: d.icon,
+          unlocked: stored.containsKey(d.id) || computed.containsKey(d.id),
+          unlockedAt: stored[d.id] ?? computed[d.id],
+        ),
+    ];
+  }
 
   int sessionsIn(DateTime from, DateTime to) =>
       sessions.where((s) => !s.startedAt.isBefore(from) && s.startedAt.isBefore(to)).length;
@@ -77,6 +94,9 @@ class StatsRepository {
           _db.weekPlanDays,
           _db.streakFreezes,
           _db.achievements,
+          _db.bodyWeights,
+          _db.measurements,
+          _db.progressPhotos,
         },
       )
       .watch()
@@ -151,6 +171,34 @@ class StatsRepository {
     }
     final f = prAgg.data['f'];
     final streak = await _streak(days, now);
+    DateTime dt(Object? v) => _db.typeMapping.read(DriftSqlType.dateTime, v)!;
+    final prDates = [
+      for (final r
+          in await _db
+              .customSelect(
+                'SELECT done_at FROM set_logs WHERE is_pr = 1 ORDER BY done_at',
+                readsFrom: {_db.setLogs},
+              )
+              .get())
+        dt(r.data['done_at']),
+    ];
+    Future<int> count(String sql) async => (await _db.customSelect(sql).getSingle()).read<int>('c');
+    final facts = AchievementFacts(
+      sessions: sessions,
+      now: now,
+      prDates: prDates,
+      maxKgByExercise: {
+        for (final b in best.reversed) b.read<String>('exercise_id'): b.read<double>('value'),
+      },
+      bestStreak: streak.best,
+      freezesUsed: await count('SELECT COUNT(*) c FROM streak_freezes'),
+      bodyWeights: await count('SELECT COUNT(*) c FROM body_weights'),
+      measurements: await count('SELECT COUNT(*) c FROM measurements'),
+      photos: await count('SELECT COUNT(*) c FROM progress_photos'),
+      distinctExercises: await count('SELECT COUNT(DISTINCT exercise_id) c FROM set_logs'),
+      totalSets: await count('SELECT COUNT(*) c FROM set_logs'),
+    );
+    final stored = {for (final a in await _db.select(_db.achievements).get()) a.id: a.unlockedAt};
     return StatsSnapshot(
       sessions: sessions,
       streak: streak.current,
@@ -173,6 +221,8 @@ class StatsRepository {
           ),
       ],
       dailyVolume: daily,
+      facts: facts,
+      stored: stored,
     );
   }
 

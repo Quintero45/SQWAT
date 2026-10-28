@@ -124,7 +124,6 @@ void main() {
     }
   }
   testWidgets('F06-01 progreso', skip: skip, (t) => shot(t, 'F06-01', Routes.progress));
-  testWidgets('F08-01 logros', skip: skip, (t) => shot(t, 'F08-01', Routes.achievements));
   testWidgets('F09-01 perfil', skip: skip, (t) => shot(t, 'F09-01', Routes.profile));
   Future<String> session(AppDatabase db, {bool finish = false}) async {
     final w = WorkoutRepository(db, clock: () => DateTime(2026, 10, 20, 18));
@@ -188,6 +187,26 @@ void main() {
   for (final (name, size) in const [('F08-02', Size(390, 844)), ('F08-02_360', Size(360, 780))]) {
     testWidgets('$name racha', skip: skip, (t) async {
       await shot(t, name, Routes.streak, size: size, now: now, before: history);
+    });
+  }
+
+  for (final (sfx, size) in const [('', Size(390, 844)), ('_360', Size(360, 780))]) {
+    testWidgets('F08-01$sfx logros', skip: skip, (t) async {
+      await shot(t, 'F08-01$sfx', Routes.achievements, size: size, now: now, before: history);
+    });
+    testWidgets('F08-03$sfx logro desbloqueado', skip: skip, (t) async {
+      await shot(
+        t,
+        'F08-03$sfx',
+        Routes.achievements,
+        size: size,
+        now: now,
+        before: history,
+        act: (t) async {
+          await t.tap(find.text('RACHA 7').last);
+          await t.pump(const Duration(seconds: 2));
+        },
+      );
     });
   }
 }

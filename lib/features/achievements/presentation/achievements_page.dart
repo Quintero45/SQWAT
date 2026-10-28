@@ -6,6 +6,8 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../stats/data/stats_repository.dart';
 import '../../stats/domain/stats.dart';
+import '../domain/catalog.dart';
+import 'unlock_modal.dart';
 
 /// Logros (Figma "09 Logros" F08): tarjeta destacada + rejilla 3×n de insignias hexagonales.
 class AchievementsPage extends ConsumerWidget {
@@ -58,6 +60,10 @@ class AchievementsPage extends ConsumerWidget {
   }
 
   void _detail(BuildContext context, Achievement a) {
+    if (a.unlocked) {
+      showAchievementUnlocked(context, achievementCatalog.firstWhere((d) => d.id == a.id));
+      return;
+    }
     final l = AppLocalizations.of(context);
     final c = context.sq;
     showSqSheet<void>(
@@ -181,7 +187,7 @@ class _Badge extends StatelessWidget {
                 width: 56,
                 height: 58,
                 child: CustomPaint(
-                  painter: _HexPainter(on ? c.accent : c.bgRaised),
+                  painter: SqHexagon(color: on ? c.accent : c.bgRaised),
                   child: Center(child: SqIcon(a.icon, color: on ? c.textOnAccent : c.textMuted)),
                 ),
               ),
@@ -206,26 +212,4 @@ class _Badge extends StatelessWidget {
       ),
     );
   }
-}
-
-class _HexPainter extends CustomPainter {
-  _HexPainter(this.color);
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    // Hexágono de Figma: (53,14) (81,28) (81,58) (53,72) (25,58) (25,28) → caja 56×58.
-    final p = Path()
-      ..moveTo(28, 0)
-      ..lineTo(56, 14)
-      ..lineTo(56, 44)
-      ..lineTo(28, 58)
-      ..lineTo(0, 44)
-      ..lineTo(0, 14)
-      ..close();
-    canvas.drawPath(p, Paint()..color = color);
-  }
-
-  @override
-  bool shouldRepaint(_HexPainter o) => o.color != color;
 }

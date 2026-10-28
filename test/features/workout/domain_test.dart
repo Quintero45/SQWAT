@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqwat/features/achievements/domain/catalog.dart';
 import 'package:sqwat/features/stats/domain/stats.dart';
 import 'package:sqwat/features/workout/domain/pr_detector.dart';
 import 'package:sqwat/features/workout/domain/progression.dart';
@@ -87,19 +88,17 @@ void main() {
   });
 
   test('logros: club 100 y primera sesión', () {
-    final a = computeAchievements(
-      sessions: [SessionStat(startedAt: DateTime(2026, 10, 1, 6), volumeKg: 11000, sets: 20)],
-      prCount: 1,
-      firstPrAt: DateTime(2026, 10),
-      maxLiftKg: 100,
-      bestStreak: 1,
+    final a = evaluateAchievements(
+      AchievementFacts(
+        sessions: [SessionStat(startedAt: DateTime(2026, 10, 1, 6), volumeKg: 11000, sets: 20)],
+        now: DateTime(2026, 10, 2),
+        prDates: [DateTime(2026, 10, 1, 6)],
+        maxKgByExercise: const {'squat_back': 100, 'curl': 160},
+        bestStreak: 1,
+      ),
     );
-    bool on(String id) => a.firstWhere((x) => x.id == id).unlocked;
-    expect(on('first'), isTrue);
-    expect(on('club100'), isTrue);
-    expect(on('club150'), isFalse);
-    expect(on('vol10'), isTrue);
-    expect(on('early'), isTrue);
-    expect(on('streak7'), isFalse);
+    expect(a.keys, containsAll(['first', 'club100', 'vol10', 'early', 'firstpr', 'bigday']));
+    expect(a.keys, isNot(contains('club150'))); // 160 kg en curl no es un básico
+    expect(a.keys, isNot(contains('streak7')));
   });
 }
