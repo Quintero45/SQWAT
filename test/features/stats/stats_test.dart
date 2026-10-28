@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sqwat/core/db/app_database.dart';
 import 'package:sqwat/core/db/seed/seed_loader.dart';
 import 'package:sqwat/features/stats/data/stats_repository.dart';
 import 'package:sqwat/features/stats/domain/stats.dart';
@@ -17,13 +16,13 @@ void main() {
     });
     test('cruza cambio de mes y de año', () {
       expect(streakDays([DateTime(2026, 10, 31), DateTime(2026, 11, 2)], DateTime(2026, 11, 2)), 3);
-      expect(streakDays([DateTime(2026, 12, 31), DateTime(2027, 1, 1)], DateTime(2027, 1, 2)), 3);
+      expect(streakDays([DateTime(2026, 12, 31), DateTime(2027)], DateTime(2027, 1, 2)), 3);
     });
     test('justo 2 días de descanso sigue viva; hoy sin entrenar también', () {
       expect(streakDays([DateTime(2026, 10, 25)], DateTime(2026, 10, 27)), 3);
     });
     test('mejor racha con un hueco largo en medio', () {
-      final s = [DateTime(2026, 1, 1), DateTime(2026, 1, 3), DateTime(2026, 3, 1)];
+      final s = [DateTime(2026), DateTime(2026, 1, 3), DateTime(2026, 3)];
       expect(bestStreak(s), 3);
     });
   });

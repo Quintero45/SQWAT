@@ -1747,6 +1747,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{n} series'**
   String historySets(Object n);
+
+  /// No description provided for @errorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'ALGO FALLÓ'**
+  String get errorTitle;
+
+  /// No description provided for @errorBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No perdiste nada: tus series ya están guardadas. Prueba otra vez.'**
+  String get errorBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In es, this message translates to:
+  /// **'REINTENTAR'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -8,6 +8,7 @@ export 'sq_charts.dart';
 export 'sq_chip.dart';
 export 'sq_controls.dart';
 export 'sq_empty_state.dart';
+export 'sq_error_view.dart';
 export 'sq_icon.dart';
 export 'sq_mini_stepper.dart';
 export 'sq_motion.dart';

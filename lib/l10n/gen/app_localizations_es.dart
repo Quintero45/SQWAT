@@ -958,4 +958,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String historySets(Object n) {
     return '$n series';
   }
+
+  @override
+  String get errorTitle => 'ALGO FALLÓ';
+
+  @override
+  String get errorBody => 'No perdiste nada: tus series ya están guardadas. Prueba otra vez.';
+
+  @override
+  String get retry => 'REINTENTAR';
 }

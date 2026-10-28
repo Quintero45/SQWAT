@@ -9,6 +9,7 @@ import 'core/db/app_database.dart';
 import 'core/db/db_providers.dart';
 import 'core/db/open_connection.dart';
 import 'core/db/seed/seed_loader.dart';
+import 'core/errors/error_handling.dart';
 import 'core/feedback/audio_player.dart';
 import 'core/feedback/feedback_settings.dart';
 import 'core/feedback/sq_feedback.dart';
@@ -19,6 +20,7 @@ import 'core/notifications/notifications.dart';
 /// Mientras tanto Android muestra el splash nativo (F01-01).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  SqErrors.install();
   final db = AppDatabase(openAppConnection());
   await SeedLoader(db, () => rootBundle.loadString('assets/seed/seed_v1.json')).run();
   await loadFeedbackSettings(db);

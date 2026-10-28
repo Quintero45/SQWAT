@@ -63,6 +63,14 @@ class ProgressPage extends ConsumerWidget {
     };
 
     final header = SqPageHeader(kicker: kicker, title: l.progressTitle);
+    if (ref.watch(statsProvider).hasError) {
+      return Scaffold(
+        backgroundColor: c.bgBase,
+        body: SafeArea(
+          child: Center(child: SqErrorView(onRetry: () => ref.invalidate(statsProvider))),
+        ),
+      );
+    }
     if (stats != null && stats.sessions.isEmpty) {
       return Scaffold(
         backgroundColor: c.bgBase,
