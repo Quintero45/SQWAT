@@ -44,3 +44,24 @@ Cada sección: **qué hicimos**, **por qué** y **qué mirar en el código**.
 - Sin `freezed`/`riverpod_generator` todavía: providers escritos a mano para que veas qué hace la magia. Se pueden añadir más adelante.
 - `drift 2.31` (la 2.35 no es compatible con `drift_dev` en este Flutter); `sqlite3_flutter_libs 0.5.x` (la 0.6 "eol" ya no empaqueta SQLite).
 - CI aún sin GitHub (1.2 aplazada). En CI los goldens se excluyen (los píxeles cambian entre Windows y Linux).
+
+## Bloque B (tareas 1.9–1.14)
+
+**Qué hay:** onboarding F01 guardado en una transacción (objetivo, nivel, días, nombre, unidades,
+peso) que además fija series/reps/descanso por defecto; biblioteca con búsqueda sin tildes y
+filtros; fichas de Sentadilla, Banca y Peso muerto (Resumen · Técnica y errores · Músculos);
+constructor de rutinas en una sola pantalla con selector múltiple y arrastrar para reordenar;
+lista y detalle de rutinas, plantillas en 1 toque, borrar con DESHACER (5 s) y confirmación si la
+rutina está en la semana (F03-17); planificador semanal simple (F03-06).
+
+**Aprenderás aquí:**
+- *Borrador inmutable* (`RoutineDraft`, `OnboardingDraft`): la pantalla edita una copia en memoria y
+  solo al guardar se escribe en la BD. Se testea sin widgets.
+- *Tests de widgets con Drift*: el reloj de `testWidgets` es falso; `settle()` usa `runAsync` para que
+  SQLite responda, y la BD de test usa `closeStreamsSynchronously`.
+- *Splash de router*: mientras se lee el perfil la app espera en `/` (pantalla Ink). Antes montaba la
+  barra inferior y la quitaba al ir a onboarding, lo que daba "Duplicate GlobalKey".
+- *Migración v1 → v2* con `drift_dev schema dump/generate` y `SchemaVerifier`.
+
+**Pendiente / desviaciones:** ilustraciones de demo y mapa muscular dibujado (ahora barras con %);
+notificaciones F01-06 → tarea 1.20; botón "Empezar" del detalle de rutina → 1.16.
