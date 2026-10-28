@@ -2,6 +2,7 @@ package com.miller.sqwat
 
 import android.app.Activity
 import android.content.Intent
+import android.provider.OpenableColumns
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -14,6 +15,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private var pending: MethodChannel.Result? = null
     private var pendingBytes: ByteArray? = null
+    private var named = false
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -43,8 +45,9 @@ class MainActivity : FlutterActivity() {
                     }
                     startActivityForResult(i, REQ_SAVE)
                 }
-                "open" -> {
+                "open", "openNamed" -> {
                     pending = result
+                    named = call.method == "openNamed"
                     val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                         addCategory(Intent.CATEGORY_OPENABLE)
                         type = "*/*"
@@ -69,11 +72,18 @@ class MainActivity : FlutterActivity() {
                 contentResolver.openOutputStream(uri, "wt")!!.use { it.write(pendingBytes) }
                 r.success(true)
             } else {
-                r.success(contentResolver.openInputStream(uri)!!.use { it.readBytes() })
+                val bytes = contentResolver.openInputStream(uri)!!.use { it.readBytes() }
+                if (named) {
+                    var name = uri.lastPathSegment ?: "archivo.csv"
+                    contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                        if (c.moveToFirst() && !c.isNull(0)) name = c.getString(0)
+                    }
+                    r.success(mapOf("name" to name, "bytes" to bytes))
+                } else r.success(bytes)
             }
         } catch (e: Exception) {
             r.error("io", e.message, null)
-        } finally { pendingBytes = null }
+        } finally { pendingBytes = null; named = false }
     }
 
     companion object { const val REQ_SAVE = 41; const val REQ_OPEN = 42 }

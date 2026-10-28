@@ -1396,5 +1396,86 @@
     "placeholders": {
       "n": {}
     }
-  }
+  },
+  "importTitle": "Importar historial",
+  "importHeadline": "Trae tus entrenos",
+  "importLead": "Tus récords y progreso vienen contigo. Todo queda en este teléfono.",
+  "importCsvExported": "Archivo CSV exportado",
+  "importOther": "Otro CSV",
+  "importOtherSub": "Detectamos las columnas",
+  "importHowStrong": "Cómo exportar de Strong",
+  "importHowStrongPath": "Perfil > Ajustes > Exportar datos.",
+  "importHowHint": "Guarda el .csv y elígelo aquí.",
+  "importHowHevy": "Cómo exportar de Hevy",
+  "importHowHevyPath": "Perfil > Ajustes > Exportar y respaldar.",
+  "importHowCsv": "Qué columnas necesitas",
+  "importHowCsvPath": "Fecha, Ejercicio, Peso y Reps.",
+  "importHowCsvHint": "RPE y tipo de serie son opcionales.",
+  "importPick": "Elegir archivo",
+  "importBadFile": "No reconocemos ese archivo. Elige un .csv con fecha, ejercicio y reps.",
+  "importFailed": "No se pudo importar. No se ha cambiado nada.",
+  "importPreviewTitle": "Vista previa",
+  "importDetected": "Detectado: {source} · {size}",
+  "@importDetected": {
+    "placeholders": {
+      "source": {},
+      "size": {}
+    }
+  },
+  "importWorkouts": "entrenos",
+  "importExercises": "ejercicios",
+  "importSince": "desde",
+  "importColumns": "Columnas · auto",
+  "importColDate": "Fecha",
+  "importColExercise": "Ejercicio",
+  "importColWeight": "Peso (kg)",
+  "importColReps": "Reps",
+  "importColRpe": "RIR (convertido)",
+  "importColType": "Tipo de serie",
+  "importColWorkout": "Entreno",
+  "importColEnd": "Fin",
+  "importExercisesLabel": "Ejercicios",
+  "importLinked": "{n} enlazados",
+  "@importLinked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importUnlinked": "{n} sin enlazar",
+  "@importUnlinked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importReview": "Revisar",
+  "importUnlinkedHint": "Los sin enlazar se crean como ejercicios propios.",
+  "importRun": "Importar {n} entrenos",
+  "@importRun": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importDoneTitle": "Importado",
+  "importDoneSub": "Tu historial ya está en SQWAT.",
+  "importRecords": "récords",
+  "importYears": "{n, plural, =1{1 año} other{{n} años}}",
+  "@importYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importYearsLabel": "de datos",
+  "importDoneNote": "Progresión y PR ya usan estos datos.",
+  "importSeeProgress": "Ver progreso",
+  "importFinish": "Listo",
+  "backupImport": "Importar de Strong o Hevy",
+  "backupImportSub": "Trae tu historial desde un CSV"
 }

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/achievements/presentation/achievements_page.dart';
 import '../features/backup/presentation/backup_page.dart';
+import '../features/backup/presentation/import_page.dart';
 import '../features/body/presentation/body_page.dart';
 import '../features/gym/presentation/gym_page.dart';
 import '../features/library/presentation/exercise_detail_page.dart';
@@ -43,6 +44,7 @@ abstract final class Routes {
   static const streak = '/logros/racha';
   static const notifications = '/perfil/notificaciones';
   static const backup = '/perfil/copia';
+  static const importer = '/perfil/importar';
   static const theme = '/perfil/tema';
   static const progression = '/perfil/progresion';
 
@@ -283,6 +285,11 @@ GoRouter buildRouter({
                     path: 'copia',
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (_, _) => const BackupPage(),
+                  ),
+                  GoRoute(
+                    path: 'importar',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const ImportPage(),
                   ),
                   GoRoute(
                     path: 'progresion',

@@ -2379,4 +2379,157 @@ class AppLocalizationsEs extends AppLocalizations {
   String musclesTileHint(Object n) {
     return '$n series esta semana';
   }
+
+  @override
+  String get importTitle => 'Importar historial';
+
+  @override
+  String get importHeadline => 'Trae tus entrenos';
+
+  @override
+  String get importLead => 'Tus récords y progreso vienen contigo. Todo queda en este teléfono.';
+
+  @override
+  String get importCsvExported => 'Archivo CSV exportado';
+
+  @override
+  String get importOther => 'Otro CSV';
+
+  @override
+  String get importOtherSub => 'Detectamos las columnas';
+
+  @override
+  String get importHowStrong => 'Cómo exportar de Strong';
+
+  @override
+  String get importHowStrongPath => 'Perfil > Ajustes > Exportar datos.';
+
+  @override
+  String get importHowHint => 'Guarda el .csv y elígelo aquí.';
+
+  @override
+  String get importHowHevy => 'Cómo exportar de Hevy';
+
+  @override
+  String get importHowHevyPath => 'Perfil > Ajustes > Exportar y respaldar.';
+
+  @override
+  String get importHowCsv => 'Qué columnas necesitas';
+
+  @override
+  String get importHowCsvPath => 'Fecha, Ejercicio, Peso y Reps.';
+
+  @override
+  String get importHowCsvHint => 'RPE y tipo de serie son opcionales.';
+
+  @override
+  String get importPick => 'Elegir archivo';
+
+  @override
+  String get importBadFile =>
+      'No reconocemos ese archivo. Elige un .csv con fecha, ejercicio y reps.';
+
+  @override
+  String get importFailed => 'No se pudo importar. No se ha cambiado nada.';
+
+  @override
+  String get importPreviewTitle => 'Vista previa';
+
+  @override
+  String importDetected(Object source, Object size) {
+    return 'Detectado: $source · $size';
+  }
+
+  @override
+  String get importWorkouts => 'entrenos';
+
+  @override
+  String get importExercises => 'ejercicios';
+
+  @override
+  String get importSince => 'desde';
+
+  @override
+  String get importColumns => 'Columnas · auto';
+
+  @override
+  String get importColDate => 'Fecha';
+
+  @override
+  String get importColExercise => 'Ejercicio';
+
+  @override
+  String get importColWeight => 'Peso (kg)';
+
+  @override
+  String get importColReps => 'Reps';
+
+  @override
+  String get importColRpe => 'RIR (convertido)';
+
+  @override
+  String get importColType => 'Tipo de serie';
+
+  @override
+  String get importColWorkout => 'Entreno';
+
+  @override
+  String get importColEnd => 'Fin';
+
+  @override
+  String get importExercisesLabel => 'Ejercicios';
+
+  @override
+  String importLinked(int n) {
+    return '$n enlazados';
+  }
+
+  @override
+  String importUnlinked(int n) {
+    return '$n sin enlazar';
+  }
+
+  @override
+  String get importReview => 'Revisar';
+
+  @override
+  String get importUnlinkedHint => 'Los sin enlazar se crean como ejercicios propios.';
+
+  @override
+  String importRun(int n) {
+    return 'Importar $n entrenos';
+  }
+
+  @override
+  String get importDoneTitle => 'Importado';
+
+  @override
+  String get importDoneSub => 'Tu historial ya está en SQWAT.';
+
+  @override
+  String get importRecords => 'récords';
+
+  @override
+  String importYears(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n años', one: '1 año');
+    return '$_temp0';
+  }
+
+  @override
+  String get importYearsLabel => 'de datos';
+
+  @override
+  String get importDoneNote => 'Progresión y PR ya usan estos datos.';
+
+  @override
+  String get importSeeProgress => 'Ver progreso';
+
+  @override
+  String get importFinish => 'Listo';
+
+  @override
+  String get backupImport => 'Importar de Strong o Hevy';
+
+  @override
+  String get backupImportSub => 'Trae tu historial desde un CSV';
 }

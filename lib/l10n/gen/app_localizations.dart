@@ -4225,6 +4225,288 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{n} series esta semana'**
   String musclesTileHint(Object n);
+
+  /// No description provided for @importTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar historial'**
+  String get importTitle;
+
+  /// No description provided for @importHeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Trae tus entrenos'**
+  String get importHeadline;
+
+  /// No description provided for @importLead.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus récords y progreso vienen contigo. Todo queda en este teléfono.'**
+  String get importLead;
+
+  /// No description provided for @importCsvExported.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivo CSV exportado'**
+  String get importCsvExported;
+
+  /// No description provided for @importOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro CSV'**
+  String get importOther;
+
+  /// No description provided for @importOtherSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Detectamos las columnas'**
+  String get importOtherSub;
+
+  /// No description provided for @importHowStrong.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo exportar de Strong'**
+  String get importHowStrong;
+
+  /// No description provided for @importHowStrongPath.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil > Ajustes > Exportar datos.'**
+  String get importHowStrongPath;
+
+  /// No description provided for @importHowHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Guarda el .csv y elígelo aquí.'**
+  String get importHowHint;
+
+  /// No description provided for @importHowHevy.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo exportar de Hevy'**
+  String get importHowHevy;
+
+  /// No description provided for @importHowHevyPath.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil > Ajustes > Exportar y respaldar.'**
+  String get importHowHevyPath;
+
+  /// No description provided for @importHowCsv.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué columnas necesitas'**
+  String get importHowCsv;
+
+  /// No description provided for @importHowCsvPath.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha, Ejercicio, Peso y Reps.'**
+  String get importHowCsvPath;
+
+  /// No description provided for @importHowCsvHint.
+  ///
+  /// In es, this message translates to:
+  /// **'RPE y tipo de serie son opcionales.'**
+  String get importHowCsvHint;
+
+  /// No description provided for @importPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir archivo'**
+  String get importPick;
+
+  /// No description provided for @importBadFile.
+  ///
+  /// In es, this message translates to:
+  /// **'No reconocemos ese archivo. Elige un .csv con fecha, ejercicio y reps.'**
+  String get importBadFile;
+
+  /// No description provided for @importFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo importar. No se ha cambiado nada.'**
+  String get importFailed;
+
+  /// No description provided for @importPreviewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa'**
+  String get importPreviewTitle;
+
+  /// No description provided for @importDetected.
+  ///
+  /// In es, this message translates to:
+  /// **'Detectado: {source} · {size}'**
+  String importDetected(Object source, Object size);
+
+  /// No description provided for @importWorkouts.
+  ///
+  /// In es, this message translates to:
+  /// **'entrenos'**
+  String get importWorkouts;
+
+  /// No description provided for @importExercises.
+  ///
+  /// In es, this message translates to:
+  /// **'ejercicios'**
+  String get importExercises;
+
+  /// No description provided for @importSince.
+  ///
+  /// In es, this message translates to:
+  /// **'desde'**
+  String get importSince;
+
+  /// No description provided for @importColumns.
+  ///
+  /// In es, this message translates to:
+  /// **'Columnas · auto'**
+  String get importColumns;
+
+  /// No description provided for @importColDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get importColDate;
+
+  /// No description provided for @importColExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicio'**
+  String get importColExercise;
+
+  /// No description provided for @importColWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso (kg)'**
+  String get importColWeight;
+
+  /// No description provided for @importColReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Reps'**
+  String get importColReps;
+
+  /// No description provided for @importColRpe.
+  ///
+  /// In es, this message translates to:
+  /// **'RIR (convertido)'**
+  String get importColRpe;
+
+  /// No description provided for @importColType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de serie'**
+  String get importColType;
+
+  /// No description provided for @importColWorkout.
+  ///
+  /// In es, this message translates to:
+  /// **'Entreno'**
+  String get importColWorkout;
+
+  /// No description provided for @importColEnd.
+  ///
+  /// In es, this message translates to:
+  /// **'Fin'**
+  String get importColEnd;
+
+  /// No description provided for @importExercisesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejercicios'**
+  String get importExercisesLabel;
+
+  /// No description provided for @importLinked.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} enlazados'**
+  String importLinked(int n);
+
+  /// No description provided for @importUnlinked.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} sin enlazar'**
+  String importUnlinked(int n);
+
+  /// No description provided for @importReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar'**
+  String get importReview;
+
+  /// No description provided for @importUnlinkedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Los sin enlazar se crean como ejercicios propios.'**
+  String get importUnlinkedHint;
+
+  /// No description provided for @importRun.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar {n} entrenos'**
+  String importRun(int n);
+
+  /// No description provided for @importDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Importado'**
+  String get importDoneTitle;
+
+  /// No description provided for @importDoneSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu historial ya está en SQWAT.'**
+  String get importDoneSub;
+
+  /// No description provided for @importRecords.
+  ///
+  /// In es, this message translates to:
+  /// **'récords'**
+  String get importRecords;
+
+  /// No description provided for @importYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 año} other{{n} años}}'**
+  String importYears(int n);
+
+  /// No description provided for @importYearsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'de datos'**
+  String get importYearsLabel;
+
+  /// No description provided for @importDoneNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Progresión y PR ya usan estos datos.'**
+  String get importDoneNote;
+
+  /// No description provided for @importSeeProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver progreso'**
+  String get importSeeProgress;
+
+  /// No description provided for @importFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get importFinish;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar de Strong o Hevy'**
+  String get backupImport;
+
+  /// No description provided for @backupImportSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Trae tu historial desde un CSV'**
+  String get backupImportSub;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

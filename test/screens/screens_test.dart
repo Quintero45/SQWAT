@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/app.dart';
 import 'package:sqwat/app/router.dart';
@@ -22,6 +23,7 @@ import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 
 import '../helpers/app_harness.dart';
+import '../helpers/import_seed.dart';
 import '../helpers/muscle_seed.dart';
 import '../helpers/progress_seed.dart';
 import '../helpers/progression_seed.dart';
@@ -29,6 +31,16 @@ import '../helpers/test_db.dart';
 
 /// Capturas de pantallas completas a 390×844 para comparar con Figma.
 /// Regenerar: flutter test test/screens --update-goldens --tags screens
+Future<void> _tapUntil(WidgetTester t, String key, String until) async {
+  await t.tap(find.byKey(Key(key)));
+  for (var i = 0; i < 60 && find.byKey(Key(until)).evaluate().isEmpty; i++) {
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await t.pump(const Duration(milliseconds: 50));
+  }
+  await settle(t, rounds: 6);
+  await t.pump(const Duration(seconds: 2));
+}
+
 Future<void> _loadSvgs(WidgetTester t) async {
   // Los SVG del mapa se leen con loadString (E/S real): dejar que terminen.
   for (var i = 0; i < 6; i++) {
@@ -50,6 +62,7 @@ void main() {
     Future<String?> Function(AppDatabase db)? before,
     Size size = const Size(390, 844),
     DateTime? now,
+    List<Override> overrides = const [],
   }) async {
     var location = location0;
     final db = await seededDb(t, onboarded: onboarded);
@@ -61,7 +74,7 @@ void main() {
         await RoutineRepository(db).createFromTemplate(tpl.id);
       });
     }
-    final c = await pumpSqwat(t, db, size: size, now: now);
+    final c = await pumpSqwat(t, db, size: size, now: now, overrides: overrides);
     final go = location;
     if (go != null) {
       c.read(routerProvider).go(go);
@@ -646,6 +659,37 @@ void main() {
     });
     testWidgets('F17-12 ajustes de progresion', skip: skip, (t) async {
       await shot(t, 'F17-12', Routes.progression, size: size, now: now);
+    });
+    final files = [
+      sqFilesProvider.overrideWithValue(FakeCsvFiles('strong_export.csv', strongCsv())),
+    ];
+    testWidgets('F17-13 importar origen', skip: skip, (t) async {
+      await shot(t, 'F17-13', Routes.importer, size: size, now: now, overrides: files);
+    });
+    testWidgets('F17-14 importar vista previa', skip: skip, (t) async {
+      await shot(
+        t,
+        'F17-14',
+        Routes.importer,
+        size: size,
+        now: now,
+        overrides: files,
+        act: (t) => _tapUntil(t, 'import-pick', 'import-preview'),
+      );
+    });
+    testWidgets('F17-15 importado', skip: skip, (t) async {
+      await shot(
+        t,
+        'F17-15',
+        Routes.importer,
+        size: size,
+        now: now,
+        overrides: files,
+        act: (t) async {
+          await _tapUntil(t, 'import-pick', 'import-preview');
+          await _tapUntil(t, 'import-run', 'import-done');
+        },
+      );
     });
   });
 

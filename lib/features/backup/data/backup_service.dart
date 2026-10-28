@@ -282,6 +282,13 @@ class SqFiles {
       await _ch.invokeMethod<bool>('save', {'name': name, 'mime': mime, 'bytes': bytes}) ?? false;
 
   Future<Uint8List?> open() => _ch.invokeMethod<Uint8List>('open');
+
+  /// Como [open] pero con el nombre del archivo (importar CSV, F17-14).
+  Future<(String, Uint8List)?> openNamed() async {
+    final m = await _ch.invokeMapMethod<String, Object?>('openNamed');
+    if (m == null) return null;
+    return (m['name'] as String? ?? 'archivo.csv', m['bytes']! as Uint8List);
+  }
 }
 
 final sqFilesProvider = Provider<SqFiles>((ref) => const SqFiles());

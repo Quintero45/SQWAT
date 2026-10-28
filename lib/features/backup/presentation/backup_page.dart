@@ -242,6 +242,14 @@ class _BackupPageState extends ConsumerState<BackupPage> {
               subtitle: l.backupCsvSub,
               onTap: _busy ? null : _csv,
             ),
+            const SizedBox(height: 8),
+            _Action(
+              key: const Key('backup-import'),
+              icon: SqIcons.descargar,
+              title: l.backupImport,
+              subtitle: l.backupImportSub,
+              onTap: _busy ? null : () => context.push(Routes.importer),
+            ),
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
