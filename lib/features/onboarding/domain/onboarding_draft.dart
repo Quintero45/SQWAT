@@ -1,3 +1,5 @@
+import '../../injuries/domain/injury_rules.dart';
+
 /// Respuestas del onboarding mientras el usuario avanza por los pasos (F01).
 ///
 /// Aprenderás: separar "lo que el usuario va eligiendo" (borrador en memoria)
@@ -10,7 +12,19 @@ class OnboardingDraft {
     this.name,
     this.units = 'kg',
     this.bodyweightKg,
+    this.gender,
+    this.ageYears,
+    this.heightCm,
+    this.injuries = const [],
   });
+
+  /// F18-01 (opcionales): hombre · mujer · otro · nd.
+  final String? gender;
+  final int? ageYears;
+  final double? heightCm;
+
+  /// F18-03: zonas marcadas.
+  final List<InjuryMark> injuries;
 
   /// fuerza · musculo · constancia · grasa
   final String goal;
@@ -31,7 +45,15 @@ class OnboardingDraft {
     String? name,
     String? units,
     double? Function()? bodyweightKg,
+    String? Function()? gender,
+    int? Function()? ageYears,
+    double? Function()? heightCm,
+    List<InjuryMark>? injuries,
   }) => OnboardingDraft(
+    gender: gender == null ? this.gender : gender(),
+    ageYears: ageYears == null ? this.ageYears : ageYears(),
+    heightCm: heightCm == null ? this.heightCm : heightCm(),
+    injuries: injuries ?? this.injuries,
     goal: goal ?? this.goal,
     level: level ?? this.level,
     daysPerWeek: daysPerWeek ?? this.daysPerWeek,

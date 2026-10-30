@@ -18,6 +18,9 @@ class SharePrefsTable extends Table {
   TextColumn get background => text().withDefault(const Constant('volt'))();
   BoolColumn get prBadge => boolean().withDefault(const Constant(true))();
 
+  /// v7 (F20-07): color del texto en los PNG transparentes · volt · bone.
+  TextColumn get inkColor => text().withDefault(const Constant('volt'))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

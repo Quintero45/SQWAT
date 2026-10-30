@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../injuries/data/injury_repository.dart';
+import '../../injuries/domain/injury_rules.dart';
+import '../../injuries/presentation/injury_widgets.dart';
 import '../../routines/data/routine_repository.dart';
 import '../data/exercise_repository.dart';
 import 'exercise_sheet_widgets.dart';
@@ -63,6 +67,7 @@ class ExerciseDetailPage extends ConsumerWidget {
                           if (d.exercise.isCustom) _Tag(l.custom),
                         ],
                       ),
+                      _InjuryBadge(d),
                     ],
                   ),
                 ),
@@ -197,6 +202,7 @@ class _SummaryTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(SqSpace.screen),
       children: [
+        _InjuryBlock(d),
         if (content == null)
           const _GenericEmpty()
         else ...[
@@ -471,6 +477,55 @@ class _AddToRoutineSheet extends ConsumerWidget {
               },
             ),
         ],
+      ),
+    );
+  }
+}
+
+List<String> _primaries(ExerciseDetail d) => [
+  for (final m in d.muscles)
+    if (m.role == 'primary') m.muscle,
+];
+
+/// F18-05: insignia ámbar "⚠ CARGA TU RODILLA" si el ejercicio carga una zona marcada.
+class _InjuryBadge extends ConsumerWidget {
+  const _InjuryBadge(this.d);
+
+  final ExerciseDetail d;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final marks = ref.watch(injuriesProvider).value ?? const [];
+    final m = worstMarkFor(d.exercise.id, marks, primaryMuscles: _primaries(d));
+    if (m == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: SqSpace.s),
+      child: LoadBadge(zone: m.zone),
+    );
+  }
+}
+
+/// F18-05: aviso con tu zona marcada + alternativas que cargan menos.
+class _InjuryBlock extends ConsumerWidget {
+  const _InjuryBlock(this.d);
+
+  final ExerciseDetail d;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final marks = ref.watch(injuriesProvider).value ?? const [];
+    final m = worstMarkFor(d.exercise.id, marks, primaryMuscles: _primaries(d));
+    if (m == null) return const SizedBox.shrink();
+    final prim = ref.watch(exercisePrimariesProvider).value ?? const {};
+    final names = ref.watch(exerciseNamesProvider).value ?? const {};
+    return Padding(
+      padding: const EdgeInsets.only(bottom: SqSpace.xl),
+      child: ExerciseInjurySection(
+        mark: m,
+        alternatives: alternativesFor(d.exercise.id, marks, prim),
+        nameOf: (id) => names[id] ?? id,
+        onOpenAlternative: (id) => context.push(Routes.exercise(id)),
+        onSeeZone: () => context.push(Routes.injuries),
       ),
     );
   }

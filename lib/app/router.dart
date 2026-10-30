@@ -6,6 +6,8 @@ import '../features/backup/presentation/backup_page.dart';
 import '../features/backup/presentation/import_page.dart';
 import '../features/body/presentation/body_page.dart';
 import '../features/gym/presentation/gym_page.dart';
+import '../features/help/presentation/tutorial.dart';
+import '../features/injuries/presentation/injury_pages.dart';
 import '../features/library/presentation/exercise_detail_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
@@ -50,6 +52,9 @@ abstract final class Routes {
   static const importer = '/perfil/importar';
   static const theme = '/perfil/tema';
   static const progression = '/perfil/progresion';
+  static const bodyProfile = '/perfil/cuerpo';
+  static const injuries = '/perfil/lesiones';
+  static const tutorial = '/perfil/tutorial';
 
   // Subrutas de Entrenos (se abren encima, sin barra inferior).
   static const newRoutine = '/entrenos/rutina/nueva';
@@ -320,6 +325,21 @@ GoRouter buildRouter({
                     path: 'progresion',
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (_, _) => const ProgressionSettingsPage(),
+                  ),
+                  GoRoute(
+                    path: 'cuerpo',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const BodyProfilePage(),
+                  ),
+                  GoRoute(
+                    path: 'lesiones',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const InjuriesPage(),
+                  ),
+                  GoRoute(
+                    path: 'tutorial',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (_, _) => const TutorialPage(),
                   ),
                   GoRoute(
                     path: 'tema',

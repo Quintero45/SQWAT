@@ -9,6 +9,7 @@ import 'tables/exercise_tables.dart';
 import 'tables/phase2_tables.dart';
 import 'tables/phase3_tables.dart';
 import 'tables/phase4_tables.dart';
+import 'tables/phase5_tables.dart';
 import 'tables/profile_tables.dart';
 import 'tables/routine_tables.dart';
 import 'tables/session_tables.dart';
@@ -55,6 +56,7 @@ part 'app_database.g.dart';
     SleepLogs,
     EnergyCheckins,
     WidgetConfigs,
+    Injuries,
   ],
   daos: [ProfileDao, ExercisesDao, RoutinesDao, SessionsDao],
 )
@@ -62,7 +64,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -160,15 +162,33 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 6 && to >= 6) {
         // Fase 4: compartir, sueño, energía y widgets. Solo tablas nuevas.
-        for (final TableInfo<Table, Object?> t in [
-          sharePrefsTable,
-          sleepLogs,
-          energyCheckins,
-          widgetConfigs,
-        ]) {
+        // share_prefs con su forma de v6 (la columna v7 la añade el paso siguiente).
+        await customStatement(
+          'CREATE TABLE IF NOT EXISTS "share_prefs" ("id" TEXT NOT NULL DEFAULT \'me\', '
+          '"template" TEXT NOT NULL DEFAULT \'poster\', "format" TEXT NOT NULL DEFAULT \'post4x5\', '
+          '"show_weight" INTEGER NOT NULL DEFAULT 1 CHECK ("show_weight" IN (0, 1)), '
+          '"background" TEXT NOT NULL DEFAULT \'volt\', '
+          '"pr_badge" INTEGER NOT NULL DEFAULT 1 CHECK ("pr_badge" IN (0, 1)), PRIMARY KEY ("id"))',
+        );
+        await customStatement("INSERT INTO share_prefs (id) VALUES ('me')");
+        for (final TableInfo<Table, Object?> t in [sleepLogs, energyCheckins, widgetConfigs]) {
           await m.createTable(t);
         }
-        await into(sharePrefsTable).insert(SharePrefsTableCompanion.insert());
+      }
+      if (from < 7 && to >= 7) {
+        // Fase 5: perfil rápido, lesiones, tutorial y color de PNG. Solo se AÑADE.
+        await m.createTable(injuries);
+        for (final c in [
+          userProfileTable.ageYears,
+          userProfileTable.gender,
+          userProfileTable.heightCm,
+          userProfileTable.tutorialDone,
+        ]) {
+          await m.addColumn(userProfileTable, c);
+        }
+        await m.addColumn(sharePrefsTable, sharePrefsTable.inkColor);
+        // Quien ya usaba la app no ve el tutorial de golpe (se repite desde Ajustes).
+        await customStatement('UPDATE user_profile SET tutorial_done = onboarding_done');
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

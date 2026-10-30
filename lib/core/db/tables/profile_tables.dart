@@ -19,6 +19,16 @@ class UserProfileTable extends Table {
   /// kg · lb (se GUARDA siempre en kg; esto es solo cómo se muestra).
   TextColumn get units => text().withDefault(const Constant('kg'))();
   RealColumn get bodyweightKg => real().nullable()();
+
+  /// v7: perfil rápido F18-01. Todo opcional (null = "prefiero no decir").
+  IntColumn get ageYears => integer().nullable()();
+
+  /// hombre · mujer · otro · nd
+  TextColumn get gender => text().nullable()();
+  RealColumn get heightCm => real().nullable()();
+
+  /// v7: el tutorial F19 ya se vio (se puede repetir desde Ajustes).
+  BoolColumn get tutorialDone => boolean().withDefault(const Constant(false))();
   BoolColumn get onboardingDone => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();

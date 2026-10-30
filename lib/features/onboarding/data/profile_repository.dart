@@ -19,28 +19,49 @@ class ProfileRepository {
 
   /// Guarda TODO el onboarding (F01) y los valores por defecto derivados, en una
   /// transacción: o queda todo guardado o nada (tarea 1.9).
-  Future<void> completeOnboarding([OnboardingDraft draft = const OnboardingDraft()]) =>
-      _db.transaction(() async {
-        await _db.profileDao.updateProfile(
-          UserProfileTableCompanion(
-            onboardingDone: const Value(true),
-            name: Value(draft.name?.trim().isEmpty ?? true ? null : draft.name!.trim()),
-            goal: Value(draft.goal),
-            level: Value(draft.level),
-            daysPerWeek: Value(draft.daysPerWeek),
-            units: Value(draft.units),
-            bodyweightKg: Value(draft.bodyweightKg),
-          ),
-        );
-        final d = draft.defaults;
-        await _db.profileDao.updateSettings(
-          SettingsTableCompanion(
-            defaultSets: Value(d.sets),
-            defaultReps: Value(d.reps),
-            defaultRestSec: Value(d.restSec),
-          ),
-        );
-      });
+  Future<void> completeOnboarding([
+    OnboardingDraft draft = const OnboardingDraft(),
+    bool tutorialDone = true,
+  ]) => _db.transaction(() async {
+    await _db.profileDao.updateProfile(
+      UserProfileTableCompanion(
+        onboardingDone: const Value(true),
+        name: Value(draft.name?.trim().isEmpty ?? true ? null : draft.name!.trim()),
+        goal: Value(draft.goal),
+        level: Value(draft.level),
+        daysPerWeek: Value(draft.daysPerWeek),
+        units: Value(draft.units),
+        bodyweightKg: Value(draft.bodyweightKg),
+        gender: Value(draft.gender),
+        ageYears: Value(draft.ageYears),
+        heightCm: Value(draft.heightCm),
+        tutorialDone: Value(tutorialDone),
+      ),
+    );
+    await _db.delete(_db.injuries).go();
+    for (final m in draft.injuries) {
+      await _db
+          .into(_db.injuries)
+          .insert(
+            InjuriesCompanion.insert(
+              zone: m.zone,
+              severity: Value(m.severity),
+              chronic: Value(m.chronic),
+            ),
+          );
+    }
+    final d = draft.defaults;
+    await _db.profileDao.updateSettings(
+      SettingsTableCompanion(
+        defaultSets: Value(d.sets),
+        defaultReps: Value(d.reps),
+        defaultRestSec: Value(d.restSec),
+      ),
+    );
+  });
+
+  Future<void> setTutorialDone() =>
+      _db.profileDao.updateProfile(const UserProfileTableCompanion(tutorialDone: Value(true)));
 
   Stream<AppSettings> watchSettings() => _db.profileDao.watchSettings();
 }

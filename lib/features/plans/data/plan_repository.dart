@@ -213,14 +213,47 @@ class PlanRepository {
 
   /// EMPEZAR PLAN: crea las rutinas, rellena el planificador y abre la semana 1.
   /// Si había otro plan activo, lo cierra (solo uno activo).
-  Future<String> enroll(String planId) => _db.transaction(() async {
+  /// planId → ids de ejercicio de todas sus sesiones (para F18-06).
+  Future<Map<String, Set<String>>> exerciseIdsByPlan() async {
+    final weekPlan = {for (final w in await _db.select(_db.planWeeks).get()) w.id: w.planId};
+    final out = <String, Set<String>>{};
+    for (final s in await _db.select(_db.planSessions).get()) {
+      final plan = weekPlan[s.planWeekId];
+      if (plan == null) continue;
+      out
+          .putIfAbsent(plan, () => {})
+          .addAll(PlanItem.listFromJson(s.payloadJson).map((i) => i.exerciseId));
+    }
+    return out;
+  }
+
+  /// [swaps] (F18-06): ejercicio → alternativa por tus molestias. Se aplican a las
+  /// sesiones del plan para que el seguimiento de progreso siga cuadrando.
+  Future<String> enroll(
+    String planId, {
+    Map<String, String> swaps = const {},
+  }) => _db.transaction(() async {
     final today = _now();
     final prev = await activeEnrollment();
     if (prev != null) await _deactivate(prev.id);
     final allWeeks = await weeks(planId);
-    final sessions = await (_db.select(
+    var sessions = await (_db.select(
       _db.planSessions,
     )..where((s) => s.planWeekId.isIn(allWeeks.map((w) => w.id)))).get();
+    if (swaps.isNotEmpty) {
+      for (final s in sessions) {
+        final items = [
+          for (final i in PlanItem.listFromJson(s.payloadJson))
+            PlanItem(swaps[i.exerciseId] ?? i.exerciseId, i.sets, i.reps, i.restSec),
+        ];
+        await (_db.update(_db.planSessions)..where((x) => x.id.equals(s.id))).write(
+          PlanSessionsCompanion(payloadJson: Value(PlanItem.listToJson(items))),
+        );
+      }
+      sessions = await (_db.select(
+        _db.planSessions,
+      )..where((s) => s.planWeekId.isIn(allWeeks.map((w) => w.id)))).get();
+    }
     // Una rutina por nombre de sesión (Full body A, Torso B…).
     final first = await sessionsOfWeek(allWeeks.first.id);
     final routineByName = <String, String>{};
@@ -558,3 +591,7 @@ double deloadFactor(double pct) => pct / 100;
 
 /// "110" / "112,5".
 String kgLabel(double? kg) => kg == null ? '' : fmtKg(kg);
+
+final planExercisesProvider = FutureProvider.autoDispose<Map<String, Set<String>>>(
+  (ref) => ref.watch(planRepositoryProvider).exerciseIdsByPlan(),
+);

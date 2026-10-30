@@ -29,6 +29,12 @@ abstract final class SqPalette {
   static const sky500 = Color(0xFF5CE1E6);
   static const ember500 = Color(0xFFFF6B3D);
   static const red500 = Color(0xFFFF4D5E);
+
+  /// Fase 5 (F18): ámbar de aviso "orientativo" y sus fondos oscuros.
+  static const amber500 = Color(0xFFFFB547);
+  static const amber900 = Color(0xFF3A2E10);
+  static const amber950 = Color(0xFF2A230F);
+  static const amberCard = Color(0xFF211B0C);
 }
 
 /// Espaciado (px). 24 = margen lateral de pantalla.

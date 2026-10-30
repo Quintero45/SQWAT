@@ -2910,4 +2910,476 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get prNotifView => 'VER';
+
+  @override
+  String get pfKicker => 'Paso 1 de 4 · Todo opcional';
+
+  @override
+  String get pfTitle => 'Tu perfil|en 10 segundos';
+
+  @override
+  String get pfBody => 'Afinamos pesos sugeridos y tu IMC. Desliza.';
+
+  @override
+  String get pfGender => 'Género';
+
+  @override
+  String get genderMale => 'Hombre';
+
+  @override
+  String get genderFemale => 'Mujer';
+
+  @override
+  String get genderOther => 'Otro';
+
+  @override
+  String get genderNone => 'Prefiero no decir';
+
+  @override
+  String get pfAge => 'Edad';
+
+  @override
+  String get pfHeight => 'Altura';
+
+  @override
+  String get pfWeight => 'Peso';
+
+  @override
+  String get pfYears => 'años';
+
+  @override
+  String pfYearsN(int n) {
+    return '$n años';
+  }
+
+  @override
+  String get bmiTitle => 'Tu IMC';
+
+  @override
+  String get bmiLow => 'Bajo';
+
+  @override
+  String get bmiNormal => 'Normal';
+
+  @override
+  String get bmiOver => 'Sobrepeso';
+
+  @override
+  String get bmiObese => 'Obesidad';
+
+  @override
+  String get bmiBadgeLow => 'Peso bajo';
+
+  @override
+  String get bmiBadgeNormal => 'Normal';
+
+  @override
+  String get bmiBadgeOverLight => 'Sobrepeso leve';
+
+  @override
+  String get bmiBadgeOver => 'Sobrepeso';
+
+  @override
+  String get bmiBadgeObese => 'Obesidad';
+
+  @override
+  String get bmiEmpty => 'Desliza altura y peso para verlo.';
+
+  @override
+  String get bmiNote => 'El IMC es orientativo: no distingue músculo de grasa.';
+
+  @override
+  String get bmiNote2 => 'Puedes cambiar todo en Ajustes › Perfil.';
+
+  @override
+  String get injKicker => 'Paso 3 de 4';
+
+  @override
+  String get injTitle => '¿Algo te|molesta?';
+
+  @override
+  String get injBody => 'Toca las zonas. Adaptamos ejercicios y planes.';
+
+  @override
+  String get injFront => 'Frontal';
+
+  @override
+  String get injBack => 'Posterior';
+
+  @override
+  String get injNone => 'Ninguna';
+
+  @override
+  String injMore(int n) {
+    return '+$n';
+  }
+
+  @override
+  String get injWarn => '⚠ Orientativo. No reemplaza a un médico o fisio.';
+
+  @override
+  String get zone_cuello => 'Cuello';
+
+  @override
+  String get zone_hombro => 'Hombro';
+
+  @override
+  String get zone_codo => 'Codo';
+
+  @override
+  String get zone_muneca => 'Muñeca';
+
+  @override
+  String get zone_cadera => 'Cadera';
+
+  @override
+  String get zone_rodilla => 'Rodilla';
+
+  @override
+  String get zone_tobillo => 'Tobillo';
+
+  @override
+  String get zone_lumbar => 'Espalda baja';
+
+  @override
+  String sideLeft(Object zone) {
+    return '$zone izq.';
+  }
+
+  @override
+  String sideRight(Object zone) {
+    return '$zone der.';
+  }
+
+  @override
+  String sideLeftLong(Object zone) {
+    return '$zone izquierda';
+  }
+
+  @override
+  String sideRightLong(Object zone) {
+    return '$zone derecha';
+  }
+
+  @override
+  String get sevLeve => 'Leve';
+
+  @override
+  String get sevModerada => 'Moderada';
+
+  @override
+  String get sevFuerte => 'Fuerte';
+
+  @override
+  String get sevLeveSub => 'Entreno normal';
+
+  @override
+  String get sevModeradaSub => 'Evito cargas';
+
+  @override
+  String get sevFuerteSub => 'Me duele ya';
+
+  @override
+  String get injAcute => 'Aguda · reciente';
+
+  @override
+  String get injChronic => 'Crónica · +6 sem';
+
+  @override
+  String get injAcuteShort => 'aguda';
+
+  @override
+  String get injChronicShort => 'crónica';
+
+  @override
+  String get injSheetKicker => 'Zona seleccionada';
+
+  @override
+  String get injHowMuch => '¿Cuánto molesta?';
+
+  @override
+  String get injSince => '¿Desde cuándo?';
+
+  @override
+  String injSheetNote(Object zone) {
+    return 'Marcaremos ejercicios que cargan la $zone y te sugeriremos alternativas.';
+  }
+
+  @override
+  String get injRemove => 'Quitar zona';
+
+  @override
+  String injLoadBadge(Object zone) {
+    return '⚠ Carga tu $zone';
+  }
+
+  @override
+  String injCardTitle(Object zone, Object sev, Object since) {
+    return 'Tienes $zone marcada ($sev, $since).';
+  }
+
+  @override
+  String get injCardBody => 'Si duele, baja el rango o cambia el ejercicio.';
+
+  @override
+  String get injSeeZone => 'Ver mi zona ›';
+
+  @override
+  String get altTitle => 'Alternativas sugeridas';
+
+  @override
+  String altHint(Object zone) {
+    return 'Menos carga en $zone';
+  }
+
+  @override
+  String get altIdeal => 'Ideal';
+
+  @override
+  String get altCare => 'Con cuidado';
+
+  @override
+  String altNoLoad(Object muscle, Object zone) {
+    return '$muscle · sin carga en $zone';
+  }
+
+  @override
+  String altSomeLoad(Object muscle) {
+    return '$muscle · carga moderada';
+  }
+
+  @override
+  String plansForMy(Object zone) {
+    return 'Para mi $zone';
+  }
+
+  @override
+  String planAdaptedHero(Object zone) {
+    return '✓ Adaptado a tu $zone';
+  }
+
+  @override
+  String get planTagAdapted => 'Adaptado';
+
+  @override
+  String planTagLoads(Object zone) {
+    return 'Carga $zone';
+  }
+
+  @override
+  String planTagChanges(int n) {
+    return '$n cambios';
+  }
+
+  @override
+  String get planTagChange1 => '1 cambio';
+
+  @override
+  String planChangedLine(int n, Object zone) {
+    return '$n ejercicios cambiados por tu $zone';
+  }
+
+  @override
+  String planNoneLoad(Object zone) {
+    return 'Ningún ejercicio carga tu $zone';
+  }
+
+  @override
+  String injSwapToast(Object from, Object to, Object zone) {
+    return 'Cambiamos $from por $to por tu $zone';
+  }
+
+  @override
+  String get secMyBody => 'Mi cuerpo';
+
+  @override
+  String get rowQuickProfile => 'Perfil rápido';
+
+  @override
+  String get rowInjuries => 'Lesiones y molestias';
+
+  @override
+  String get rowTutorial => 'Ver tutorial';
+
+  @override
+  String get injuriesNoneValue => 'Ninguna';
+
+  @override
+  String get bodyPageTitle => 'Perfil rápido';
+
+  @override
+  String get injPageTitle => 'Lesiones y molestias';
+
+  @override
+  String get tut1Kicker => 'Bienvenido';
+
+  @override
+  String get tut1Title => 'Baja hondo.|Sube fuerte.';
+
+  @override
+  String get tut1Body => 'Registra. Supera. Repite. Te explicamos lo básico en 30 segundos.';
+
+  @override
+  String get tut2Kicker => 'Pocos toques';
+
+  @override
+  String get tut2Title => 'Entrena|sin escribir';
+
+  @override
+  String get tut2Body =>
+      'Toca SERIE HECHA y listo. Repetimos tus pesos de la última vez y el descanso arranca solo.';
+
+  @override
+  String get tut2Art => 'Serie hecha';
+
+  @override
+  String get tut2Hint => '1 toque = 1 serie';
+
+  @override
+  String get tut3Kicker => 'Kilos movidos';
+
+  @override
+  String get tut3Title => 'Todo lo que|levantaste';
+
+  @override
+  String get tut3Body => 'Antes «volumen semanal». Suma peso × reps de todas tus series.';
+
+  @override
+  String get tut3Formula => 'series × reps × peso';
+
+  @override
+  String get tut4Kicker => '1RM';
+
+  @override
+  String get tut4Title => 'Tu repetición|máxima';
+
+  @override
+  String get tut4Body =>
+      'El peso que podrías levantar una sola vez. Lo estimamos sin que lo pruebes.';
+
+  @override
+  String get tut4Use => 'Úsalo para elegir pesos: 75 % ≈ 76 kg';
+
+  @override
+  String get tut5Kicker => 'Racha y recuperación';
+
+  @override
+  String get tut5Title => 'Constancia|y descanso';
+
+  @override
+  String get tut5Body =>
+      'Tu racha cuenta semanas cumplidas. El mapa te dice qué músculos están listos.';
+
+  @override
+  String get tutWeeks => 'Semanas';
+
+  @override
+  String tutStep(int n, int total, Object kicker) {
+    return '$n/$total · $kicker';
+  }
+
+  @override
+  String get tutStart => 'EMPEZAR';
+
+  @override
+  String get helpKicker => 'Ayuda';
+
+  @override
+  String get helpExample => 'Ejemplo';
+
+  @override
+  String get helpOk => 'ENTENDIDO';
+
+  @override
+  String get helpKgTitle => '¿Qué son los kilos movidos?';
+
+  @override
+  String get helpKgBody =>
+      'Todo lo que levantaste: peso × reps de cada serie, sumado. Antes lo llamábamos «volumen».';
+
+  @override
+  String get helpKgFrom => '3 × 10 × 50';
+
+  @override
+  String get helpKgTo => '1.500 kg';
+
+  @override
+  String get helpKgFormula => 'series × reps × peso · el calentamiento no cuenta';
+
+  @override
+  String get helpKgWhy =>
+      '¿Para qué sirve? Para ver si esta semana moviste más o menos que la anterior.';
+
+  @override
+  String get helpRmTitle => '¿Qué es el 1RM?';
+
+  @override
+  String get helpRmBody =>
+      'Tu repetición máxima: el peso más alto que podrías levantar una sola vez. No hace falta probarlo, lo estimamos.';
+
+  @override
+  String get helpRmFrom => '80 kg × 8';
+
+  @override
+  String get helpRmTo => '≈101 kg';
+
+  @override
+  String get helpRmFormula => 'Fórmula de Epley: peso × (1 + reps/30)';
+
+  @override
+  String get helpRmWhy =>
+      '¿Para qué sirve? Para elegir pesos (p. ej. 75 %) y ver si progresas aunque cambies las reps.';
+
+  @override
+  String get helpStreakTitle => '¿Qué es la racha?';
+
+  @override
+  String get helpStreakBody =>
+      'Semanas seguidas cumpliendo tu meta de días. Un día flojo no la rompe: tienes comodines.';
+
+  @override
+  String get helpStreakFrom => '4 de 4 días';
+
+  @override
+  String get helpStreakTo => '+1 sem.';
+
+  @override
+  String get helpStreakFormula => 'Tu meta son tus días por semana (Ajustes)';
+
+  @override
+  String get helpStreakWhy =>
+      '¿Para qué sirve? Para la constancia, que es lo que más te hace progresar.';
+
+  @override
+  String get helpRecTitle => '¿Qué es la recuperación?';
+
+  @override
+  String get helpRecBody =>
+      'Estimamos cuánto ha descansado cada músculo según tus series, los días y tu sueño.';
+
+  @override
+  String get helpRecFrom => 'Pierna ayer';
+
+  @override
+  String get helpRecTo => '48 h';
+
+  @override
+  String get helpRecFormula => 'Rojo: cansado · Ámbar: casi · Volt: listo';
+
+  @override
+  String get helpRecWhy => '¿Para qué sirve? Para elegir qué entrenar hoy sin adivinar.';
+
+  @override
+  String helpSemantic(Object term) {
+    return 'Ayuda: $term';
+  }
+
+  @override
+  String get tutLeg => 'Pierna';
+
+  @override
+  String get tutBack => 'Espalda';
+
+  @override
+  String get tutChest => 'Pecho';
 }

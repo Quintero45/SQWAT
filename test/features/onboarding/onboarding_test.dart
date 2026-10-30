@@ -29,6 +29,10 @@ void main() {
     await t.tap(find.text('EMPEZAR'));
     await settle(t);
 
+    // F18-01: perfil rápido (todo opcional).
+    await t.tap(find.text('SIGUIENTE'));
+    await settle(t);
+
     expect(find.text('¿A QUÉ\nVIENES?'), findsOneWidget);
     await t.tap(find.text('GANAR FUERZA'));
     await t.pump();
@@ -42,6 +46,10 @@ void main() {
     await t.tap(find.text('LISTO, A ENTRENAR'));
     await settle(t);
 
+    // F18-03: molestias → marcamos rodilla desde los chips.
+    await t.tap(find.text('SIGUIENTE'));
+    await settle(t);
+
     expect(find.text('¿CÓMO TE\nLLAMAMOS?'), findsOneWidget);
     await t.enterText(find.byKey(const Key('onboarding-name')), '  Miller ');
     await t.tap(find.text('LB'));
@@ -52,6 +60,11 @@ void main() {
     // F01-06: permiso de notificaciones (en tests es un no-op).
     expect(find.text('ACTIVAR RECORDATORIOS'), findsOneWidget);
     await t.tap(find.text('Ahora no'));
+    await settle(t);
+
+    // F19: tutorial dentro del onboarding; saltarlo termina.
+    expect(find.byKey(const Key('tut-skip')), findsOneWidget);
+    await t.tap(find.byKey(const Key('tut-skip')));
     await settle(t, rounds: 4);
 
     late final ({String? name, String goal, String? level, int? days, String units, bool done}) p;
@@ -86,6 +99,8 @@ void main() {
     final db = await seededDb(t, onboarded: false);
     final c = await pumpSqwat(t, db);
     await t.tap(find.text('SALTAR'));
+    await settle(t);
+    await t.tap(find.byKey(const Key('tut-skip')));
     await settle(t, rounds: 4);
     late bool done;
     await t.runAsync(() async => done = (await db.profileDao.getProfile()).onboardingDone);

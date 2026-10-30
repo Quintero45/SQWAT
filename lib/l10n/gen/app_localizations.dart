@@ -5161,6 +5161,846 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'VER'**
   String get prNotifView;
+
+  /// No description provided for @pfKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso 1 de 4 · Todo opcional'**
+  String get pfKicker;
+
+  /// No description provided for @pfTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu perfil|en 10 segundos'**
+  String get pfTitle;
+
+  /// No description provided for @pfBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Afinamos pesos sugeridos y tu IMC. Desliza.'**
+  String get pfBody;
+
+  /// No description provided for @pfGender.
+  ///
+  /// In es, this message translates to:
+  /// **'Género'**
+  String get pfGender;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In es, this message translates to:
+  /// **'Hombre'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In es, this message translates to:
+  /// **'Mujer'**
+  String get genderFemale;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro'**
+  String get genderOther;
+
+  /// No description provided for @genderNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Prefiero no decir'**
+  String get genderNone;
+
+  /// No description provided for @pfAge.
+  ///
+  /// In es, this message translates to:
+  /// **'Edad'**
+  String get pfAge;
+
+  /// No description provided for @pfHeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Altura'**
+  String get pfHeight;
+
+  /// No description provided for @pfWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso'**
+  String get pfWeight;
+
+  /// No description provided for @pfYears.
+  ///
+  /// In es, this message translates to:
+  /// **'años'**
+  String get pfYears;
+
+  /// No description provided for @pfYearsN.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} años'**
+  String pfYearsN(int n);
+
+  /// No description provided for @bmiTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu IMC'**
+  String get bmiTitle;
+
+  /// No description provided for @bmiLow.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajo'**
+  String get bmiLow;
+
+  /// No description provided for @bmiNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get bmiNormal;
+
+  /// No description provided for @bmiOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobrepeso'**
+  String get bmiOver;
+
+  /// No description provided for @bmiObese.
+  ///
+  /// In es, this message translates to:
+  /// **'Obesidad'**
+  String get bmiObese;
+
+  /// No description provided for @bmiBadgeLow.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso bajo'**
+  String get bmiBadgeLow;
+
+  /// No description provided for @bmiBadgeNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normal'**
+  String get bmiBadgeNormal;
+
+  /// No description provided for @bmiBadgeOverLight.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobrepeso leve'**
+  String get bmiBadgeOverLight;
+
+  /// No description provided for @bmiBadgeOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Sobrepeso'**
+  String get bmiBadgeOver;
+
+  /// No description provided for @bmiBadgeObese.
+  ///
+  /// In es, this message translates to:
+  /// **'Obesidad'**
+  String get bmiBadgeObese;
+
+  /// No description provided for @bmiEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Desliza altura y peso para verlo.'**
+  String get bmiEmpty;
+
+  /// No description provided for @bmiNote.
+  ///
+  /// In es, this message translates to:
+  /// **'El IMC es orientativo: no distingue músculo de grasa.'**
+  String get bmiNote;
+
+  /// No description provided for @bmiNote2.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes cambiar todo en Ajustes › Perfil.'**
+  String get bmiNote2;
+
+  /// No description provided for @injKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso 3 de 4'**
+  String get injKicker;
+
+  /// No description provided for @injTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Algo te|molesta?'**
+  String get injTitle;
+
+  /// No description provided for @injBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca las zonas. Adaptamos ejercicios y planes.'**
+  String get injBody;
+
+  /// No description provided for @injFront.
+  ///
+  /// In es, this message translates to:
+  /// **'Frontal'**
+  String get injFront;
+
+  /// No description provided for @injBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Posterior'**
+  String get injBack;
+
+  /// No description provided for @injNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna'**
+  String get injNone;
+
+  /// No description provided for @injMore.
+  ///
+  /// In es, this message translates to:
+  /// **'+{n}'**
+  String injMore(int n);
+
+  /// No description provided for @injWarn.
+  ///
+  /// In es, this message translates to:
+  /// **'⚠ Orientativo. No reemplaza a un médico o fisio.'**
+  String get injWarn;
+
+  /// No description provided for @zone_cuello.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuello'**
+  String get zone_cuello;
+
+  /// No description provided for @zone_hombro.
+  ///
+  /// In es, this message translates to:
+  /// **'Hombro'**
+  String get zone_hombro;
+
+  /// No description provided for @zone_codo.
+  ///
+  /// In es, this message translates to:
+  /// **'Codo'**
+  String get zone_codo;
+
+  /// No description provided for @zone_muneca.
+  ///
+  /// In es, this message translates to:
+  /// **'Muñeca'**
+  String get zone_muneca;
+
+  /// No description provided for @zone_cadera.
+  ///
+  /// In es, this message translates to:
+  /// **'Cadera'**
+  String get zone_cadera;
+
+  /// No description provided for @zone_rodilla.
+  ///
+  /// In es, this message translates to:
+  /// **'Rodilla'**
+  String get zone_rodilla;
+
+  /// No description provided for @zone_tobillo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tobillo'**
+  String get zone_tobillo;
+
+  /// No description provided for @zone_lumbar.
+  ///
+  /// In es, this message translates to:
+  /// **'Espalda baja'**
+  String get zone_lumbar;
+
+  /// No description provided for @sideLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone} izq.'**
+  String sideLeft(Object zone);
+
+  /// No description provided for @sideRight.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone} der.'**
+  String sideRight(Object zone);
+
+  /// No description provided for @sideLeftLong.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone} izquierda'**
+  String sideLeftLong(Object zone);
+
+  /// No description provided for @sideRightLong.
+  ///
+  /// In es, this message translates to:
+  /// **'{zone} derecha'**
+  String sideRightLong(Object zone);
+
+  /// No description provided for @sevLeve.
+  ///
+  /// In es, this message translates to:
+  /// **'Leve'**
+  String get sevLeve;
+
+  /// No description provided for @sevModerada.
+  ///
+  /// In es, this message translates to:
+  /// **'Moderada'**
+  String get sevModerada;
+
+  /// No description provided for @sevFuerte.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuerte'**
+  String get sevFuerte;
+
+  /// No description provided for @sevLeveSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Entreno normal'**
+  String get sevLeveSub;
+
+  /// No description provided for @sevModeradaSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Evito cargas'**
+  String get sevModeradaSub;
+
+  /// No description provided for @sevFuerteSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Me duele ya'**
+  String get sevFuerteSub;
+
+  /// No description provided for @injAcute.
+  ///
+  /// In es, this message translates to:
+  /// **'Aguda · reciente'**
+  String get injAcute;
+
+  /// No description provided for @injChronic.
+  ///
+  /// In es, this message translates to:
+  /// **'Crónica · +6 sem'**
+  String get injChronic;
+
+  /// No description provided for @injAcuteShort.
+  ///
+  /// In es, this message translates to:
+  /// **'aguda'**
+  String get injAcuteShort;
+
+  /// No description provided for @injChronicShort.
+  ///
+  /// In es, this message translates to:
+  /// **'crónica'**
+  String get injChronicShort;
+
+  /// No description provided for @injSheetKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Zona seleccionada'**
+  String get injSheetKicker;
+
+  /// No description provided for @injHowMuch.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto molesta?'**
+  String get injHowMuch;
+
+  /// No description provided for @injSince.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desde cuándo?'**
+  String get injSince;
+
+  /// No description provided for @injSheetNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcaremos ejercicios que cargan la {zone} y te sugeriremos alternativas.'**
+  String injSheetNote(Object zone);
+
+  /// No description provided for @injRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar zona'**
+  String get injRemove;
+
+  /// No description provided for @injLoadBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'⚠ Carga tu {zone}'**
+  String injLoadBadge(Object zone);
+
+  /// No description provided for @injCardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes {zone} marcada ({sev}, {since}).'**
+  String injCardTitle(Object zone, Object sev, Object since);
+
+  /// No description provided for @injCardBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Si duele, baja el rango o cambia el ejercicio.'**
+  String get injCardBody;
+
+  /// No description provided for @injSeeZone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver mi zona ›'**
+  String get injSeeZone;
+
+  /// No description provided for @altTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Alternativas sugeridas'**
+  String get altTitle;
+
+  /// No description provided for @altHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos carga en {zone}'**
+  String altHint(Object zone);
+
+  /// No description provided for @altIdeal.
+  ///
+  /// In es, this message translates to:
+  /// **'Ideal'**
+  String get altIdeal;
+
+  /// No description provided for @altCare.
+  ///
+  /// In es, this message translates to:
+  /// **'Con cuidado'**
+  String get altCare;
+
+  /// No description provided for @altNoLoad.
+  ///
+  /// In es, this message translates to:
+  /// **'{muscle} · sin carga en {zone}'**
+  String altNoLoad(Object muscle, Object zone);
+
+  /// No description provided for @altSomeLoad.
+  ///
+  /// In es, this message translates to:
+  /// **'{muscle} · carga moderada'**
+  String altSomeLoad(Object muscle);
+
+  /// No description provided for @plansForMy.
+  ///
+  /// In es, this message translates to:
+  /// **'Para mi {zone}'**
+  String plansForMy(Object zone);
+
+  /// No description provided for @planAdaptedHero.
+  ///
+  /// In es, this message translates to:
+  /// **'✓ Adaptado a tu {zone}'**
+  String planAdaptedHero(Object zone);
+
+  /// No description provided for @planTagAdapted.
+  ///
+  /// In es, this message translates to:
+  /// **'Adaptado'**
+  String get planTagAdapted;
+
+  /// No description provided for @planTagLoads.
+  ///
+  /// In es, this message translates to:
+  /// **'Carga {zone}'**
+  String planTagLoads(Object zone);
+
+  /// No description provided for @planTagChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} cambios'**
+  String planTagChanges(int n);
+
+  /// No description provided for @planTagChange1.
+  ///
+  /// In es, this message translates to:
+  /// **'1 cambio'**
+  String get planTagChange1;
+
+  /// No description provided for @planChangedLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} ejercicios cambiados por tu {zone}'**
+  String planChangedLine(int n, Object zone);
+
+  /// No description provided for @planNoneLoad.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún ejercicio carga tu {zone}'**
+  String planNoneLoad(Object zone);
+
+  /// No description provided for @injSwapToast.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiamos {from} por {to} por tu {zone}'**
+  String injSwapToast(Object from, Object to, Object zone);
+
+  /// No description provided for @secMyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi cuerpo'**
+  String get secMyBody;
+
+  /// No description provided for @rowQuickProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil rápido'**
+  String get rowQuickProfile;
+
+  /// No description provided for @rowInjuries.
+  ///
+  /// In es, this message translates to:
+  /// **'Lesiones y molestias'**
+  String get rowInjuries;
+
+  /// No description provided for @rowTutorial.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver tutorial'**
+  String get rowTutorial;
+
+  /// No description provided for @injuriesNoneValue.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna'**
+  String get injuriesNoneValue;
+
+  /// No description provided for @bodyPageTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil rápido'**
+  String get bodyPageTitle;
+
+  /// No description provided for @injPageTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lesiones y molestias'**
+  String get injPageTitle;
+
+  /// No description provided for @tut1Kicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Bienvenido'**
+  String get tut1Kicker;
+
+  /// No description provided for @tut1Title.
+  ///
+  /// In es, this message translates to:
+  /// **'Baja hondo.|Sube fuerte.'**
+  String get tut1Title;
+
+  /// No description provided for @tut1Body.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra. Supera. Repite. Te explicamos lo básico en 30 segundos.'**
+  String get tut1Body;
+
+  /// No description provided for @tut2Kicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Pocos toques'**
+  String get tut2Kicker;
+
+  /// No description provided for @tut2Title.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrena|sin escribir'**
+  String get tut2Title;
+
+  /// No description provided for @tut2Body.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca SERIE HECHA y listo. Repetimos tus pesos de la última vez y el descanso arranca solo.'**
+  String get tut2Body;
+
+  /// No description provided for @tut2Art.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie hecha'**
+  String get tut2Art;
+
+  /// No description provided for @tut2Hint.
+  ///
+  /// In es, this message translates to:
+  /// **'1 toque = 1 serie'**
+  String get tut2Hint;
+
+  /// No description provided for @tut3Kicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Kilos movidos'**
+  String get tut3Kicker;
+
+  /// No description provided for @tut3Title.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo lo que|levantaste'**
+  String get tut3Title;
+
+  /// No description provided for @tut3Body.
+  ///
+  /// In es, this message translates to:
+  /// **'Antes «volumen semanal». Suma peso × reps de todas tus series.'**
+  String get tut3Body;
+
+  /// No description provided for @tut3Formula.
+  ///
+  /// In es, this message translates to:
+  /// **'series × reps × peso'**
+  String get tut3Formula;
+
+  /// No description provided for @tut4Kicker.
+  ///
+  /// In es, this message translates to:
+  /// **'1RM'**
+  String get tut4Kicker;
+
+  /// No description provided for @tut4Title.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu repetición|máxima'**
+  String get tut4Title;
+
+  /// No description provided for @tut4Body.
+  ///
+  /// In es, this message translates to:
+  /// **'El peso que podrías levantar una sola vez. Lo estimamos sin que lo pruebes.'**
+  String get tut4Body;
+
+  /// No description provided for @tut4Use.
+  ///
+  /// In es, this message translates to:
+  /// **'Úsalo para elegir pesos: 75 % ≈ 76 kg'**
+  String get tut4Use;
+
+  /// No description provided for @tut5Kicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha y recuperación'**
+  String get tut5Kicker;
+
+  /// No description provided for @tut5Title.
+  ///
+  /// In es, this message translates to:
+  /// **'Constancia|y descanso'**
+  String get tut5Title;
+
+  /// No description provided for @tut5Body.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu racha cuenta semanas cumplidas. El mapa te dice qué músculos están listos.'**
+  String get tut5Body;
+
+  /// No description provided for @tutWeeks.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas'**
+  String get tutWeeks;
+
+  /// No description provided for @tutStep.
+  ///
+  /// In es, this message translates to:
+  /// **'{n}/{total} · {kicker}'**
+  String tutStep(int n, int total, Object kicker);
+
+  /// No description provided for @tutStart.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR'**
+  String get tutStart;
+
+  /// No description provided for @helpKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayuda'**
+  String get helpKicker;
+
+  /// No description provided for @helpExample.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejemplo'**
+  String get helpExample;
+
+  /// No description provided for @helpOk.
+  ///
+  /// In es, this message translates to:
+  /// **'ENTENDIDO'**
+  String get helpOk;
+
+  /// No description provided for @helpKgTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué son los kilos movidos?'**
+  String get helpKgTitle;
+
+  /// No description provided for @helpKgBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo lo que levantaste: peso × reps de cada serie, sumado. Antes lo llamábamos «volumen».'**
+  String get helpKgBody;
+
+  /// No description provided for @helpKgFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'3 × 10 × 50'**
+  String get helpKgFrom;
+
+  /// No description provided for @helpKgTo.
+  ///
+  /// In es, this message translates to:
+  /// **'1.500 kg'**
+  String get helpKgTo;
+
+  /// No description provided for @helpKgFormula.
+  ///
+  /// In es, this message translates to:
+  /// **'series × reps × peso · el calentamiento no cuenta'**
+  String get helpKgFormula;
+
+  /// No description provided for @helpKgWhy.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para qué sirve? Para ver si esta semana moviste más o menos que la anterior.'**
+  String get helpKgWhy;
+
+  /// No description provided for @helpRmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué es el 1RM?'**
+  String get helpRmTitle;
+
+  /// No description provided for @helpRmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu repetición máxima: el peso más alto que podrías levantar una sola vez. No hace falta probarlo, lo estimamos.'**
+  String get helpRmBody;
+
+  /// No description provided for @helpRmFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'80 kg × 8'**
+  String get helpRmFrom;
+
+  /// No description provided for @helpRmTo.
+  ///
+  /// In es, this message translates to:
+  /// **'≈101 kg'**
+  String get helpRmTo;
+
+  /// No description provided for @helpRmFormula.
+  ///
+  /// In es, this message translates to:
+  /// **'Fórmula de Epley: peso × (1 + reps/30)'**
+  String get helpRmFormula;
+
+  /// No description provided for @helpRmWhy.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para qué sirve? Para elegir pesos (p. ej. 75 %) y ver si progresas aunque cambies las reps.'**
+  String get helpRmWhy;
+
+  /// No description provided for @helpStreakTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué es la racha?'**
+  String get helpStreakTitle;
+
+  /// No description provided for @helpStreakBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas seguidas cumpliendo tu meta de días. Un día flojo no la rompe: tienes comodines.'**
+  String get helpStreakBody;
+
+  /// No description provided for @helpStreakFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'4 de 4 días'**
+  String get helpStreakFrom;
+
+  /// No description provided for @helpStreakTo.
+  ///
+  /// In es, this message translates to:
+  /// **'+1 sem.'**
+  String get helpStreakTo;
+
+  /// No description provided for @helpStreakFormula.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu meta son tus días por semana (Ajustes)'**
+  String get helpStreakFormula;
+
+  /// No description provided for @helpStreakWhy.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para qué sirve? Para la constancia, que es lo que más te hace progresar.'**
+  String get helpStreakWhy;
+
+  /// No description provided for @helpRecTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué es la recuperación?'**
+  String get helpRecTitle;
+
+  /// No description provided for @helpRecBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Estimamos cuánto ha descansado cada músculo según tus series, los días y tu sueño.'**
+  String get helpRecBody;
+
+  /// No description provided for @helpRecFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Pierna ayer'**
+  String get helpRecFrom;
+
+  /// No description provided for @helpRecTo.
+  ///
+  /// In es, this message translates to:
+  /// **'48 h'**
+  String get helpRecTo;
+
+  /// No description provided for @helpRecFormula.
+  ///
+  /// In es, this message translates to:
+  /// **'Rojo: cansado · Ámbar: casi · Volt: listo'**
+  String get helpRecFormula;
+
+  /// No description provided for @helpRecWhy.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para qué sirve? Para elegir qué entrenar hoy sin adivinar.'**
+  String get helpRecWhy;
+
+  /// No description provided for @helpSemantic.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayuda: {term}'**
+  String helpSemantic(Object term);
+
+  /// No description provided for @tutLeg.
+  ///
+  /// In es, this message translates to:
+  /// **'Pierna'**
+  String get tutLeg;
+
+  /// No description provided for @tutBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Espalda'**
+  String get tutBack;
+
+  /// No description provided for @tutChest.
+  ///
+  /// In es, this message translates to:
+  /// **'Pecho'**
+  String get tutChest;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

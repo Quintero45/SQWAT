@@ -29,10 +29,16 @@ class FakeProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<void> completeOnboarding([OnboardingDraft draft = const OnboardingDraft()]) async {
+  Future<void> completeOnboarding([
+    OnboardingDraft draft = const OnboardingDraft(),
+    bool tutorialDone = true,
+  ]) async {
     _done = true;
     _ctrl.add(true);
   }
+
+  @override
+  Future<void> setTutorialDone() async {}
 
   @override
   Stream<AppSettings> watchSettings() => const Stream.empty();
@@ -82,6 +88,8 @@ void main() {
 
     // "Saltar" guarda valores por defecto y la guarda nos manda a Hoy.
     await t.tap(find.text('SALTAR'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tut-skip')));
     await t.pumpAndSettle();
     expect(find.byType(SqNavBar), findsOneWidget);
     expect(find.text('ENTRENO LIBRE'), findsWidgets);

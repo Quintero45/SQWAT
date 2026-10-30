@@ -10,6 +10,9 @@ import '../../../core/db/app_database.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../injuries/data/injury_repository.dart';
+import '../../injuries/domain/injury_rules.dart';
+import '../../injuries/presentation/injury_widgets.dart';
 import '../../workout/data/workout_repository.dart';
 import '../../workout/domain/progression.dart';
 import '../data/plan_repository.dart';
@@ -19,14 +22,57 @@ String _deloadWeeks(AppLocalizations l, List<int> weeks) => weeks.length <= 1
     ? weeks.join()
     : '${weeks.sublist(0, weeks.length - 1).join(', ')}${l.and}${weeks.last}';
 
-/// F11-01 · Lista de planes.
-class PlansPage extends ConsumerWidget {
+/// Resumen F18-06 de cómo afectan tus molestias a un plan.
+class PlanInjuryFit {
+  const PlanInjuryFit(this.swaps, this.loaded, this.zone);
+
+  final Map<String, String> swaps;
+  final int loaded;
+  final String zone;
+
+  /// Apto para el filtro "Para mi …": nada lo carga o se adapta solo.
+  bool get fits => loaded == 0 || swaps.isNotEmpty;
+}
+
+PlanInjuryFit? planFitOf(WidgetRef ref, String planId) {
+  final marks = ref.watch(injuriesProvider).value ?? const [];
+  if (marks.isEmpty) return null;
+  final ids = ref.watch(planExercisesProvider).value?[planId];
+  final prim = ref.watch(exercisePrimariesProvider).value;
+  if (ids == null || prim == null) return null;
+  return PlanInjuryFit(planSwaps(ids, marks, prim), planLoaded(ids, marks, prim), marks.first.zone);
+}
+
+/// F11-01 · Lista de planes (+ F18-06: filtro y etiquetas por molestias).
+class PlansPage extends ConsumerStatefulWidget {
   const PlansPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PlansPage> createState() => _PlansPageState();
+}
+
+class _PlansPageState extends ConsumerState<PlansPage> {
+  bool _forMe = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final plans = ref.watch(plansProvider).value ?? const [];
+    final marks = ref.watch(injuriesProvider).value ?? const [];
+    final all = ref.watch(plansProvider).value ?? const [];
+    final fits = {for (final p in all) p.plan.id: planFitOf(ref, p.plan.id)};
+    final plans = _forMe && marks.isNotEmpty
+        ? [
+            for (final p in all)
+              if (p.active || (fits[p.plan.id]?.fits ?? true)) p,
+          ]
+        : all;
+    String? fitTag(PlanInjuryFit? f) => f == null
+        ? null
+        : f.swaps.isNotEmpty
+        ? (f.swaps.length == 1 ? l.planTagChange1 : l.planTagChanges(f.swaps.length))
+        : f.loaded == 0
+        ? l.planTagAdapted
+        : l.planTagLoads(l.zoneLower(f.zone));
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -34,12 +80,27 @@ class PlansPage extends ConsumerWidget {
           children: [
             SqPageHeader(kicker: l.plansKicker, title: l.plansTitle),
             const SizedBox(height: 16),
+            if (marks.isNotEmpty) ...[
+              Row(
+                children: [
+                  SqChip(
+                    key: const Key('plans-for-me'),
+                    label: l.plansForMy(l.zoneLower(marks.first.zone)),
+                    selected: _forMe,
+                    onTap: () => setState(() => _forMe = !_forMe),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+            ],
             for (final (i, p) in plans.indexed) ...[
               SqStagger(
                 index: i,
                 child: _PlanCard(
                   key: Key('plan-${p.plan.id}'),
                   item: p,
+                  injuryTag: fitTag(fits[p.plan.id]),
+                  injuryOk: fits[p.plan.id]?.fits ?? true,
                   onTap: () => context.go(p.active ? Routes.activePlan : Routes.plan(p.plan.id)),
                 ),
               ),
@@ -53,9 +114,17 @@ class PlansPage extends ConsumerWidget {
 }
 
 class _PlanCard extends StatelessWidget {
-  const _PlanCard({required this.item, required this.onTap, super.key});
+  const _PlanCard({
+    required this.item,
+    required this.onTap,
+    this.injuryTag,
+    this.injuryOk = true,
+    super.key,
+  });
 
   final PlanListItem item;
+  final String? injuryTag;
+  final bool injuryOk;
   final VoidCallback onTap;
 
   @override
@@ -66,6 +135,8 @@ class _PlanCard extends StatelessWidget {
     final fg = active ? c.textOnAccent : c.textPrimary;
     final tag = active
         ? SqTag(l.planActiveTag, kind: SqTagKind.ink)
+        : injuryTag != null
+        ? SqTag(injuryTag!, kind: injuryOk ? SqTagKind.moss : SqTagKind.ember)
         : item.plan.tag == 'popular'
         ? SqTag(l.planTagPopular)
         : null;
@@ -160,6 +231,7 @@ class PlanDetailPage extends ConsumerWidget {
         if (w.isDeload) w.idx,
     ];
     final pr = d.progression;
+    final fit = planFitOf(ref, planId);
     Future<void> start() async {
       final repo = ref.read(planRepositoryProvider);
       final act = await repo.activeEnrollment();
@@ -179,7 +251,24 @@ class PlanDetailPage extends ConsumerWidget {
         );
         if (ok != true) return;
       }
-      if (act?.planId != planId) await repo.enroll(planId);
+      final swaps = fit?.swaps ?? const <String, String>{};
+      if (act?.planId != planId) await repo.enroll(planId, swaps: swaps);
+      if (swaps.isNotEmpty && context.mounted) {
+        final names = await ref.read(exerciseNamesProvider.future);
+        if (!context.mounted) return;
+        final e = swaps.entries.first;
+        showSqToast(
+          context,
+          swaps.length == 1
+              ? l.injSwapToast(
+                  names[e.key] ?? e.key,
+                  names[e.value] ?? e.value,
+                  l.zoneLower(fit!.zone),
+                )
+              : l.planChangedLine(swaps.length, l.zoneLower(fit!.zone)),
+          kind: SqToastKind.info,
+        );
+      }
       unawaited(SqFeedback.cta());
       ref
         ..invalidate(activePlanProvider)
@@ -220,6 +309,7 @@ class PlanDetailPage extends ConsumerWidget {
                       bottom.toUpperCase(),
                       style: context.sqType.displayL.copyWith(height: 1, color: c.accent),
                     ),
+                  if (fit != null) ...[const SizedBox(height: 12), _InjuryFitCard(fit: fit)],
                   const SizedBox(height: 18),
                   _ProgressionCard(
                     progression: pr,
@@ -724,6 +814,49 @@ class _WeekChips extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// F18-06: tarjeta "✓ Adaptado a tu rodilla" en el detalle del plan.
+class _InjuryFitCard extends StatelessWidget {
+  const _InjuryFitCard({required this.fit});
+
+  final PlanInjuryFit fit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.sq;
+    final zone = l.zoneLower(fit.zone);
+    final ok = fit.fits;
+    final ink = ok ? c.accent : SqPalette.amber500;
+    return Container(
+      key: const Key('plan-injury-fit'),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: ok ? c.bgElevated : SqPalette.amberCard,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: ok ? c.borderSubtle : SqPalette.amber900),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            (ok ? l.planAdaptedHero(zone) : l.planTagLoads(zone)).toUpperCase(),
+            style: context.sqType.caps.copyWith(color: ink),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            fit.swaps.isNotEmpty
+                ? l.planChangedLine(fit.swaps.length, zone)
+                : fit.loaded == 0
+                ? l.planNoneLoad(zone)
+                : l.injCardBody,
+            style: context.sqType.bodyM.copyWith(color: c.textSecondary),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -17,6 +17,8 @@ import 'package:sqwat/features/backup/data/backup_service.dart';
 import 'package:sqwat/features/backup/presentation/restoring_page.dart';
 import 'package:sqwat/features/body/data/body_repository.dart';
 import 'package:sqwat/features/body/presentation/no_space_page.dart';
+import 'package:sqwat/features/injuries/data/injury_repository.dart';
+import 'package:sqwat/features/injuries/domain/injury_rules.dart';
 import 'package:sqwat/features/library/presentation/exercise_sheet_widgets.dart';
 import 'package:sqwat/features/plans/data/plan_repository.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
@@ -102,6 +104,8 @@ void main() {
       onboarded: false,
       act: (t) async {
         await t.tap(textCi('EMPEZAR'));
+        await settle(t);
+        await t.tap(textCi('SIGUIENTE'));
         await settle(t);
       },
     );
@@ -915,5 +919,54 @@ void main() {
     testWidgets('F15-04 recuperación vacía', skip: skip, (t) async {
       await shot(t, 'F15-04', Routes.recovery, act: art);
     });
+  });
+
+  // Fase 5 · Perfil y lesiones (F18) + tutorial (F19).
+  group('F18 cuerpo', () {
+    Future<void> step(WidgetTester t, int nexts) async {
+      await t.tap(textCi('EMPEZAR'));
+      await settle(t);
+      for (var k = 0; k < nexts; k++) {
+        await t.tap(textCi(k == 2 ? 'LISTO, A ENTRENAR' : 'SIGUIENTE'));
+        await settle(t);
+      }
+    }
+
+    Future<String?> knee(AppDatabase db) async {
+      await InjuryRepository(
+        db,
+      ).save(const InjuryMark(zone: 'rodilla_d', severity: 'moderada', chronic: false));
+      return null;
+    }
+
+    testWidgets('F18-01 perfil rápido', skip: skip, (t) async {
+      await shot(t, 'F18-01', null, onboarded: false, act: (t) => step(t, 0));
+    });
+    testWidgets('F18-03 molestias', skip: skip, (t) async {
+      await shot(t, 'F18-03', null, onboarded: false, act: (t) => step(t, 3));
+    });
+    testWidgets('F18-04 hoja de zona', skip: skip, (t) async {
+      await shot(
+        t,
+        'F18-04',
+        null,
+        onboarded: false,
+        act: (t) async {
+          await step(t, 3);
+          await t.tap(find.byKey(const Key('zone-rodilla_d')).first);
+          await settle(t);
+        },
+      );
+    });
+    testWidgets('F18-05 ejercicio con aviso', skip: skip, (t) async {
+      await shot(t, 'F18-05', Routes.exercise('squat_back'), before: knee);
+    });
+    testWidgets('F18-06 planes adaptados', skip: skip, (t) async {
+      await shot(t, 'F18-06', Routes.plans, size: const Size(360, 800), before: knee);
+    });
+    testWidgets('F18-07 ajustes mi cuerpo', skip: skip, (t) async {
+      await shot(t, 'F18-07', Routes.injuries, before: knee);
+    });
+    testWidgets('F19-01 tutorial', skip: skip, (t) => shot(t, 'F19-01', Routes.tutorial));
   });
 }

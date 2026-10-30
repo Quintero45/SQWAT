@@ -8,6 +8,7 @@ import '../../generated_migrations/schema_v1.dart' as v1;
 import '../../generated_migrations/schema_v3.dart' as v3;
 import '../../generated_migrations/schema_v4.dart' as v4;
 import '../../generated_migrations/schema_v5.dart' as v5;
+import '../../generated_migrations/schema_v6.dart' as v6;
 import '../../helpers/test_db.dart';
 
 /// Aprenderás: los esquemas de cada versión se guardan en `drift_schemas/`
@@ -220,6 +221,45 @@ void main() {
     expect(await db.select(db.sleepLogs).get(), isEmpty);
     expect(await db.select(db.energyCheckins).get(), isEmpty);
     expect(await db.select(db.widgetConfigs).get(), isEmpty);
+    await db.close();
+  });
+
+  test('v6 → v7: el esquema migrado coincide con el esquema nuevo', () async {
+    final connection = await verifier.startAt(6);
+    final db = AppDatabase(connection);
+    await verifier.migrateAndValidate(db, 7);
+    await db.close();
+  });
+
+  test('v6 → v7: conserva perfil, sesiones y compartir; añade lesiones y perfil rápido', () async {
+    final schema = await verifier.schemaAt(6);
+    final old = v6.DatabaseAtV6(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO user_profile (id, name, goal, days_per_week, bodyweight_kg, onboarding_done) '
+      "VALUES ('me', 'Miller', 'fuerza', 4, 78, 1)",
+    );
+    await old.customStatement(
+      'INSERT INTO exercises (id, name_es, name_en, slug, type) '
+      "VALUES ('squat', 'Sentadilla', 'Squat', 'sentadilla', 'compuesto')",
+    );
+    await old.customStatement("INSERT INTO routines (id, name) VALUES ('r1', 'Pierna')");
+    await old.customStatement(
+      'INSERT INTO sessions (id, routine_id, started_at, ended_at, volume_kg) '
+      "VALUES ('s1', 'r1', 1761580800, 1761584400, 8240)",
+    );
+    await old.customStatement("INSERT INTO share_prefs (id, template) VALUES ('me', 'streak')");
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    final p = (await db.select(db.userProfileTable).get()).single;
+    expect((p.name, p.goal, p.daysPerWeek, p.bodyweightKg), ('Miller', 'fuerza', 4, 78));
+    expect((p.ageYears, p.gender, p.heightCm), (null, null, null));
+    // Quien ya tenía la app no ve el tutorial de golpe.
+    expect(p.tutorialDone, isTrue);
+    expect((await db.select(db.sessions).get()).single.volumeKg, 8240);
+    final sp = (await db.select(db.sharePrefsTable).get()).single;
+    expect((sp.template, sp.inkColor), ('streak', 'volt'));
+    expect(await db.select(db.injuries).get(), isEmpty);
     await db.close();
   });
 }

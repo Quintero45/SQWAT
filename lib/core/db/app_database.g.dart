@@ -77,6 +77,44 @@ class $UserProfileTableTable extends UserProfileTable
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _ageYearsMeta = const VerificationMeta('ageYears');
+  @override
+  late final GeneratedColumn<int> ageYears = GeneratedColumn<int>(
+    'age_years',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _genderMeta = const VerificationMeta('gender');
+  @override
+  late final GeneratedColumn<String> gender = GeneratedColumn<String>(
+    'gender',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _heightCmMeta = const VerificationMeta('heightCm');
+  @override
+  late final GeneratedColumn<double> heightCm = GeneratedColumn<double>(
+    'height_cm',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tutorialDoneMeta = const VerificationMeta('tutorialDone');
+  @override
+  late final GeneratedColumn<bool> tutorialDone = GeneratedColumn<bool>(
+    'tutorial_done',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("tutorial_done" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _onboardingDoneMeta = const VerificationMeta('onboardingDone');
   @override
   late final GeneratedColumn<bool> onboardingDone = GeneratedColumn<bool>(
@@ -117,6 +155,10 @@ class $UserProfileTableTable extends UserProfileTable
     daysPerWeek,
     units,
     bodyweightKg,
+    ageYears,
+    gender,
+    heightCm,
+    tutorialDone,
     onboardingDone,
     createdAt,
     updatedAt,
@@ -158,6 +200,27 @@ class $UserProfileTableTable extends UserProfileTable
       context.handle(
         _bodyweightKgMeta,
         bodyweightKg.isAcceptableOrUnknown(data['bodyweight_kg']!, _bodyweightKgMeta),
+      );
+    }
+    if (data.containsKey('age_years')) {
+      context.handle(
+        _ageYearsMeta,
+        ageYears.isAcceptableOrUnknown(data['age_years']!, _ageYearsMeta),
+      );
+    }
+    if (data.containsKey('gender')) {
+      context.handle(_genderMeta, gender.isAcceptableOrUnknown(data['gender']!, _genderMeta));
+    }
+    if (data.containsKey('height_cm')) {
+      context.handle(
+        _heightCmMeta,
+        heightCm.isAcceptableOrUnknown(data['height_cm']!, _heightCmMeta),
+      );
+    }
+    if (data.containsKey('tutorial_done')) {
+      context.handle(
+        _tutorialDoneMeta,
+        tutorialDone.isAcceptableOrUnknown(data['tutorial_done']!, _tutorialDoneMeta),
       );
     }
     if (data.containsKey('onboarding_done')) {
@@ -206,6 +269,22 @@ class $UserProfileTableTable extends UserProfileTable
         DriftSqlType.double,
         data['${effectivePrefix}bodyweight_kg'],
       ),
+      ageYears: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}age_years'],
+      ),
+      gender: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}gender'],
+      ),
+      heightCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}height_cm'],
+      ),
+      tutorialDone: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}tutorial_done'],
+      )!,
       onboardingDone: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}onboarding_done'],
@@ -241,6 +320,16 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
   /// kg · lb (se GUARDA siempre en kg; esto es solo cómo se muestra).
   final String units;
   final double? bodyweightKg;
+
+  /// v7: perfil rápido F18-01. Todo opcional (null = "prefiero no decir").
+  final int? ageYears;
+
+  /// hombre · mujer · otro · nd
+  final String? gender;
+  final double? heightCm;
+
+  /// v7: el tutorial F19 ya se vio (se puede repetir desde Ajustes).
+  final bool tutorialDone;
   final bool onboardingDone;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -252,6 +341,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
     required this.daysPerWeek,
     required this.units,
     this.bodyweightKg,
+    this.ageYears,
+    this.gender,
+    this.heightCm,
+    required this.tutorialDone,
     required this.onboardingDone,
     required this.createdAt,
     required this.updatedAt,
@@ -270,6 +363,16 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
     if (!nullToAbsent || bodyweightKg != null) {
       map['bodyweight_kg'] = Variable<double>(bodyweightKg);
     }
+    if (!nullToAbsent || ageYears != null) {
+      map['age_years'] = Variable<int>(ageYears);
+    }
+    if (!nullToAbsent || gender != null) {
+      map['gender'] = Variable<String>(gender);
+    }
+    if (!nullToAbsent || heightCm != null) {
+      map['height_cm'] = Variable<double>(heightCm);
+    }
+    map['tutorial_done'] = Variable<bool>(tutorialDone);
     map['onboarding_done'] = Variable<bool>(onboardingDone);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -287,6 +390,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
       bodyweightKg: bodyweightKg == null && nullToAbsent
           ? const Value.absent()
           : Value(bodyweightKg),
+      ageYears: ageYears == null && nullToAbsent ? const Value.absent() : Value(ageYears),
+      gender: gender == null && nullToAbsent ? const Value.absent() : Value(gender),
+      heightCm: heightCm == null && nullToAbsent ? const Value.absent() : Value(heightCm),
+      tutorialDone: Value(tutorialDone),
       onboardingDone: Value(onboardingDone),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -303,6 +410,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
       daysPerWeek: serializer.fromJson<int>(json['daysPerWeek']),
       units: serializer.fromJson<String>(json['units']),
       bodyweightKg: serializer.fromJson<double?>(json['bodyweightKg']),
+      ageYears: serializer.fromJson<int?>(json['ageYears']),
+      gender: serializer.fromJson<String?>(json['gender']),
+      heightCm: serializer.fromJson<double?>(json['heightCm']),
+      tutorialDone: serializer.fromJson<bool>(json['tutorialDone']),
       onboardingDone: serializer.fromJson<bool>(json['onboardingDone']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -319,6 +430,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
       'daysPerWeek': serializer.toJson<int>(daysPerWeek),
       'units': serializer.toJson<String>(units),
       'bodyweightKg': serializer.toJson<double?>(bodyweightKg),
+      'ageYears': serializer.toJson<int?>(ageYears),
+      'gender': serializer.toJson<String?>(gender),
+      'heightCm': serializer.toJson<double?>(heightCm),
+      'tutorialDone': serializer.toJson<bool>(tutorialDone),
       'onboardingDone': serializer.toJson<bool>(onboardingDone),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -333,6 +448,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
     int? daysPerWeek,
     String? units,
     Value<double?> bodyweightKg = const Value.absent(),
+    Value<int?> ageYears = const Value.absent(),
+    Value<String?> gender = const Value.absent(),
+    Value<double?> heightCm = const Value.absent(),
+    bool? tutorialDone,
     bool? onboardingDone,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -344,6 +463,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
     daysPerWeek: daysPerWeek ?? this.daysPerWeek,
     units: units ?? this.units,
     bodyweightKg: bodyweightKg.present ? bodyweightKg.value : this.bodyweightKg,
+    ageYears: ageYears.present ? ageYears.value : this.ageYears,
+    gender: gender.present ? gender.value : this.gender,
+    heightCm: heightCm.present ? heightCm.value : this.heightCm,
+    tutorialDone: tutorialDone ?? this.tutorialDone,
     onboardingDone: onboardingDone ?? this.onboardingDone,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -357,6 +480,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
       daysPerWeek: data.daysPerWeek.present ? data.daysPerWeek.value : this.daysPerWeek,
       units: data.units.present ? data.units.value : this.units,
       bodyweightKg: data.bodyweightKg.present ? data.bodyweightKg.value : this.bodyweightKg,
+      ageYears: data.ageYears.present ? data.ageYears.value : this.ageYears,
+      gender: data.gender.present ? data.gender.value : this.gender,
+      heightCm: data.heightCm.present ? data.heightCm.value : this.heightCm,
+      tutorialDone: data.tutorialDone.present ? data.tutorialDone.value : this.tutorialDone,
       onboardingDone: data.onboardingDone.present ? data.onboardingDone.value : this.onboardingDone,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -373,6 +500,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
           ..write('daysPerWeek: $daysPerWeek, ')
           ..write('units: $units, ')
           ..write('bodyweightKg: $bodyweightKg, ')
+          ..write('ageYears: $ageYears, ')
+          ..write('gender: $gender, ')
+          ..write('heightCm: $heightCm, ')
+          ..write('tutorialDone: $tutorialDone, ')
           ..write('onboardingDone: $onboardingDone, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
@@ -389,6 +520,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
     daysPerWeek,
     units,
     bodyweightKg,
+    ageYears,
+    gender,
+    heightCm,
+    tutorialDone,
     onboardingDone,
     createdAt,
     updatedAt,
@@ -404,6 +539,10 @@ class UserProfile extends DataClass implements Insertable<UserProfile> {
           other.daysPerWeek == this.daysPerWeek &&
           other.units == this.units &&
           other.bodyweightKg == this.bodyweightKg &&
+          other.ageYears == this.ageYears &&
+          other.gender == this.gender &&
+          other.heightCm == this.heightCm &&
+          other.tutorialDone == this.tutorialDone &&
           other.onboardingDone == this.onboardingDone &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
@@ -417,6 +556,10 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
   final Value<int> daysPerWeek;
   final Value<String> units;
   final Value<double?> bodyweightKg;
+  final Value<int?> ageYears;
+  final Value<String?> gender;
+  final Value<double?> heightCm;
+  final Value<bool> tutorialDone;
   final Value<bool> onboardingDone;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -429,6 +572,10 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
     this.daysPerWeek = const Value.absent(),
     this.units = const Value.absent(),
     this.bodyweightKg = const Value.absent(),
+    this.ageYears = const Value.absent(),
+    this.gender = const Value.absent(),
+    this.heightCm = const Value.absent(),
+    this.tutorialDone = const Value.absent(),
     this.onboardingDone = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -442,6 +589,10 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
     this.daysPerWeek = const Value.absent(),
     this.units = const Value.absent(),
     this.bodyweightKg = const Value.absent(),
+    this.ageYears = const Value.absent(),
+    this.gender = const Value.absent(),
+    this.heightCm = const Value.absent(),
+    this.tutorialDone = const Value.absent(),
     this.onboardingDone = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -455,6 +606,10 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
     Expression<int>? daysPerWeek,
     Expression<String>? units,
     Expression<double>? bodyweightKg,
+    Expression<int>? ageYears,
+    Expression<String>? gender,
+    Expression<double>? heightCm,
+    Expression<bool>? tutorialDone,
     Expression<bool>? onboardingDone,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -468,6 +623,10 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
       if (daysPerWeek != null) 'days_per_week': daysPerWeek,
       if (units != null) 'units': units,
       if (bodyweightKg != null) 'bodyweight_kg': bodyweightKg,
+      if (ageYears != null) 'age_years': ageYears,
+      if (gender != null) 'gender': gender,
+      if (heightCm != null) 'height_cm': heightCm,
+      if (tutorialDone != null) 'tutorial_done': tutorialDone,
       if (onboardingDone != null) 'onboarding_done': onboardingDone,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -483,6 +642,10 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
     Value<int>? daysPerWeek,
     Value<String>? units,
     Value<double?>? bodyweightKg,
+    Value<int?>? ageYears,
+    Value<String?>? gender,
+    Value<double?>? heightCm,
+    Value<bool>? tutorialDone,
     Value<bool>? onboardingDone,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -496,6 +659,10 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
       daysPerWeek: daysPerWeek ?? this.daysPerWeek,
       units: units ?? this.units,
       bodyweightKg: bodyweightKg ?? this.bodyweightKg,
+      ageYears: ageYears ?? this.ageYears,
+      gender: gender ?? this.gender,
+      heightCm: heightCm ?? this.heightCm,
+      tutorialDone: tutorialDone ?? this.tutorialDone,
       onboardingDone: onboardingDone ?? this.onboardingDone,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -527,6 +694,18 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
     if (bodyweightKg.present) {
       map['bodyweight_kg'] = Variable<double>(bodyweightKg.value);
     }
+    if (ageYears.present) {
+      map['age_years'] = Variable<int>(ageYears.value);
+    }
+    if (gender.present) {
+      map['gender'] = Variable<String>(gender.value);
+    }
+    if (heightCm.present) {
+      map['height_cm'] = Variable<double>(heightCm.value);
+    }
+    if (tutorialDone.present) {
+      map['tutorial_done'] = Variable<bool>(tutorialDone.value);
+    }
     if (onboardingDone.present) {
       map['onboarding_done'] = Variable<bool>(onboardingDone.value);
     }
@@ -552,6 +731,10 @@ class UserProfileTableCompanion extends UpdateCompanion<UserProfile> {
           ..write('daysPerWeek: $daysPerWeek, ')
           ..write('units: $units, ')
           ..write('bodyweightKg: $bodyweightKg, ')
+          ..write('ageYears: $ageYears, ')
+          ..write('gender: $gender, ')
+          ..write('heightCm: $heightCm, ')
+          ..write('tutorialDone: $tutorialDone, ')
           ..write('onboardingDone: $onboardingDone, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -11292,8 +11475,26 @@ class $SharePrefsTableTable extends SharePrefsTable
     defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("pr_badge" IN (0, 1))'),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _inkColorMeta = const VerificationMeta('inkColor');
   @override
-  List<GeneratedColumn> get $columns => [id, template, format, showWeight, background, prBadge];
+  late final GeneratedColumn<String> inkColor = GeneratedColumn<String>(
+    'ink_color',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('volt'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    template,
+    format,
+    showWeight,
+    background,
+    prBadge,
+    inkColor,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -11333,6 +11534,12 @@ class $SharePrefsTableTable extends SharePrefsTable
     if (data.containsKey('pr_badge')) {
       context.handle(_prBadgeMeta, prBadge.isAcceptableOrUnknown(data['pr_badge']!, _prBadgeMeta));
     }
+    if (data.containsKey('ink_color')) {
+      context.handle(
+        _inkColorMeta,
+        inkColor.isAcceptableOrUnknown(data['ink_color']!, _inkColorMeta),
+      );
+    }
     return context;
   }
 
@@ -11363,6 +11570,10 @@ class $SharePrefsTableTable extends SharePrefsTable
         DriftSqlType.bool,
         data['${effectivePrefix}pr_badge'],
       )!,
+      inkColor: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ink_color'],
+      )!,
     );
   }
 
@@ -11379,6 +11590,9 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
   final bool showWeight;
   final String background;
   final bool prBadge;
+
+  /// v7 (F20-07): color del texto en los PNG transparentes · volt · bone.
+  final String inkColor;
   const SharePrefs({
     required this.id,
     required this.template,
@@ -11386,6 +11600,7 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
     required this.showWeight,
     required this.background,
     required this.prBadge,
+    required this.inkColor,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -11396,6 +11611,7 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
     map['show_weight'] = Variable<bool>(showWeight);
     map['background'] = Variable<String>(background);
     map['pr_badge'] = Variable<bool>(prBadge);
+    map['ink_color'] = Variable<String>(inkColor);
     return map;
   }
 
@@ -11407,6 +11623,7 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
       showWeight: Value(showWeight),
       background: Value(background),
       prBadge: Value(prBadge),
+      inkColor: Value(inkColor),
     );
   }
 
@@ -11419,6 +11636,7 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
       showWeight: serializer.fromJson<bool>(json['showWeight']),
       background: serializer.fromJson<String>(json['background']),
       prBadge: serializer.fromJson<bool>(json['prBadge']),
+      inkColor: serializer.fromJson<String>(json['inkColor']),
     );
   }
   @override
@@ -11431,6 +11649,7 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
       'showWeight': serializer.toJson<bool>(showWeight),
       'background': serializer.toJson<String>(background),
       'prBadge': serializer.toJson<bool>(prBadge),
+      'inkColor': serializer.toJson<String>(inkColor),
     };
   }
 
@@ -11441,6 +11660,7 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
     bool? showWeight,
     String? background,
     bool? prBadge,
+    String? inkColor,
   }) => SharePrefs(
     id: id ?? this.id,
     template: template ?? this.template,
@@ -11448,6 +11668,7 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
     showWeight: showWeight ?? this.showWeight,
     background: background ?? this.background,
     prBadge: prBadge ?? this.prBadge,
+    inkColor: inkColor ?? this.inkColor,
   );
   SharePrefs copyWithCompanion(SharePrefsTableCompanion data) {
     return SharePrefs(
@@ -11457,6 +11678,7 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
       showWeight: data.showWeight.present ? data.showWeight.value : this.showWeight,
       background: data.background.present ? data.background.value : this.background,
       prBadge: data.prBadge.present ? data.prBadge.value : this.prBadge,
+      inkColor: data.inkColor.present ? data.inkColor.value : this.inkColor,
     );
   }
 
@@ -11468,13 +11690,14 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
           ..write('format: $format, ')
           ..write('showWeight: $showWeight, ')
           ..write('background: $background, ')
-          ..write('prBadge: $prBadge')
+          ..write('prBadge: $prBadge, ')
+          ..write('inkColor: $inkColor')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, template, format, showWeight, background, prBadge);
+  int get hashCode => Object.hash(id, template, format, showWeight, background, prBadge, inkColor);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -11484,7 +11707,8 @@ class SharePrefs extends DataClass implements Insertable<SharePrefs> {
           other.format == this.format &&
           other.showWeight == this.showWeight &&
           other.background == this.background &&
-          other.prBadge == this.prBadge);
+          other.prBadge == this.prBadge &&
+          other.inkColor == this.inkColor);
 }
 
 class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
@@ -11494,6 +11718,7 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
   final Value<bool> showWeight;
   final Value<String> background;
   final Value<bool> prBadge;
+  final Value<String> inkColor;
   final Value<int> rowid;
   const SharePrefsTableCompanion({
     this.id = const Value.absent(),
@@ -11502,6 +11727,7 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
     this.showWeight = const Value.absent(),
     this.background = const Value.absent(),
     this.prBadge = const Value.absent(),
+    this.inkColor = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SharePrefsTableCompanion.insert({
@@ -11511,6 +11737,7 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
     this.showWeight = const Value.absent(),
     this.background = const Value.absent(),
     this.prBadge = const Value.absent(),
+    this.inkColor = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   static Insertable<SharePrefs> custom({
@@ -11520,6 +11747,7 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
     Expression<bool>? showWeight,
     Expression<String>? background,
     Expression<bool>? prBadge,
+    Expression<String>? inkColor,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -11529,6 +11757,7 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
       if (showWeight != null) 'show_weight': showWeight,
       if (background != null) 'background': background,
       if (prBadge != null) 'pr_badge': prBadge,
+      if (inkColor != null) 'ink_color': inkColor,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -11540,6 +11769,7 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
     Value<bool>? showWeight,
     Value<String>? background,
     Value<bool>? prBadge,
+    Value<String>? inkColor,
     Value<int>? rowid,
   }) {
     return SharePrefsTableCompanion(
@@ -11549,6 +11779,7 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
       showWeight: showWeight ?? this.showWeight,
       background: background ?? this.background,
       prBadge: prBadge ?? this.prBadge,
+      inkColor: inkColor ?? this.inkColor,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -11574,6 +11805,9 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
     if (prBadge.present) {
       map['pr_badge'] = Variable<bool>(prBadge.value);
     }
+    if (inkColor.present) {
+      map['ink_color'] = Variable<String>(inkColor.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -11589,6 +11823,7 @@ class SharePrefsTableCompanion extends UpdateCompanion<SharePrefs> {
           ..write('showWeight: $showWeight, ')
           ..write('background: $background, ')
           ..write('prBadge: $prBadge, ')
+          ..write('inkColor: $inkColor, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -12334,6 +12569,291 @@ class WidgetConfigsCompanion extends UpdateCompanion<WidgetConfig> {
   }
 }
 
+class $InjuriesTable extends Injuries with TableInfo<$InjuriesTable, Injury> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InjuriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _zoneMeta = const VerificationMeta('zone');
+  @override
+  late final GeneratedColumn<String> zone = GeneratedColumn<String>(
+    'zone',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _severityMeta = const VerificationMeta('severity');
+  @override
+  late final GeneratedColumn<String> severity = GeneratedColumn<String>(
+    'severity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('leve'),
+  );
+  static const VerificationMeta _chronicMeta = const VerificationMeta('chronic');
+  @override
+  late final GeneratedColumn<bool> chronic = GeneratedColumn<bool>(
+    'chronic',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("chronic" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [zone, severity, chronic, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'injuries';
+  @override
+  VerificationContext validateIntegrity(Insertable<Injury> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('zone')) {
+      context.handle(_zoneMeta, zone.isAcceptableOrUnknown(data['zone']!, _zoneMeta));
+    } else if (isInserting) {
+      context.missing(_zoneMeta);
+    }
+    if (data.containsKey('severity')) {
+      context.handle(
+        _severityMeta,
+        severity.isAcceptableOrUnknown(data['severity']!, _severityMeta),
+      );
+    }
+    if (data.containsKey('chronic')) {
+      context.handle(_chronicMeta, chronic.isAcceptableOrUnknown(data['chronic']!, _chronicMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {zone};
+  @override
+  Injury map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Injury(
+      zone: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}zone'])!,
+      severity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}severity'],
+      )!,
+      chronic: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}chronic'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $InjuriesTable createAlias(String alias) {
+    return $InjuriesTable(attachedDatabase, alias);
+  }
+}
+
+class Injury extends DataClass implements Insertable<Injury> {
+  final String zone;
+
+  /// leve · moderada · fuerte
+  final String severity;
+
+  /// true = crónica (+6 semanas) · false = aguda/reciente.
+  final bool chronic;
+  final DateTime createdAt;
+  const Injury({
+    required this.zone,
+    required this.severity,
+    required this.chronic,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['zone'] = Variable<String>(zone);
+    map['severity'] = Variable<String>(severity);
+    map['chronic'] = Variable<bool>(chronic);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  InjuriesCompanion toCompanion(bool nullToAbsent) {
+    return InjuriesCompanion(
+      zone: Value(zone),
+      severity: Value(severity),
+      chronic: Value(chronic),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory Injury.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Injury(
+      zone: serializer.fromJson<String>(json['zone']),
+      severity: serializer.fromJson<String>(json['severity']),
+      chronic: serializer.fromJson<bool>(json['chronic']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'zone': serializer.toJson<String>(zone),
+      'severity': serializer.toJson<String>(severity),
+      'chronic': serializer.toJson<bool>(chronic),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  Injury copyWith({String? zone, String? severity, bool? chronic, DateTime? createdAt}) => Injury(
+    zone: zone ?? this.zone,
+    severity: severity ?? this.severity,
+    chronic: chronic ?? this.chronic,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  Injury copyWithCompanion(InjuriesCompanion data) {
+    return Injury(
+      zone: data.zone.present ? data.zone.value : this.zone,
+      severity: data.severity.present ? data.severity.value : this.severity,
+      chronic: data.chronic.present ? data.chronic.value : this.chronic,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Injury(')
+          ..write('zone: $zone, ')
+          ..write('severity: $severity, ')
+          ..write('chronic: $chronic, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(zone, severity, chronic, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Injury &&
+          other.zone == this.zone &&
+          other.severity == this.severity &&
+          other.chronic == this.chronic &&
+          other.createdAt == this.createdAt);
+}
+
+class InjuriesCompanion extends UpdateCompanion<Injury> {
+  final Value<String> zone;
+  final Value<String> severity;
+  final Value<bool> chronic;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const InjuriesCompanion({
+    this.zone = const Value.absent(),
+    this.severity = const Value.absent(),
+    this.chronic = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InjuriesCompanion.insert({
+    required String zone,
+    this.severity = const Value.absent(),
+    this.chronic = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : zone = Value(zone);
+  static Insertable<Injury> custom({
+    Expression<String>? zone,
+    Expression<String>? severity,
+    Expression<bool>? chronic,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (zone != null) 'zone': zone,
+      if (severity != null) 'severity': severity,
+      if (chronic != null) 'chronic': chronic,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InjuriesCompanion copyWith({
+    Value<String>? zone,
+    Value<String>? severity,
+    Value<bool>? chronic,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return InjuriesCompanion(
+      zone: zone ?? this.zone,
+      severity: severity ?? this.severity,
+      chronic: chronic ?? this.chronic,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (zone.present) {
+      map['zone'] = Variable<String>(zone.value);
+    }
+    if (severity.present) {
+      map['severity'] = Variable<String>(severity.value);
+    }
+    if (chronic.present) {
+      map['chronic'] = Variable<bool>(chronic.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InjuriesCompanion(')
+          ..write('zone: $zone, ')
+          ..write('severity: $severity, ')
+          ..write('chronic: $chronic, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -12368,6 +12888,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SleepLogsTable sleepLogs = $SleepLogsTable(this);
   late final $EnergyCheckinsTable energyCheckins = $EnergyCheckinsTable(this);
   late final $WidgetConfigsTable widgetConfigs = $WidgetConfigsTable(this);
+  late final $InjuriesTable injuries = $InjuriesTable(this);
   late final Index idxExercisesFavorite = Index(
     'idx_exercises_favorite',
     'CREATE INDEX idx_exercises_favorite ON exercises (is_favorite)',
@@ -12438,6 +12959,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     sleepLogs,
     energyCheckins,
     widgetConfigs,
+    injuries,
     idxExercisesFavorite,
     idxExerciseMusclesMuscle,
     idxRoutineExercisesPos,
@@ -12513,6 +13035,10 @@ typedef $$UserProfileTableTableCreateCompanionBuilder =
       Value<int> daysPerWeek,
       Value<String> units,
       Value<double?> bodyweightKg,
+      Value<int?> ageYears,
+      Value<String?> gender,
+      Value<double?> heightCm,
+      Value<bool> tutorialDone,
       Value<bool> onboardingDone,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -12527,6 +13053,10 @@ typedef $$UserProfileTableTableUpdateCompanionBuilder =
       Value<int> daysPerWeek,
       Value<String> units,
       Value<double?> bodyweightKg,
+      Value<int?> ageYears,
+      Value<String?> gender,
+      Value<double?> heightCm,
+      Value<bool> tutorialDone,
       Value<bool> onboardingDone,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -12562,6 +13092,18 @@ class $$UserProfileTableTableFilterComposer
 
   ColumnFilters<double> get bodyweightKg =>
       $composableBuilder(column: $table.bodyweightKg, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get ageYears =>
+      $composableBuilder(column: $table.ageYears, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get gender =>
+      $composableBuilder(column: $table.gender, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get heightCm =>
+      $composableBuilder(column: $table.heightCm, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get tutorialDone =>
+      $composableBuilder(column: $table.tutorialDone, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<bool> get onboardingDone =>
       $composableBuilder(column: $table.onboardingDone, builder: (column) => ColumnFilters(column));
@@ -12602,6 +13144,18 @@ class $$UserProfileTableTableOrderingComposer
 
   ColumnOrderings<double> get bodyweightKg =>
       $composableBuilder(column: $table.bodyweightKg, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get ageYears =>
+      $composableBuilder(column: $table.ageYears, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get gender =>
+      $composableBuilder(column: $table.gender, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get heightCm =>
+      $composableBuilder(column: $table.heightCm, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get tutorialDone =>
+      $composableBuilder(column: $table.tutorialDone, builder: (column) => ColumnOrderings(column));
 
   ColumnOrderings<bool> get onboardingDone => $composableBuilder(
     column: $table.onboardingDone,
@@ -12644,6 +13198,18 @@ class $$UserProfileTableTableAnnotationComposer
 
   GeneratedColumn<double> get bodyweightKg =>
       $composableBuilder(column: $table.bodyweightKg, builder: (column) => column);
+
+  GeneratedColumn<int> get ageYears =>
+      $composableBuilder(column: $table.ageYears, builder: (column) => column);
+
+  GeneratedColumn<String> get gender =>
+      $composableBuilder(column: $table.gender, builder: (column) => column);
+
+  GeneratedColumn<double> get heightCm =>
+      $composableBuilder(column: $table.heightCm, builder: (column) => column);
+
+  GeneratedColumn<bool> get tutorialDone =>
+      $composableBuilder(column: $table.tutorialDone, builder: (column) => column);
 
   GeneratedColumn<bool> get onboardingDone =>
       $composableBuilder(column: $table.onboardingDone, builder: (column) => column);
@@ -12690,6 +13256,10 @@ class $$UserProfileTableTableTableManager
                 Value<int> daysPerWeek = const Value.absent(),
                 Value<String> units = const Value.absent(),
                 Value<double?> bodyweightKg = const Value.absent(),
+                Value<int?> ageYears = const Value.absent(),
+                Value<String?> gender = const Value.absent(),
+                Value<double?> heightCm = const Value.absent(),
+                Value<bool> tutorialDone = const Value.absent(),
                 Value<bool> onboardingDone = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -12702,6 +13272,10 @@ class $$UserProfileTableTableTableManager
                 daysPerWeek: daysPerWeek,
                 units: units,
                 bodyweightKg: bodyweightKg,
+                ageYears: ageYears,
+                gender: gender,
+                heightCm: heightCm,
+                tutorialDone: tutorialDone,
                 onboardingDone: onboardingDone,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -12716,6 +13290,10 @@ class $$UserProfileTableTableTableManager
                 Value<int> daysPerWeek = const Value.absent(),
                 Value<String> units = const Value.absent(),
                 Value<double?> bodyweightKg = const Value.absent(),
+                Value<int?> ageYears = const Value.absent(),
+                Value<String?> gender = const Value.absent(),
+                Value<double?> heightCm = const Value.absent(),
+                Value<bool> tutorialDone = const Value.absent(),
                 Value<bool> onboardingDone = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -12728,6 +13306,10 @@ class $$UserProfileTableTableTableManager
                 daysPerWeek: daysPerWeek,
                 units: units,
                 bodyweightKg: bodyweightKg,
+                ageYears: ageYears,
+                gender: gender,
+                heightCm: heightCm,
+                tutorialDone: tutorialDone,
                 onboardingDone: onboardingDone,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -20402,6 +20984,7 @@ typedef $$SharePrefsTableTableCreateCompanionBuilder =
       Value<bool> showWeight,
       Value<String> background,
       Value<bool> prBadge,
+      Value<String> inkColor,
       Value<int> rowid,
     });
 typedef $$SharePrefsTableTableUpdateCompanionBuilder =
@@ -20412,6 +20995,7 @@ typedef $$SharePrefsTableTableUpdateCompanionBuilder =
       Value<bool> showWeight,
       Value<String> background,
       Value<bool> prBadge,
+      Value<String> inkColor,
       Value<int> rowid,
     });
 
@@ -20440,6 +21024,9 @@ class $$SharePrefsTableTableFilterComposer extends Composer<_$AppDatabase, $Shar
 
   ColumnFilters<bool> get prBadge =>
       $composableBuilder(column: $table.prBadge, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get inkColor =>
+      $composableBuilder(column: $table.inkColor, builder: (column) => ColumnFilters(column));
 }
 
 class $$SharePrefsTableTableOrderingComposer
@@ -20468,6 +21055,9 @@ class $$SharePrefsTableTableOrderingComposer
 
   ColumnOrderings<bool> get prBadge =>
       $composableBuilder(column: $table.prBadge, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get inkColor =>
+      $composableBuilder(column: $table.inkColor, builder: (column) => ColumnOrderings(column));
 }
 
 class $$SharePrefsTableTableAnnotationComposer
@@ -20496,6 +21086,9 @@ class $$SharePrefsTableTableAnnotationComposer
 
   GeneratedColumn<bool> get prBadge =>
       $composableBuilder(column: $table.prBadge, builder: (column) => column);
+
+  GeneratedColumn<String> get inkColor =>
+      $composableBuilder(column: $table.inkColor, builder: (column) => column);
 }
 
 class $$SharePrefsTableTableTableManager
@@ -20532,6 +21125,7 @@ class $$SharePrefsTableTableTableManager
                 Value<bool> showWeight = const Value.absent(),
                 Value<String> background = const Value.absent(),
                 Value<bool> prBadge = const Value.absent(),
+                Value<String> inkColor = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SharePrefsTableCompanion(
                 id: id,
@@ -20540,6 +21134,7 @@ class $$SharePrefsTableTableTableManager
                 showWeight: showWeight,
                 background: background,
                 prBadge: prBadge,
+                inkColor: inkColor,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -20550,6 +21145,7 @@ class $$SharePrefsTableTableTableManager
                 Value<bool> showWeight = const Value.absent(),
                 Value<String> background = const Value.absent(),
                 Value<bool> prBadge = const Value.absent(),
+                Value<String> inkColor = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SharePrefsTableCompanion.insert(
                 id: id,
@@ -20558,6 +21154,7 @@ class $$SharePrefsTableTableTableManager
                 showWeight: showWeight,
                 background: background,
                 prBadge: prBadge,
+                inkColor: inkColor,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) =>
@@ -20976,6 +21573,159 @@ typedef $$WidgetConfigsTableProcessedTableManager =
       WidgetConfig,
       PrefetchHooks Function()
     >;
+typedef $$InjuriesTableCreateCompanionBuilder =
+    InjuriesCompanion Function({
+      required String zone,
+      Value<String> severity,
+      Value<bool> chronic,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+typedef $$InjuriesTableUpdateCompanionBuilder =
+    InjuriesCompanion Function({
+      Value<String> zone,
+      Value<String> severity,
+      Value<bool> chronic,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$InjuriesTableFilterComposer extends Composer<_$AppDatabase, $InjuriesTable> {
+  $$InjuriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get zone =>
+      $composableBuilder(column: $table.zone, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get severity =>
+      $composableBuilder(column: $table.severity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get chronic =>
+      $composableBuilder(column: $table.chronic, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$InjuriesTableOrderingComposer extends Composer<_$AppDatabase, $InjuriesTable> {
+  $$InjuriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get zone =>
+      $composableBuilder(column: $table.zone, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get severity =>
+      $composableBuilder(column: $table.severity, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get chronic =>
+      $composableBuilder(column: $table.chronic, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$InjuriesTableAnnotationComposer extends Composer<_$AppDatabase, $InjuriesTable> {
+  $$InjuriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get zone =>
+      $composableBuilder(column: $table.zone, builder: (column) => column);
+
+  GeneratedColumn<String> get severity =>
+      $composableBuilder(column: $table.severity, builder: (column) => column);
+
+  GeneratedColumn<bool> get chronic =>
+      $composableBuilder(column: $table.chronic, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$InjuriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $InjuriesTable,
+          Injury,
+          $$InjuriesTableFilterComposer,
+          $$InjuriesTableOrderingComposer,
+          $$InjuriesTableAnnotationComposer,
+          $$InjuriesTableCreateCompanionBuilder,
+          $$InjuriesTableUpdateCompanionBuilder,
+          (Injury, BaseReferences<_$AppDatabase, $InjuriesTable, Injury>),
+          Injury,
+          PrefetchHooks Function()
+        > {
+  $$InjuriesTableTableManager(_$AppDatabase db, $InjuriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$InjuriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$InjuriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$InjuriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> zone = const Value.absent(),
+                Value<String> severity = const Value.absent(),
+                Value<bool> chronic = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InjuriesCompanion(
+                zone: zone,
+                severity: severity,
+                chronic: chronic,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String zone,
+                Value<String> severity = const Value.absent(),
+                Value<bool> chronic = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InjuriesCompanion.insert(
+                zone: zone,
+                severity: severity,
+                chronic: chronic,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$InjuriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $InjuriesTable,
+      Injury,
+      $$InjuriesTableFilterComposer,
+      $$InjuriesTableOrderingComposer,
+      $$InjuriesTableAnnotationComposer,
+      $$InjuriesTableCreateCompanionBuilder,
+      $$InjuriesTableUpdateCompanionBuilder,
+      (Injury, BaseReferences<_$AppDatabase, $InjuriesTable, Injury>),
+      Injury,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -21030,4 +21780,5 @@ class $AppDatabaseManager {
       $$EnergyCheckinsTableTableManager(_db, _db.energyCheckins);
   $$WidgetConfigsTableTableManager get widgetConfigs =>
       $$WidgetConfigsTableTableManager(_db, _db.widgetConfigs);
+  $$InjuriesTableTableManager get injuries => $$InjuriesTableTableManager(_db, _db.injuries);
 }

@@ -30,6 +30,8 @@ void main() {
 
     // Onboarding con valores por defecto.
     await t.tap(find.text('SALTAR'));
+    await settle(t);
+    await t.tap(find.byKey(const Key('tut-skip')));
     await settle(t, rounds: 4);
     expect(find.text('EMPEZAR'), findsNothing);
 

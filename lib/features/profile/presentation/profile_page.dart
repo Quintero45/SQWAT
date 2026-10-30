@@ -10,6 +10,9 @@ import '../../../core/db/db_providers.dart';
 import '../../../core/feedback/feedback_settings.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../injuries/data/injury_repository.dart';
+import '../../injuries/domain/injury_rules.dart';
+import '../../injuries/presentation/injury_widgets.dart';
 import '../../notifications/data/notif_repository.dart';
 import '../../notifications/domain/notif_plan.dart';
 import '../../onboarding/data/profile_repository.dart';
@@ -49,6 +52,34 @@ class ProfilePage extends ConsumerWidget {
 
     final tp = ref.watch(themePrefsProvider).value ?? const ThemePrefs();
     final themeValue = tp.followSystem ? l.themeSystem : (tp.light ? l.themeLight : l.themeDark);
+    final marks = ref.watch(injuriesProvider).value ?? const [];
+    final bmiV = bmi(p?.bodyweightKg, p?.heightCm);
+    final bodyValue = [
+      if (p?.ageYears != null) l.pfYearsN(p!.ageYears!),
+      if (p?.heightCm != null) '${p!.heightCm!.round()} cm',
+      if (bmiV != null) 'IMC ${bmiV.toStringAsFixed(1).replaceAll('.', ',')}',
+    ].join(' · ');
+    // Fase 5: "Mi cuerpo" se AÑADE como sección; el diseño de arriba no cambia.
+    final bodyRows = <Widget>[
+      SqSettingRow(
+        key: const Key('row-body'),
+        icon: SqIcons.bascula,
+        label: l.rowQuickProfile,
+        value: bodyValue.isEmpty ? null : bodyValue,
+        onTap: () => context.push(Routes.bodyProfile),
+      ),
+      SqSettingRow(
+        key: const Key('row-injuries'),
+        icon: SqIcons.info,
+        label: l.rowInjuries,
+        value: marks.isEmpty
+            ? l.injuriesNoneValue
+            : marks.length == 1
+            ? '${l.zoneName(marks.first.zone)} · ${l.severity(marks.first.severity).toLowerCase()}'
+            : '${l.zoneName(marks.first.zone)} +${marks.length - 1}',
+        onTap: () => context.push(Routes.injuries),
+      ),
+    ];
     final rows = <Widget>[
       SqSettingRow(
         icon: SqIcons.bascula,
@@ -144,6 +175,12 @@ class ProfilePage extends ConsumerWidget {
         label: l.localBackup,
         onTap: () => context.push(Routes.backup),
       ),
+      SqSettingRow(
+        key: const Key('row-tutorial'),
+        icon: SqIcons.info,
+        label: l.rowTutorial,
+        onTap: () => context.push(Routes.tutorial),
+      ),
     ];
 
     return Scaffold(
@@ -215,6 +252,10 @@ class ProfilePage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 24),
+            SqSectionLabel(l.secMyBody),
+            const SizedBox(height: 8),
+            for (final r in bodyRows) Padding(padding: const EdgeInsets.only(bottom: 8), child: r),
+            const SizedBox(height: 16),
             SqSectionLabel(l.settings),
             const SizedBox(height: 8),
             for (final (i, r) in rows.indexed)

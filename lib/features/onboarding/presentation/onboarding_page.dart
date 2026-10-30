@@ -5,11 +5,14 @@ import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/notifications/notifications.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../help/presentation/tutorial.dart';
+import '../../injuries/presentation/injury_widgets.dart';
+import '../../injuries/presentation/profile_widgets.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_draft.dart';
 
-/// Onboarding F01 (tareas 1.9 + 1.20): Bienvenida → Objetivo → Nivel y días →
-/// Nombre y unidades → Permiso de notificaciones. Fiel a Figma F01-02…06.
+/// Onboarding F01 + F18 (tareas 1.9, 1.20 y Fase 5): Bienvenida → Perfil rápido →
+/// Objetivo → Nivel y días → Molestias → Nombre y unidades → Notificaciones → Tutorial F19.
 ///
 /// Aprenderás:
 /// - Cada paso es UNA pregunta con opciones grandes; nada obligatorio salvo elegir.
@@ -27,14 +30,22 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   int _step = 0;
   bool _saving = false;
 
+  /// Tras los permisos (o "Saltar") va el tutorial F19; al acabarlo se guarda todo.
   Future<void> _finish({bool askNotifications = false}) async {
-    setState(() => _saving = true);
     if (askNotifications) await ref.read(notificationsProvider).requestPermission();
+    if (mounted) setState(() => _step = _tutorial);
+  }
+
+  Future<void> _complete() async {
+    if (_saving) return;
+    setState(() => _saving = true);
     // Al guardar, la guarda del router nos lleva sola a Hoy.
     await ref
         .read(onboardingControllerProvider.notifier)
         .complete(ref.read(onboardingDraftProvider));
   }
+
+  static const _tutorial = 7;
 
   void _next() => setState(() => _step++);
 
@@ -57,41 +68,76 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         background: const _WelcomeHero(),
         cta: SqButton(label: l.onboardingStart, onPressed: _next),
       ),
+      // F18-01: perfil rápido, todo opcional.
       1 => _Frame(
-        step: 1,
+        step: 0,
         onSkip: _saving ? null : _finish,
-        header: _Header(kicker: l.stepOf(2, 3), title: l.goalTitle, body: l.goalBody),
-        body: _GoalStep(draft: draft, onChanged: update),
+        header: _Header(kicker: l.pfKicker, title: l.pfTitle, body: l.pfBody, titleSize: 40),
+        body: QuickProfileForm(
+          value: QuickProfile(
+            gender: draft.gender,
+            ageYears: draft.ageYears,
+            heightCm: draft.heightCm,
+            weightKg: draft.bodyweightKg,
+          ),
+          onChanged: (q) => update(
+            (d) => d.copyWith(
+              gender: () => q.gender,
+              ageYears: () => q.ageYears,
+              heightCm: () => q.heightCm,
+              bodyweightKg: () => q.weightKg,
+            ),
+          ),
+        ),
         cta: SqButton(label: l.next, onPressed: _next),
       ),
       2 => _Frame(
-        step: 2,
+        step: 1,
         onSkip: _saving ? null : _finish,
-        header: _Header(kicker: l.stepOf(3, 3), title: l.levelTitle, body: l.levelBody),
+        header: _Header(kicker: l.stepOf(2, 4), title: l.goalTitle, body: l.goalBody),
+        body: _GoalStep(draft: draft, onChanged: update),
+        cta: SqButton(label: l.next, onPressed: _next),
+      ),
+      3 => _Frame(
+        step: 1,
+        onSkip: _saving ? null : _finish,
+        header: _Header(kicker: l.stepOf(2, 4), title: l.levelTitle, body: l.levelBody),
         body: _LevelStep(draft: draft, onChanged: update),
         cta: SqButton(label: l.onboardingLevelCta, onPressed: _next),
       ),
-      3 => _Frame(
+      // F18-03/04: lesiones o molestias.
+      4 => _Frame(
+        step: 2,
+        onSkip: _saving ? null : _finish,
+        header: _Header(kicker: l.injKicker, title: l.injTitle, body: l.injBody, titleSize: 44),
+        body: InjuryEditor(
+          marks: draft.injuries,
+          onChanged: (list) => update((d) => d.copyWith(injuries: list)),
+        ),
+        cta: SqButton(label: l.next, onPressed: _next),
+      ),
+      5 => _Frame(
         step: 3,
         onSkip: null,
         header: _Header(kicker: l.almostDone, title: l.nameTitle),
         body: _NameStep(draft: draft, onChanged: update),
         cta: SqButton(label: l.onboardingFinish, onPressed: _next),
       ),
-      _ => _NotificationsStep(
+      6 => _NotificationsStep(
         saving: _saving,
         onEnable: () => _finish(askNotifications: true),
         onLater: _finish,
       ),
+      _ => TutorialFlow(onDone: _complete),
     };
 
     return PopScope(
       canPop: _step == 0,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && !_saving) setState(() => _step--);
+        if (!didPop && !_saving && _step != _tutorial) setState(() => _step--);
       },
       child: Scaffold(
-        resizeToAvoidBottomInset: _step == 3,
+        resizeToAvoidBottomInset: _step == 5,
         body: AnimatedSwitcher(
           duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 260),
           switchInCurve: Curves.easeOutCubic,
@@ -109,7 +155,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 }
 
-/// Marco común F01-02…05: 3 segmentos de progreso + SALTAR, cabecera, cuerpo y CTA abajo.
+/// Marco común F01-02…05 + F18: 4 segmentos de progreso + SALTAR, cabecera, cuerpo y CTA abajo.
 class _Frame extends StatelessWidget {
   const _Frame({
     required this.step,
@@ -144,7 +190,7 @@ class _Frame extends StatelessWidget {
                   height: 24,
                   child: Row(
                     children: [
-                      for (var i = 0; i < 3; i++)
+                      for (var i = 0; i < 4; i++)
                         AnimatedContainer(
                           duration: SqMotion.tab,
                           width: 32,
@@ -201,11 +247,12 @@ class _Frame extends StatelessWidget {
 
 /// Antetítulo Volt + título display de 56 en varias líneas (`|` separa líneas) + subtítulo.
 class _Header extends StatelessWidget {
-  const _Header({required this.kicker, required this.title, this.body});
+  const _Header({required this.kicker, required this.title, this.body, this.titleSize = 56});
 
   final String kicker;
   final String title;
   final String? body;
+  final double titleSize;
 
   @override
   Widget build(BuildContext context) {
@@ -215,7 +262,10 @@ class _Header extends StatelessWidget {
       children: [
         Text(kicker.toUpperCase(), style: context.sqType.kicker.copyWith(color: c.accent)),
         const SizedBox(height: 12),
-        Text(title.split('|').join('\n'), style: context.sqType.displayL.copyWith(height: 54 / 56)),
+        Text(
+          title.split('|').join('\n').toUpperCase(),
+          style: context.sqType.displayL.copyWith(fontSize: titleSize, height: 54 / 56),
+        ),
         if (body != null) ...[
           const SizedBox(height: 10),
           Text(

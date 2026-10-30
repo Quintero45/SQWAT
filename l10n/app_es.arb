@@ -1764,5 +1764,270 @@
   },
   "widgetContinue": "CONTINUAR",
   "prNotifKicker": "NUEVO PR",
-  "prNotifView": "VER"
+  "prNotifView": "VER",
+  "pfKicker": "Paso 1 de 4 · Todo opcional",
+  "pfTitle": "Tu perfil|en 10 segundos",
+  "pfBody": "Afinamos pesos sugeridos y tu IMC. Desliza.",
+  "pfGender": "Género",
+  "genderMale": "Hombre",
+  "genderFemale": "Mujer",
+  "genderOther": "Otro",
+  "genderNone": "Prefiero no decir",
+  "pfAge": "Edad",
+  "pfHeight": "Altura",
+  "pfWeight": "Peso",
+  "pfYears": "años",
+  "pfYearsN": "{n} años",
+  "@pfYearsN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bmiTitle": "Tu IMC",
+  "bmiLow": "Bajo",
+  "bmiNormal": "Normal",
+  "bmiOver": "Sobrepeso",
+  "bmiObese": "Obesidad",
+  "bmiBadgeLow": "Peso bajo",
+  "bmiBadgeNormal": "Normal",
+  "bmiBadgeOverLight": "Sobrepeso leve",
+  "bmiBadgeOver": "Sobrepeso",
+  "bmiBadgeObese": "Obesidad",
+  "bmiEmpty": "Desliza altura y peso para verlo.",
+  "bmiNote": "El IMC es orientativo: no distingue músculo de grasa.",
+  "bmiNote2": "Puedes cambiar todo en Ajustes › Perfil.",
+  "injKicker": "Paso 3 de 4",
+  "injTitle": "¿Algo te|molesta?",
+  "injBody": "Toca las zonas. Adaptamos ejercicios y planes.",
+  "injFront": "Frontal",
+  "injBack": "Posterior",
+  "injNone": "Ninguna",
+  "injMore": "+{n}",
+  "@injMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "injWarn": "⚠ Orientativo. No reemplaza a un médico o fisio.",
+  "zone_cuello": "Cuello",
+  "zone_hombro": "Hombro",
+  "zone_codo": "Codo",
+  "zone_muneca": "Muñeca",
+  "zone_cadera": "Cadera",
+  "zone_rodilla": "Rodilla",
+  "zone_tobillo": "Tobillo",
+  "zone_lumbar": "Espalda baja",
+  "sideLeft": "{zone} izq.",
+  "@sideLeft": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "sideRight": "{zone} der.",
+  "@sideRight": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "sideLeftLong": "{zone} izquierda",
+  "@sideLeftLong": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "sideRightLong": "{zone} derecha",
+  "@sideRightLong": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "sevLeve": "Leve",
+  "sevModerada": "Moderada",
+  "sevFuerte": "Fuerte",
+  "sevLeveSub": "Entreno normal",
+  "sevModeradaSub": "Evito cargas",
+  "sevFuerteSub": "Me duele ya",
+  "injAcute": "Aguda · reciente",
+  "injChronic": "Crónica · +6 sem",
+  "injAcuteShort": "aguda",
+  "injChronicShort": "crónica",
+  "injSheetKicker": "Zona seleccionada",
+  "injHowMuch": "¿Cuánto molesta?",
+  "injSince": "¿Desde cuándo?",
+  "injSheetNote": "Marcaremos ejercicios que cargan la {zone} y te sugeriremos alternativas.",
+  "@injSheetNote": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "injRemove": "Quitar zona",
+  "injLoadBadge": "⚠ Carga tu {zone}",
+  "@injLoadBadge": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "injCardTitle": "Tienes {zone} marcada ({sev}, {since}).",
+  "@injCardTitle": {
+    "placeholders": {
+      "zone": {},
+      "sev": {},
+      "since": {}
+    }
+  },
+  "injCardBody": "Si duele, baja el rango o cambia el ejercicio.",
+  "injSeeZone": "Ver mi zona ›",
+  "altTitle": "Alternativas sugeridas",
+  "altHint": "Menos carga en {zone}",
+  "@altHint": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "altIdeal": "Ideal",
+  "altCare": "Con cuidado",
+  "altNoLoad": "{muscle} · sin carga en {zone}",
+  "@altNoLoad": {
+    "placeholders": {
+      "muscle": {},
+      "zone": {}
+    }
+  },
+  "altSomeLoad": "{muscle} · carga moderada",
+  "@altSomeLoad": {
+    "placeholders": {
+      "muscle": {}
+    }
+  },
+  "plansForMy": "Para mi {zone}",
+  "@plansForMy": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planAdaptedHero": "✓ Adaptado a tu {zone}",
+  "@planAdaptedHero": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planTagAdapted": "Adaptado",
+  "planTagLoads": "Carga {zone}",
+  "@planTagLoads": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planTagChanges": "{n} cambios",
+  "@planTagChanges": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planTagChange1": "1 cambio",
+  "planChangedLine": "{n} ejercicios cambiados por tu {zone}",
+  "@planChangedLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "zone": {}
+    }
+  },
+  "planNoneLoad": "Ningún ejercicio carga tu {zone}",
+  "@planNoneLoad": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "injSwapToast": "Cambiamos {from} por {to} por tu {zone}",
+  "@injSwapToast": {
+    "placeholders": {
+      "from": {},
+      "to": {},
+      "zone": {}
+    }
+  },
+  "secMyBody": "Mi cuerpo",
+  "rowQuickProfile": "Perfil rápido",
+  "rowInjuries": "Lesiones y molestias",
+  "rowTutorial": "Ver tutorial",
+  "injuriesNoneValue": "Ninguna",
+  "bodyPageTitle": "Perfil rápido",
+  "injPageTitle": "Lesiones y molestias",
+  "tut1Kicker": "Bienvenido",
+  "tut1Title": "Baja hondo.|Sube fuerte.",
+  "tut1Body": "Registra. Supera. Repite. Te explicamos lo básico en 30 segundos.",
+  "tut2Kicker": "Pocos toques",
+  "tut2Title": "Entrena|sin escribir",
+  "tut2Body": "Toca SERIE HECHA y listo. Repetimos tus pesos de la última vez y el descanso arranca solo.",
+  "tut2Art": "Serie hecha",
+  "tut2Hint": "1 toque = 1 serie",
+  "tut3Kicker": "Kilos movidos",
+  "tut3Title": "Todo lo que|levantaste",
+  "tut3Body": "Antes «volumen semanal». Suma peso × reps de todas tus series.",
+  "tut3Formula": "series × reps × peso",
+  "tut4Kicker": "1RM",
+  "tut4Title": "Tu repetición|máxima",
+  "tut4Body": "El peso que podrías levantar una sola vez. Lo estimamos sin que lo pruebes.",
+  "tut4Use": "Úsalo para elegir pesos: 75 % ≈ 76 kg",
+  "tut5Kicker": "Racha y recuperación",
+  "tut5Title": "Constancia|y descanso",
+  "tut5Body": "Tu racha cuenta semanas cumplidas. El mapa te dice qué músculos están listos.",
+  "tutWeeks": "Semanas",
+  "tutStep": "{n}/{total} · {kicker}",
+  "@tutStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "kicker": {}
+    }
+  },
+  "tutStart": "EMPEZAR",
+  "helpKicker": "Ayuda",
+  "helpExample": "Ejemplo",
+  "helpOk": "ENTENDIDO",
+  "helpKgTitle": "¿Qué son los kilos movidos?",
+  "helpKgBody": "Todo lo que levantaste: peso × reps de cada serie, sumado. Antes lo llamábamos «volumen».",
+  "helpKgFrom": "3 × 10 × 50",
+  "helpKgTo": "1.500 kg",
+  "helpKgFormula": "series × reps × peso · el calentamiento no cuenta",
+  "helpKgWhy": "¿Para qué sirve? Para ver si esta semana moviste más o menos que la anterior.",
+  "helpRmTitle": "¿Qué es el 1RM?",
+  "helpRmBody": "Tu repetición máxima: el peso más alto que podrías levantar una sola vez. No hace falta probarlo, lo estimamos.",
+  "helpRmFrom": "80 kg × 8",
+  "helpRmTo": "≈101 kg",
+  "helpRmFormula": "Fórmula de Epley: peso × (1 + reps/30)",
+  "helpRmWhy": "¿Para qué sirve? Para elegir pesos (p. ej. 75 %) y ver si progresas aunque cambies las reps.",
+  "helpStreakTitle": "¿Qué es la racha?",
+  "helpStreakBody": "Semanas seguidas cumpliendo tu meta de días. Un día flojo no la rompe: tienes comodines.",
+  "helpStreakFrom": "4 de 4 días",
+  "helpStreakTo": "+1 sem.",
+  "helpStreakFormula": "Tu meta son tus días por semana (Ajustes)",
+  "helpStreakWhy": "¿Para qué sirve? Para la constancia, que es lo que más te hace progresar.",
+  "helpRecTitle": "¿Qué es la recuperación?",
+  "helpRecBody": "Estimamos cuánto ha descansado cada músculo según tus series, los días y tu sueño.",
+  "helpRecFrom": "Pierna ayer",
+  "helpRecTo": "48 h",
+  "helpRecFormula": "Rojo: cansado · Ámbar: casi · Volt: listo",
+  "helpRecWhy": "¿Para qué sirve? Para elegir qué entrenar hoy sin adivinar.",
+  "helpSemantic": "Ayuda: {term}",
+  "@helpSemantic": {
+    "placeholders": {
+      "term": {}
+    }
+  },
+  "tutLeg": "Pierna",
+  "tutBack": "Espalda",
+  "tutChest": "Pecho"
 }
