@@ -65,3 +65,18 @@ Future<String> seedShareSession(AppDatabase db) async {
   await w.finish(s);
   return s;
 }
+
+/// Datos del Figma para los estilos F20 (semana 44, 31.900 kg, racha 12).
+final figmaStyle = StyleShareData(
+  workout: figmaWorkout,
+  weekNo: 44,
+  weekKg: 31900,
+  weekSessions: 4,
+  weekGoal: 5,
+  dailyKg: const [9800, 0, 12400, 0, 0, 0, 0],
+  streakDays: 12,
+  month: DateTime(2026, 10),
+  monthDays: const {1, 2, 5, 6, 8, 9, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 26, 27},
+  muscles: const [('cuadriceps', 1), ('gluteos', .7), ('isquios', .45), ('lumbar', .2)],
+  achievement: 'Racha 30',
+);

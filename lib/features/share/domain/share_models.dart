@@ -119,3 +119,81 @@ class StreakShareData {
   /// 21 casillas (3 semanas, lunes a domingo): true = día cumplido.
   final List<bool> grid;
 }
+
+/// Fase 5 · Estilos F20. [transparent] = PNG sin fondo (para pegar sobre una foto).
+enum ShareStyle {
+  minimal(transparent: true), // F20-01 (también existe con fondo en el carrusel)
+  heatmap(), // F20-02
+  bigStats(), // F20-03
+  timeline(), // F20-04
+  prCard(), // F20-05
+  weekCard(), // F20-06
+  calendar(), // F20-08 / F20-09 (fondo Ink o Volt)
+  pngStat(transparent: true), // F20-10
+  pngMetrics(transparent: true), // F20-11
+  pngList(transparent: true), // F20-12
+  pngMuscles(transparent: true), // F20-13
+  pngStreak(transparent: true), // F20-14
+  pngAchievement(transparent: true), // F20-15
+  pngPrSeal(transparent: true), // F20-16
+  pngWeek(transparent: true); // F20-17
+
+  const ShareStyle({this.transparent = false});
+  final bool transparent;
+
+  static const transparentSet = [
+    pngStat,
+    pngMetrics,
+    pngList,
+    pngMuscles,
+    pngStreak,
+    pngAchievement,
+    pngPrSeal,
+    pngWeek,
+    minimal,
+  ];
+  static const solidSet = [bigStats, heatmap, timeline, prCard, weekCard, calendar];
+
+  static ShareStyle fromCode(String c) =>
+      values.firstWhere((s) => s.name == c, orElse: () => ShareStyle.pngStat);
+}
+
+/// Color de tinta de los PNG transparentes: Volt o Bone.
+enum ShareInk { volt, bone }
+
+/// Todo lo que necesitan los estilos F20, ya resuelto.
+class StyleShareData {
+  const StyleShareData({
+    required this.workout,
+    required this.weekNo,
+    required this.weekKg,
+    required this.weekSessions,
+    required this.weekGoal,
+    required this.dailyKg,
+    required this.streakDays,
+    required this.month,
+    required this.monthDays,
+    required this.muscles,
+    this.achievement,
+  });
+
+  final WorkoutShareData workout;
+  final int weekNo;
+  final double weekKg;
+  final int weekSessions;
+  final int weekGoal;
+
+  /// Kilos por día de esta semana (lunes…domingo).
+  final List<double> dailyKg;
+  final int streakDays;
+
+  /// Primer día del mes del entreno y días cumplidos (1…31) de ese mes.
+  final DateTime month;
+  final Set<int> monthDays;
+
+  /// Músculos trabajados (clave de músculo, 0..1 relativo al mayor), de más a menos.
+  final List<(String, double)> muscles;
+
+  /// Último logro desbloqueado (título), si hay.
+  final String? achievement;
+}

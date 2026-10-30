@@ -152,6 +152,10 @@ class WorkoutSharePage extends ConsumerWidget {
                               ctl.setTemplate(t);
                             },
                           ),
+                        _MoreStyles(
+                          label: l.stMore,
+                          onTap: () => context.push(Routes.shareWorkoutStyle(sessionId)),
+                        ),
                       ],
                     ),
                   ),
@@ -220,6 +224,49 @@ String _tplLabel(AppLocalizations l, ShareTemplate t) => switch (t) {
   ShareTemplate.minimal => l.shareTplMinimal,
   ShareTemplate.streak || ShareTemplate.achievement => l.shareTplStreak,
 };
+
+/// Fase 5 · acceso al selector F20-07 (un toque desde la pantalla de compartir).
+class _MoreStyles extends StatelessWidget {
+  const _MoreStyles({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sq;
+    return Semantics(
+      button: true,
+      label: label,
+      child: SqPressable(
+        key: const Key('share-more'),
+        onTap: onTap,
+        child: Column(
+          children: [
+            Container(
+              width: 73,
+              height: 90,
+              decoration: BoxDecoration(
+                color: c.bgSurface,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: c.accent, width: 1.5),
+              ),
+              child: Icon(Icons.add_rounded, color: c.accent, size: 30),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              label,
+              style: context.sqType.bodyM.copyWith(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: c.accent,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 /// Miniatura 73×90 (arte 4:5) con contorno Volt si está elegida.
 class _Thumb extends StatelessWidget {
@@ -508,14 +555,24 @@ Future<void> runShare(BuildContext context, WidgetRef ref, String key) async {
   final l = AppLocalizations.of(context);
   final ctl = ref.read(shareControllerProvider(key).notifier);
   final s = ref.read(shareControllerProvider(key));
-  final art = ctl.art(l);
+  await runShareArt(context, ref, art: ctl.art(l), format: s.format, name: ctl.fileName);
+}
+
+/// Igual que [runShare] pero con cualquier arte (estilos F20 de la Fase 5).
+Future<void> runShareArt(
+  BuildContext context,
+  WidgetRef ref, {
+  required Widget art,
+  required ShareFormat format,
+  required String name,
+}) async {
+  final l = AppLocalizations.of(context);
   final service = ref.read(shareImageServiceProvider);
   final channel = ref.read(shareChannelProvider);
-  final name = ctl.fileName;
   unawaited(SqFeedback.cta());
   // Empieza a pintar ya: cuando el usuario elija destino, el PNG suele estar listo.
-  final file = service.renderPng(art, s.format.size).then((png) => service.writeTemp(png, name));
-  final target = await showShareSheet(context, art: art, format: s.format);
+  final file = service.renderPng(art, format.size).then((png) => service.writeTemp(png, name));
+  final target = await showShareSheet(context, art: art, format: format);
   if (target == null || !context.mounted) return;
   File f;
   try {

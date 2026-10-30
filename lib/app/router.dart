@@ -21,6 +21,7 @@ import '../features/routines/presentation/routine_detail_page.dart';
 import '../features/routines/presentation/routine_summary_page.dart';
 import '../features/routines/presentation/workouts_page.dart';
 import '../features/share/presentation/share_pages.dart';
+import '../features/share/presentation/share_style_page.dart';
 import '../features/stats/presentation/muscle_sets_page.dart';
 import '../features/streak/presentation/streak_page.dart';
 import '../features/theme/presentation/theme_page.dart';
@@ -95,6 +96,7 @@ abstract final class Routes {
   // Compartir como imagen (F14), pantalla completa.
   static String shareWorkout(String sessionId) => '/compartir/entreno/$sessionId';
   static String shareWorkoutOptions(String sessionId) => '/compartir/entreno/$sessionId/opciones';
+  static String shareWorkoutStyle(String sessionId) => '/compartir/entreno/$sessionId/estilo';
   static String shareAchievement(String id) => '/compartir/logro/$id';
   static const shareStreak = '/compartir/racha';
 }
@@ -152,6 +154,10 @@ GoRouter buildRouter({
           GoRoute(
             path: 'opciones',
             builder: (_, s) => ShareOptionsPage(sessionId: s.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'estilo',
+            builder: (_, s) => ShareStylePage(sessionId: s.pathParameters['id']!),
           ),
         ],
       ),

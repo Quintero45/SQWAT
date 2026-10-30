@@ -21,6 +21,16 @@ class ShareRepository {
     return (_db.select(_db.sharePrefsTable)..where((t) => t.id.equals('me'))).getSingle();
   }
 
+  Future<void> saveStylePrefs({bool? showWeight, ShareInk? ink}) async {
+    await prefs();
+    await (_db.update(_db.sharePrefsTable)..where((t) => t.id.equals('me'))).write(
+      SharePrefsTableCompanion(
+        showWeight: showWeight == null ? const Value.absent() : Value(showWeight),
+        inkColor: ink == null ? const Value.absent() : Value(ink.name),
+      ),
+    );
+  }
+
   Future<void> savePrefs({
     ShareTemplate? template,
     ShareFormat? format,
@@ -86,6 +96,56 @@ class ShareRepository {
           ShareLine(r.read<String>('name'), r.read<double>('kg'), r.read<int>('reps')),
       ],
       pr: top == null ? null : SharePr(top.exerciseName, top.kg, top.reps),
+    );
+  }
+
+  /// Fase 5 · datos de los estilos F20 (semana, mes, músculos y último logro).
+  Future<StyleShareData> styleData(
+    String sessionId, {
+    required List<double> dailyKg,
+    required double weekKg,
+    required int weekSessions,
+    required StreakResult? streak,
+    String Function(String id)? achievementTitle,
+  }) async {
+    final w = await workout(sessionId);
+    final rows = await _db
+        .customSelect(
+          'SELECT m.muscle, SUM(m.pct) score FROM set_logs l '
+          'JOIN exercise_muscles m ON m.exercise_id = l.exercise_id '
+          "WHERE l.session_id = ? AND l.set_type != 'warmup' "
+          'GROUP BY m.muscle ORDER BY score DESC LIMIT 4',
+          variables: [Variable.withString(sessionId)],
+          readsFrom: {_db.setLogs, _db.exerciseMuscles},
+        )
+        .get();
+    final top = rows.isEmpty ? 1 : rows.first.read<int>('score').clamp(1, 1 << 30);
+    final month = DateTime(w.date.year, w.date.month);
+    final days = <int>{
+      for (final MapEntry(key: k, value: v) in (streak?.days ?? const {}).entries)
+        if (k.date.year == month.year && k.date.month == month.month && v == DayStatus.trained)
+          k.date.day,
+    };
+    final last =
+        await (_db.select(_db.achievements)
+              ..orderBy([(a) => OrderingTerm.desc(a.unlockedAt)])
+              ..limit(1))
+            .getSingleOrNull();
+    final goal = await _db
+        .customSelect("SELECT days_per_week d FROM user_profile WHERE id = 'me'")
+        .getSingleOrNull();
+    return StyleShareData(
+      workout: w,
+      weekNo: isoWeek(w.date),
+      weekKg: weekKg,
+      weekSessions: weekSessions,
+      weekGoal: goal?.read<int>('d') ?? 3,
+      dailyKg: dailyKg,
+      streakDays: streak?.current ?? 0,
+      month: month,
+      monthDays: days,
+      muscles: [for (final r in rows) (r.read<String>('muscle'), r.read<int>('score') / top)],
+      achievement: last == null ? null : (achievementTitle?.call(last.id) ?? last.id),
     );
   }
 

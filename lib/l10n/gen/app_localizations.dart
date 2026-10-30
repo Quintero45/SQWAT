@@ -6001,6 +6001,348 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pecho'**
   String get tutChest;
+
+  /// No description provided for @stKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir'**
+  String get stKicker;
+
+  /// No description provided for @stTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige estilo'**
+  String get stTitle;
+
+  /// No description provided for @stTransparent.
+  ///
+  /// In es, this message translates to:
+  /// **'▦ Transparente (PNG)'**
+  String get stTransparent;
+
+  /// No description provided for @stWithBg.
+  ///
+  /// In es, this message translates to:
+  /// **'Con fondo'**
+  String get stWithBg;
+
+  /// No description provided for @stPreviewHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa sobre transparente'**
+  String get stPreviewHint;
+
+  /// No description provided for @stShowWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar peso'**
+  String get stShowWeight;
+
+  /// No description provided for @stColor.
+  ///
+  /// In es, this message translates to:
+  /// **'Color'**
+  String get stColor;
+
+  /// No description provided for @stColorVolt.
+  ///
+  /// In es, this message translates to:
+  /// **'Volt'**
+  String get stColorVolt;
+
+  /// No description provided for @stColorBone.
+  ///
+  /// In es, this message translates to:
+  /// **'Hueso'**
+  String get stColorBone;
+
+  /// No description provided for @stCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir PNG'**
+  String get stCta;
+
+  /// No description provided for @stCtaBg.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir imagen'**
+  String get stCtaBg;
+
+  /// No description provided for @stMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Más estilos'**
+  String get stMore;
+
+  /// No description provided for @stName_minimal.
+  ///
+  /// In es, this message translates to:
+  /// **'Mínima'**
+  String get stName_minimal;
+
+  /// No description provided for @stName_heatmap.
+  ///
+  /// In es, this message translates to:
+  /// **'Mapa de calor'**
+  String get stName_heatmap;
+
+  /// No description provided for @stName_bigStats.
+  ///
+  /// In es, this message translates to:
+  /// **'Estadísticas'**
+  String get stName_bigStats;
+
+  /// No description provided for @stName_timeline.
+  ///
+  /// In es, this message translates to:
+  /// **'Línea'**
+  String get stName_timeline;
+
+  /// No description provided for @stName_prCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjeta PR'**
+  String get stName_prCard;
+
+  /// No description provided for @stName_weekCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanal'**
+  String get stName_weekCard;
+
+  /// No description provided for @stName_calendar.
+  ///
+  /// In es, this message translates to:
+  /// **'Calendario'**
+  String get stName_calendar;
+
+  /// No description provided for @stName_pngStat.
+  ///
+  /// In es, this message translates to:
+  /// **'Stat'**
+  String get stName_pngStat;
+
+  /// No description provided for @stName_pngMetrics.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas'**
+  String get stName_pngMetrics;
+
+  /// No description provided for @stName_pngList.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista'**
+  String get stName_pngList;
+
+  /// No description provided for @stName_pngMuscles.
+  ///
+  /// In es, this message translates to:
+  /// **'Músculos'**
+  String get stName_pngMuscles;
+
+  /// No description provided for @stName_pngStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha'**
+  String get stName_pngStreak;
+
+  /// No description provided for @stName_pngAchievement.
+  ///
+  /// In es, this message translates to:
+  /// **'Logro'**
+  String get stName_pngAchievement;
+
+  /// No description provided for @stName_pngPrSeal.
+  ///
+  /// In es, this message translates to:
+  /// **'Sello PR'**
+  String get stName_pngPrSeal;
+
+  /// No description provided for @stName_pngWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana'**
+  String get stName_pngWeek;
+
+  /// No description provided for @stCalInk.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo Ink'**
+  String get stCalInk;
+
+  /// No description provided for @stCalVolt.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo Volt'**
+  String get stCalVolt;
+
+  /// No description provided for @stSets.
+  ///
+  /// In es, this message translates to:
+  /// **'Series'**
+  String get stSets;
+
+  /// No description provided for @stPrs.
+  ///
+  /// In es, this message translates to:
+  /// **'PRs'**
+  String get stPrs;
+
+  /// No description provided for @stTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo'**
+  String get stTime;
+
+  /// No description provided for @stMuscleMap.
+  ///
+  /// In es, this message translates to:
+  /// **'Mapa de músculos'**
+  String get stMuscleMap;
+
+  /// No description provided for @stSetLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Línea de series'**
+  String get stSetLine;
+
+  /// No description provided for @stNewPr.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo PR'**
+  String get stNewPr;
+
+  /// No description provided for @stPrMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{reps} reps · 1RM estimado ≈ {kg} kg'**
+  String stPrMeta(int reps, Object kg);
+
+  /// No description provided for @stPrMetaNoKg.
+  ///
+  /// In es, this message translates to:
+  /// **'{reps} reps · mejor serie del día'**
+  String stPrMetaNoKg(int reps);
+
+  /// No description provided for @stPrCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} PRs hoy'**
+  String stPrCount(int n);
+
+  /// No description provided for @stWeekN.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana {n}'**
+  String stWeekN(int n);
+
+  /// No description provided for @stMyWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi semana'**
+  String get stMyWeek;
+
+  /// No description provided for @stKilosMoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Kilos movidos'**
+  String get stKilosMoved;
+
+  /// No description provided for @stSessions.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenos'**
+  String get stSessions;
+
+  /// No description provided for @stStreakDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Días racha'**
+  String get stStreakDays;
+
+  /// No description provided for @stStreakBig1.
+  ///
+  /// In es, this message translates to:
+  /// **'Días'**
+  String get stStreakBig1;
+
+  /// No description provided for @stStreakBig2.
+  ///
+  /// In es, this message translates to:
+  /// **'De racha'**
+  String get stStreakBig2;
+
+  /// No description provided for @stThisWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Kilos movidos · esta semana'**
+  String get stThisWeek;
+
+  /// No description provided for @stWorked.
+  ///
+  /// In es, this message translates to:
+  /// **'Trabajado'**
+  String get stWorked;
+
+  /// No description provided for @stAchUnlocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Logro desbloqueado'**
+  String get stAchUnlocked;
+
+  /// No description provided for @stNoAch.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue entrenando'**
+  String get stNoAch;
+
+  /// No description provided for @stPrSeal.
+  ///
+  /// In es, this message translates to:
+  /// **'★ Nuevo PR ★'**
+  String get stPrSeal;
+
+  /// No description provided for @stKgOf.
+  ///
+  /// In es, this message translates to:
+  /// **'kg · {exercise}'**
+  String stKgOf(Object exercise);
+
+  /// No description provided for @stRepsOf.
+  ///
+  /// In es, this message translates to:
+  /// **'reps · {exercise}'**
+  String stRepsOf(Object exercise);
+
+  /// No description provided for @stOfGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} / {goal} entrenos'**
+  String stOfGoal(int done, int goal);
+
+  /// No description provided for @stSlogan.
+  ///
+  /// In es, this message translates to:
+  /// **'Baja hondo. Sube fuerte.'**
+  String get stSlogan;
+
+  /// No description provided for @stNoPr.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin PR hoy'**
+  String get stNoPr;
+
+  /// No description provided for @stSessionsWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenos esta semana'**
+  String get stSessionsWeek;
+
+  /// No description provided for @stSetsDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Series hechas'**
+  String get stSetsDone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

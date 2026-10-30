@@ -24,6 +24,7 @@ import 'package:sqwat/features/plans/data/plan_repository.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/share/application/share_image_service.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
+import 'package:sqwat/l10n/gen/app_localizations_es.dart';
 
 import '../helpers/app_harness.dart';
 import '../helpers/import_seed.dart';
@@ -810,6 +811,34 @@ void main() {
 
     testWidgets('F14-01 elegir plantilla', skip: skip, (t) async {
       await shot(t, 'F14-01', null, before: share, act: art);
+    });
+    testWidgets('F20-07 elegir estilo (transparente)', skip: skip, (t) async {
+      await shot(
+        t,
+        'F20-07',
+        null,
+        before: (db) async => Routes.shareWorkoutStyle(await seedShareSession(db)),
+        act: art,
+      );
+    });
+    testWidgets('F20-07 con fondo, calendario Volt', skip: skip, (t) async {
+      await shot(
+        t,
+        'F20-07b',
+        null,
+        before: (db) async => Routes.shareWorkoutStyle(await seedShareSession(db)),
+        act: (t) async {
+          await art(t);
+          await t.tap(find.text(AppLocalizationsEs().stWithBg));
+          await settle(t);
+          await t.drag(find.byKey(const Key('style-carousel')), const Offset(-400, 0));
+          await settle(t);
+          await t.tap(find.byKey(const Key('style-calendar')));
+          await settle(t);
+          await t.tap(find.byKey(const Key('style-cal-volt')));
+          await settle(t);
+        },
+      );
     });
     testWidgets('F14-01 a 360 dp', skip: skip, (t) async {
       await shot(t, 'F14-01_360', null, size: const Size(360, 780), before: share, act: art);

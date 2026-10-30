@@ -3382,4 +3382,189 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tutChest => 'Pecho';
+
+  @override
+  String get stKicker => 'Compartir';
+
+  @override
+  String get stTitle => 'Elige estilo';
+
+  @override
+  String get stTransparent => '▦ Transparente (PNG)';
+
+  @override
+  String get stWithBg => 'Con fondo';
+
+  @override
+  String get stPreviewHint => 'Vista previa sobre transparente';
+
+  @override
+  String get stShowWeight => 'Mostrar peso';
+
+  @override
+  String get stColor => 'Color';
+
+  @override
+  String get stColorVolt => 'Volt';
+
+  @override
+  String get stColorBone => 'Hueso';
+
+  @override
+  String get stCta => 'Compartir PNG';
+
+  @override
+  String get stCtaBg => 'Compartir imagen';
+
+  @override
+  String get stMore => 'Más estilos';
+
+  @override
+  String get stName_minimal => 'Mínima';
+
+  @override
+  String get stName_heatmap => 'Mapa de calor';
+
+  @override
+  String get stName_bigStats => 'Estadísticas';
+
+  @override
+  String get stName_timeline => 'Línea';
+
+  @override
+  String get stName_prCard => 'Tarjeta PR';
+
+  @override
+  String get stName_weekCard => 'Semanal';
+
+  @override
+  String get stName_calendar => 'Calendario';
+
+  @override
+  String get stName_pngStat => 'Stat';
+
+  @override
+  String get stName_pngMetrics => 'Métricas';
+
+  @override
+  String get stName_pngList => 'Lista';
+
+  @override
+  String get stName_pngMuscles => 'Músculos';
+
+  @override
+  String get stName_pngStreak => 'Racha';
+
+  @override
+  String get stName_pngAchievement => 'Logro';
+
+  @override
+  String get stName_pngPrSeal => 'Sello PR';
+
+  @override
+  String get stName_pngWeek => 'Semana';
+
+  @override
+  String get stCalInk => 'Fondo Ink';
+
+  @override
+  String get stCalVolt => 'Fondo Volt';
+
+  @override
+  String get stSets => 'Series';
+
+  @override
+  String get stPrs => 'PRs';
+
+  @override
+  String get stTime => 'Tiempo';
+
+  @override
+  String get stMuscleMap => 'Mapa de músculos';
+
+  @override
+  String get stSetLine => 'Línea de series';
+
+  @override
+  String get stNewPr => 'Nuevo PR';
+
+  @override
+  String stPrMeta(int reps, Object kg) {
+    return '$reps reps · 1RM estimado ≈ $kg kg';
+  }
+
+  @override
+  String stPrMetaNoKg(int reps) {
+    return '$reps reps · mejor serie del día';
+  }
+
+  @override
+  String stPrCount(int n) {
+    return '$n PRs hoy';
+  }
+
+  @override
+  String stWeekN(int n) {
+    return 'Semana $n';
+  }
+
+  @override
+  String get stMyWeek => 'Mi semana';
+
+  @override
+  String get stKilosMoved => 'Kilos movidos';
+
+  @override
+  String get stSessions => 'Entrenos';
+
+  @override
+  String get stStreakDays => 'Días racha';
+
+  @override
+  String get stStreakBig1 => 'Días';
+
+  @override
+  String get stStreakBig2 => 'De racha';
+
+  @override
+  String get stThisWeek => 'Kilos movidos · esta semana';
+
+  @override
+  String get stWorked => 'Trabajado';
+
+  @override
+  String get stAchUnlocked => 'Logro desbloqueado';
+
+  @override
+  String get stNoAch => 'Sigue entrenando';
+
+  @override
+  String get stPrSeal => '★ Nuevo PR ★';
+
+  @override
+  String stKgOf(Object exercise) {
+    return 'kg · $exercise';
+  }
+
+  @override
+  String stRepsOf(Object exercise) {
+    return 'reps · $exercise';
+  }
+
+  @override
+  String stOfGoal(int done, int goal) {
+    return '$done / $goal entrenos';
+  }
+
+  @override
+  String get stSlogan => 'Baja hondo. Sube fuerte.';
+
+  @override
+  String get stNoPr => 'Sin PR hoy';
+
+  @override
+  String get stSessionsWeek => 'Entrenos esta semana';
+
+  @override
+  String get stSetsDone => 'Series hechas';
 }

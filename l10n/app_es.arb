@@ -2029,5 +2029,111 @@
   },
   "tutLeg": "Pierna",
   "tutBack": "Espalda",
-  "tutChest": "Pecho"
+  "tutChest": "Pecho",
+  "stKicker": "Compartir",
+  "stTitle": "Elige estilo",
+  "stTransparent": "▦ Transparente (PNG)",
+  "stWithBg": "Con fondo",
+  "stPreviewHint": "Vista previa sobre transparente",
+  "stShowWeight": "Mostrar peso",
+  "stColor": "Color",
+  "stColorVolt": "Volt",
+  "stColorBone": "Hueso",
+  "stCta": "Compartir PNG",
+  "stCtaBg": "Compartir imagen",
+  "stMore": "Más estilos",
+  "stName_minimal": "Mínima",
+  "stName_heatmap": "Mapa de calor",
+  "stName_bigStats": "Estadísticas",
+  "stName_timeline": "Línea",
+  "stName_prCard": "Tarjeta PR",
+  "stName_weekCard": "Semanal",
+  "stName_calendar": "Calendario",
+  "stName_pngStat": "Stat",
+  "stName_pngMetrics": "Métricas",
+  "stName_pngList": "Lista",
+  "stName_pngMuscles": "Músculos",
+  "stName_pngStreak": "Racha",
+  "stName_pngAchievement": "Logro",
+  "stName_pngPrSeal": "Sello PR",
+  "stName_pngWeek": "Semana",
+  "stCalInk": "Fondo Ink",
+  "stCalVolt": "Fondo Volt",
+  "stSets": "Series",
+  "stPrs": "PRs",
+  "stTime": "Tiempo",
+  "stMuscleMap": "Mapa de músculos",
+  "stSetLine": "Línea de series",
+  "stNewPr": "Nuevo PR",
+  "stPrMeta": "{reps} reps · 1RM estimado ≈ {kg} kg",
+  "@stPrMeta": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "kg": {}
+    }
+  },
+  "stPrMetaNoKg": "{reps} reps · mejor serie del día",
+  "@stPrMetaNoKg": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "stPrCount": "{n} PRs hoy",
+  "@stPrCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stWeekN": "Semana {n}",
+  "@stWeekN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stMyWeek": "Mi semana",
+  "stKilosMoved": "Kilos movidos",
+  "stSessions": "Entrenos",
+  "stStreakDays": "Días racha",
+  "stStreakBig1": "Días",
+  "stStreakBig2": "De racha",
+  "stThisWeek": "Kilos movidos · esta semana",
+  "stWorked": "Trabajado",
+  "stAchUnlocked": "Logro desbloqueado",
+  "stNoAch": "Sigue entrenando",
+  "stPrSeal": "★ Nuevo PR ★",
+  "stKgOf": "kg · {exercise}",
+  "@stKgOf": {
+    "placeholders": {
+      "exercise": {}
+    }
+  },
+  "stRepsOf": "reps · {exercise}",
+  "@stRepsOf": {
+    "placeholders": {
+      "exercise": {}
+    }
+  },
+  "stOfGoal": "{done} / {goal} entrenos",
+  "@stOfGoal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "stSlogan": "Baja hondo. Sube fuerte.",
+  "stNoPr": "Sin PR hoy",
+  "stSessionsWeek": "Entrenos esta semana",
+  "stSetsDone": "Series hechas"
 }
