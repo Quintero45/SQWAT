@@ -8,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../help/presentation/help_sheet.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../../workout/data/workout_repository.dart';
 import '../../workout/domain/progression.dart';
@@ -157,15 +158,20 @@ class _ToolTile extends StatelessWidget {
 
 /// Esqueleto común de las calculadoras: barra superior con ← y título centrado.
 class _ToolScaffold extends StatelessWidget {
-  const _ToolScaffold({required this.title, required this.children, this.bottom});
+  const _ToolScaffold({required this.title, required this.children, this.bottom, this.help});
 
   final String title;
+  final HelpTopic? help;
   final List<Widget> children;
   final Widget? bottom;
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: SqTopBar(title: title, onBack: () => context.pop()),
+    appBar: SqTopBar(
+      title: title,
+      onBack: () => context.pop(),
+      actions: [if (help != null) HelpButton(help!)],
+    ),
     body: ListView(
       padding: const EdgeInsets.fromLTRB(SqSpace.screen, 4, SqSpace.screen, 24),
       children: children,
@@ -275,6 +281,7 @@ class _OneRmPageState extends ConsumerState<OneRmPage> {
     final rm = _rm;
     return _ToolScaffold(
       title: l.oneRmTitle,
+      help: HelpTopic.oneRm,
       bottom: SqButton(
         key: const Key('onerm-use'),
         label: l.oneRmUse,

@@ -135,10 +135,14 @@ class SqStatCard extends StatelessWidget {
     this.trend,
     this.accent = false,
     this.numeric,
+    this.info,
   });
 
   final String label;
   final String value;
+
+  /// Botón ⓘ opcional junto a la etiqueta (Fase 5, F19-06).
+  final Widget? info;
   final String unit;
   final String? trend;
   final bool accent;
@@ -164,14 +168,21 @@ class SqStatCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Se encoge en vez de cortar ("DURACI…") en 360 dp o con texto grande.
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              label.toUpperCase(),
-              maxLines: 1,
-              style: context.sqType.caps.copyWith(color: mu),
-            ),
+          Row(
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    label.toUpperCase(),
+                    maxLines: 1,
+                    style: context.sqType.caps.copyWith(color: mu),
+                  ),
+                ),
+              ),
+              if (info != null) ...[const SizedBox(width: 6), info!],
+            ],
           ),
           const Spacer(),
           FittedBox(

@@ -6,6 +6,7 @@ import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../help/presentation/help_sheet.dart';
 import '../../stats/data/stats_repository.dart';
 import '../domain/streak.dart';
 
@@ -42,6 +43,8 @@ class StreakPage extends ConsumerWidget {
                 title: l.streakDetailTitle,
                 onBack: () => context.pop(),
                 actions: [
+                  const HelpButton(HelpTopic.streak),
+                  const SizedBox(width: 8),
                   SqIconButton(
                     key: const Key('streak-share'),
                     icon: SqIcons.compartir,

@@ -968,5 +968,17 @@ void main() {
       await shot(t, 'F18-07', Routes.injuries, before: knee);
     });
     testWidgets('F19-01 tutorial', skip: skip, (t) => shot(t, 'F19-01', Routes.tutorial));
+    testWidgets('F19-06 ayuda kilos', skip: skip, (t) async {
+      await shot(
+        t,
+        'F19-06',
+        Routes.today,
+        act: (t) async {
+          await t.ensureVisible(find.byKey(const Key('help-kilos')));
+          await t.tap(find.byKey(const Key('help-kilos')));
+          await settle(t);
+        },
+      );
+    });
   });
 }

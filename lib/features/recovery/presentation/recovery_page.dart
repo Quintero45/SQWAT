@@ -8,6 +8,7 @@ import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../help/presentation/help_sheet.dart';
 import '../../library/presentation/exercise_sheet_widgets.dart';
 import '../../today/presentation/today_page.dart';
 import '../../workout/presentation/start_workout.dart';
@@ -29,7 +30,11 @@ class RecoveryPage extends ConsumerWidget {
     final d = ref.watch(recoveryProvider).value;
     final now = ref.watch(recoveryRepositoryProvider).now();
     final children = <Widget>[
-      SqPageHeader(kicker: fmtTodayDate(now), title: l.recoveryTitle),
+      SqPageHeader(
+        kicker: fmtTodayDate(now),
+        title: l.recoveryTitle,
+        trailing: const HelpButton(HelpTopic.recovery),
+      ),
       const SizedBox(height: 2),
       if (d == null)
         const SizedBox(height: 250)

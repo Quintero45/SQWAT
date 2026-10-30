@@ -6,6 +6,7 @@ import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../help/presentation/help_sheet.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../../recovery/data/recovery_repository.dart';
 import '../../recovery/domain/recovery.dart';
@@ -118,6 +119,7 @@ class TodayPage extends ConsumerWidget {
                   Expanded(
                     child: SqStatCard(
                       label: l.weekVolume,
+                      info: const HelpButton(HelpTopic.kilos),
                       value: _tons(stats?.weekVolumeKg ?? 0),
                       numeric: (stats?.weekVolumeKg ?? 0) / 1000,
                       unit: 't',
