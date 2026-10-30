@@ -1253,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @setTypeNormalBody.
   ///
   /// In es, this message translates to:
-  /// **'Cuenta para volumen y récords'**
+  /// **'Cuenta para kilos movidos y récords'**
   String get setTypeNormalBody;
 
   /// No description provided for @setTypeWarmup.
@@ -1265,7 +1265,7 @@ abstract class AppLocalizations {
   /// No description provided for @setTypeWarmupBody.
   ///
   /// In es, this message translates to:
-  /// **'No cuenta para volumen ni récords'**
+  /// **'No cuenta para kilos movidos ni récords'**
   String get setTypeWarmupBody;
 
   /// No description provided for @setTypeFooter.
@@ -1385,7 +1385,7 @@ abstract class AppLocalizations {
   /// No description provided for @volumeLabel.
   ///
   /// In es, this message translates to:
-  /// **'Volumen'**
+  /// **'Kilos del entreno'**
   String get volumeLabel;
 
   /// No description provided for @todayFree.
@@ -1457,7 +1457,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekVolume.
   ///
   /// In es, this message translates to:
-  /// **'Volumen sem.'**
+  /// **'Kilos movidos'**
   String get weekVolume;
 
   /// No description provided for @prLabel.
@@ -1601,7 +1601,7 @@ abstract class AppLocalizations {
   /// No description provided for @volumePerDay.
   ///
   /// In es, this message translates to:
-  /// **'VOLUMEN POR DÍA'**
+  /// **'KILOS MOVIDOS POR DÍA'**
   String get volumePerDay;
 
   /// No description provided for @unlockedOf.
@@ -2177,7 +2177,7 @@ abstract class AppLocalizations {
   /// No description provided for @volumeEst.
   ///
   /// In es, this message translates to:
-  /// **'VOLUMEN EST.'**
+  /// **'KILOS EST.'**
   String get volumeEst;
 
   /// No description provided for @musclesWorked.
@@ -2723,7 +2723,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifWeeklyBody.
   ///
   /// In es, this message translates to:
-  /// **'Mira tu semana: entrenos, volumen y PR.'**
+  /// **'Mira tu semana: entrenos, kilos movidos y PR.'**
   String get notifWeeklyBody;
 
   /// No description provided for @notifActWeekly.
@@ -4553,7 +4553,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareVolume.
   ///
   /// In es, this message translates to:
-  /// **'VOLUMEN'**
+  /// **'KILOS DEL ENTRENO'**
   String get shareVolume;
 
   /// No description provided for @shareSetsLabel.
@@ -4967,7 +4967,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryDeloadBody.
   ///
   /// In es, this message translates to:
-  /// **'Carga alta {n} semanas.\nPropuesta: −{pct}% volumen.'**
+  /// **'Carga alta {n} semanas.\nPropuesta: −{pct}% series.'**
   String recoveryDeloadBody(int n, int pct);
 
   /// No description provided for @recoveryApply.

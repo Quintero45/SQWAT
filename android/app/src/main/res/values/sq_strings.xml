@@ -9,13 +9,13 @@
     <string name="w_rest_cta">VER RECUPERACIÓN</string>
     <string name="w_free">ENTRENO LIBRE</string>
     <string name="w_free_meta">Elige rutina o entrena libre</string>
-    <string name="w_volume">VOLUMEN</string>
+    <string name="w_volume">KILOS MOVIDOS</string>
     <string name="w_week">SEMANA %d</string>
-    <string name="w_vol_empty">Aún sin volumen esta semana</string>
+    <string name="w_vol_empty">Aún sin kilos movidos esta semana</string>
     <string name="w_name_streak">SQWAT · Racha</string>
     <string name="w_name_today">SQWAT · Hoy toca</string>
     <string name="w_name_week">SQWAT · Semana</string>
     <string name="w_desc_streak">Tus días de racha</string>
     <string name="w_desc_today">La rutina de hoy y EMPEZAR en 1 toque</string>
-    <string name="w_desc_week">Días entrenados y volumen de la semana</string>
+    <string name="w_desc_week">Días entrenados y kilos movidos de la semana</string>
 </resources>

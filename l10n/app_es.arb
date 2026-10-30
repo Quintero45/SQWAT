@@ -392,9 +392,9 @@
   "setTypeFailure": "Al fallo",
   "setTypeFailureBody": "Hasta no poder otra rep",
   "setTypeNormal": "Normal",
-  "setTypeNormalBody": "Cuenta para volumen y récords",
+  "setTypeNormalBody": "Cuenta para kilos movidos y récords",
   "setTypeWarmup": "Calentamiento",
-  "setTypeWarmupBody": "No cuenta para volumen ni récords",
+  "setTypeWarmupBody": "No cuenta para kilos movidos ni récords",
   "setTypeFooter": "Toca el número de serie para cambiar su tipo.",
   "setTypeOf": "Tipo de la serie {n}",
   "@setTypeOf": {
@@ -454,7 +454,7 @@
       }
     }
   },
-  "volumeLabel": "Volumen",
+  "volumeLabel": "Kilos del entreno",
   "todayFree": "ENTRENO LIBRE",
   "todayFreeBody": "Sin rutina asignada hoy. Elige una en Entrenos.",
   "hello": "Hola",
@@ -490,7 +490,7 @@
     }
   },
   "continueWorkout": "CONTINUAR",
-  "weekVolume": "Volumen sem.",
+  "weekVolume": "Kilos movidos",
   "prLabel": "Último PR",
   "prOf": "PR {name}",
   "@prOf": {
@@ -534,7 +534,7 @@
       "n": {}
     }
   },
-  "volumePerDay": "VOLUMEN POR DÍA",
+  "volumePerDay": "KILOS MOVIDOS POR DÍA",
   "unlockedOf": "{n} de {total} desbloqueados",
   "@unlockedOf": {
     "placeholders": {
@@ -726,7 +726,7 @@
   "summaryTitle": "Resumen",
   "sumDuration": "DURACIÓN",
   "sumSets": "SERIES",
-  "volumeEst": "VOLUMEN EST.",
+  "volumeEst": "KILOS EST.",
   "musclesWorked": "MÚSCULOS TRABAJADOS",
   "saveRoutineBig": "GUARDAR RUTINA",
   "minUnit": "min",
@@ -883,7 +883,7 @@
   },
   "notifActTrain": "ENTRENAR",
   "notifWeeklyTitle": "Resumen semanal",
-  "notifWeeklyBody": "Mira tu semana: entrenos, volumen y PR.",
+  "notifWeeklyBody": "Mira tu semana: entrenos, kilos movidos y PR.",
   "notifActWeekly": "VER RESUMEN",
   "notifQuietFrom": "Desde",
   "notifQuietTo": "Hasta",
@@ -1521,7 +1521,7 @@
   },
   "shareSessionDone": "SESIÓN COMPLETA",
   "shareDuration": "DURACIÓN",
-  "shareVolume": "VOLUMEN",
+  "shareVolume": "KILOS DEL ENTRENO",
   "shareSetsLabel": "SERIES",
   "shareRecords": "RÉCORDS",
   "shareMinUnit": "MIN",
@@ -1658,7 +1658,7 @@
     }
   },
   "recoveryDeloadTitle": "SEMANA DE DESCARGA",
-  "recoveryDeloadBody": "Carga alta {n} semanas.\nPropuesta: −{pct}% volumen.",
+  "recoveryDeloadBody": "Carga alta {n} semanas.\nPropuesta: −{pct}% series.",
   "@recoveryDeloadBody": {
     "placeholders": {
       "n": {

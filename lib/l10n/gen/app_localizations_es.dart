@@ -669,13 +669,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setTypeNormal => 'Normal';
 
   @override
-  String get setTypeNormalBody => 'Cuenta para volumen y récords';
+  String get setTypeNormalBody => 'Cuenta para kilos movidos y récords';
 
   @override
   String get setTypeWarmup => 'Calentamiento';
 
   @override
-  String get setTypeWarmupBody => 'No cuenta para volumen ni récords';
+  String get setTypeWarmupBody => 'No cuenta para kilos movidos ni récords';
 
   @override
   String get setTypeFooter => 'Toca el número de serie para cambiar su tipo.';
@@ -755,7 +755,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get volumeLabel => 'Volumen';
+  String get volumeLabel => 'Kilos del entreno';
 
   @override
   String get todayFree => 'ENTRENO LIBRE';
@@ -805,7 +805,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get continueWorkout => 'CONTINUAR';
 
   @override
-  String get weekVolume => 'Volumen sem.';
+  String get weekVolume => 'Kilos movidos';
 
   @override
   String get prLabel => 'Último PR';
@@ -885,7 +885,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get volumePerDay => 'VOLUMEN POR DÍA';
+  String get volumePerDay => 'KILOS MOVIDOS POR DÍA';
 
   @override
   String unlockedOf(Object n, Object total) {
@@ -1215,7 +1215,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sumSets => 'SERIES';
 
   @override
-  String get volumeEst => 'VOLUMEN EST.';
+  String get volumeEst => 'KILOS EST.';
 
   @override
   String get musclesWorked => 'MÚSCULOS TRABAJADOS';
@@ -1513,7 +1513,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifWeeklyTitle => 'Resumen semanal';
 
   @override
-  String get notifWeeklyBody => 'Mira tu semana: entrenos, volumen y PR.';
+  String get notifWeeklyBody => 'Mira tu semana: entrenos, kilos movidos y PR.';
 
   @override
   String get notifActWeekly => 'VER RESUMEN';
@@ -2565,7 +2565,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shareDuration => 'DURACIÓN';
 
   @override
-  String get shareVolume => 'VOLUMEN';
+  String get shareVolume => 'KILOS DEL ENTRENO';
 
   @override
   String get shareSetsLabel => 'SERIES';
@@ -2793,7 +2793,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recoveryDeloadBody(int n, int pct) {
-    return 'Carga alta $n semanas.\nPropuesta: −$pct% volumen.';
+    return 'Carga alta $n semanas.\nPropuesta: −$pct% series.';
   }
 
   @override
