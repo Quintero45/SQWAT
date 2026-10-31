@@ -97,11 +97,18 @@ class AchievementShareData {
     required this.title,
     required this.description,
     required this.iconName,
+    this.unlockedAt,
   });
   final String id;
   final String title;
   final String description;
   final String iconName;
+
+  /// Fecha de desbloqueo (F21-02: arriba a la derecha, dd·mm·aa).
+  final DateTime? unlockedAt;
+
+  /// Número del medallón si el título empieza por uno ("10 RÉCORDS" → "10"); si no, icono.
+  String? get badgeNumber => RegExp(r'^\d+').firstMatch(title.trim())?.group(0);
 }
 
 /// Racha (F14-15): días actuales, récord, semana ISO y las 21 últimas casillas.

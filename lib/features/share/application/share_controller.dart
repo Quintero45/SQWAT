@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/db/db_providers.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../achievements/domain/catalog.dart';
 import '../../stats/data/stats_repository.dart';
@@ -135,12 +136,17 @@ class ShareController extends Notifier<ShareEditorState> {
         next = next.copyWith(streak: await _streak());
       case AchievementSubject(:final id):
         final d = achievementCatalog.firstWhere((d) => d.id == id);
+        final db = ref.read(databaseProvider);
+        final row = await (db.select(
+          db.achievements,
+        )..where((a) => a.id.equals(id))).getSingleOrNull();
         next = next.copyWith(
           achievement: AchievementShareData(
             id: d.id,
             title: d.title,
             description: d.description,
             iconName: d.icon,
+            unlockedAt: row?.unlockedAt,
           ),
         );
         next = next.copyWith(icon: await _icon(d.icon, next.options.bg));

@@ -57,7 +57,8 @@ class ShareArt extends StatelessWidget {
             children: [
               Positioned.fill(child: ColoredBox(color: p.bg)),
               ...children,
-              ..._footer(p, format.height),
+              // F21-02: el logro lleva su propia cabecera (SQWAT + fecha) y frase.
+              if (template != ShareTemplate.achievement) ..._footer(p, format.height),
             ],
           ),
         ),
@@ -242,43 +243,96 @@ class ShareArt extends StatelessWidget {
     ];
   }
 
-  // ---------- F14-14 logro ----------
+  // ---------- F21-02a/b logro (antes F14-14) ----------
+  // Jerarquía del Figma (×3): SQWAT + fecha arriba, medallón, kicker con raya, título
+  // grande (máx. 2 líneas, se encoge) y descripción + frase abajo. La W va detrás,
+  // recortada abajo a la derecha. Nada se solapa: cada bloque tiene su banda.
   List<Widget> _achievement(_Palette p, bool story) {
     final a = achievement!;
+    // Historia 9:16: el mismo bloque centrado en vertical (1920 − 1350 = 570 → 285).
     final dy = story ? 285.0 : 0.0;
+    final fg = p.fg;
+    final medal = p.hexBg; // Volt: medallón Ink; Ink: medallón Volt.
+    final medalFg = p.bg;
+    final d = a.unlockedAt;
+    final title = a.title.toUpperCase();
+    final size = FitTitleSize.fit(title, _disp(168, fg), 900, 2, 96);
+    final lines = FitTitleSize.lines(title, _disp(size, fg), 900);
     return [
-      Positioned.fill(
-        child: CustomPaint(
-          painter: _Poly([
-            Offset(540, 226 + dy),
-            Offset(766.2, 356 + dy),
-            Offset(766.2, 616 + dy),
-            Offset(540, 746 + dy),
-            Offset(313.8, 616 + dy),
-            Offset(313.8, 356 + dy),
-          ], p.hexBg),
+      Positioned.fill(child: CustomPaint(painter: _ArtW(fg.withValues(alpha: 0.07), 3, dy))),
+      _at('SQWAT', _disp(66, fg), x: 72, baseline: 144 + dy),
+      if (d != null)
+        _at(
+          '${_pad2(d.day)}·${_pad2(d.month)}·${_pad2(d.year % 100)}',
+          _body(33, fg, w: FontWeight.w800, spacing: 3),
+          right: 1008,
+          baseline: 144 + dy,
+        ),
+      Positioned(
+        left: 78,
+        top: 258 + dy,
+        child: Container(
+          width: 324,
+          height: 324,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: medal, width: 9),
+          ),
         ),
       ),
-      if (icon != null)
+      Positioned(
+        left: 102,
+        top: 282 + dy,
+        child: Container(
+          width: 276,
+          height: 276,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: medal),
+        ),
+      ),
+      if (a.badgeNumber case final n?)
         Positioned(
-          left: 430,
-          top: 376 + dy,
-          child: CustomPaint(size: const Size(220, 220), painter: _PicturePainter(icon!, 220 / 24)),
+          left: 102,
+          top: 0,
+          width: 276,
+          child: Center(
+            child: Baseline(
+              baseline: 468 + dy,
+              baselineType: TextBaseline.alphabetic,
+              child: Text(
+                n,
+                style: _disp(132, medalFg),
+                maxLines: 1,
+                textScaler: TextScaler.noScaling,
+              ),
+            ),
+          ),
+        )
+      else if (icon != null)
+        Positioned(
+          left: 165,
+          top: 345 + dy,
+          child: CustomPaint(size: const Size(150, 150), painter: _PicturePainter(icon!, 150 / 24)),
         ),
       _at(
         l.shareAchievementUnlocked,
-        _body(34, p.sub, w: FontWeight.w800, spacing: 4.4),
-        center: true,
-        baseline: 856.5 + dy,
+        _body(36, fg, w: FontWeight.w800, spacing: 9),
+        x: 72,
+        baseline: 708 + dy,
       ),
+      Positioned(
+        left: 72,
+        top: 745.5 + dy,
+        child: Container(width: 180, height: 9, color: fg),
+      ),
+      for (final (i, line) in lines.indexed)
+        _at(line, _disp(size, fg), x: 72, baseline: 920.4 + dy + i * size * 0.92, maxWidth: 936),
+      _at(a.description, _body(39, fg), x: 72, baseline: 1230 + dy, maxWidth: 936),
       _at(
-        a.title.toUpperCase(),
-        _disp(186, p.fg),
-        center: true,
-        baseline: 998.2 + dy,
-        maxWidth: 1000,
+        l.shareAchievementMotto,
+        _body(33, fg, w: FontWeight.w800, spacing: 3),
+        x: 72,
+        baseline: 1290 + dy,
       ),
-      _at(a.description, _body(40, p.sub), center: true, baseline: 1066.6 + dy, maxWidth: 960),
     ];
   }
 
@@ -536,4 +590,76 @@ class _PicturePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PicturePainter old) => old.picture != picture;
+}
+
+String _pad2(int n) => n.toString().padLeft(2, '0');
+
+/// La W del logo como trazo (F21-02): en coordenadas del Figma 360×450 × [k].
+class _ArtW extends CustomPainter {
+  const _ArtW(this.color, this.k, this.dy);
+  final Color color;
+  final double k;
+  final double dy;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Path()
+      ..moveTo(230 * k, 250 * k + dy)
+      ..relativeLineTo(48 * k, 176 * k)
+      ..relativeLineTo(48 * k, -112 * k)
+      ..relativeLineTo(48 * k, 112 * k)
+      ..relativeLineTo(48 * k, -176 * k);
+    canvas.drawPath(
+      p,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 30 * k
+        ..strokeJoin = StrokeJoin.miter
+        ..strokeCap = StrokeCap.square,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ArtW old) => old.color != color || old.dy != dy;
+}
+
+/// Tamaño y cortes de un título que debe caber en N líneas (sin depender del árbol).
+abstract final class FitTitleSize {
+  static double fit(String text, TextStyle style, double maxWidth, int maxLines, double minSize) {
+    var size = style.fontSize ?? 40;
+    while (size > minSize &&
+        lines(text, style.copyWith(fontSize: size), maxWidth).length > maxLines) {
+      size -= 4;
+    }
+    return size;
+  }
+
+  /// Parte por palabras (nunca dentro de una palabra) para que cada línea quepa.
+  static List<String> lines(String text, TextStyle style, double maxWidth) {
+    double w(String s) {
+      final tp = TextPainter(
+        text: TextSpan(text: s, style: style),
+        textDirection: TextDirection.ltr,
+        textScaler: TextScaler.noScaling,
+      )..layout();
+      final r = tp.width;
+      tp.dispose();
+      return r;
+    }
+
+    final out = <String>[];
+    var cur = '';
+    for (final word in text.trim().split(RegExp(r'\s+'))) {
+      final next = cur.isEmpty ? word : '$cur $word';
+      if (cur.isNotEmpty && w(next) > maxWidth) {
+        out.add(cur);
+        cur = word;
+      } else {
+        cur = next;
+      }
+    }
+    if (cur.isNotEmpty) out.add(cur);
+    return out;
+  }
 }

@@ -97,4 +97,75 @@ void main() {
     await expectLater(find.byType(RepaintBoundary).first, matchesGoldenFile('goldens/F14-11w.png'));
     await t.binding.setSurfaceSize(null);
   });
+
+  // F21-02a/b: el título nunca choca con "LOGRO DESBLOQUEADO" ni con la descripción.
+  test('logro: título en máx. 2 líneas dentro de su banda', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    for (final t in ['10 RÉCORDS', 'CLUB DE LOS 100 KG', 'MAESTRO DE LA SENTADILLA PROFUNDA']) {
+      const st = TextStyle(
+        fontFamily: 'BarlowCondensed',
+        fontSize: 168,
+        fontWeight: FontWeight.w900,
+        fontStyle: FontStyle.italic,
+        height: 1,
+      );
+      final size = FitTitleSize.fit(t, st, 900, 2, 96);
+      final lines = FitTitleSize.lines(t, st.copyWith(fontSize: size), 900);
+      expect(lines.length, lessThanOrEqualTo(2), reason: t);
+      // Primera línea: su cima (≈ 0.75·tamaño sobre la base) bajo la raya (y 754).
+      expect(920.4 - size * 0.75, greaterThan(754), reason: t);
+      // Última línea: por encima de la descripción (base 1230, ~30 px de alto).
+      expect(920.4 + (lines.length - 1) * size * 0.92 + size * 0.2, lessThan(1195), reason: t);
+    }
+  });
+
+  for (final (code, a, bg) in [
+    (
+      'F21-02a',
+      const AchievementShareData(
+        id: 'pr_10',
+        title: '10 récords',
+        description: 'Rompiste 10 marcas personales',
+        iconName: 'racha',
+      ),
+      ShareBg.volt,
+    ),
+    (
+      'F21-02b',
+      const AchievementShareData(
+        id: 'club_100',
+        title: 'Club de los 100 kg',
+        description: 'Rompiste 10 marcas personales',
+        iconName: 'racha',
+      ),
+      ShareBg.ink,
+    ),
+  ]) {
+    testWidgets('$code arte logro', skip: !shots, (t) async {
+      await t.binding.setSurfaceSize(ShareFormat.post.size);
+      t.view.devicePixelRatio = 1;
+      final icon = await t.runAsync(() => ShareIcons.load(rootBundle, 'racha', shareIconColor(bg)));
+      final d = AchievementShareData(
+        id: a.id,
+        title: a.title,
+        description: a.description,
+        iconName: a.iconName,
+        unlockedAt: DateTime(2026, 10, 27),
+      );
+      await t.pumpWidget(
+        RepaintBoundary(
+          child: ShareArt(
+            l: l,
+            template: ShareTemplate.achievement,
+            format: ShareFormat.post,
+            options: ShareOptions(bg: bg),
+            achievement: d,
+            icon: icon,
+          ),
+        ),
+      );
+      await expectLater(find.byType(RepaintBoundary).first, matchesGoldenFile('goldens/$code.png'));
+      await t.binding.setSurfaceSize(null);
+    });
+  }
 }
