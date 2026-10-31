@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/l10n/labels.dart';
+import '../../../core/widgets/sq_body.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../library/presentation/exercise_sheet_widgets.dart';
@@ -174,11 +174,13 @@ class TodayMuscleCard extends ConsumerWidget {
     Widget side(String asset) => SizedBox(
       width: 56,
       height: 140,
-      child: FutureBuilder<String>(
-        future: BodyMap.load(context, asset),
-        initialData: BodyMap.cached(asset),
-        builder: (_, s) =>
-            s.hasData ? SvgPicture.string(BodyMap.recolor(s.data!, roles)) : const SizedBox(),
+      child: Center(
+        child: SqBody(
+          front: asset.contains('front'),
+          width: 140 / SqBody.aspect,
+          fills: BodyMap.fillsOf(roles),
+          style: SqBodyStyle.grey,
+        ),
       ),
     );
     final lag = w.lagging;

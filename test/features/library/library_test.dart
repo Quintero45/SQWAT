@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/router.dart';
 import 'package:sqwat/core/db/app_database.dart';
+import 'package:sqwat/core/widgets/sq_body.dart';
+import 'package:sqwat/features/injuries/presentation/body_map.dart' show BodyGeometry;
 import 'package:sqwat/features/library/presentation/exercise_sheet_widgets.dart';
 
 import '../../helpers/app_harness.dart';
@@ -101,15 +105,39 @@ void main() {
     });
   }
 
-  test('el mapa colorea relleno y trazo de cada músculo según su rol', () {
+  test('muñeco F21-08: principal Volt, secundario verde, resto gris; aductores → cuádriceps', () {
     const svg =
-        '<g id="m_pecho" data-muscle="pecho" fill="#22342A" stroke="#22342A" stroke-width="0">'
-        '<g id="m_biceps" data-muscle="biceps" fill="#22342A" stroke="#22342A">'
-        '<g id="m_abdomen" data-muscle="abdomen" fill="#22342A" stroke="#22342A">';
-    final out = BodyMap.recolor(svg, {'pecho': 'primary', 'biceps': 'secondary'});
-    expect(out, contains('id="m_pecho" data-muscle="pecho" fill="#C6FF3D" stroke="#C6FF3D"'));
-    expect(out, contains('fill="#4FB884" stroke="#4FB884"'));
-    expect(out, contains('id="m_abdomen" data-muscle="abdomen" fill="#22342A" stroke="#22342A"'));
+        '<path id="pectoral_d" d="M0" fill="#24382C"/><path id="biceps_i" d="M0" fill="#24382C"/>'
+        '<path id="abdominal_d" d="M0" fill="#24382C"/><path id="cuadriceps_d" d="M0" fill="#24382C"/>'
+        '<path d="M1" fill="#0C1410" stroke="#3A5444"/>'
+        '<circle id="zona_rodilla_d" cx="116" cy="306" r="8" fill="#121D17" stroke="#A9B5AC"/>';
+    final fills = BodyMap.fillsOf({
+      'pecho': 'primary',
+      'biceps': 'secondary',
+      'aductores': 'secondary',
+    });
+    final out = recolorBody(svg, fills: fills, style: SqBodyStyle.grey);
+    expect(out, contains('id="pectoral_d" d="M0" fill="#C6FF3D"'));
+    expect(out, contains('id="biceps_i" d="M0" fill="#4FB884"'));
+    expect(out, contains('id="abdominal_d" d="M0" fill="#3A403C"'));
+    expect(out, contains('id="cuadriceps_d" d="M0" fill="#4FB884"'));
+    expect(out, contains('fill="#2A2F2C" stroke="#5A625D"'));
+    expect(out, isNot(contains('zona_')), reason: 'sin zonas no se dibujan puntos');
+    final z = recolorBody(svg, zones: {'rodilla_d'}, selected: {'rodilla_d'});
+    expect(z, contains('r="15" fill="#C6FF3D" opacity=".28"'));
+  });
+
+  test('los SVG de Fase 6 tienen todas las regiones y zonas que usa la app', () {
+    final front = File('assets/body/body_front.svg').readAsStringSync();
+    final back = File('assets/body/body_back.svg').readAsStringSync();
+    final both = front + back;
+    for (final ids in SqBodyAssets.regions.values) {
+      for (final id in ids) {
+        expect(both, contains('id="${id}_d"'), reason: id);
+      }
+    }
+    final zones = {...SqBodyAssets.zones(front).keys, ...SqBodyAssets.zones(back).keys};
+    expect(zones, containsAll(BodyGeometry.zones.keys));
   });
 
   testWidgets('ejercicio personalizado sin guía muestra el estado vacío', (t) async {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/feedback/sq_feedback.dart';
+import '../../../core/widgets/sq_body.dart';
 
 /// Silueta del mapa corporal (geometría exacta de `body()` en el gen.py de F18):
 /// cabeza, torso, brazos y piernas como rectángulos redondeados y un punto por
@@ -40,8 +40,9 @@ class BodyGeometry {
       zones.keys.where((z) => back || z != 'lumbar');
 }
 
-/// Mapa corporal tocable (F18-03). [selected] = zonas marcadas; [focus] = la
-/// zona del globo. Cada punto tiene un área táctil de 36 aunque se dibuje de 14.
+/// Mapa corporal tocable (F21-09): muñeco anatómico de Fase 6 con un punto por
+/// zona. [selected] = zonas marcadas (Volt con halo). Cada punto tiene un área
+/// táctil de 48 dp. Mantiene la API anterior para no tocar a quien lo usa.
 class BodyMap extends StatelessWidget {
   const BodyMap({
     required this.selected,
@@ -51,9 +52,6 @@ class BodyMap extends StatelessWidget {
     this.onTap,
     this.focus,
     this.zoneLabel,
-    this.fill,
-    this.stroke,
-    this.dotFill,
   });
 
   final Set<String> selected;
@@ -62,115 +60,23 @@ class BodyMap extends StatelessWidget {
   final ValueChanged<String>? onTap;
   final String? focus;
   final String Function(String zone)? zoneLabel;
-  final Color? fill;
-  final Color? stroke;
-  final Color? dotFill;
+
+  /// Ancho dibujado a escala 1 (alto [BodyGeometry.height]).
+  static const width = BodyGeometry.height / SqBody.aspect;
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.sq;
-    final k = scale;
-    final w = BodyGeometry.width * k;
-    final h = BodyGeometry.height * k;
-    return SizedBox(
-      width: w + 40 * k,
-      height: h,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _BodyPainter(
-                k: k,
-                fill: fill ?? c.bgRaised,
-                stroke: stroke ?? c.borderSubtle,
-              ),
-            ),
-          ),
-          for (final z in BodyGeometry.visible(back: back)) _dot(context, z, k, (w + 40 * k) / 2),
-        ],
-      ),
-    );
-  }
-
-  Widget _dot(BuildContext context, String z, double k, double cx) {
-    final c = context.sq;
-    final p = BodyGeometry.zones[z]!;
-    final on = selected.contains(z);
-    const hit = 36.0;
-    return Positioned(
-      left: cx + p.dx * k - hit / 2,
-      top: p.dy * k - hit / 2,
-      width: hit,
-      height: hit,
-      child: Semantics(
-        button: onTap != null,
-        selected: on,
-        label: zoneLabel?.call(z) ?? z,
-        child: GestureDetector(
-          key: Key('zone-$z'),
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap == null
-              ? null
-              : () {
-                  SqFeedback.tap();
-                  onTap!(z);
-                },
-          child: Center(
-            child: AnimatedContainer(
-              duration: context.reduceMotion ? Duration.zero : SqMotion.tab,
-              width: (on ? 30 : 14) * k,
-              height: (on ? 30 : 14) * k,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: on ? c.accent.withValues(alpha: .25) : Colors.transparent,
-              ),
-              alignment: Alignment.center,
-              child: Container(
-                width: 14 * k,
-                height: 14 * k,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: on ? c.accent : (dotFill ?? c.bgSurface),
-                  border: Border.all(color: on ? c.accent : c.borderStrong, width: 1.5),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BodyPainter extends CustomPainter {
-  _BodyPainter({required this.k, required this.fill, required this.stroke});
-
-  final double k;
-  final Color fill;
-  final Color stroke;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final f = Paint()..color = fill;
-    final s = Paint()
-      ..color = stroke
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    canvas.drawCircle(Offset(cx, 18 * k), 16 * k, f);
-    canvas.drawCircle(Offset(cx, 18 * k), 16 * k, s);
-    for (final (x, y, w, h, r) in BodyGeometry.parts) {
-      final rr = RRect.fromRectAndRadius(
-        Rect.fromLTWH(cx + x * k, y * k, w * k, h * k),
-        Radius.circular(r * k),
-      );
-      canvas
-        ..drawRRect(rr, f)
-        ..drawRRect(rr, s);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_BodyPainter old) => old.k != k || old.fill != fill || old.stroke != stroke;
+  Widget build(BuildContext context) => SqBody(
+    front: !back,
+    width: width * scale,
+    style: SqBodyStyle.zones,
+    zones: BodyGeometry.zones.keys.toSet(),
+    selected: selected,
+    zoneLabel: zoneLabel,
+    onZone: onTap == null
+        ? null
+        : (z) {
+            SqFeedback.tap();
+            onTap!(z);
+          },
+  );
 }

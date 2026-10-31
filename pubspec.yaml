@@ -50,6 +50,7 @@ flutter:
     - assets/figma/
     - assets/sounds/
     - assets/exercises/
+    - assets/body/
     - assets/exercises/deadlift_romanian_db/
     - assets/exercises/walking_lunge/
     - assets/exercises/calf_raise_seated/

@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/l10n/labels.dart';
+import '../../../core/widgets/sq_body.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../data/exercise_repository.dart';
@@ -438,6 +439,21 @@ class BodyMap extends StatelessWidget {
     for (final a in const ['assets/exercises/body_front.svg', 'assets/exercises/body_back.svg']) {
       _svgCache[a] ??= await bundle.loadString(a);
     }
+    await SqBodyAssets.preload(bundle);
+  }
+
+  /// Rol por músculo → color del muñeco de Fase 6 (F21-08). Aductores no tiene
+  /// región propia: colorea el cuádriceps si este no tiene rol.
+  static Map<String, String> fillsOf(Map<String, String> roles) {
+    String? col(String? r) => switch (r) {
+      'primary' => primaryColor,
+      'secondary' => secondaryColor,
+      _ => null,
+    };
+    final out = <String, String>{for (final e in roles.entries) e.key: ?col(e.value)};
+    final add = col(roles['aductores']);
+    if (add != null) out.putIfAbsent('cuadriceps', () => add);
+    return out;
   }
 
   const BodyMap({required this.muscles, super.key, this.roleMap, this.legend});
@@ -452,7 +468,7 @@ class BodyMap extends StatelessWidget {
 
   static const primaryColor = '#C6FF3D';
   static const secondaryColor = '#4FB884';
-  static const noneColor = '#22342A';
+  static const noneColor = '#3A403C';
 
   /// Color del grupo según el rol; si un músculo es principal en un lado y
   /// secundario en otro gana el principal.
@@ -477,14 +493,13 @@ class BodyMap extends StatelessWidget {
     Widget side(String asset, String label) => Expanded(
       child: Column(
         children: [
-          AspectRatio(
-            aspectRatio: 0.5,
-            child: FutureBuilder<String>(
-              future: BodyMap.load(context, asset),
-              initialData: BodyMap.cached(asset),
-              builder: (_, s) => s.hasData
-                  ? SvgPicture.string(recolor(s.data!, roles), key: Key('map-$label'))
-                  : const SizedBox(),
+          LayoutBuilder(
+            builder: (_, k) => SqBody(
+              key: Key('map-$label'),
+              front: asset.contains('front'),
+              width: k.maxWidth,
+              fills: fillsOf(roles),
+              style: SqBodyStyle.grey,
             ),
           ),
           const SizedBox(height: 6),
@@ -528,7 +543,7 @@ class BodyMap extends StatelessWidget {
           children: [
             dot(const Color(0xFFC6FF3D), lg[0]),
             dot(const Color(0xFF4FB884), lg[1]),
-            dot(const Color(0xFF22342A), lg[2]),
+            dot(const Color(0xFF3A403C), lg[2]),
           ],
         ),
       ],
@@ -545,13 +560,12 @@ class BodyMapPair extends StatelessWidget {
   Widget build(BuildContext context) {
     final roles = {for (final m in muscles) m.muscle: m.role};
     Widget side(String asset) => Expanded(
-      child: AspectRatio(
-        aspectRatio: 0.5,
-        child: FutureBuilder<String>(
-          future: BodyMap.load(context, asset),
-          initialData: BodyMap.cached(asset),
-          builder: (_, s) =>
-              s.hasData ? SvgPicture.string(BodyMap.recolor(s.data!, roles)) : const SizedBox(),
+      child: LayoutBuilder(
+        builder: (_, k) => SqBody(
+          front: asset.contains('front'),
+          width: k.maxWidth,
+          fills: BodyMap.fillsOf(roles),
+          style: SqBodyStyle.grey,
         ),
       ),
     );

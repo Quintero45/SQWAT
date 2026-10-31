@@ -2,14 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/l10n/labels.dart';
+import '../../../core/widgets/sq_body.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../help/presentation/help_sheet.dart';
-import '../../library/presentation/exercise_sheet_widgets.dart';
+import '../../routines/data/routine_repository.dart';
 import '../../today/presentation/today_page.dart';
 import '../../workout/presentation/start_workout.dart';
 import '../data/recovery_repository.dart';
@@ -38,44 +40,49 @@ class RecoveryPage extends ConsumerWidget {
       const SizedBox(height: 2),
       if (d == null)
         const SizedBox(height: 250)
-      else if (d.empty)
-        ..._empty(context, ref, d)
       else ...[
-        _MapCard(states: d.states),
-        const SizedBox(height: 18),
-        Text(l.recoveryCheckin, style: context.sqType.caps.copyWith(color: c.textSecondary)),
-        const SizedBox(height: 12),
-        Row(
-          spacing: 8,
-          children: [
-            Expanded(child: _SleepCard(data: d)),
-            Expanded(child: _EnergyCard(level: d.energy)),
-          ],
-        ),
-        const SizedBox(height: 16),
+        _MapCard(states: d.empty ? null : d.states, missing: Recovery.minSessions - d.sessions),
+        const SizedBox(height: 14),
         AnimatedSwitcher(
           duration: SqMotion.tab,
-          child: d.showDeload
+          child: d.empty
+              ? const _StarterCard(key: Key('rec-starter'))
+              : d.showDeload
               ? _DeloadCard(key: const Key('rec-deload'), weeks: d.load.deloadWeeks)
               : _SuggestCard(key: const Key('rec-suggest'), s: d.suggestion),
         ),
-        const SizedBox(height: 10),
-        _WeeklyLoad(load: d.load),
-        const SizedBox(height: 20),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
-          children: [
-            SqIcon(SqIcons.info, size: 16, color: c.textMuted),
-            Expanded(
-              child: Text(
-                l.recoveryNotice,
-                key: const Key('rec-notice'),
-                style: context.sqType.bodyM.copyWith(fontSize: 13, color: c.textMuted),
-              ),
+        const SizedBox(height: 22),
+        _SleepRow(data: d),
+        const SizedBox(height: 18),
+        if (d.empty)
+          Text(
+            l.recoverySleepHint,
+            style: context.sqType.bodyM.copyWith(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: c.textMuted,
             ),
-          ],
-        ),
+          )
+        else ...[
+          _EnergyRow(level: d.energy),
+          const SizedBox(height: 22),
+          _WeeklyLoad(load: d.load),
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 8,
+            children: [
+              SqIcon(SqIcons.info, size: 16, color: c.textMuted),
+              Expanded(
+                child: Text(
+                  l.recoveryNotice,
+                  key: const Key('rec-notice'),
+                  style: context.sqType.bodyM.copyWith(fontSize: 13, color: c.textMuted),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     ];
     return Scaffold(
@@ -88,179 +95,157 @@ class RecoveryPage extends ConsumerWidget {
       ),
     );
   }
-
-  List<Widget> _empty(BuildContext context, WidgetRef ref, RecoveryData d) {
-    final c = context.sq;
-    final l = AppLocalizations.of(context);
-    final q = d.sleep?.quality;
-    return [
-      const SizedBox(height: 8),
-      Container(
-        height: 300,
-        decoration: BoxDecoration(
-          color: c.bgSurface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: c.borderStrong, width: 1.5),
-        ),
-        child: const Stack(
-          children: [
-            Positioned(left: 56, top: 20, child: RecoveryBody(front: true, width: 120)),
-            Positioned(left: 196, top: 20, child: RecoveryBody(front: false, width: 120)),
-          ],
-        ),
-      ),
-      const SizedBox(height: 22),
-      Center(
-        child: Text(
-          l.recoveryEmptyTitle(Recovery.minSessions - d.sessions),
-          style: context.sqType.displayM.copyWith(fontSize: 30),
-        ),
-      ),
-      const SizedBox(height: 4),
-      Center(
-        child: Text(
-          l.recoveryEmptyBody,
-          style: context.sqType.bodyM.copyWith(color: c.textSecondary),
-        ),
-      ),
-      const SizedBox(height: 38),
-      Text(l.recoveryEmptyKicker, style: context.sqType.caps.copyWith(color: c.textSecondary)),
-      const SizedBox(height: 14),
-      Row(
-        spacing: 6,
-        children: [
-          for (var i = 1; i <= 4; i++)
-            Expanded(
-              child: QualityTile(
-                key: Key('rec-q$i'),
-                label: sleepQualityLabel(l, i),
-                selected: q == i,
-                height: 56,
-                onTap: () async {
-                  final def = d.defaults;
-                  await ref
-                      .read(recoveryRepositoryProvider)
-                      .logSleep(quality: i, bed: def.bed, wake: def.wake);
-                  unawaited(SqFeedback.setDone());
-                },
-              ),
-            ),
-        ],
-      ),
-    ];
-  }
 }
 
 String sleepQualityLabel(AppLocalizations l, int q) =>
     [l.sleepQ1, l.sleepQ2, l.sleepQ3, l.sleepQ4][q - 1];
 
-/// Colores del mapa de recuperación (Figma F15-01).
+/// Colores del mapa de recuperación (Figma F21-05).
 abstract final class RecoveryColors {
   static const ready = '#C6FF3D';
   static const recovering = '#4FB884';
   static const fatigued = '#FF6B3D';
-  static const none = '#22342A';
 
-  static String of(MuscleState? s) => switch (s) {
+  static String? of(MuscleState? s) => switch (s) {
     MuscleState.ready => ready,
     MuscleState.recovering => recovering,
     MuscleState.fatigued => fatigued,
-    null => none,
+    null => null,
   };
 }
 
-/// Maniquí de frente o espalda con cada músculo coloreado por su estado.
+/// Muñeco de frente o espalda (F21-05) con cada músculo coloreado por su estado.
+/// El antebrazo no tiene estado propio: sigue al bíceps (frente) o al tríceps (espalda).
 class RecoveryBody extends StatelessWidget {
   const RecoveryBody({required this.front, required this.width, super.key, this.states});
   final bool front;
   final double width;
 
-  /// null = vacío (todo apagado, F15-04).
+  /// null = vacío (todo apagado, F21-06).
   final Map<String, MuscleState>? states;
 
-  static String recolor(String svg, Map<String, MuscleState>? states) => svg.replaceAllMapped(
-    RegExp(r'<g id="m_([a-z_]+)"([^>]*?) fill="#[0-9A-Fa-f]{6}" stroke="#[0-9A-Fa-f]{6}"'),
-    (m) {
-      final col = RecoveryColors.of(states?[m[1]]);
-      return '<g id="m_${m[1]}"${m[2]} fill="$col" stroke="$col"';
-    },
-  );
+  static Map<String, String> fillsOf(Map<String, MuscleState> states) => {
+    for (final e in states.entries) e.key: ?RecoveryColors.of(e.value),
+  };
 
   @override
   Widget build(BuildContext context) {
-    final asset = front ? 'assets/exercises/body_front.svg' : 'assets/exercises/body_back.svg';
-    return SizedBox(
-      width: width,
-      height: width * 2,
-      child: FutureBuilder<String>(
-        future: BodyMap.load(context, asset),
-        initialData: BodyMap.cached(asset),
-        builder: (_, s) => s.hasData
-            ? AnimatedSwitcher(
-                duration: SqMotion.tab,
-                child: SvgPicture.string(
-                  recolor(s.data!, states),
-                  key: ValueKey(Object.hash(front, states?.toString())),
-                ),
-              )
-            : const SizedBox(),
+    final st = states;
+    final arm = st == null ? null : RecoveryColors.of(st[front ? 'biceps' : 'triceps']);
+    return AnimatedSwitcher(
+      duration: SqMotion.tab,
+      child: SqBody(
+        key: ValueKey(Object.hash(front, st?.toString())),
+        front: front,
+        width: width,
+        style: st == null ? SqBodyStyle.zones : SqBodyStyle.dark,
+        fills: st == null ? const {} : fillsOf(st),
+        extra: {'antebrazo': ?arm},
       ),
     );
   }
 }
 
+Color _hex(String h) => Color(int.parse('FF${h.substring(1)}', radix: 16));
+
+/// Tarjeta del mapa (F21-05): 290 de alto, muñecos de 120 y leyenda abajo.
+/// Vacío (F21-06): muñecos apagados y aviso "ENTRENA N VECES" encima.
 class _MapCard extends StatelessWidget {
-  const _MapCard({required this.states});
-  final Map<String, MuscleState> states;
+  const _MapCard({required this.states, required this.missing});
+  final Map<String, MuscleState>? states;
+  final int missing;
 
   @override
   Widget build(BuildContext context) {
     final c = context.sq;
     final l = AppLocalizations.of(context);
-    Widget dot(String hex, String t) => Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 7,
-      children: [
-        Container(
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(
-            color: Color(int.parse('FF${hex.substring(1)}', radix: 16)),
-            borderRadius: BorderRadius.circular(3),
+    Widget dot(String hex, String t) => SizedBox(
+      width: 100,
+      child: Row(
+        spacing: 6,
+        children: [
+          Container(
+            width: 12,
+            height: 12,
+            decoration: BoxDecoration(color: _hex(hex), borderRadius: BorderRadius.circular(4)),
           ),
-        ),
-        Text(t, style: context.sqType.bodyM.copyWith(fontSize: 13, color: c.textSecondary)),
-      ],
+          Text(
+            t,
+            style: context.sqType.bodyM.copyWith(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: c.textSecondary,
+            ),
+          ),
+        ],
+      ),
     );
     return Container(
       key: const Key('rec-map'),
-      height: 250,
+      height: 290,
       decoration: BoxDecoration(
-        color: c.bgElevated,
-        borderRadius: BorderRadius.circular(20),
+        color: c.bgSurface,
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(color: c.borderSubtle),
       ),
       child: Stack(
+        alignment: Alignment.topCenter,
         children: [
           Positioned(
-            left: 36,
-            top: 12,
-            child: RecoveryBody(front: true, width: 112, states: states),
-          ),
-          Positioned(
-            left: 194,
-            top: 12,
-            child: RecoveryBody(front: false, width: 112, states: states),
-          ),
-          Positioned(
-            left: 12,
-            top: 215,
+            top: 8,
             child: Row(
-              spacing: 16,
+              spacing: 82,
+              children: [
+                RecoveryBody(front: true, width: 120, states: states),
+                RecoveryBody(front: false, width: 120, states: states),
+              ],
+            ),
+          ),
+          if (states == null)
+            Positioned(
+              top: 92,
+              child: Container(
+                key: const Key('rec-empty'),
+                width: 270,
+                height: 84,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF121D17),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: c.borderSubtle),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      l.recoveryEmptyTitle(missing),
+                      style: context.sqType.displayM.copyWith(
+                        fontSize: 24,
+                        color: c.accent,
+                        height: 1.1,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l.recoveryEmptyBody2,
+                      textAlign: TextAlign.center,
+                      style: context.sqType.bodyM.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        height: 1.3,
+                        color: c.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          Positioned(
+            top: 274,
+            child: Row(
               children: [
                 dot(RecoveryColors.ready, l.recoveryReady),
-                dot(RecoveryColors.recovering, l.recoveryRecovering),
-                dot(RecoveryColors.fatigued, l.recoveryFatigued),
+                dot(RecoveryColors.recovering, l.recLegendMid),
+                SizedBox(width: 84, child: dot(RecoveryColors.fatigued, l.recLegendTired)),
               ],
             ),
           ),
@@ -270,51 +255,17 @@ class _MapCard extends StatelessWidget {
   }
 }
 
-class _CheckCard extends StatelessWidget {
-  const _CheckCard({
-    required this.icon,
-    required this.label,
-    required this.child,
-    this.onTap,
-    super.key,
-  });
-  final String icon;
-  final String label;
-  final Widget child;
-  final VoidCallback? onTap;
+TextStyle _label(BuildContext context) => context.sqType.caps.copyWith(
+  fontSize: 11,
+  letterSpacing: 1.5,
+  fontWeight: FontWeight.w800,
+  color: context.sq.textSecondary,
+);
 
-  @override
-  Widget build(BuildContext context) {
-    final c = context.sq;
-    final body = Container(
-      height: 70,
-      padding: const EdgeInsets.fromLTRB(14, 12, 10, 10),
-      decoration: BoxDecoration(
-        color: c.bgElevated,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: c.borderSubtle),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              SqIcon(icon, size: 20, color: c.accent),
-              Text(label, style: context.sqType.caps.copyWith(color: c.textSecondary)),
-            ],
-          ),
-          const Spacer(),
-          child,
-        ],
-      ),
-    );
-    return onTap == null ? body : SqPressable(onTap: onTap!, child: body);
-  }
-}
-
-class _SleepCard extends ConsumerWidget {
-  const _SleepCard({required this.data});
+/// ¿CÓMO DORMISTE? en 1 toque (F21-05): 4 opciones de 44 con las horas habituales.
+/// Las horas exactas se ajustan desde el enlace de la derecha.
+class _SleepRow extends ConsumerWidget {
+  const _SleepRow({required this.data});
   final RecoveryData data;
 
   @override
@@ -323,92 +274,226 @@ class _SleepCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final s = data.sleep;
     final mins = s == null ? null : (s.hours * 60).round();
-    return _CheckCard(
-      key: const Key('rec-sleep'),
-      icon: SqIcons.luna,
-      label: l.recoverySleep,
-      onTap: () => showSleepSheet(context, data.defaults, current: s),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              mins == null
-                  ? l.recoverySleepTap
-                  : mins % 60 == 0
-                  ? l.recoverySleepHours(mins ~/ 60)
-                  : l.recoverySleepValue(mins ~/ 60, mins % 60),
-              style: context.sqType.displayM.copyWith(
-                fontSize: 22,
-                color: mins == null ? c.textMuted : c.textPrimary,
-              ),
-            ),
-          ),
-          for (var i = 1; i <= 4; i++)
-            Padding(
-              padding: const EdgeInsets.only(left: 5),
-              child: AnimatedContainer(
-                duration: SqMotion.tab,
-                width: 9,
-                height: 9,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: (s?.quality ?? 0) >= i ? c.accent : c.bgRaised,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(l.recoverySleepAsk, style: _label(context))),
+            Semantics(
+              button: true,
+              child: GestureDetector(
+                key: const Key('rec-sleep'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showSleepSheet(context, data.defaults, current: s),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    spacing: 2,
+                    children: [
+                      Text(
+                        mins == null
+                            ? l.recoverySleepSetHours
+                            : mins % 60 == 0
+                            ? l.recoverySleepHours(mins ~/ 60)
+                            : l.recoverySleepValue(mins ~/ 60, mins % 60),
+                        style: context.sqType.bodyM.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: c.textSecondary,
+                        ),
+                      ),
+                      SqIcon(SqIcons.chevron, size: 14, color: c.textMuted),
+                    ],
+                  ),
                 ),
               ),
             ),
-          const SizedBox(width: 4),
-        ],
-      ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Row(
+          spacing: 6,
+          children: [
+            for (var i = 1; i <= 4; i++)
+              Expanded(
+                child: QualityTile(
+                  key: Key('rec-q$i'),
+                  label: sleepQualityLabel(l, i),
+                  selected: s?.quality == i,
+                  height: 44,
+                  onTap: () async {
+                    final def = data.defaults;
+                    await ref
+                        .read(recoveryRepositoryProvider)
+                        .logSleep(
+                          quality: i,
+                          bed: s?.bedTime ?? def.bed,
+                          wake: s?.wakeTime ?? def.wake,
+                        );
+                    unawaited(SqFeedback.setDone());
+                  },
+                ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-/// Energía en 1 toque: cada segmento es un nivel 1–5.
-class _EnergyCard extends ConsumerWidget {
-  const _EnergyCard({required this.level});
+/// ENERGÍA en 1 toque (F21-05): 5 segmentos de 16 a la derecha de la etiqueta.
+class _EnergyRow extends ConsumerWidget {
+  const _EnergyRow({required this.level});
   final int? level;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.sq;
     final l = AppLocalizations.of(context);
-    return _CheckCard(
-      icon: SqIcons.rayo,
-      label: l.recoveryEnergy,
-      child: Row(
-        spacing: 6,
-        children: [
-          for (var i = 1; i <= 5; i++)
-            Expanded(
-              child: Semantics(
-                button: true,
-                selected: level == i,
-                label: l.energyLevel(i),
-                child: GestureDetector(
-                  key: Key('rec-energy-$i'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () async {
-                    unawaited(SqFeedback.tap());
-                    await ref.read(recoveryRepositoryProvider).logEnergy(i);
-                    if (context.mounted) showSqToast(context, l.energySaved(i));
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: AnimatedContainer(
-                      duration: SqMotion.tab,
-                      curve: Curves.easeOutBack,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: (level ?? 0) >= i ? c.accent : c.bgRaised,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
+    return Row(
+      children: [
+        SizedBox(width: 86, child: Text(l.recoveryEnergy, style: _label(context))),
+        for (var i = 1; i <= 5; i++)
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: level == i,
+              label: l.energyLevel(i),
+              child: GestureDetector(
+                key: Key('rec-energy-$i'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () async {
+                  unawaited(SqFeedback.tap());
+                  await ref.read(recoveryRepositoryProvider).logEnergy(i);
+                  if (context.mounted) showSqToast(context, l.energySaved(i));
+                },
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(i == 1 ? 0 : 3, 14, i == 5 ? 0 : 3, 14),
+                  child: AnimatedContainer(
+                    duration: SqMotion.tab,
+                    curve: Curves.easeOutBack,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      color: (level ?? 0) >= i ? c.accent : const Color(0xFF1A2920),
+                      borderRadius: BorderRadius.circular(6),
                     ),
                   ),
                 ),
               ),
             ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Bloque de sugerencia (F21-05 Volt / F21-06 oscuro) con botón de 60.
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({
+    required this.title,
+    required this.body,
+    required this.volt,
+    this.onTap,
+    this.playLabel,
+    this.titleSize = 40,
+  });
+  final String title;
+  final String body;
+  final bool volt;
+  final VoidCallback? onTap;
+  final String? playLabel;
+  final double titleSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sq;
+    final l = AppLocalizations.of(context);
+    final ink = c.textOnAccent;
+    final fg = volt ? ink : c.textPrimary;
+    final sub = volt ? ink : c.textSecondary;
+    final card = Container(
+      height: 120,
+      decoration: BoxDecoration(
+        color: volt ? c.accent : const Color(0xFF121D17),
+        borderRadius: BorderRadius.circular(24),
+        border: volt ? null : Border.all(color: c.borderSubtle),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 20,
+            top: 19,
+            right: onTap == null ? 20 : 92,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.recoverySuggestKicker,
+                  style: _label(context).copyWith(letterSpacing: 2, color: sub),
+                ),
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    title.toUpperCase(),
+                    maxLines: 1,
+                    style: context.sqType.displayL.copyWith(
+                      fontSize: titleSize,
+                      color: fg,
+                      height: 1,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    body,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: context.sqType.bodyM.copyWith(
+                      fontSize: 12,
+                      fontWeight: volt ? FontWeight.w700 : FontWeight.w600,
+                      color: sub,
+                      height: 1.1,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (onTap != null)
+            Positioned(
+              right: 16,
+              top: 30,
+              child: Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  color: volt ? c.bgBase : c.accent,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                alignment: Alignment.center,
+                child: SqIcon(
+                  SqIcons.reproducir,
+                  color: volt ? c.accent : ink,
+                  semanticLabel: playLabel,
+                ),
+              ),
+            ),
         ],
       ),
+    );
+    if (onTap == null) return card;
+    return SqPressable(
+      onTap: () {
+        unawaited(SqFeedback.cta());
+        onTap!();
+      },
+      child: card,
     );
   }
 }
@@ -419,9 +504,7 @@ class _SuggestCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final c = context.sq;
     final l = AppLocalizations.of(context);
-    final ink = c.textOnAccent;
     final s = this.s;
     String body() {
       if (s == null) return l.recoveryRestBody;
@@ -436,76 +519,34 @@ class _SuggestCard extends ConsumerWidget {
       return names.length == 1 ? l.recoveryReadyOne(joined) : l.recoveryReadyMany(joined);
     }
 
-    final card = Container(
-      height: 130,
-      decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(20)),
-      child: Stack(
-        children: [
-          Positioned(
-            left: 24,
-            top: 24,
-            right: s == null ? 24 : 92,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.recoverySuggestKicker, style: context.sqType.caps.copyWith(color: ink)),
-                const SizedBox(height: 8),
-                Text(
-                  (s?.routine.name ?? l.recoveryRestTitle).toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.sqType.displayL.copyWith(fontSize: 40, color: ink, height: 1),
-                ),
-              ],
-            ),
-          ),
-          Positioned(
-            left: 24,
-            top: 98,
-            right: 88,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                body(),
-                maxLines: 1,
-                softWrap: false,
-                style: context.sqType.bodyM.copyWith(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w600,
-                  color: ink,
-                  height: 1.1,
-                ),
-              ),
-            ),
-          ),
-          if (s != null)
-            Positioned(
-              right: 16,
-              top: 48,
-              child: Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(color: c.bgBase, borderRadius: BorderRadius.circular(20)),
-                alignment: Alignment.center,
-                child: SqIcon(
-                  SqIcons.reproducir,
-                  size: 26,
-                  color: c.accent,
-                  semanticLabel: l.recoveryStart(s.routine.name),
-                ),
-              ),
-            ),
-        ],
-      ),
+    return _PlanCard(
+      title: s?.routine.name ?? l.recoveryRestTitle,
+      body: body(),
+      volt: true,
+      playLabel: s == null ? null : l.recoveryStart(s.routine.name),
+      onTap: s == null ? null : () => unawaited(startWorkout(context, ref, s.routine.id)),
     );
-    if (s == null) return card;
-    return SqPressable(
-      onTap: () {
-        unawaited(SqFeedback.cta());
-        unawaited(startWorkout(context, ref, s.routine.id));
-      },
-      child: card,
+  }
+}
+
+/// Sin historial (F21-06): "CUERPO COMPLETO · Sugerencia para empezar". Abre la
+/// primera rutina si hay; si no, la lista de entrenos para elegir una plantilla.
+class _StarterCard extends ConsumerWidget {
+  const _StarterCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final first = ref.watch(routinesProvider).value?.firstOrNull?.id;
+    return _PlanCard(
+      title: l.recoveryStarterTitle,
+      body: l.recoveryStarterBody,
+      volt: false,
+      titleSize: 34,
+      playLabel: l.recoveryStart(l.recoveryStarterTitle),
+      onTap: () => first == null
+          ? context.go(Routes.workouts)
+          : unawaited(startWorkout(context, ref, first)),
     );
   }
 }
