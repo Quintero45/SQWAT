@@ -2135,5 +2135,27 @@
   "stSlogan": "Baja hondo. Sube fuerte.",
   "stNoPr": "Sin PR hoy",
   "stSessionsWeek": "Entrenos esta semana",
-  "stSetsDone": "Series hechas"
+  "stSetsDone": "Series hechas",
+  "nPrKicker": "NUEVO PR",
+  "nShare": "COMPARTIR",
+  "nView": "VER",
+  "nNext": "SIGUIENTE",
+  "nOf": "DE {total}",
+  "@nOf": {
+    "placeholders": {
+      "total": {}
+    }
+  },
+  "nSub": "−15 S",
+  "nAdd": "+15 S",
+  "nSubShort": "−15 s",
+  "nAddShort": "+15 s",
+  "nSkip": "SALTAR",
+  "nRestHeader": "Descanso",
+  "nChRest": "Descanso entre series",
+  "nChRestDesc": "Cuenta atrás visible también con el móvil bloqueado",
+  "nChDone": "Fin del descanso",
+  "nChDoneDesc": "Aviso cuando toca la siguiente serie",
+  "nChRem": "Recordatorios",
+  "nChRemDesc": "Recordatorio de entreno, racha en riesgo y resumen semanal"
 }

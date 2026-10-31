@@ -26,6 +26,7 @@ class StatsSnapshot {
     required this.bestLifts,
     required this.dailyVolume,
     this.streakResult,
+    this.streakAhead = const [],
     this.facts,
     this.stored = const {},
   });
@@ -48,6 +49,9 @@ class StatsSnapshot {
 
   /// Racha completa (días, comodín) para F08-02. NULL en estados de carga.
   final StreakResult? streakResult;
+
+  /// Racha de hoy y de los 7 días siguientes si no se entrena (widget a medianoche).
+  final List<int> streakAhead;
 
   int get sessionCount => sessions.length;
 
@@ -170,7 +174,7 @@ class StatsRepository {
       lastPr = (name: last.read<String>('name_es'), kg: kg, delta: p == null ? null : kg - p);
     }
     final f = prAgg.data['f'];
-    final streak = await _streak(days, now);
+    final (streak, ahead) = await _streak(days, now);
     DateTime dt(Object? v) => _db.typeMapping.read(DriftSqlType.dateTime, v)!;
     final prDates = [
       for (final r
@@ -204,6 +208,7 @@ class StatsRepository {
       streak: streak.current,
       bestStreak: streak.best,
       streakResult: streak,
+      streakAhead: ahead,
       trainedThisWeek: {
         for (final s in sessions.where((s) => !s.startedAt.isBefore(ws))) s.startedAt.weekday,
       },
@@ -260,7 +265,7 @@ class StatsRepository {
 
   /// Racha con el plan semanal y los comodines (2.4). Guarda los comodines que
   /// el cálculo gaste (idempotente: la PK por mes impide gastar dos).
-  Future<StreakResult> _streak(Iterable<DateTime> sessionStarts, DateTime now) async {
+  Future<(StreakResult, List<int>)> _streak(Iterable<DateTime> sessionStarts, DateTime now) async {
     final plan = {
       for (final d in await _db.select(_db.weekPlanDays).get())
         d.weekday: d.routineId != null
@@ -273,8 +278,9 @@ class StatsRepository {
       for (final f in await _db.select(_db.streakFreezes).get()) f.month: DayKey.parse(f.date),
     };
     final settings = await _db.profileDao.getSettings();
+    final trained = sessionStarts.map(DayKey.of).toSet();
     final r = computeStreak(
-      trainedDays: sessionStarts.map(DayKey.of).toSet(),
+      trainedDays: trained,
       plan: plan,
       usedFreezes: used,
       today: DayKey.of(now),
@@ -288,7 +294,14 @@ class StatsRepository {
             mode: InsertMode.insertOrIgnore,
           );
     }
-    return r;
+    final ahead = streakAhead(
+      trainedDays: trained,
+      plan: plan,
+      usedFreezes: {...used, ...r.newFreezes},
+      today: DayKey.of(now),
+      freezesPerMonth: settings.streakFreezesMonth,
+    );
+    return (r, ahead);
   }
 
   DateTime now() => _now();

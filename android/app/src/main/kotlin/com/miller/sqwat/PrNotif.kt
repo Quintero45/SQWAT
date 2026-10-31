@@ -16,8 +16,8 @@ object PrNotif {
         val nm = ctx.getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CH) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(CH, "Récords", NotificationManager.IMPORTANCE_DEFAULT)
-                    .apply { description = "Aviso de nuevo PR con COMPARTIR" },
+                NotificationChannel(CH, ctx.getString(R.string.pr_channel), NotificationManager.IMPORTANCE_DEFAULT)
+                    .apply { description = ctx.getString(R.string.pr_channel_desc) },
             )
         }
         val headline = a["headline"] as String? ?: ""

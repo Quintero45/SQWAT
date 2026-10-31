@@ -6343,6 +6343,108 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Series hechas'**
   String get stSetsDone;
+
+  /// No description provided for @nPrKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'NUEVO PR'**
+  String get nPrKicker;
+
+  /// No description provided for @nShare.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPARTIR'**
+  String get nShare;
+
+  /// No description provided for @nView.
+  ///
+  /// In es, this message translates to:
+  /// **'VER'**
+  String get nView;
+
+  /// No description provided for @nNext.
+  ///
+  /// In es, this message translates to:
+  /// **'SIGUIENTE'**
+  String get nNext;
+
+  /// No description provided for @nOf.
+  ///
+  /// In es, this message translates to:
+  /// **'DE {total}'**
+  String nOf(Object total);
+
+  /// No description provided for @nSub.
+  ///
+  /// In es, this message translates to:
+  /// **'−15 S'**
+  String get nSub;
+
+  /// No description provided for @nAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'+15 S'**
+  String get nAdd;
+
+  /// No description provided for @nSubShort.
+  ///
+  /// In es, this message translates to:
+  /// **'−15 s'**
+  String get nSubShort;
+
+  /// No description provided for @nAddShort.
+  ///
+  /// In es, this message translates to:
+  /// **'+15 s'**
+  String get nAddShort;
+
+  /// No description provided for @nSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'SALTAR'**
+  String get nSkip;
+
+  /// No description provided for @nRestHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso'**
+  String get nRestHeader;
+
+  /// No description provided for @nChRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Descanso entre series'**
+  String get nChRest;
+
+  /// No description provided for @nChRestDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta atrás visible también con el móvil bloqueado'**
+  String get nChRestDesc;
+
+  /// No description provided for @nChDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Fin del descanso'**
+  String get nChDone;
+
+  /// No description provided for @nChDoneDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Aviso cuando toca la siguiente serie'**
+  String get nChDoneDesc;
+
+  /// No description provided for @nChRem.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorios'**
+  String get nChRem;
+
+  /// No description provided for @nChRemDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorio de entreno, racha en riesgo y resumen semanal'**
+  String get nChRemDesc;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

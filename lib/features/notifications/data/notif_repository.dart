@@ -32,6 +32,8 @@ class NotifPrefsRepository {
     quietEnd: parseHm(r.quietEnd),
   );
 
+  Future<NotifPrefsData> load() => watch().first;
+
   Stream<NotifPrefsData> watch() => _db
       .select(_db.notificationPrefsTable)
       .watchSingleOrNull()

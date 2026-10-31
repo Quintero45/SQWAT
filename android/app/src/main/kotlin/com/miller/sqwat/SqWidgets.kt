@@ -82,7 +82,14 @@ object SqWidgets {
     fun streak(ctx: Context): RemoteViews {
         val v = RemoteViews(ctx.packageName, R.layout.sq_w_streak)
         val d = data(ctx)
-        v.setTextViewText(R.id.w_days, (d?.optInt("streak") ?: 0).toString())
+        // Racha del día de HOY (Dart deja hoy…+7): a medianoche un día fallado la rompe.
+        val by = d?.optJSONObject("streakBy")
+        val n = when {
+            by != null && by.has(ymd()) -> by.optInt(ymd())
+            by != null && by.length() > 0 -> 0 // más de 7 días sin abrir la app
+            else -> d?.optInt("streak") ?: 0
+        }
+        v.setTextViewText(R.id.w_days, n.toString())
         v.setOnClickPendingIntent(R.id.w_root, link(ctx, "/logros/racha", 60))
         return v
     }

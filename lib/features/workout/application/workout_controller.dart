@@ -1,12 +1,15 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
 import '../../../core/feedback/sq_feedback.dart';
 import '../../../core/notifications/notifications.dart';
+import '../../notifications/data/notif_repository.dart';
+import '../../notifications/domain/notif_plan.dart';
 import '../../tools/application/pending_warmup.dart';
 import '../data/workout_repository.dart';
 import '../domain/pr_detector.dart';
@@ -468,8 +471,12 @@ class WorkoutController extends Notifier<WorkoutState?> {
     _setSlot(ex, i, slot.copyWith(loggedId: () => r.id, isPr: r.hits.isNotEmpty, suggested: false));
     if (r.hits.isNotEmpty) {
       unawaited(SqFeedback.pr());
-      _sessionPr =
-          '${e.plan.name.toUpperCase()} ${nextSetLabel(slot.kg, slot.reps).replaceAll(' kg', '')}';
+      // Fase 5: el aviso sale EN EL MOMENTO del récord (si el tipo "PR" está activo).
+      unawaited(
+        _notifyPr(
+          '${e.plan.name.toUpperCase()} ${nextSetLabel(slot.kg, slot.reps).replaceAll(' kg', '')}',
+        ),
+      );
       state = state!.copyWith(
         pr: () => PrNotice(exercise: e.plan.name, kg: slot.kg, reps: slot.reps, hits: r.hits),
       );
@@ -602,8 +609,16 @@ class WorkoutController extends Notifier<WorkoutState?> {
 
   void setNote(int ex, String note) => _setExercise(ex, state!.exercises[ex].copyWith(note: note));
 
-  /// Último PR de la sesión: al terminar se avisa con COMPARTIR (F16-03).
-  String? _sessionPr;
+  /// Aviso de PR con COMPARTIR (F16-03), solo si el usuario no lo ha apagado.
+  Future<void> _notifyPr(String headline) async {
+    try {
+      final prefs = await ref.read(notifPrefsRepositoryProvider).load();
+      if (!prefs.has(NotifType.pr)) return;
+      await ref.read(notificationsProvider).showPr(headline: headline, sessionId: sessionId);
+    } catch (e) {
+      debugPrint('pr notif: $e');
+    }
+  }
 
   Future<SessionSummary> finish() async {
     ref.read(restTimerProvider.notifier).skip();
@@ -618,12 +633,7 @@ class WorkoutController extends Notifier<WorkoutState?> {
       await _repo.discard(sessionId);
       return summary;
     }
-    final summary = await _repo.finish(sessionId);
-    final pr = _sessionPr;
-    if (pr != null) {
-      unawaited(ref.read(notificationsProvider).showPr(headline: pr, sessionId: sessionId));
-    }
-    return summary;
+    return _repo.finish(sessionId);
   }
 }
 

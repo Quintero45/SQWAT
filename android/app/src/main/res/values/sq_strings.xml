@@ -18,4 +18,6 @@
     <string name="w_desc_streak">Tus días de racha</string>
     <string name="w_desc_today">La rutina de hoy y EMPEZAR en 1 toque</string>
     <string name="w_desc_week">Días entrenados y kilos movidos de la semana</string>
+    <string name="pr_channel">Récords</string>
+    <string name="pr_channel_desc">Aviso de nuevo PR con COMPARTIR</string>
 </resources>

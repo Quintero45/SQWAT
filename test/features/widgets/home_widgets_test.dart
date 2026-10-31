@@ -14,6 +14,7 @@ void main() {
       now: DateTime(2026, 10, 27, 9, 41),
       l: l,
       streak: 12,
+      streakAhead: const [12, 13, 0],
       trained: {4, 1, 2},
       daily: [4000, 4200, 0, 0, 0, 0, 0],
       weekKg: 12400,
@@ -33,5 +34,6 @@ void main() {
     expect((plan[0] as Map)['meta'], '5 ej · 46 min');
     expect((plan[1] as Map)['rest'], true);
     expect(p['active'], '');
+    expect(p['streakBy'], {'2026-10-27': 12, '2026-10-28': 13, '2026-10-29': 0});
   });
 }

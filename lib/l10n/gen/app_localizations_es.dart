@@ -3567,4 +3567,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stSetsDone => 'Series hechas';
+
+  @override
+  String get nPrKicker => 'NUEVO PR';
+
+  @override
+  String get nShare => 'COMPARTIR';
+
+  @override
+  String get nView => 'VER';
+
+  @override
+  String get nNext => 'SIGUIENTE';
+
+  @override
+  String nOf(Object total) {
+    return 'DE $total';
+  }
+
+  @override
+  String get nSub => '−15 S';
+
+  @override
+  String get nAdd => '+15 S';
+
+  @override
+  String get nSubShort => '−15 s';
+
+  @override
+  String get nAddShort => '+15 s';
+
+  @override
+  String get nSkip => 'SALTAR';
+
+  @override
+  String get nRestHeader => 'Descanso';
+
+  @override
+  String get nChRest => 'Descanso entre series';
+
+  @override
+  String get nChRestDesc => 'Cuenta atrás visible también con el móvil bloqueado';
+
+  @override
+  String get nChDone => 'Fin del descanso';
+
+  @override
+  String get nChDoneDesc => 'Aviso cuando toca la siguiente serie';
+
+  @override
+  String get nChRem => 'Recordatorios';
+
+  @override
+  String get nChRemDesc => 'Recordatorio de entreno, racha en riesgo y resumen semanal';
 }

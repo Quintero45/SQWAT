@@ -1,13 +1,15 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 import 'dart:isolate';
-import 'dart:ui' show Color, IsolateNameServer;
+import 'dart:ui' show Color, IsolateNameServer, Locale;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
+
+import '../../l10n/gen/app_localizations.dart';
 
 /// Acciones que llegan desde la notificación del descanso (F17-04/05).
 enum RestAction { sub15, add15, skip, open }
@@ -124,6 +126,9 @@ const _restId = 7;
 const _doneId = 8;
 // v2: el canal v1 era de importancia baja y ColorOS lo mandaba a "Silenciadas";
 // la importancia de un canal no se puede cambiar después de creado.
+/// Textos de las notificaciones (fuera del árbol de widgets: locale fijo español).
+final AppLocalizations _l = lookupAppLocalizations(const Locale('es'));
+
 const _channelRest = 'sqwat_rest_v2';
 const _channelDone = 'sqwat_rest_done';
 const _channelReminders = 'sqwat_reminders';
@@ -133,8 +138,8 @@ const _snoozeNotifId = 130;
 AndroidNotificationDetails _reminderDetails(List<AndroidNotificationAction> actions) =>
     AndroidNotificationDetails(
       _channelReminders,
-      'Recordatorios',
-      channelDescription: 'Recordatorio de entreno, racha en riesgo y resumen semanal',
+      _l.nChRem,
+      channelDescription: _l.nChRemDesc,
       importance: Importance.high,
       priority: Priority.high,
       category: AndroidNotificationCategory.reminder,
@@ -300,13 +305,13 @@ class LocalNotifications implements SqNotifications {
           'total': totalSec,
           'exercise': exercise.isEmpty ? body : exercise,
           'next': next.replaceAll(' kg', ''),
-          'nextKicker': 'SIGUIENTE',
-          'of': 'DE ${_clock(totalSec)}',
-          'sub': '−15 S',
-          'add': '+15 S',
-          'skip': 'SALTAR',
+          'nextKicker': _l.nNext,
+          'of': _l.nOf(_clock(totalSec)),
+          'sub': _l.nSub,
+          'add': _l.nAdd,
+          'skip': _l.nSkip,
           'session': session,
-          'header': 'Descanso',
+          'header': _l.nRestHeader,
         });
         return;
       } catch (e) {
@@ -316,8 +321,8 @@ class LocalNotifications implements SqNotifications {
     }
     final details = AndroidNotificationDetails(
       _channelRest,
-      'Descanso entre series',
-      channelDescription: 'Cuenta atrás visible también con el móvil bloqueado',
+      _l.nChRest,
+      channelDescription: _l.nChRestDesc,
       importance: Importance.high,
       priority: Priority.high,
       category: AndroidNotificationCategory.stopwatch,
@@ -339,10 +344,10 @@ class LocalNotifications implements SqNotifications {
       progress: (totalSec - remainingSec).clamp(0, totalSec),
       styleInformation: BigTextStyleInformation(body, contentTitle: title),
       timeoutAfter: endsAt.difference(DateTime.now()).inMilliseconds + 1500,
-      actions: const [
-        AndroidNotificationAction('sub15', '−15 s', cancelNotification: false),
-        AndroidNotificationAction('add15', '+15 s', cancelNotification: false),
-        AndroidNotificationAction('skip', 'SALTAR'),
+      actions: [
+        AndroidNotificationAction('sub15', _l.nSubShort, cancelNotification: false),
+        AndroidNotificationAction('add15', _l.nAddShort, cancelNotification: false),
+        AndroidNotificationAction('skip', _l.nSkip),
       ],
     );
     if (_fgsStarted) {
@@ -385,17 +390,17 @@ class LocalNotifications implements SqNotifications {
       id: _doneId,
       title: title,
       body: body,
-      notificationDetails: const NotificationDetails(
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           _channelDone,
-          'Fin del descanso',
-          channelDescription: 'Aviso cuando toca la siguiente serie',
+          _l.nChDone,
+          channelDescription: _l.nChDoneDesc,
           importance: Importance.high,
           priority: Priority.high,
           category: AndroidNotificationCategory.alarm,
           visibility: NotificationVisibility.public,
-          color: Color(0xFFC6FF3D),
-          largeIcon: DrawableResourceAndroidBitmap('ic_notif_large'),
+          color: const Color(0xFFC6FF3D),
+          largeIcon: const DrawableResourceAndroidBitmap('ic_notif_large'),
           timeoutAfter: 15000,
         ),
       ),
@@ -409,9 +414,9 @@ class LocalNotifications implements SqNotifications {
       await _rest.invokeMethod<bool>('pr', {
         'headline': headline,
         'session': sessionId,
-        'kicker': 'NUEVO PR',
-        'share': 'COMPARTIR',
-        'view': 'VER',
+        'kicker': _l.nPrKicker,
+        'share': _l.nShare,
+        'view': _l.nView,
       });
     } catch (e) {
       debugPrint('pr: $e');

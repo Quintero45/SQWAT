@@ -16,6 +16,28 @@ const plan = {
 };
 
 void main() {
+  test('streakAhead: hoy igual que la racha; un día de entreno fallado la rompe (widget)', () {
+    final a = streakAhead(
+      trainedDays: ks(['2026-10-23', '2026-10-26']),
+      plan: plan,
+      usedFreezes: const {},
+      today: k('2026-10-26'),
+      freezesPerMonth: 0,
+    );
+    expect(a, hasLength(8));
+    final now = computeStreak(
+      trainedDays: ks(['2026-10-23', '2026-10-26']),
+      plan: plan,
+      usedFreezes: const {},
+      today: k('2026-10-26'),
+      freezesPerMonth: 0,
+    );
+    expect(a[0], now.current);
+    expect(a[1], a[0] + 1); // martes de descanso suma
+    expect(a[2], a[1]); // miércoles pendiente: aún no rompe
+    expect(a[3], lessThan(a[2])); // jueves: el miércoles quedó fallado
+  });
+
   group('DayKey', () {
     test('usa el calendario local, no 24 h', () {
       expect(DayKey.of(DateTime(2026, 10, 27, 23, 59)), '2026-10-27');

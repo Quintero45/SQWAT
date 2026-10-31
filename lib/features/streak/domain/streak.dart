@@ -142,3 +142,31 @@ StreakResult computeStreak({
         !newFreezes.containsKey(today.month),
   );
 }
+
+/// Racha que se verá cada uno de los próximos [days] días SI no se entrena más
+/// (hoy = índice 0). El widget de inicio la usa a medianoche sin abrir la app:
+/// así un día fallado rompe la racha también en la pantalla de inicio.
+List<int> streakAhead({
+  required Set<DayKey> trainedDays,
+  required Map<int, PlanKind> plan,
+  required Map<String, DayKey> usedFreezes,
+  required DayKey today,
+  int freezesPerMonth = 1,
+  int days = 8,
+}) {
+  final used = {...usedFreezes};
+  return [
+    for (var k = 0; k < days; k++)
+      () {
+        final r = computeStreak(
+          trainedDays: trainedDays,
+          plan: plan,
+          usedFreezes: used,
+          today: today.plus(k),
+          freezesPerMonth: freezesPerMonth,
+        );
+        used.addAll(r.newFreezes);
+        return r.current;
+      }(),
+  ];
+}

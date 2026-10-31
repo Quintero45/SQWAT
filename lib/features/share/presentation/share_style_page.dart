@@ -177,14 +177,22 @@ class ShareStylePage extends ConsumerWidget {
                 key: const Key('style-mode'),
                 options: const [true, false],
                 selected: s.transparent,
-                onChanged: ctl.setTransparent,
+                onChanged: (v) {
+                  unawaited(SqFeedback.tap());
+                  ctl.setTransparent(v);
+                },
                 labelOf: (v) => v ? l.stTransparent : l.stWithBg,
               ),
               const SizedBox(height: 14),
               Expanded(
                 child: ready
                     ? _Preview(
-                        art: ctl.art(l),
+                        art: RepaintBoundary(
+                          key: ValueKey(
+                            '${s.style.name}-${s.ink.name}-${s.showWeight}-${s.calendarVolt}',
+                          ),
+                          child: ctl.art(l),
+                        ),
                         transparent: s.style.transparent,
                         hint: s.style.transparent ? l.stPreviewHint : null,
                       )
@@ -297,13 +305,19 @@ class ShareStylePage extends ConsumerWidget {
                 label: s.style.transparent ? l.stCta : l.stCtaBg,
                 icon: SqIcons.compartir,
                 onPressed: ready
-                    ? () => runShareArt(
-                        context,
-                        ref,
-                        art: ctl.art(l),
-                        format: ShareFormat.post,
-                        name: 'sqwat_${s.style.name}_${DateTime.now().millisecondsSinceEpoch}.png',
-                      )
+                    ? () {
+                        unawaited(SqFeedback.cta());
+                        unawaited(
+                          runShareArt(
+                            context,
+                            ref,
+                            art: ctl.art(l),
+                            format: ShareFormat.post,
+                            name:
+                                'sqwat_${s.style.name}_${DateTime.now().millisecondsSinceEpoch}.png',
+                          ),
+                        );
+                      }
                     : null,
               ),
               const SizedBox(height: 12),
@@ -365,7 +379,11 @@ class _Preview extends StatelessWidget {
           Positioned.fill(
             child: Padding(
               padding: const EdgeInsets.all(8),
-              child: FittedBox(child: art),
+              // Fundido corto al cambiar de estilo (sin animación con "reducir movimiento").
+              child: AnimatedSwitcher(
+                duration: context.reduceMotion ? Duration.zero : SqMotion.tab,
+                child: FittedBox(key: art.key, child: art),
+              ),
             ),
           ),
           if (hint != null)
@@ -426,7 +444,13 @@ class _StyleThumb extends StatelessWidget {
                 child: Stack(
                   children: [
                     if (transparent) const Positioned.fill(child: Checkerboard(cell: 12)),
-                    Positioned.fill(child: FittedBox(child: art)),
+                    // Miniatura: se pinta una vez (RepaintBoundary) y el lector de
+                    // pantalla lee solo el nombre del estilo, no todo el arte.
+                    Positioned.fill(
+                      child: ExcludeSemantics(
+                        child: RepaintBoundary(child: FittedBox(child: art)),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -490,7 +514,12 @@ class _Dot extends StatelessWidget {
       selected: selected,
       label: label,
       child: GestureDetector(
-        onTap: onTap,
+        onTap: onTap == null
+            ? null
+            : () {
+                unawaited(SqFeedback.tap());
+                onTap!();
+              },
         behavior: HitTestBehavior.opaque,
         child: Opacity(
           opacity: onTap == null ? .35 : 1,

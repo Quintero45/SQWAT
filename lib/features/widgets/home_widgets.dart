@@ -39,6 +39,7 @@ class WidgetPayload {
     required DateTime now,
     required AppLocalizations l,
     required int streak,
+    List<int> streakAhead = const [],
     required Set<int> trained,
     required List<double> daily,
     required double weekKg,
@@ -55,6 +56,11 @@ class WidgetPayload {
     return WidgetPayload({
       'v': 1,
       'streak': streak,
+      // Racha por fecha (hoy…+7) si no se entrena: el widget la elige a medianoche.
+      'streakBy': {
+        for (final (k, v) in streakAhead.indexed)
+          _ymd(DateTime(now.year, now.month, now.day + k)): v,
+      },
       'monday': _ymd(monday),
       'target': target,
       'trained': (trained.toList()..sort()),
@@ -119,6 +125,7 @@ Future<void> _push(Ref ref) async {
       now: DateTime.now(),
       l: lookupAppLocalizations(const Locale('es')),
       streak: stats.streak,
+      streakAhead: stats.streakAhead,
       trained: stats.trainedThisWeek,
       daily: stats.dailyVolume,
       weekKg: stats.weekVolumeKg,

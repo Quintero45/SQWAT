@@ -8,6 +8,8 @@ import 'package:sqwat/core/db/db_providers.dart';
 import 'package:sqwat/core/db/seed/seed_loader.dart';
 import 'package:sqwat/core/feedback/sq_feedback.dart';
 import 'package:sqwat/core/notifications/notifications.dart';
+import 'package:sqwat/features/notifications/data/notif_repository.dart';
+import 'package:sqwat/features/notifications/domain/notif_plan.dart';
 import 'package:sqwat/features/stats/data/stats_repository.dart';
 import 'package:sqwat/features/workout/application/rest_timer.dart';
 import 'package:sqwat/features/workout/application/workout_controller.dart';
@@ -151,6 +153,40 @@ void main() {
       ]);
       return id;
     }
+
+    Future<void> drain() async {
+      for (var i = 0; i < 10; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+    }
+
+    /// Sesión previa con 20 kg y luego una nueva con 200 kg en la primera serie → PR.
+    Future<String> prSession(String ex) async {
+      final old = await repo.start(null);
+      await repo.logSet(sessionId: old, exerciseId: ex, setIndex: 0, kg: 20, reps: 5);
+      await repo.finish(old);
+      clock = clock.add(const Duration(days: 1));
+      final sid = await repo.start(await routineWith([ex]));
+      await load(sid);
+      c.read(workoutControllerProvider(sid).notifier).setKg(0, 0, 200);
+      return sid;
+    }
+
+    test('PR: el aviso sale en el momento del récord y respeta el interruptor', () async {
+      final sid = await prSession('bench_press');
+      expect(await c.read(workoutControllerProvider(sid).notifier).completeActive(), isNotEmpty);
+      await drain();
+      final prs = notifications.shown.where((e) => e.startsWith('pr:')).toList();
+      expect(prs, hasLength(1));
+      expect(prs.single, endsWith('|$sid'));
+
+      notifications.shown.clear();
+      await NotifPrefsRepository(db).setTypes({NotifType.reminder});
+      final sid2 = await prSession('squat_back');
+      expect(await c.read(workoutControllerProvider(sid2).notifier).completeActive(), isNotEmpty);
+      await drain();
+      expect(notifications.shown.where((e) => e.startsWith('pr:')), isEmpty);
+    });
 
     test('✓ guarda, arranca el descanso con notificación y pide RIR', () async {
       final rid = await routineWith(['bench_press']);
