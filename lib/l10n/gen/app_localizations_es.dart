@@ -2810,7 +2810,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recoveryEmptyTitle(int n) {
-    return 'ENTRENA $n VECES';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'ENTRENA $n VECES',
+      one: 'ENTRENA 1 VEZ',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3620,4 +3626,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nChRemDesc => 'Recordatorio de entreno, racha en riesgo y resumen semanal';
+
+  @override
+  String get shareAchievementMotto => 'Baja hondo. Sube fuerte.';
+
+  @override
+  String get pfCompleteTitle => 'COMPLETA TU PERFIL';
+
+  @override
+  String get pfCompleteSub => '10 segundos · todo opcional · mejora tus pesos';
+
+  @override
+  String get pfCompleteCta => 'EMPEZAR';
+
+  @override
+  String get secInjuries => 'Lesiones y molestias';
+
+  @override
+  String injZonesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n zonas marcadas · orientativo',
+      one: '1 zona marcada · orientativo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get injNoneTap => 'Ninguna marcada · toca para añadir';
+
+  @override
+  String get recoveryEmptyBody2 => 'y aquí verás qué músculos\nestán listos para mañana.';
+
+  @override
+  String get recLegendMid => 'Medio';
+
+  @override
+  String get recLegendTired => 'Cansado';
+
+  @override
+  String get recoverySleepAsk => '¿CÓMO DORMISTE?';
+
+  @override
+  String get recoverySleepHint => 'Toca una opción · 1 toque';
+
+  @override
+  String get recoveryStarterTitle => 'CUERPO COMPLETO';
+
+  @override
+  String get recoveryStarterBody => 'Sugerencia para empezar';
+
+  @override
+  String get recoverySleepSetHours => 'Horas';
 }

@@ -13,6 +13,7 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../injuries/data/injury_repository.dart';
 import '../../injuries/domain/injury_rules.dart';
 import '../../injuries/presentation/injury_widgets.dart';
+import '../../injuries/presentation/profile_widgets.dart';
 import '../../notifications/data/notif_repository.dart';
 import '../../notifications/domain/notif_plan.dart';
 import '../../onboarding/data/profile_repository.dart';
@@ -54,32 +55,48 @@ class ProfilePage extends ConsumerWidget {
     final themeValue = tp.followSystem ? l.themeSystem : (tp.light ? l.themeLight : l.themeDark);
     final marks = ref.watch(injuriesProvider).value ?? const [];
     final bmiV = bmi(p?.bodyweightKg, p?.heightCm);
-    final bodyValue = [
+    // F21-03/04: filas horizontales (icono · etiqueta · valor · chips · chevron). Antes el
+    // valor largo iba a la derecha de SqSettingRow y apretaba la etiqueta hasta partirla
+    // letra a letra en vertical.
+    final hasBody = p?.ageYears != null || p?.heightCm != null || p?.bodyweightKg != null;
+    final bodyLine = [
       if (p?.ageYears != null) l.pfYearsN(p!.ageYears!),
       if (p?.heightCm != null) '${p!.heightCm!.round()} cm',
-      if (bmiV != null) 'IMC ${bmiV.toStringAsFixed(1).replaceAll('.', ',')}',
+      if (p?.bodyweightKg != null) '${fmtKgEs(p!.bodyweightKg!)} kg',
     ].join(' · ');
-    // Fase 5: "Mi cuerpo" se AÑADE como sección; el diseño de arriba no cambia.
-    final bodyRows = <Widget>[
-      SqSettingRow(
-        key: const Key('row-body'),
-        icon: SqIcons.bascula,
-        label: l.rowQuickProfile,
-        value: bodyValue.isEmpty ? null : bodyValue,
-        onTap: () => context.push(Routes.bodyProfile),
-      ),
-      SqSettingRow(
-        key: const Key('row-injuries'),
-        icon: SqIcons.info,
-        label: l.rowInjuries,
-        value: marks.isEmpty
-            ? l.injuriesNoneValue
-            : marks.length == 1
-            ? '${l.zoneName(marks.first.zone)} · ${l.severity(marks.first.severity).toLowerCase()}'
-            : '${l.zoneName(marks.first.zone)} +${marks.length - 1}',
-        onTap: () => context.push(Routes.injuries),
-      ),
-    ];
+    final bodySection = hasBody
+        ? ProfileInfoRow(
+            key: const Key('row-body'),
+            label: l.rowQuickProfile,
+            value: bodyLine,
+            chips: [
+              if (bmiV != null) ...[
+                (
+                  'IMC ${bmiV.toStringAsFixed(1).replaceAll('.', ',')}',
+                  BmiCard.segColors[bmiBand(bmiV)],
+                ),
+                (BmiCard.badge(l, bmiV), BmiCard.segColors[bmiBand(bmiV)]),
+              ],
+            ],
+            onTap: () => context.push(Routes.bodyProfile),
+          )
+        : CompleteProfileCard(
+            key: const Key('row-body'),
+            onTap: () => context.push(Routes.bodyProfile),
+          );
+    final injuriesSection = ProfileInfoRow(
+      key: const Key('row-injuries'),
+      label: l.rowInjuries,
+      value: marks.isEmpty ? l.injNoneTap : l.injZonesN(marks.length),
+      chips: [
+        for (final m in marks.take(3))
+          (
+            '${l.zoneName(m.zone)} · ${l.severity(m.severity).toLowerCase()}',
+            severityColor(context, m.severity),
+          ),
+      ],
+      onTap: () => context.push(Routes.injuries),
+    );
     final rows = <Widget>[
       SqSettingRow(
         icon: SqIcons.bascula,
@@ -254,7 +271,11 @@ class ProfilePage extends ConsumerWidget {
             const SizedBox(height: 24),
             SqSectionLabel(l.secMyBody),
             const SizedBox(height: 8),
-            for (final r in bodyRows) Padding(padding: const EdgeInsets.only(bottom: 8), child: r),
+            bodySection,
+            const SizedBox(height: 16),
+            SqSectionLabel(l.secInjuries),
+            const SizedBox(height: 8),
+            injuriesSection,
             const SizedBox(height: 16),
             SqSectionLabel(l.settings),
             const SizedBox(height: 8),
@@ -308,5 +329,178 @@ class ProfilePage extends ConsumerWidget {
           .profileDao
           .updateSettings(SettingsTableCompanion(defaultRestSec: Value(v.round())));
     }
+  }
+}
+
+String fmtKgEs(double kg) =>
+    kg == kg.roundToDouble() ? kg.toInt().toString() : kg.toStringAsFixed(1).replaceAll('.', ',');
+
+/// Fila de "Mi cuerpo" / "Lesiones" (F21-03): icono 28, etiqueta y valor en columna,
+/// chips debajo y chevron. Todo en horizontal: el texto se corta con "…", nunca en vertical.
+class ProfileInfoRow extends StatelessWidget {
+  const ProfileInfoRow({
+    super.key,
+    required this.label,
+    required this.value,
+    this.chips = const [],
+    required this.onTap,
+  });
+  final String label;
+  final String value;
+  final List<(String, Color)> chips;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sq;
+    return Semantics(
+      button: true,
+      label: [label, value, ...chips.map((e) => e.$1)].join('. '),
+      child: ExcludeSemantics(
+        child: SqPressable(
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 64),
+            padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+            decoration: BoxDecoration(
+              color: c.bgElevated,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: c.borderSubtle),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: c.bgRaised,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Container(
+                    width: 12,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: c.accent, width: 2),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.sqType.bodyM.copyWith(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: c.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.sqType.bodyM.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: c.textSecondary,
+                        ),
+                      ),
+                      if (chips.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            for (final (t, col) in chips)
+                              Container(
+                                height: 22,
+                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(11),
+                                  border: Border.all(color: col),
+                                ),
+                                child: Text(
+                                  t,
+                                  maxLines: 1,
+                                  style: context.sqType.bodyM.copyWith(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                    color: col,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SqIcon(SqIcons.chevron, color: c.textSecondary),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Estado incompleto de "Mi cuerpo" (F21-04).
+class CompleteProfileCard extends StatelessWidget {
+  const CompleteProfileCard({super.key, required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sq;
+    final l = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+      decoration: BoxDecoration(
+        color: c.bgSurface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: c.accent),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.pfCompleteTitle, style: context.sqType.displayM.copyWith(fontSize: 22, height: 1)),
+          const SizedBox(height: 6),
+          Text(
+            l.pfCompleteSub,
+            style: context.sqType.bodyM.copyWith(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: c.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          SqPressable(
+            key: const Key('pf-complete'),
+            onTap: onTap,
+            child: Container(
+              width: 120,
+              height: 26,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(13)),
+              child: Text(
+                l.pfCompleteCta,
+                style: context.sqType.displayM.copyWith(fontSize: 13, color: c.textOnAccent),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

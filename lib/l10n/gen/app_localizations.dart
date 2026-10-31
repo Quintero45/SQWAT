@@ -4991,7 +4991,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryEmptyTitle.
   ///
   /// In es, this message translates to:
-  /// **'ENTRENA {n} VECES'**
+  /// **'{n, plural, =1{ENTRENA 1 VEZ} other{ENTRENA {n} VECES}}'**
   String recoveryEmptyTitle(int n);
 
   /// No description provided for @recoveryEmptyBody.
@@ -6445,6 +6445,96 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Recordatorio de entreno, racha en riesgo y resumen semanal'**
   String get nChRemDesc;
+
+  /// No description provided for @shareAchievementMotto.
+  ///
+  /// In es, this message translates to:
+  /// **'Baja hondo. Sube fuerte.'**
+  String get shareAchievementMotto;
+
+  /// No description provided for @pfCompleteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'COMPLETA TU PERFIL'**
+  String get pfCompleteTitle;
+
+  /// No description provided for @pfCompleteSub.
+  ///
+  /// In es, this message translates to:
+  /// **'10 segundos · todo opcional · mejora tus pesos'**
+  String get pfCompleteSub;
+
+  /// No description provided for @pfCompleteCta.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR'**
+  String get pfCompleteCta;
+
+  /// No description provided for @secInjuries.
+  ///
+  /// In es, this message translates to:
+  /// **'Lesiones y molestias'**
+  String get secInjuries;
+
+  /// No description provided for @injZonesN.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 zona marcada · orientativo} other{{n} zonas marcadas · orientativo}}'**
+  String injZonesN(int n);
+
+  /// No description provided for @injNoneTap.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna marcada · toca para añadir'**
+  String get injNoneTap;
+
+  /// No description provided for @recoveryEmptyBody2.
+  ///
+  /// In es, this message translates to:
+  /// **'y aquí verás qué músculos\nestán listos para mañana.'**
+  String get recoveryEmptyBody2;
+
+  /// No description provided for @recLegendMid.
+  ///
+  /// In es, this message translates to:
+  /// **'Medio'**
+  String get recLegendMid;
+
+  /// No description provided for @recLegendTired.
+  ///
+  /// In es, this message translates to:
+  /// **'Cansado'**
+  String get recLegendTired;
+
+  /// No description provided for @recoverySleepAsk.
+  ///
+  /// In es, this message translates to:
+  /// **'¿CÓMO DORMISTE?'**
+  String get recoverySleepAsk;
+
+  /// No description provided for @recoverySleepHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una opción · 1 toque'**
+  String get recoverySleepHint;
+
+  /// No description provided for @recoveryStarterTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'CUERPO COMPLETO'**
+  String get recoveryStarterTitle;
+
+  /// No description provided for @recoveryStarterBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerencia para empezar'**
+  String get recoveryStarterBody;
+
+  /// No description provided for @recoverySleepSetHours.
+  ///
+  /// In es, this message translates to:
+  /// **'Horas'**
+  String get recoverySleepSetHours;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

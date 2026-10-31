@@ -1679,7 +1679,7 @@
     }
   },
   "recoveryNotice": "Orientativo: se calcula con tus series, sueño y energía. No es consejo médico; escucha a tu cuerpo.",
-  "recoveryEmptyTitle": "ENTRENA {n} VECES",
+  "recoveryEmptyTitle": "{n, plural, =1{ENTRENA 1 VEZ} other{ENTRENA {n} VECES}}",
   "@recoveryEmptyTitle": {
     "placeholders": {
       "n": {
@@ -2157,5 +2157,27 @@
   "nChDone": "Fin del descanso",
   "nChDoneDesc": "Aviso cuando toca la siguiente serie",
   "nChRem": "Recordatorios",
-  "nChRemDesc": "Recordatorio de entreno, racha en riesgo y resumen semanal"
+  "nChRemDesc": "Recordatorio de entreno, racha en riesgo y resumen semanal",
+  "shareAchievementMotto": "Baja hondo. Sube fuerte.",
+  "pfCompleteTitle": "COMPLETA TU PERFIL",
+  "pfCompleteSub": "10 segundos · todo opcional · mejora tus pesos",
+  "pfCompleteCta": "EMPEZAR",
+  "secInjuries": "Lesiones y molestias",
+  "injZonesN": "{n, plural, =1{1 zona marcada · orientativo} other{{n} zonas marcadas · orientativo}}",
+  "@injZonesN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "injNoneTap": "Ninguna marcada · toca para añadir",
+  "recoveryEmptyBody2": "y aquí verás qué músculos\nestán listos para mañana.",
+  "recLegendMid": "Medio",
+  "recLegendTired": "Cansado",
+  "recoverySleepAsk": "¿CÓMO DORMISTE?",
+  "recoverySleepHint": "Toca una opción · 1 toque",
+  "recoveryStarterTitle": "CUERPO COMPLETO",
+  "recoveryStarterBody": "Sugerencia para empezar",
+  "recoverySleepSetHours": "Horas"
 }
