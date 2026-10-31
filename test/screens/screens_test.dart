@@ -82,6 +82,8 @@ void main() {
       await t.runAsync(() async {
         final tpl = (await db.routinesDao.allTemplates()).first;
         await RoutineRepository(db).createFromTemplate(tpl.id);
+        // Misma fecha para todas: si la creación cruza un segundo, el orden cambiaba (F03-02).
+        await db.customStatement('UPDATE routines SET updated_at = 1793109600');
       });
     }
     final c = await pumpSqwat(t, db, size: size, now: now, overrides: overrides);
@@ -178,7 +180,8 @@ void main() {
     await w.finish(a);
     final tpl = (await db.routinesDao.allTemplates()).first;
     final r = await RoutineRepository(db).createFromTemplate(tpl.id);
-    final w2 = WorkoutRepository(db);
+    // Reloj fijo (= el de la app): el cronómetro del logger siempre marca 0:00.
+    final w2 = WorkoutRepository(db, clock: () => DateTime(2026, 10, 27, 10));
     final b = await w2.start(r.first);
     if (!finish) return Routes.workout(b);
     await w2.logSet(sessionId: b, exerciseId: 'squat_back', setIndex: 0, kg: 105, reps: 5);

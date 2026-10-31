@@ -19,7 +19,7 @@ class RoutinesDao extends DatabaseAccessor<AppDatabase> with _$RoutinesDaoMixin 
   Stream<List<Routine>> watchRoutines() =>
       (select(routines)
             ..where((r) => r.deletedAt.isNull())
-            ..orderBy([(r) => OrderingTerm.desc(r.updatedAt)]))
+            ..orderBy([(r) => OrderingTerm.desc(r.updatedAt), (r) => OrderingTerm.asc(r.name)]))
           .watch();
 
   Future<void> insertRoutine(RoutinesCompanion r) => into(routines).insert(r);
@@ -42,7 +42,7 @@ class RoutinesDao extends DatabaseAccessor<AppDatabase> with _$RoutinesDaoMixin 
           ..addColumns([count, totalSets])
           ..where(routines.deletedAt.isNull())
           ..groupBy([routines.id])
-          ..orderBy([OrderingTerm.desc(routines.updatedAt)]);
+          ..orderBy([OrderingTerm.desc(routines.updatedAt), OrderingTerm.asc(routines.name)]);
     return q
         .map(
           (r) => (
