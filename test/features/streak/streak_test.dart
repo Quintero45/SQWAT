@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/features/streak/domain/streak.dart';
 
@@ -15,7 +17,50 @@ const plan = {
   7: PlanKind.none,
 };
 
+/// Referencia lenta: 8 cálculos completos (lo que streakAhead debe igualar).
+List<int> bruteAhead(Set<DayKey> t, Map<int, PlanKind> p, DayKey today, int fpm) {
+  final used = <String, DayKey>{};
+  return [
+    for (var k = 0; k < 8; k++)
+      () {
+        final r = computeStreak(
+          trainedDays: t,
+          plan: p,
+          usedFreezes: used,
+          today: today.plus(k),
+          freezesPerMonth: fpm,
+        );
+        used.addAll(r.newFreezes);
+        return r.current;
+      }(),
+  ];
+}
+
 void main() {
+  test('streakAhead (una pasada) = 8 cálculos completos', () {
+    final rnd = Random(7);
+    for (var n = 0; n < 300; n++) {
+      final p = {for (var w = 1; w <= 7; w++) w: PlanKind.values[rnd.nextInt(3)]};
+      final today = k('2026-10-01').plus(rnd.nextInt(60));
+      final t = {
+        for (var d = -40; d <= 0; d++)
+          if (rnd.nextDouble() < .5) today.plus(d),
+      };
+      final fpm = rnd.nextInt(2);
+      expect(
+        streakAhead(
+          trainedDays: t,
+          plan: p,
+          usedFreezes: const {},
+          today: today,
+          freezesPerMonth: fpm,
+        ),
+        bruteAhead(t, p, today, fpm),
+        reason: 'caso $n $p $today',
+      );
+    }
+  });
+
   test('streakAhead: hoy igual que la racha; un día de entreno fallado la rompe (widget)', () {
     final a = streakAhead(
       trainedDays: ks(['2026-10-23', '2026-10-26']),

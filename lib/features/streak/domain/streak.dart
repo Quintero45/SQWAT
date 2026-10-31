@@ -146,6 +146,9 @@ StreakResult computeStreak({
 /// Racha que se verá cada uno de los próximos [days] días SI no se entrena más
 /// (hoy = índice 0). El widget de inicio la usa a medianoche sin abrir la app:
 /// así un día fallado rompe la racha también en la pantalla de inicio.
+///
+/// Una sola pasada por el historial (antes eran 8 cálculos completos: con años de
+/// historial importado era lento).
 List<int> streakAhead({
   required Set<DayKey> trainedDays,
   required Map<int, PlanKind> plan,
@@ -154,19 +157,46 @@ List<int> streakAhead({
   int freezesPerMonth = 1,
   int days = 8,
 }) {
-  final used = {...usedFreezes};
-  return [
-    for (var k = 0; k < days; k++)
-      () {
-        final r = computeStreak(
-          trainedDays: trainedDays,
-          plan: plan,
-          usedFreezes: used,
-          today: today.plus(k),
-          freezesPerMonth: freezesPerMonth,
-        );
-        used.addAll(r.newFreezes);
-        return r.current;
-      }(),
-  ];
+  final r = computeStreak(
+    trainedDays: trainedDays,
+    plan: plan,
+    usedFreezes: usedFreezes,
+    today: today,
+    freezesPerMonth: freezesPerMonth,
+  );
+  if (trainedDays.isEmpty) return List.filled(days, 0);
+  final months = {...usedFreezes.keys, ...r.newFreezes.keys};
+  // Estado de la racha justo antes de "mañana": hoy ya cuenta como en la app.
+  var run = r.current;
+  // Si hoy toca entrenar y no se entrena, mañana hoy queda fallado (o congelado).
+  void close(DayKey d) {
+    final kind = plan[d.weekday] ?? PlanKind.none;
+    if (trainedDays.contains(d) && d != today) {
+      run++;
+      return;
+    }
+    switch (kind) {
+      case PlanKind.none:
+        break;
+      case PlanKind.rest:
+        if (d != today) run++; // hoy ya se contó en r.current
+      case PlanKind.train:
+        if (d == today && trainedDays.contains(d)) break;
+        if (freezesPerMonth > 0 && !months.contains(d.month)) {
+          months.add(d.month);
+          run++;
+        } else {
+          run = 0;
+        }
+    }
+  }
+
+  final out = <int>[r.current];
+  for (var k = 1; k < days; k++) {
+    close(today.plus(k - 1));
+    final x = today.plus(k);
+    // En la vista del día x, x es "hoy": un descanso ya suma, un entreno queda pendiente.
+    out.add(run + ((plan[x.weekday] ?? PlanKind.none) == PlanKind.rest ? 1 : 0));
+  }
+  return out;
 }
