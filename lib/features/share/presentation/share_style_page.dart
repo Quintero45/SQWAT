@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
+import '../../../core/widgets/sq_body.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../achievements/domain/catalog.dart';
@@ -75,9 +77,13 @@ class StylePickerController extends Notifier<StylePickerState> {
       achievementTitle: (id) =>
           achievementCatalog.where((d) => d.id == id).firstOrNull?.title ?? id,
     );
+    final last = await _repo.lastStyle();
+    await SqBodyAssets.preload(rootBundle);
     if (!ref.mounted) return;
     state = state.copyWith(
       data: data,
+      transparent: last?.transparent,
+      style: last,
       showWeight: p.showWeight,
       ink: p.inkColor == 'bone' ? ShareInk.bone : ShareInk.volt,
     );
@@ -91,7 +97,10 @@ class StylePickerController extends Notifier<StylePickerState> {
     );
   }
 
-  void setStyle(ShareStyle s) => state = state.copyWith(style: s);
+  void setStyle(ShareStyle s) {
+    state = state.copyWith(style: s);
+    unawaited(_repo.saveLastStyle(s));
+  }
 
   void setShowWeight(bool v) {
     state = state.copyWith(showWeight: v);
@@ -134,6 +143,30 @@ String styleName(AppLocalizations l, ShareStyle s) => switch (s) {
   ShareStyle.pngAchievement => l.stName_pngAchievement,
   ShareStyle.pngPrSeal => l.stName_pngPrSeal,
   ShareStyle.pngWeek => l.stName_pngWeek,
+  ShareStyle.f22Reloj => l.stName_f22Reloj,
+  ShareStyle.f22RelojBone => l.stName_f22RelojBone,
+  ShareStyle.f22FraseBajaHondo => l.stName_f22FraseBajaHondo,
+  ShareStyle.f22FraseNoSeNegocia => l.stName_f22FraseNoSeNegocia,
+  ShareStyle.f22FraseSinExcusas => l.stName_f22FraseSinExcusas,
+  ShareStyle.f22FraseConstancia => l.stName_f22FraseConstancia,
+  ShareStyle.f22FraseUnaSerie => l.stName_f22FraseUnaSerie,
+  ShareStyle.f22FrasePrQueda => l.stName_f22FrasePrQueda,
+  ShareStyle.f22FraseDropLow => l.stName_f22FraseDropLow,
+  ShareStyle.f22FraseTimeToLift => l.stName_f22FraseTimeToLift,
+  ShareStyle.f22FraseNoDaysOff => l.stName_f22FraseNoDaysOff,
+  ShareStyle.f22FrasePierna => l.stName_f22FrasePierna,
+  ShareStyle.f22DiaPierna => l.stName_f22DiaPierna,
+  ShareStyle.f22DiaPecho => l.stName_f22DiaPecho,
+  ShareStyle.f22DiaEspalda => l.stName_f22DiaEspalda,
+  ShareStyle.f22DiaHombro => l.stName_f22DiaHombro,
+  ShareStyle.f22DiaBrazo => l.stName_f22DiaBrazo,
+  ShareStyle.f22MunecoMetricas => l.stName_f22MunecoMetricas,
+  ShareStyle.f22SelloConstancia => l.stName_f22SelloConstancia,
+  ShareStyle.f22RachaCompacta => l.stName_f22RachaCompacta,
+  ShareStyle.f22PrGrande => l.stName_f22PrGrande,
+  ShareStyle.f22SemanaBarras => l.stName_f22SemanaBarras,
+  ShareStyle.f22ListaEjercicios => l.stName_f22ListaEjercicios,
+  ShareStyle.f22MinimalCentrado => l.stName_f22MinimalCentrado,
 };
 
 /// F20-07 · Elegir estilo: modo (transparente / con fondo) → estilo → compartir.

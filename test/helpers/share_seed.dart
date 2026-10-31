@@ -79,4 +79,7 @@ final figmaStyle = StyleShareData(
   monthDays: const {1, 2, 5, 6, 8, 9, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 26, 27},
   muscles: const [('cuadriceps', 1), ('gluteos', .7), ('isquios', .45), ('lumbar', .2)],
   achievement: 'Racha 30',
+  streakWeeks: 12,
+  totalSessions: 50,
+  twoWeeks: [for (var i = 0; i < 14; i++) i % 7 != 3],
 );

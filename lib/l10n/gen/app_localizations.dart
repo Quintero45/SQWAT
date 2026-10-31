@@ -6535,6 +6535,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Horas'**
   String get recoverySleepSetHours;
+
+  /// No description provided for @stName_f22Reloj.
+  ///
+  /// In es, this message translates to:
+  /// **'Reloj'**
+  String get stName_f22Reloj;
+
+  /// No description provided for @stName_f22RelojBone.
+  ///
+  /// In es, this message translates to:
+  /// **'Reloj Bone'**
+  String get stName_f22RelojBone;
+
+  /// No description provided for @stName_f22FraseBajaHondo.
+  ///
+  /// In es, this message translates to:
+  /// **'Baja hondo'**
+  String get stName_f22FraseBajaHondo;
+
+  /// No description provided for @stName_f22FraseNoSeNegocia.
+  ///
+  /// In es, this message translates to:
+  /// **'No se negocia'**
+  String get stName_f22FraseNoSeNegocia;
+
+  /// No description provided for @stName_f22FraseSinExcusas.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin excusas'**
+  String get stName_f22FraseSinExcusas;
+
+  /// No description provided for @stName_f22FraseConstancia.
+  ///
+  /// In es, this message translates to:
+  /// **'Constancia'**
+  String get stName_f22FraseConstancia;
+
+  /// No description provided for @stName_f22FraseUnaSerie.
+  ///
+  /// In es, this message translates to:
+  /// **'Una serie más'**
+  String get stName_f22FraseUnaSerie;
+
+  /// No description provided for @stName_f22FrasePrQueda.
+  ///
+  /// In es, this message translates to:
+  /// **'El PR queda'**
+  String get stName_f22FrasePrQueda;
+
+  /// No description provided for @stName_f22FraseDropLow.
+  ///
+  /// In es, this message translates to:
+  /// **'Drop low'**
+  String get stName_f22FraseDropLow;
+
+  /// No description provided for @stName_f22FraseTimeToLift.
+  ///
+  /// In es, this message translates to:
+  /// **'Time to lift'**
+  String get stName_f22FraseTimeToLift;
+
+  /// No description provided for @stName_f22FraseNoDaysOff.
+  ///
+  /// In es, this message translates to:
+  /// **'No days off'**
+  String get stName_f22FraseNoDaysOff;
+
+  /// No description provided for @stName_f22FrasePierna.
+  ///
+  /// In es, this message translates to:
+  /// **'Pierna'**
+  String get stName_f22FrasePierna;
+
+  /// No description provided for @stName_f22DiaPierna.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de pierna'**
+  String get stName_f22DiaPierna;
+
+  /// No description provided for @stName_f22DiaPecho.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de pecho'**
+  String get stName_f22DiaPecho;
+
+  /// No description provided for @stName_f22DiaEspalda.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de espalda'**
+  String get stName_f22DiaEspalda;
+
+  /// No description provided for @stName_f22DiaHombro.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de hombro'**
+  String get stName_f22DiaHombro;
+
+  /// No description provided for @stName_f22DiaBrazo.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de brazo'**
+  String get stName_f22DiaBrazo;
+
+  /// No description provided for @stName_f22MunecoMetricas.
+  ///
+  /// In es, this message translates to:
+  /// **'Muñeco'**
+  String get stName_f22MunecoMetricas;
+
+  /// No description provided for @stName_f22SelloConstancia.
+  ///
+  /// In es, this message translates to:
+  /// **'Sello'**
+  String get stName_f22SelloConstancia;
+
+  /// No description provided for @stName_f22RachaCompacta.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha compacta'**
+  String get stName_f22RachaCompacta;
+
+  /// No description provided for @stName_f22PrGrande.
+  ///
+  /// In es, this message translates to:
+  /// **'PR grande'**
+  String get stName_f22PrGrande;
+
+  /// No description provided for @stName_f22SemanaBarras.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana'**
+  String get stName_f22SemanaBarras;
+
+  /// No description provided for @stName_f22ListaEjercicios.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista'**
+  String get stName_f22ListaEjercicios;
+
+  /// No description provided for @stName_f22MinimalCentrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Minimal centrado'**
+  String get stName_f22MinimalCentrado;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

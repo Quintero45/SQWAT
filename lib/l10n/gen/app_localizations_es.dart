@@ -3679,4 +3679,76 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recoverySleepSetHours => 'Horas';
+
+  @override
+  String get stName_f22Reloj => 'Reloj';
+
+  @override
+  String get stName_f22RelojBone => 'Reloj Bone';
+
+  @override
+  String get stName_f22FraseBajaHondo => 'Baja hondo';
+
+  @override
+  String get stName_f22FraseNoSeNegocia => 'No se negocia';
+
+  @override
+  String get stName_f22FraseSinExcusas => 'Sin excusas';
+
+  @override
+  String get stName_f22FraseConstancia => 'Constancia';
+
+  @override
+  String get stName_f22FraseUnaSerie => 'Una serie más';
+
+  @override
+  String get stName_f22FrasePrQueda => 'El PR queda';
+
+  @override
+  String get stName_f22FraseDropLow => 'Drop low';
+
+  @override
+  String get stName_f22FraseTimeToLift => 'Time to lift';
+
+  @override
+  String get stName_f22FraseNoDaysOff => 'No days off';
+
+  @override
+  String get stName_f22FrasePierna => 'Pierna';
+
+  @override
+  String get stName_f22DiaPierna => 'Día de pierna';
+
+  @override
+  String get stName_f22DiaPecho => 'Día de pecho';
+
+  @override
+  String get stName_f22DiaEspalda => 'Día de espalda';
+
+  @override
+  String get stName_f22DiaHombro => 'Día de hombro';
+
+  @override
+  String get stName_f22DiaBrazo => 'Día de brazo';
+
+  @override
+  String get stName_f22MunecoMetricas => 'Muñeco';
+
+  @override
+  String get stName_f22SelloConstancia => 'Sello';
+
+  @override
+  String get stName_f22RachaCompacta => 'Racha compacta';
+
+  @override
+  String get stName_f22PrGrande => 'PR grande';
+
+  @override
+  String get stName_f22SemanaBarras => 'Semana';
+
+  @override
+  String get stName_f22ListaEjercicios => 'Lista';
+
+  @override
+  String get stName_f22MinimalCentrado => 'Minimal centrado';
 }

@@ -31,6 +31,21 @@ class ShareRepository {
     );
   }
 
+  /// Fase 6 · último estilo elegido (app_meta `share.style`).
+  Future<ShareStyle?> lastStyle() async {
+    final r = await (_db.select(
+      _db.appMetaTable,
+    )..where((m) => m.key.equals('share.style'))).getSingleOrNull();
+    if (r == null) return null;
+    return ShareStyle.values.where((s) => s.name == r.value).firstOrNull;
+  }
+
+  Future<void> saveLastStyle(ShareStyle s) => _db
+      .into(_db.appMetaTable)
+      .insertOnConflictUpdate(
+        AppMetaTableCompanion(key: const Value('share.style'), value: Value(s.name)),
+      );
+
   Future<void> savePrefs({
     ShareTemplate? template,
     ShareFormat? format,
@@ -66,7 +81,9 @@ class ShareRepository {
     // Mejor serie de trabajo de cada ejercicio, en el orden en que se hizo.
     final rows = await _db
         .customSelect(
-          'SELECT l.exercise_id, e.name_es name, l.kg, l.reps, MIN(l.done_at) first '
+          'SELECT l.exercise_id, e.name_es name, l.kg, l.reps, MIN(l.done_at) first, '
+          '(SELECT COUNT(*) FROM set_logs y WHERE y.session_id = l.session_id '
+          "AND y.exercise_id = l.exercise_id AND y.set_type != 'warmup') n "
           'FROM set_logs l JOIN exercises e ON e.id = l.exercise_id '
           "WHERE l.session_id = ? AND l.set_type != 'warmup' "
           'AND l.kg = (SELECT MAX(kg) FROM set_logs x WHERE x.session_id = l.session_id '
@@ -93,10 +110,35 @@ class ShareRepository {
       prCount: sum.prs.length,
       lines: [
         for (final r in rows)
-          ShareLine(r.read<String>('name'), r.read<double>('kg'), r.read<int>('reps')),
+          ShareLine(
+            r.read<String>('name'),
+            r.read<double>('kg'),
+            r.read<int>('reps'),
+            sets: r.read<int>('n'),
+          ),
       ],
-      pr: top == null ? null : SharePr(top.exerciseName, top.kg, top.reps),
+      pr: top == null
+          ? null
+          : SharePr(top.exerciseName, top.kg, top.reps, prevKg: await _prevKg(sessionId, top)),
     );
+  }
+
+  /// Mejor peso de trabajo en ese ejercicio ANTES de esta sesión (F22-21).
+  Future<double?> _prevKg(String sessionId, SessionPr pr) async {
+    final r = await _db
+        .customSelect(
+          'SELECT MAX(l.kg) m FROM set_logs l JOIN exercises e ON e.id = l.exercise_id '
+          "WHERE e.name_es = ? AND l.session_id != ? AND l.set_type != 'warmup' "
+          'AND l.done_at < (SELECT MIN(done_at) FROM set_logs WHERE session_id = ?)',
+          variables: [
+            Variable.withString(pr.exerciseName),
+            Variable.withString(sessionId),
+            Variable.withString(sessionId),
+          ],
+          readsFrom: {_db.setLogs, _db.exercises},
+        )
+        .getSingleOrNull();
+    return r?.read<double?>('m');
   }
 
   /// Fase 5 · datos de los estilos F20 (semana, mes, músculos y último logro).
@@ -146,6 +188,17 @@ class ShareRepository {
       monthDays: days,
       muscles: [for (final r in rows) (r.read<String>('muscle'), r.read<int>('score') / top)],
       achievement: last == null ? null : (achievementTitle?.call(last.id) ?? last.id),
+      streakWeeks: weekStreak(
+        streak?.days ?? const {},
+        DayKey.of(_now()),
+        goal?.read<int>('d') ?? 3,
+      ),
+      totalSessions:
+          (await _db
+                  .customSelect('SELECT COUNT(*) c FROM sessions WHERE ended_at IS NOT NULL')
+                  .getSingle())
+              .read<int>('c'),
+      twoWeeks: twoWeeks(streak?.days ?? const {}, DayKey.of(_now())),
     );
   }
 
@@ -162,6 +215,30 @@ class ShareRepository {
     ];
     return StreakShareData(days: r.current, record: r.best, week: isoWeek(_now()), grid: grid);
   }
+}
+
+/// F22-06/20 · Semanas seguidas con al menos [goal] días entrenados, contando
+/// hacia atrás desde la semana de [today]. La semana actual suma si ya cumplió y,
+/// si aún no, no rompe la racha (la semana sigue abierta).
+int weekStreak(Map<DayKey, DayStatus> days, DayKey today, int goal) {
+  final need = goal.clamp(1, 7);
+  var monday = today.plus(-(today.weekday - 1));
+  int trained(DayKey m) =>
+      [for (var i = 0; i < 7; i++) days[m.plus(i)]].where((s) => s == DayStatus.trained).length;
+  var n = 0;
+  if (trained(monday) >= need) n++;
+  for (var k = 0; k < 520; k++) {
+    monday = monday.plus(-7);
+    if (trained(monday) < need) break;
+    n++;
+  }
+  return n;
+}
+
+/// F22-20 · 14 casillas: semana pasada y esta (lunes a domingo); true = entrenó.
+List<bool> twoWeeks(Map<DayKey, DayStatus> days, DayKey today) {
+  final monday = today.plus(-(today.weekday - 1) - 7);
+  return [for (var i = 0; i < 14; i++) days[monday.plus(i)] == DayStatus.trained];
 }
 
 /// Semana ISO 8601 (la semana 1 contiene el primer jueves del año).

@@ -52,18 +52,24 @@ class ShareOptions {
 
 /// Una línea de ejercicio del arte "Datos": mejor serie de la sesión.
 class ShareLine {
-  const ShareLine(this.name, this.kg, this.reps);
+  const ShareLine(this.name, this.kg, this.reps, {this.sets = 1});
   final String name;
   final double kg;
   final int reps;
+
+  /// Series de trabajo de ese ejercicio en la sesión (F22-23: "Sentadilla 5×5").
+  final int sets;
 }
 
 /// Récord destacado del póster ("PR · SENTADILLA 125 KG × 5").
 class SharePr {
-  const SharePr(this.exercise, this.kg, this.reps);
+  const SharePr(this.exercise, this.kg, this.reps, {this.prevKg});
   final String exercise;
   final double kg;
   final int reps;
+
+  /// Mejor peso anterior en ese ejercicio (F22-21: "ANTES 125 KG"), si había.
+  final double? prevKg;
 }
 
 /// Datos de una sesión terminada, ya resueltos (el arte no lee la BD).
@@ -143,7 +149,31 @@ enum ShareStyle {
   pngStreak(transparent: true), // F20-14
   pngAchievement(transparent: true), // F20-15
   pngPrSeal(transparent: true), // F20-16
-  pngWeek(transparent: true); // F20-17
+  pngWeek(transparent: true), // F20-17
+  f22Reloj(transparent: true), // F22-01
+  f22RelojBone(transparent: true), // F22-02
+  f22FraseBajaHondo(transparent: true), // F22-03
+  f22FraseNoSeNegocia(transparent: true), // F22-04
+  f22FraseSinExcusas(transparent: true), // F22-05
+  f22FraseConstancia(transparent: true), // F22-06
+  f22FraseUnaSerie(transparent: true), // F22-07
+  f22FrasePrQueda(transparent: true), // F22-08
+  f22FraseDropLow(transparent: true), // F22-09
+  f22FraseTimeToLift(transparent: true), // F22-10
+  f22FraseNoDaysOff(transparent: true), // F22-11
+  f22FrasePierna(transparent: true), // F22-12
+  f22DiaPierna(transparent: true), // F22-13
+  f22DiaPecho(transparent: true), // F22-14
+  f22DiaEspalda(transparent: true), // F22-15
+  f22DiaHombro(transparent: true), // F22-16
+  f22DiaBrazo(transparent: true), // F22-17
+  f22MunecoMetricas(transparent: true), // F22-18
+  f22SelloConstancia(transparent: true), // F22-19
+  f22RachaCompacta(transparent: true), // F22-20
+  f22PrGrande(transparent: true), // F22-21
+  f22SemanaBarras(transparent: true), // F22-22
+  f22ListaEjercicios(transparent: true), // F22-23
+  f22MinimalCentrado(transparent: true); // F22-24
 
   const ShareStyle({this.transparent = false});
   final bool transparent;
@@ -158,6 +188,30 @@ enum ShareStyle {
     pngPrSeal,
     pngWeek,
     minimal,
+    f22Reloj,
+    f22RelojBone,
+    f22FraseBajaHondo,
+    f22FraseNoSeNegocia,
+    f22FraseSinExcusas,
+    f22FraseConstancia,
+    f22FraseUnaSerie,
+    f22FrasePrQueda,
+    f22FraseDropLow,
+    f22FraseTimeToLift,
+    f22FraseNoDaysOff,
+    f22FrasePierna,
+    f22DiaPierna,
+    f22DiaPecho,
+    f22DiaEspalda,
+    f22DiaHombro,
+    f22DiaBrazo,
+    f22MunecoMetricas,
+    f22SelloConstancia,
+    f22RachaCompacta,
+    f22PrGrande,
+    f22SemanaBarras,
+    f22ListaEjercicios,
+    f22MinimalCentrado,
   ];
   static const solidSet = [bigStats, heatmap, timeline, prCard, weekCard, calendar];
 
@@ -182,6 +236,9 @@ class StyleShareData {
     required this.monthDays,
     required this.muscles,
     this.achievement,
+    this.streakWeeks = 0,
+    this.totalSessions = 0,
+    this.twoWeeks = const [],
   });
 
   final WorkoutShareData workout;
@@ -203,4 +260,13 @@ class StyleShareData {
 
   /// Último logro desbloqueado (título), si hay.
   final String? achievement;
+
+  /// Fase 6 (F22-06/20): semanas seguidas cumpliendo la meta semanal.
+  final int streakWeeks;
+
+  /// F22-19: entrenos terminados en total.
+  final int totalSessions;
+
+  /// F22-20: 14 casillas (semana pasada y esta, lunes a domingo): true = entrenó.
+  final List<bool> twoWeeks;
 }

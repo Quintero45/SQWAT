@@ -67,6 +67,9 @@ class SqBodyStyle {
 
   /// Músculos trabajados (F21-08): gris neutro, lo trabajado en Volt.
   static const grey = SqBodyStyle(muscle: '#3A403C', body: '#2A2F2C', outline: '#5A625D');
+
+  /// Artes F22 (PNG transparente): solo contorno Bone, músculos sin relleno.
+  static const line = SqBodyStyle(muscle: 'none', body: 'none', outline: '#F2F5EF');
 }
 
 /// Recolorea el SVG. [fills]: músculo de la app → color `#RRGGBB`.

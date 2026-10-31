@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/labels.dart';
+import '../../../core/widgets/sq_body.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../injuries/presentation/body_map.dart';
 import '../domain/share_models.dart';
@@ -105,7 +106,338 @@ class StyleArt extends StatelessWidget {
     ShareStyle.pngAchievement => _pngAchievement(),
     ShareStyle.pngPrSeal => _pngPrSeal(),
     ShareStyle.pngWeek => _pngWeek(),
+    ShareStyle.f22Reloj => _reloj(bone: false),
+    ShareStyle.f22RelojBone => _reloj(bone: true),
+    ShareStyle.f22FraseBajaHondo => _phrase(['BAJA', 'HONDO. SUBE', 'FUERTE.'], 130, 67, bone),
+    ShareStyle.f22FraseNoSeNegocia => _phrase(['HOY NO', 'SE', 'NEGOCIA'], 150, 96, _v),
+    ShareStyle.f22FraseSinExcusas => [
+      ..._phrase(['SIN', 'EXCUSAS'], 200, 97, bone),
+      _t(
+        '${data.weekSessions} DE ${data.weekGoal} ENTRENOS ESTA SEMANA',
+        24,
+        330,
+        12,
+        _v,
+        w: FontWeight.w800,
+        ls: 2,
+        maxW: 312, //
+      ),
+    ],
+    ShareStyle.f22FraseConstancia => [
+      ..._phrase(['LA', 'CONSTANCIA', 'GANA'], 120, 68, _v),
+      _t('${data.streakWeeks}', 24, 330, 70, bone, disp: true, maxW: 72),
+      _t('SEMANAS', 100, 312, 12, bone, w: FontWeight.w800, ls: 2),
+      _t('DE RACHA', 100, 330, 12, bone, w: FontWeight.w800, ls: 2),
+    ],
+    ShareStyle.f22FraseUnaSerie => [
+      ..._phrase(['UNA', 'SERIE', 'MÁS'], 120, 90, bone),
+      _t(
+        showWeight
+            ? '${w.sets} SERIES · $_kilos ${l.shareVolume.toUpperCase()}'
+            : '${w.sets} SERIES · ${w.minutes} MIN',
+        24,
+        320,
+        12,
+        _v,
+        w: FontWeight.w800,
+        ls: 1,
+        maxW: 312, //
+      ),
+    ],
+    ShareStyle.f22FrasePrQueda => [
+      ..._phrase(['EL DOLOR', 'PASA, EL PR', 'QUEDA'], 110, 70, bone),
+      ..._bestLift(),
+    ],
+    ShareStyle.f22FraseDropLow => _phrase(['DROP LOW.', 'STAND', 'TALL.'], 140, 80, _v),
+    ShareStyle.f22FraseTimeToLift => [
+      _t('TIME TO', 180, 170, 104, bone, disp: true, mid: true),
+      _t('LIFT', 180, 265.68, 104, bone, disp: true, mid: true),
+      _rect(120, 283.68, 120, 6, 3, _v),
+      _t(
+        '${w.minutes} MIN · ${w.sets} SETS',
+        180,
+        360,
+        14,
+        _v,
+        w: FontWeight.w800,
+        ls: 2,
+        mid: true,
+      ),
+      ..._wLogo(306, 414),
+    ],
+    ShareStyle.f22FraseNoDaysOff => _phrase(['NO DAYS', 'OFF'], 190, 104, _v),
+    ShareStyle.f22FrasePierna => _phrase(['PIERNA', 'CADA', 'SEMANA'], 130, 84, bone),
+    ShareStyle.f22DiaPierna => _dayOf('PIERNA', 'Las escaleras de mañana son tu problema.', const {
+      'cuadriceps', 'gemelo', 'gluteo', 'isquio', //
+    }),
+    ShareStyle.f22DiaPecho => _dayOf('PECHO', 'Empuja hoy, presume después.', const {
+      'deltoide', 'pectoral', 'triceps', //
+    }),
+    ShareStyle.f22DiaEspalda => _dayOf('ESPALDA', 'Lo que no ves, también se entrena.', const {
+      'biceps', 'dorsales', 'lumbar', 'trapecio', //
+    }),
+    ShareStyle.f22DiaHombro => _dayOf('HOMBRO', 'Hombros anchos, cabeza alta.', const {
+      'deltoide', 'trapecio', //
+    }),
+    ShareStyle.f22DiaBrazo => _dayOf('BRAZO', 'Mangas cortas, series largas.', const {
+      'antebrazo', 'biceps', 'triceps', //
+    }),
+    ShareStyle.f22MunecoMetricas => _muneco(),
+    ShareStyle.f22SelloConstancia => _sello(),
+    ShareStyle.f22RachaCompacta => _racha(),
+    ShareStyle.f22PrGrande => _prBig(),
+    ShareStyle.f22SemanaBarras => _weekBars(),
+    ShareStyle.f22ListaEjercicios => _list22(),
+    ShareStyle.f22MinimalCentrado => _minimal22(),
   };
+
+  // ================= Fase 6 · F22 (24 PNG transparentes) =================
+  /// Acento de los F22: Volt (o Bone si se eligió tinta Bone).
+  Color get _v => _a;
+  String get _vHex => ink == ShareInk.volt ? '#C6FF3D' : '#F2F5EF';
+
+  /// W + "SQWAT" a la izquierda de la W (texto alineado al final en x-6).
+  List<Widget> _wLogo(double x, double y, {Color c = bone, bool text = true}) => [
+    Positioned(
+      left: x - 2,
+      top: y - 2,
+      child: CustomPaint(size: const Size(28, 26), painter: _W22(c)),
+    ),
+    if (text) _t('SQWAT', x - 6, y + 16, 11, c, disp: true, end: true),
+  ];
+
+  List<Widget> _phrase(List<String> lines, double y0, double size, Color c) {
+    final step = size * .92;
+    final last = y0 + step * (lines.length - 1);
+    return [
+      for (final (i, s) in lines.indexed) _t(s, 24, y0 + step * i, size, c, disp: true, maxW: 320),
+      _rect(24, last + 18, 90, 6, 3, _v),
+      ..._wLogo(306, 414),
+    ];
+  }
+
+  String get _clock {
+    final h = w.minutes ~/ 60;
+    final m = w.minutes % 60;
+    return h > 0 ? '$h:${_two(m)}' : '$m MIN';
+  }
+
+  List<Widget> _reloj({required bool bone}) {
+    final vc = bone ? StyleArt.bone : _v;
+    final rows = [
+      (l.stTime.toUpperCase(), _clock),
+      if (showWeight)
+        (bone ? l.stKilosMoved.toUpperCase() : l.shareVolume.toUpperCase(), _kilos)
+      else
+        (l.stSessions.toUpperCase(), '${w.lines.length}'),
+      (l.shareSetsLabel, '${w.sets}'),
+    ];
+    return [
+      for (final (i, (lab, v)) in rows.indexed) ...[
+        _t(lab, 180, 110 + 104.0 * i, 11, StyleArt.bone, w: FontWeight.w800, ls: 3, mid: true),
+        _t(v, 180, 166 + 104.0 * i, 58, vc, disp: true, mid: true, maxW: 320),
+      ],
+      ..._wLogo(184, 420, c: bone ? _v : StyleArt.bone),
+    ];
+  }
+
+  /// Mejor levantamiento: el PR de la sesión o, si no hubo, la serie más pesada.
+  (String, String)? get _lift {
+    final p = w.pr;
+    if (p != null) return (p.exercise, showWeight ? '${_kgNum(p.kg)} KG' : '${p.reps} REPS');
+    if (w.lines.isEmpty) return null;
+    final b = w.lines.reduce((a, c) => c.kg > a.kg ? c : a);
+    return (b.name, showWeight ? '${_kgNum(b.kg)} KG' : '${b.reps} REPS');
+  }
+
+  List<Widget> _bestLift() {
+    final x = _lift;
+    if (x == null) return const [];
+    return [
+      _t(x.$2, 24, 350, 54, _v, disp: true, maxW: 130),
+      _t(x.$1.toUpperCase(), 160, 350, 14, bone, w: FontWeight.w800, ls: 1.5, maxW: 176),
+    ];
+  }
+
+  Widget _body22(double x, double y, double k, bool front, {Set<String> ids = const {}}) =>
+      Positioned(
+        left: x,
+        top: y,
+        child: SqBody(
+          front: front,
+          width: 200 * k,
+          style: SqBodyStyle.line,
+          extra: {for (final i in ids) i: _vHex},
+        ),
+      );
+
+  List<Widget> _dayOf(String muscle, String sub, Set<String> ids) => [
+    _t('HOY ES', 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
+    _t('DÍA DE', 24, 170, 64, bone, disp: true),
+    _t(muscle, 24, 250, 84, _v, disp: true, maxW: 320),
+    _rect(24, 268, 110, 6, 3, _v),
+    _t(sub, 24, 304, 15, bone, w: FontWeight.w700, maxW: 312),
+    _body22(262, 318, .24, true, ids: ids),
+    _body22(302, 318, .24, false, ids: ids),
+    _t('SQWAT', 24, 430, 14, bone, disp: true),
+  ];
+
+  /// Ids del SVG trabajados en la sesión (los músculos reales del entreno).
+  Set<String> get _workedIds => {for (final (m, _) in data.muscles) ...?SqBodyAssets.regions[m]};
+
+  List<Widget> _muneco() => [
+    _body22(-4, 60, .75, true, ids: _workedIds),
+    _body22(92, 60, .75, false, ids: _workedIds),
+    for (final (i, (v, lab)) in [
+      (_clock, l.stTime.toUpperCase()),
+      _mainStat,
+      ('${w.sets}', l.shareSetsLabel),
+    ].indexed) ...[
+      _t(v, 336, 120 + 96.0 * i, 40, _v, disp: true, end: true, maxW: 130),
+      _t(lab, 336, 140 + 96.0 * i, 9, bone, w: FontWeight.w800, ls: 1.5, end: true),
+    ],
+    ..._wLogo(306, 420),
+  ];
+
+  List<Widget> _sello() => [
+    Positioned(
+      left: 50,
+      top: 70,
+      child: Container(
+        width: 260,
+        height: 260,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: bone, width: 3),
+        ),
+      ),
+    ),
+    Positioned(
+      left: 64,
+      top: 84,
+      child: CustomPaint(size: const Size(232, 232), painter: _Dashed(bone, w: 1, dash: 3, gap: 5)),
+    ),
+    _t('SELLO DE CONSTANCIA', 180, 130, 11, bone, w: FontWeight.w800, ls: 2, mid: true),
+    _t('${data.totalSessions}', 180, 226, 96, _v, disp: true, mid: true, maxW: 200),
+    _t(l.stSessions.toUpperCase(), 180, 262, 16, bone, w: FontWeight.w800, ls: 3, mid: true),
+    _t('★ ★ ★', 180, 296, 14, _v, w: FontWeight.w800, mid: true),
+    ..._wLogo(184, 414),
+  ];
+
+  static const _letters = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+
+  List<Widget> _racha() {
+    final g = data.twoWeeks.length == 14 ? data.twoWeeks : List.filled(14, false);
+    return [
+      _t('RACHA', 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
+      _t('${data.streakWeeks}', 24, 170, 110, _v, disp: true, maxW: 110),
+      _t('SEMANAS SIN', 140, 140, 16, bone, w: FontWeight.w800, ls: 1.5),
+      _t('FALLAR', 140, 162, 16, bone, w: FontWeight.w800, ls: 1.5),
+      for (var i = 0; i < 14; i++) ...[
+        Positioned(
+          key: Key('racha-$i'),
+          left: 24 + 46.0 * (i % 7),
+          top: 210 + 46.0 * (i ~/ 7),
+          child: Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: g[i] ? _v : null,
+              borderRadius: BorderRadius.circular(9),
+              border: Border.all(color: g[i] ? inkC : bone, width: 2),
+            ),
+          ),
+        ),
+        _t(
+          _letters[i % 7],
+          42 + 46.0 * (i % 7),
+          233 + 46.0 * (i ~/ 7),
+          12,
+          g[i] ? inkC : bone,
+          w: FontWeight.w800,
+          mid: true,
+        ),
+      ],
+      _t('LA CONSTANCIA GANA', 24, 350, 22, bone, disp: true),
+      ..._wLogo(306, 414),
+    ];
+  }
+
+  List<Widget> _prBig() {
+    final p = w.pr;
+    final name = (p?.exercise ?? _lift?.$1 ?? w.title).toUpperCase();
+    final kg = p?.kg ?? (w.lines.isEmpty ? 0.0 : w.lines.map((e) => e.kg).reduce(math.max));
+    final reps = p?.reps ?? 0;
+    final before = p?.prevKg;
+    return [
+      _t('NUEVO PR', 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
+      _t(showWeight ? _kgNum(kg) : '$reps', 24, 230, 150, _v, disp: true, maxW: 230),
+      _t(showWeight ? 'KG' : 'REPS', 260, 230, 48, bone, disp: true, maxW: 90),
+      _rect(24, 250, 90, 6, 3, _v),
+      _t(
+        showWeight && before != null ? '$name · ANTES ${_kgNum(before)} KG' : name,
+        24,
+        290,
+        13,
+        bone,
+        w: FontWeight.w800,
+        ls: 1.5,
+        maxW: 312, //
+      ),
+      _t('EL DOLOR PASA, EL PR QUEDA', 24, 340, 22, bone, disp: true),
+      ..._wLogo(306, 414),
+    ];
+  }
+
+  List<Widget> _weekBars() {
+    final d = data.dailyKg.length == 7 ? data.dailyKg : List.filled(7, 0.0);
+    final top = d.fold<double>(0, math.max);
+    return [
+      _t('MI SEMANA', 24, 80, 30, bone, disp: true),
+      _t('S${data.weekNo}', 336, 80, 14, _v, w: FontWeight.w800, ls: 2, end: true),
+      for (var i = 0; i < 7; i++) ...[
+        if (d[i] > 0 && top > 0)
+          _rect(34 + 44.0 * i, 300 - 150.4 * d[i] / top, 30, 150.4 * d[i] / top, 6, _v)
+        else
+          _rect(34 + 44.0 * i, 294, 30, 6, 3, null, border: bone, bw: 1.5),
+        _t(_letters[i], 49 + 44.0 * i, 322, 12, bone, w: FontWeight.w800, mid: true),
+      ],
+      _t(_weekStat.$1, 24, 384, 44, _v, disp: true, maxW: 170),
+      _t(_weekStat.$2, 24, 404, 9, bone, w: FontWeight.w800, ls: 1.5, maxW: 170),
+      if (showWeight) ...[
+        _t('${data.weekSessions}', 200, 384, 44, bone, disp: true),
+        _t(l.stSessions.toUpperCase(), 200, 404, 9, bone, w: FontWeight.w800, ls: 1.5),
+      ],
+      ..._wLogo(306, 420),
+    ];
+  }
+
+  List<Widget> _list22() => [
+    _t(_title, 24, 70, 32, bone, disp: true, maxW: 312),
+    _rect(24, 84, 80, 6, 3, _v),
+    for (final (i, e) in w.lines.take(5).indexed) ...[
+      _t(
+        '${e.name} ${e.sets}×${e.reps}',
+        24,
+        136 + 48.0 * i,
+        16,
+        bone,
+        w: FontWeight.w700,
+        maxW: showWeight ? 220 : 312,
+      ),
+      if (showWeight) _t('${_kgNum(e.kg)} kg', 336, 136 + 48.0 * i, 24, _v, disp: true, end: true),
+    ],
+    _t('${_mainStat.$1} ${_mainStat.$2}', 24, 400, 13, _v, w: FontWeight.w800, ls: 1.5, maxW: 270),
+    ..._wLogo(306, 414),
+  ];
+
+  List<Widget> _minimal22() => [
+    _t(_mainStat.$1, 180, 180, 96, bone, disp: true, mid: true, maxW: 320),
+    _t(_mainStat.$2, 180, 210, 12, _v, w: FontWeight.w800, ls: 3, mid: true),
+    _rect(150, 228, 60, 6, 3, _v),
+    _t('HOY NO SE NEGOCIA.', 180, 290, 22, bone, disp: true, mid: true),
+    ..._wLogo(168, 370, c: _v, text: false),
+  ];
 
   // ---------- textos comunes ----------
   String get _kilos => thousands(w.volumeKg);
@@ -994,8 +1326,9 @@ class _Ribbons extends CustomPainter {
 
 /// Círculo punteado interior del sello PR (F20-16).
 class _Dashed extends CustomPainter {
-  _Dashed(this.c);
+  _Dashed(this.c, {this.w = 1.5, this.dash = 4, this.gap = 6});
   final Color c;
+  final double w, dash, gap;
   @override
   void paint(Canvas canvas, Size size) {
     final r = size.width / 2;
@@ -1003,9 +1336,7 @@ class _Dashed extends CustomPainter {
     final paint = Paint()
       ..color = c
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    const dash = 4.0;
-    const gap = 6.0;
+      ..strokeWidth = w;
     final n = (2 * math.pi * r / (dash + gap)).floor();
     for (var i = 0; i < n; i++) {
       final a = i * 2 * math.pi / n;
@@ -1015,4 +1346,31 @@ class _Dashed extends CustomPainter {
 
   @override
   bool shouldRepaint(_Dashed o) => o.c != c;
+}
+
+/// W del logo F22: `l6 22 l6-14 l6 14 l6-22`, trazo 4, inglete (desde x+2, y+2).
+class _W22 extends CustomPainter {
+  _W22(this.c);
+  final Color c;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Path()
+      ..moveTo(2, 2)
+      ..relativeLineTo(6, 22)
+      ..relativeLineTo(6, -14)
+      ..relativeLineTo(6, 14)
+      ..relativeLineTo(6, -22);
+    canvas.drawPath(
+      p,
+      Paint()
+        ..color = c
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4
+        ..strokeJoin = StrokeJoin.miter
+        ..strokeCap = StrokeCap.square,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_W22 o) => o.c != c;
 }
