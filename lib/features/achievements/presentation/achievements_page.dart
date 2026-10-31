@@ -91,72 +91,198 @@ class _Featured extends StatelessWidget {
   final Achievement a;
   final bool last;
 
+  static const _mo = [
+    'ENE',
+    'FEB',
+    'MAR',
+    'ABR',
+    'MAY',
+    'JUN',
+    'JUL',
+    'AGO',
+    'SEP',
+    'OCT',
+    'NOV',
+    'DIC',
+  ];
+
   @override
   Widget build(BuildContext context) {
     final c = context.sq;
     final l = AppLocalizations.of(context);
     final ink = c.textOnAccent;
-    return Container(
-      height: 150,
-      decoration: BoxDecoration(
-        color: last ? c.accent : c.bgElevated,
-        borderRadius: BorderRadius.circular(22),
-        border: last ? null : Border.all(color: c.borderSubtle),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
-        child: Stack(
-          children: [
-            if (last)
-              const Positioned.fill(
-                child: CustomPaint(
-                  painter: SqDiagonalPanel(
-                    color: SqPalette.volt600,
-                    topInset: 116,
-                    bottomInset: 176,
-                    corner: 22,
+    final fg = last ? ink : c.textPrimary;
+    final at = a.unlockedAt;
+    final caps = context.sqType.caps.copyWith(color: last ? ink : c.accent);
+    // F21-01: título máx. 214 px y 2 líneas (se encoge si hace falta); la W va recortada
+    // al borde derecho, SIEMPRE detrás del texto.
+    return Semantics(
+      container: true,
+      label: '${last ? l.lastAchievement : l.nextAchievement}. ${a.title}. ${a.description}',
+      child: ExcludeSemantics(
+        child: Container(
+          key: const Key('ach-featured'),
+          height: 150,
+          decoration: BoxDecoration(
+            color: last ? c.accent : c.bgElevated,
+            borderRadius: BorderRadius.circular(22),
+            border: last ? null : Border.all(color: c.borderSubtle),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(22),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _CroppedW(last ? const Color(0x1F000000) : c.bgRaised),
                   ),
                 ),
-              ),
-            Positioned(
-              right: 20,
-              top: 32,
-              child: SqMark(width: 80, color: last ? ink : c.bgRaised),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(last ? l.lastAchievement : l.nextAchievement, style: caps),
+                          ),
+                          if (last && at != null)
+                            Text(
+                              '${at.day.toString().padLeft(2, '0')} ${_mo[at.month - 1]}',
+                              style: context.sqType.bodyM.copyWith(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: ink,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: FitTitle(
+                            a.title.toUpperCase(),
+                            style: context.sqType.displayXl.copyWith(
+                              fontSize: 40,
+                              height: 0.92,
+                              color: fg,
+                            ),
+                            maxWidth: 214,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        a.description,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.sqType.bodyM.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: last ? ink : c.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    last ? l.lastAchievement : l.nextAchievement,
-                    style: context.sqType.caps.copyWith(color: last ? ink : c.accent),
-                  ),
-                  const Spacer(),
-                  Text(
-                    a.title,
-                    style: context.sqType.displayXl.copyWith(
-                      fontSize: 54,
-                      height: 0.95,
-                      color: last ? ink : c.textPrimary,
-                    ),
-                  ),
-                  Text(
-                    a.description,
-                    style: context.sqType.bodyM.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: last ? ink : c.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// Título que cabe en [maxWidth] y [maxLines]: baja el tamaño de 2 en 2 hasta [minSize].
+class FitTitle extends StatelessWidget {
+  const FitTitle(
+    this.text, {
+    super.key,
+    required this.style,
+    required this.maxWidth,
+    this.maxLines = 2,
+    this.minSize = 24,
+  });
+  final String text;
+  final TextStyle style;
+  final double maxWidth;
+  final int maxLines;
+  final double minSize;
+
+  static double fit(
+    String text,
+    TextStyle style,
+    double maxWidth,
+    int maxLines,
+    double minSize,
+    TextScaler scaler,
+  ) {
+    var size = style.fontSize ?? 40;
+    while (size > minSize) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: style.copyWith(fontSize: size),
+        ),
+        maxLines: maxLines,
+        textDirection: TextDirection.ltr,
+        textScaler: scaler,
+      )..layout(maxWidth: maxWidth);
+      final over = tp.didExceedMaxLines || tp.width > maxWidth + .5;
+      tp.dispose();
+      if (!over) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final size = fit(text, style, maxWidth, maxLines, minSize, scaler);
+    return SizedBox(
+      width: maxWidth,
+      child: Text(
+        text,
+        maxLines: maxLines,
+        overflow: TextOverflow.ellipsis,
+        style: style.copyWith(fontSize: size),
+      ),
+    );
+  }
+}
+
+/// La W del logo como trazo, recortada por el borde derecho de la tarjeta (F21-01).
+class _CroppedW extends CustomPainter {
+  const _CroppedW(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Coordenadas del Figma (tarjeta 342×150): empieza en x=258, y=40.
+    final sx = size.width / 342;
+    const x0 = 258.0, y0 = 40.0, step = 27.6;
+    final p = Path()
+      ..moveTo(x0 * sx, y0)
+      ..lineTo((x0 + step) * sx, y0 + 101.2)
+      ..lineTo((x0 + step * 2) * sx, y0 + 36.8)
+      ..lineTo((x0 + step * 3) * sx, y0 + 101.2)
+      ..lineTo((x0 + step * 4) * sx, y0);
+    canvas.drawPath(
+      p,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 18
+        ..strokeJoin = StrokeJoin.miter
+        ..strokeCap = StrokeCap.square,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_CroppedW old) => old.color != color;
 }
 
 class _Badge extends StatelessWidget {
