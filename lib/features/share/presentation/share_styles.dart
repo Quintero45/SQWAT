@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:sqwat/core/brand/sqwat_mark.dart';
 
 import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/sq_body.dart';
@@ -196,14 +197,28 @@ class StyleArt extends StatelessWidget {
   Color get _v => _a;
   String get _vHex => ink == ShareInk.volt ? '#C6FF3D' : '#F2F5EF';
 
-  /// W + "SQWAT" a la izquierda de la W (texto alineado al final en x-6).
+  /// Isotipo oficial + "SQWAT" (mismo orden que la pantalla de compartir negra).
+  /// A la derecha termina donde terminaba la W del Figma (x+26); centrado si x < 250.
   List<Widget> _wLogo(double x, double y, {Color c = bone, bool text = true}) => [
-    Positioned(
-      left: x - 2,
-      top: y - 2,
-      child: CustomPaint(size: const Size(28, 26), painter: _W22(c)),
-    ),
-    if (text) _t('SQWAT', x - 6, y + 16, 11, c, disp: true, end: true),
+    if (!text)
+      Positioned(
+        left: x - 2,
+        top: y,
+        child: SqwatMark(width: 28, color: c),
+      )
+    else if (x < 250)
+      Positioned(
+        left: 0,
+        right: 0,
+        top: y,
+        child: Center(child: SqwatLockup(markWidth: 26, color: c)),
+      )
+    else
+      Positioned(
+        right: 360 - (x + 26),
+        top: y,
+        child: SqwatLockup(markWidth: 26, color: c),
+      ),
   ];
 
   List<Widget> _phrase(List<String> lines, double y0, double size, Color c) {
@@ -774,11 +789,7 @@ class StyleArt extends StatelessWidget {
 
   // ---------- F20-10 ----------
   List<Widget> _pngStat() => [
-    Positioned(
-      left: 24,
-      top: 40,
-      child: CustomPaint(size: const Size(40, 36), painter: _Wm(_a, 1.2)),
-    ),
+    Positioned(left: 24, top: 40, child: SqwatMark(width: 40, color: _a)),
     _t(_dateShort, 336, 64, 12, bone, w: FontWeight.w800, end: true),
     _t(_weekStat.$1, 180, 270, 104, _a, disp: true, mid: true, maxW: 330),
     _t(
@@ -1263,33 +1274,6 @@ class _SilPainter extends CustomPainter {
   bool shouldRepaint(_SilPainter o) => o.heat != heat || o.stroke != stroke || o.fill != fill;
 }
 
-/// W del logo como trazo (F20-10).
-class _Wm extends CustomPainter {
-  _Wm(this.c, this.s);
-  final Color c;
-  final double s;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Path()
-      ..moveTo(0, 0)
-      ..relativeLineTo(8 * s, 30 * s)
-      ..relativeLineTo(8 * s, -20 * s)
-      ..relativeLineTo(8 * s, 20 * s)
-      ..relativeLineTo(8 * s, -30 * s);
-    canvas.drawPath(
-      p,
-      Paint()
-        ..color = c
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5 * s
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_Wm o) => o.c != c;
-}
-
 /// Cintas de la medalla (F20-15).
 class _Ribbons extends CustomPainter {
   _Ribbons(this.c);
@@ -1346,31 +1330,4 @@ class _Dashed extends CustomPainter {
 
   @override
   bool shouldRepaint(_Dashed o) => o.c != c;
-}
-
-/// W del logo F22: `l6 22 l6-14 l6 14 l6-22`, trazo 4, inglete (desde x+2, y+2).
-class _W22 extends CustomPainter {
-  _W22(this.c);
-  final Color c;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Path()
-      ..moveTo(2, 2)
-      ..relativeLineTo(6, 22)
-      ..relativeLineTo(6, -14)
-      ..relativeLineTo(6, 14)
-      ..relativeLineTo(6, -22);
-    canvas.drawPath(
-      p,
-      Paint()
-        ..color = c
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
-        ..strokeJoin = StrokeJoin.miter
-        ..strokeCap = StrokeCap.square,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_W22 o) => o.c != c;
 }

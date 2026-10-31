@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:sqwat/core/brand/sqwat_mark.dart';
 
 import '../../app/theme/sqwat_theme.dart';
 
@@ -128,6 +129,5 @@ class SqMark extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) =>
-      SqArtwork(SqArt.logoMark, width: width, height: width * 86 / 110.5, color: color);
+  Widget build(BuildContext context) => SqwatMark(width: width, color: color);
 }

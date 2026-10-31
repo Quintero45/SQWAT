@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:sqwat/core/brand/sqwat_mark.dart';
 
 import '../../../core/l10n/labels.dart';
 import '../../../l10n/gen/app_localizations.dart';
@@ -217,9 +218,9 @@ class ShareArt extends StatelessWidget {
     ];
     return [
       Positioned(
-        left: 330,
-        top: 324 + dy,
-        child: CustomPaint(size: const Size(546, 420), painter: _Logo(p.fg, 2.1)),
+        left: 330 + 29.8 * 2.1,
+        top: 324 + 22 * 2.1 + dy,
+        child: SqwatMark(width: 200 * 2.1, color: p.fg),
       ),
       _at(w.title.toUpperCase(), _disp(92, p.fg), center: true, baseline: 837.7 + dy),
       _at(
@@ -259,7 +260,12 @@ class ShareArt extends StatelessWidget {
     final size = FitTitleSize.fit(title, _disp(168, fg), 900, 2, 96);
     final lines = FitTitleSize.lines(title, _disp(size, fg), 900);
     return [
-      Positioned.fill(child: CustomPaint(painter: _ArtW(fg.withValues(alpha: 0.07), 3, dy))),
+      // Isotipo oficial de fondo donde iba la W del Figma (230,250 → 422×426 con trazo).
+      Positioned(
+        left: 215 * 3,
+        top: 235 * 3 + dy,
+        child: SqwatMark(width: 222 * 3, color: fg.withValues(alpha: 0.07)),
+      ),
       _at('SQWAT', _disp(66, fg), x: 72, baseline: 144 + dy),
       if (d != null)
         _at(
@@ -367,9 +373,9 @@ class ShareArt extends StatelessWidget {
     final y = h - 1350;
     return [
       Positioned(
-        left: 60,
-        top: 1200 + y,
-        child: CustomPaint(size: const Size(104, 80), painter: _Logo(p.logo, 0.4)),
+        left: 60 + 29.8 * 0.4,
+        top: 1200 + 22 * 0.4 + y,
+        child: SqwatMark(width: 80, color: p.logo),
       ),
       _at('SQWAT', _disp(54, p.fg), x: 161, baseline: 1264.2 + y),
       _at('Drop low. Stand tall.', _body(28, p.sub), right: 1018, baseline: 1259.6 + y),
@@ -558,26 +564,6 @@ class _Poly extends CustomPainter {
   bool shouldRepaint(_Poly old) => old.color != color || old.points != points;
 }
 
-/// Símbolo W de SQWAT (mismo polígono que el Figma).
-class _Logo extends CustomPainter {
-  _Logo(this.color, this.scale);
-  final Color color;
-  final double scale;
-  static const _pts = [
-    Offset(29.8, 22), Offset(81.8, 22), Offset(83.9, 112), Offset(123.4, 58), //
-    Offset(143.9, 112), Offset(177.8, 22), Offset(229.8, 22), Offset(162.2, 178),
-    Offset(116.2, 178), Offset(107.9, 146), Offset(88.2, 178), Offset(42.2, 178),
-  ];
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(scale);
-    canvas.drawPath(Path()..addPolygon(_pts, true), Paint()..color = color);
-  }
-
-  @override
-  bool shouldRepaint(_Logo old) => old.color != color;
-}
-
 class _PicturePainter extends CustomPainter {
   _PicturePainter(this.picture, this.scale);
   final ui.Picture picture;
@@ -593,36 +579,6 @@ class _PicturePainter extends CustomPainter {
 }
 
 String _pad2(int n) => n.toString().padLeft(2, '0');
-
-/// La W del logo como trazo (F21-02): en coordenadas del Figma 360×450 × [k].
-class _ArtW extends CustomPainter {
-  const _ArtW(this.color, this.k, this.dy);
-  final Color color;
-  final double k;
-  final double dy;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Path()
-      ..moveTo(230 * k, 250 * k + dy)
-      ..relativeLineTo(48 * k, 176 * k)
-      ..relativeLineTo(48 * k, -112 * k)
-      ..relativeLineTo(48 * k, 112 * k)
-      ..relativeLineTo(48 * k, -176 * k);
-    canvas.drawPath(
-      p,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 30 * k
-        ..strokeJoin = StrokeJoin.miter
-        ..strokeCap = StrokeCap.square,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_ArtW old) => old.color != color || old.dy != dy;
-}
 
 /// Tamaño y cortes de un título que debe caber en N líneas (sin depender del árbol).
 abstract final class FitTitleSize {

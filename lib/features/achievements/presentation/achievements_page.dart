@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sqwat/core/brand/sqwat_mark.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -132,9 +133,22 @@ class _Featured extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             child: Stack(
               children: [
+                // Isotipo oficial recortado por el borde derecho (F21-01: x=258/342, y=40).
                 Positioned.fill(
-                  child: CustomPaint(
-                    painter: _CroppedW(last ? const Color(0x1F000000) : c.bgRaised),
+                  child: LayoutBuilder(
+                    builder: (_, k) => Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned(
+                          left: k.maxWidth * 249 / 342,
+                          top: 31,
+                          child: SqwatMark(
+                            width: 128,
+                            color: last ? const Color(0x1F000000) : c.bgRaised,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 Padding(
@@ -252,37 +266,6 @@ class FitTitle extends StatelessWidget {
       ),
     );
   }
-}
-
-/// La W del logo como trazo, recortada por el borde derecho de la tarjeta (F21-01).
-class _CroppedW extends CustomPainter {
-  const _CroppedW(this.color);
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Coordenadas del Figma (tarjeta 342×150): empieza en x=258, y=40.
-    final sx = size.width / 342;
-    const x0 = 258.0, y0 = 40.0, step = 27.6;
-    final p = Path()
-      ..moveTo(x0 * sx, y0)
-      ..lineTo((x0 + step) * sx, y0 + 101.2)
-      ..lineTo((x0 + step * 2) * sx, y0 + 36.8)
-      ..lineTo((x0 + step * 3) * sx, y0 + 101.2)
-      ..lineTo((x0 + step * 4) * sx, y0);
-    canvas.drawPath(
-      p,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 18
-        ..strokeJoin = StrokeJoin.miter
-        ..strokeCap = StrokeCap.square,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_CroppedW old) => old.color != color;
 }
 
 class _Badge extends StatelessWidget {
