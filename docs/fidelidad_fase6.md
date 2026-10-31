@@ -42,3 +42,7 @@ Fuente: `brand/sqwat/fase6_figma/` (F21-01…10, F22-01…24, `body_front.svg`, 
   - Arreglo en el test: misma fecha para las dos rutinas.
 - **F17-01:** la sesión del test empezaba con el reloj real, así que el cronómetro marcaba 0:00 o 0:01. Ahora usa el reloj fijo de la captura (también `RestTimer.clock`).
 - **F17-01/08/11 (6.8c):** el cronómetro del logger leía `RestTimer.clock` con el reloj real; en la PC el test no tenía el reloj fijo sincronizado. Arreglado y verificado: suite completa 385/385 y capturas 117/117 en verde.
+
+## Fase 6.1 · Marca
+- **Desviación decidida:** en los F22 el Figma tenía "SQWAT" a la izquierda de una W de trazo. Ahora va el isotipo oficial seguido de "SQWAT", igual que la pantalla de compartir negra; termina en el mismo borde derecho (o centrado donde el diseño lo centraba).
+- Las plantillas F20 que solo llevan el texto "SQWAT" se dejaron así (wordmark sin isotipo, como el diseño).

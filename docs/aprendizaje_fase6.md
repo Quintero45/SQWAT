@@ -33,3 +33,9 @@
 
 ## Pendientes
 - Ningún golden inestable conocido al cerrar la fase (2 corridas seguidas en verde). Si alguno vuelve a fallar a veces, buscar primero `DateTime.now` en la pantalla.
+
+## Fase 6.1 · La marca tiene UNA sola fuente de verdad
+- **Qué pasó:** varias plantillas dibujaban su propia W como un trazo fino (`_W22` en los 24 F22, `_Wm` en F20-10, `_ArtW` en el arte de logro F21-02, `_CroppedW` en la tarjeta de Logros F21-01) y otra copia del polígono (`_Logo`) vivía en la pantalla de compartir negra. El Figma usaba un trazo como marcador y lo copiamos tal cual: **no era nuestra W**.
+- **Arreglo:** `lib/core/brand/sqwat_mark.dart` es la única fuente: `SqwatMark` (polígono del símbolo oficial, relleno, sin trazos, tamaño y color por parámetro) y `SqwatLockup` (W + "SQWAT" en Barlow Condensed 900 itálica, mismas proporciones que la pantalla de compartir negra). `SqMark` delega en `SqwatMark`.
+- **Candado:** `test/core/sqwat_mark_test.dart` comprueba que el polígono es el de `logo_mark.svg`, que ningún otro `CustomPainter` dibuja una W y que las plantillas transparentes solo usan `SqwatMark`.
+- **Lección:** la identidad nunca se redibuja a mano desde una maqueta; si el diseño trae un marcador, se sustituye por el componente de marca.
