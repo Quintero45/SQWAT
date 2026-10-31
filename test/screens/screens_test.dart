@@ -23,6 +23,7 @@ import 'package:sqwat/features/library/presentation/exercise_sheet_widgets.dart'
 import 'package:sqwat/features/plans/data/plan_repository.dart';
 import 'package:sqwat/features/routines/data/routine_repository.dart';
 import 'package:sqwat/features/share/application/share_image_service.dart';
+import 'package:sqwat/features/workout/application/rest_timer.dart';
 import 'package:sqwat/features/workout/data/workout_repository.dart';
 import 'package:sqwat/l10n/gen/app_localizations_es.dart';
 
@@ -73,6 +74,10 @@ void main() {
     var location = location0;
     // Fecha fija (martes 27 oct, como el Figma): las capturas no cambian de un día a otro.
     now ??= DateTime(2026, 10, 27, 10);
+    // Cronómetro del entreno con el mismo reloj fijo: 0:00 siempre (F17-01/F17-11).
+    final fixed = now;
+    RestTimer.clock = () => fixed;
+    addTearDown(() => RestTimer.clock = DateTime.now);
     final db = await seededDb(t, onboarded: onboarded);
     // Mapas corporales ya leídos: la captura no depende del orden de los tests.
     await t.runAsync(() => BodyMap.preload(rootBundle));
@@ -668,7 +673,7 @@ void main() {
         now: now,
         before: (db) async {
           await seedBench(db);
-          return Routes.workout(await WorkoutRepository(db).start('pe'));
+          return Routes.workout(await WorkoutRepository(db, clock: () => now).start('pe'));
         },
       );
     });
