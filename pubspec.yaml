@@ -2,7 +2,7 @@ name: sqwat
 description: "SQWAT - app de gym y fitness. Baja hondo, sube fuerte."
 publish_to: 'none'
 
-version: 0.5.0+6
+version: 0.6.0+7
 
 environment:
   sdk: ^3.10.7
