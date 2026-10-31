@@ -13,7 +13,8 @@
     <TextView android:id="@+id/w_meta" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="5 ej · 45 min" android:textColor="#8FA597" android:textSize="11sp"
         android:fontFamily="@font/sq_semi"/>
-    <View android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
+    <!-- Espaciador: FrameLayout, NO View (RemoteViews no infla android.view.View). -->
+    <FrameLayout android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
     <LinearLayout android:id="@+id/w_start" android:layout_width="match_parent" android:layout_height="40dp"
         android:orientation="horizontal" android:gravity="center" android:background="@drawable/sq_n_btn_volt">
         <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/sq_play"/>

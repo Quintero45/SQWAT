@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/core/db/app_database.dart';
@@ -35,5 +37,72 @@ void main() {
     expect((plan[1] as Map)['rest'], true);
     expect(p['active'], '');
     expect(p['streakBy'], {'2026-10-27': 12, '2026-10-28': 13, '2026-10-29': 0});
+  });
+
+  test('sin plan: el widget Hoy propone la misma rutina que la pantalla Hoy', () {
+    final p = WidgetPayload.build(
+      now: DateTime(2026, 10, 27),
+      l: l,
+      streak: 0,
+      trained: {},
+      daily: List.filled(7, 0),
+      weekKg: 0,
+      prevWeekKg: 0,
+      target: 4,
+      plan: const [],
+      routines: [(routine: r('a', 'Empuje A'), exerciseCount: 5, totalSets: 21)],
+    ).json;
+    expect(p['plan'], isEmpty);
+    expect(p['fallback'], {'id': 'a', 'name': 'EMPUJE A', 'meta': '5 ej · 46 min'});
+  });
+
+  test('sin rutinas: no hay fallback (ENTRENO LIBRE)', () {
+    final p = WidgetPayload.build(
+      now: DateTime(2026, 10, 27),
+      l: l,
+      streak: 0,
+      trained: {},
+      daily: List.filled(7, 0),
+      weekKg: 0,
+      prevWeekKg: 0,
+      target: 4,
+      plan: const [],
+      routines: const [],
+    ).json;
+    expect(p.containsKey('fallback'), isFalse);
+  });
+
+  // Causa raíz del widget "Hoy" en el teléfono: un <View> en el layout. RemoteViews solo
+  // infla las clases marcadas @RemoteView; con otra, el launcher muestra "No se puede cargar".
+  test('layouts de widgets: solo clases permitidas por RemoteViews', () {
+    const ok = {
+      'LinearLayout',
+      'FrameLayout',
+      'RelativeLayout',
+      'GridLayout',
+      'TextView',
+      'ImageView',
+      'Button',
+      'ImageButton',
+      'ProgressBar',
+      'Chronometer',
+      'ViewFlipper',
+      'ListView',
+      'GridView',
+      'StackView',
+      'AdapterViewFlipper',
+      'ViewStub',
+      'AnalogClock',
+      'TextClock',
+    };
+    final files = Directory('android/app/src/main/res/layout').listSync().whereType<File>().where(
+      (f) => f.path.split(Platform.pathSeparator).last.startsWith('sq_w_'),
+    );
+    expect(files, isNotEmpty);
+    for (final f in files) {
+      for (final m in RegExp(r'<([A-Za-z][\w.]*)').allMatches(f.readAsStringSync())) {
+        expect(ok, contains(m.group(1)), reason: '${f.path}: <${m.group(1)}>');
+      }
+    }
   });
 }

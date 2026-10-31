@@ -81,6 +81,16 @@ class WidgetPayload {
             },
           },
       ],
+      // Sin plan para un día, la pantalla Hoy propone la primera rutina: el widget igual.
+      if (routines.isNotEmpty)
+        'fallback': {
+          'id': routines.first.routine.id,
+          'name': routines.first.routine.name.toUpperCase(),
+          'meta': l.widgetMeta(
+            routines.first.exerciseCount,
+            (routines.first.totalSets * 130 / 60).round(),
+          ),
+        },
       'active': active?.id ?? '',
       if (active != null) ...{
         'activeName':

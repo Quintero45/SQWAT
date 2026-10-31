@@ -98,9 +98,10 @@ object SqWidgets {
         val v = RemoteViews(ctx.packageName, R.layout.sq_w_today)
         val d = data(ctx)
         val wd = weekday()
+        // Igual que la pantalla Hoy: sin fila de plan para hoy → primera rutina (fallback).
         val day = d?.optJSONArray("plan")?.let { a ->
             (0 until a.length()).map { a.getJSONObject(it) }.firstOrNull { it.optInt("wd") == wd }
-        }
+        } ?: d?.optJSONObject("fallback")
         val active = d?.optString("active").orEmpty()
         when {
             active.isNotEmpty() -> {
