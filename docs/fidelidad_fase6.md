@@ -40,4 +40,5 @@ Fuente: `brand/sqwat/fase6_figma/` (F21-01…10, F22-01…24, `body_front.svg`, 
 - **F03-02:** las dos rutinas se crean en el mismo segundo y `updated_at` se guarda en segundos. Si la creación cruzaba un segundo, el orden A/B cambiaba.
   - Arreglo en la app: desempate por nombre.
   - Arreglo en el test: misma fecha para las dos rutinas.
-- **F17-01:** la sesión del test empezaba con el reloj real, así que el cronómetro marcaba 0:00 o 0:01. Ahora usa el reloj fijo de la captura.
+- **F17-01:** la sesión del test empezaba con el reloj real, así que el cronómetro marcaba 0:00 o 0:01. Ahora usa el reloj fijo de la captura (también `RestTimer.clock`).
+- **F17-01/08/11 (6.8c):** el cronómetro del logger leía `RestTimer.clock` con el reloj real; en la PC el test no tenía el reloj fijo sincronizado. Arreglado y verificado: suite completa 385/385 y capturas 117/117 en verde.

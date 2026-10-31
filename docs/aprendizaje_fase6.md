@@ -30,3 +30,6 @@
 12. [ ] Elige "Racha compacta", cierra y vuelve a Compartir: **se abre ese estilo**.
 13. [ ] Tinta Bone en "Racha compacta": las casillas hechas son Bone con letra negra (nunca verde sobre verde).
 14. [ ] Pega un PNG sobre una foto en Historias: no tiene fondo.
+
+## Pendientes
+- Ningún golden inestable conocido al cerrar la fase (2 corridas seguidas en verde). Si alguno vuelve a fallar a veces, buscar primero `DateTime.now` en la pantalla.
