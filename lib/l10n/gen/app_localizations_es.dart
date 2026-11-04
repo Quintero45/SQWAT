@@ -3751,4 +3751,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stName_f22MinimalCentrado => 'Minimal centrado';
+
+  @override
+  String get equipCardio => 'Cardio';
+
+  @override
+  String get equipBand => 'Banda elástica';
 }

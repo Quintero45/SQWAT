@@ -6679,6 +6679,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Minimal centrado'**
   String get stName_f22MinimalCentrado;
+
+  /// No description provided for @equipCardio.
+  ///
+  /// In es, this message translates to:
+  /// **'Cardio'**
+  String get equipCardio;
+
+  /// No description provided for @equipBand.
+  ///
+  /// In es, this message translates to:
+  /// **'Banda elástica'**
+  String get equipBand;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -9,7 +9,7 @@ extension DomainLabels on AppLocalizations {
   ];
   static const equipment = [
     'barra', 'mancuerna', 'maquina', 'polea', 'peso_corporal', 'kettlebell', //
-    'banco', 'rack', 'barra_fija', 'paralelas',
+    'banco', 'rack', 'barra_fija', 'paralelas', 'cardio', 'banda',
   ];
 
   String muscle(String k) => switch (k) {
@@ -40,6 +40,8 @@ extension DomainLabels on AppLocalizations {
     'rack' => equipRack,
     'barra_fija' => equipPullupBar,
     'paralelas' => equipDipBars,
+    'cardio' => equipCardio,
+    'banda' => equipBand,
     _ => k,
   };
 

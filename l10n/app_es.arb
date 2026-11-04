@@ -2203,5 +2203,7 @@
   "stName_f22PrGrande": "PR grande",
   "stName_f22SemanaBarras": "Semana",
   "stName_f22ListaEjercicios": "Lista",
-  "stName_f22MinimalCentrado": "Minimal centrado"
+  "stName_f22MinimalCentrado": "Minimal centrado",
+  "equipCardio": "Cardio",
+  "equipBand": "Banda elástica"
 }

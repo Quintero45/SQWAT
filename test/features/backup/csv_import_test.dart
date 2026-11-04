@@ -84,7 +84,7 @@ void main() {
     expect(p.mapping['Bench Press (Barbell)'], 'bench_press');
     expect(p.mapping['Bicep Curl (Dumbbell)'], 'biceps_curl_bar');
     expect(p.mapping['Lat Pulldown (Cable)'], 'lat_pulldown');
-    expect(p.mapping['Sissy Squat'], isNull);
+    expect(p.mapping['Sissy Squat'], 'sissy_squat'); // Fase 7A: ya está en la biblioteca
     expect(p.sets.where((s) => s.type == 'warmup'), hasLength(60));
     expect(p.sets.firstWhere((s) => s.type == 'normal').rir, 2); // RPE 8
 
@@ -97,7 +97,7 @@ void main() {
     final custom = (await t.runAsync(
       () => (db.select(db.exercises)..where((e) => e.nameEs.equals('Sissy Squat'))).get(),
     ))!;
-    expect(custom.single.isCustom, isTrue);
+    expect(custom, isEmpty); // Fase 7A: se mapea a 'sissy_squat' de la biblioteca
     final prs = (await t.runAsync(
       () => (db.select(db.personalRecords)..where((x) => x.exerciseId.equals('squat_back'))).get(),
     ))!;
