@@ -5972,47 +5972,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla hack (máquina): ejercicio compuesto con la máquina que trabaja sobre todo los cuádriceps y también los glúteos, los aductores.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla guiada en una máquina con respaldo inclinado y hombreras: la espalda va apoyada en el carro y las piernas empujan una plataforma fija, lo que permite cargar el cuádriceps sin tener que equilibrar una barra.",
+    "purpose": "Acumular mucho trabajo de cuádriceps con la espalda protegida por el respaldo y un recorrido que la máquina mantiene estable.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Apoya toda la espalda y la cabeza en el respaldo, con las hombreras bien encajadas sobre los hombros.",
+     "Coloca los pies en el centro de la plataforma, a la anchura de la cadera y con las puntas ligeramente abiertas.",
+     "Quita los seguros girando las palancas laterales y estira las piernas sin bloquear del todo las rodillas.",
+     "Baja en dos o tres segundos dejando que las rodillas avancen por encima de los dedos mientras la cadera se mantiene pegada al respaldo.",
+     "Llega hasta que los muslos queden paralelos a la plataforma o un poco más abajo si tu espalda no se despega.",
+     "Empuja con todo el pie, sobre todo el talón y el medio pie, hasta casi extender y vuelve a poner los seguros al terminar la serie."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Mucho estímulo de cuádriceps con poca demanda de equilibrio",
+     "La espalda queda apoyada durante todo el recorrido",
+     "Permite llegar cerca del fallo con seguridad gracias a los seguros"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
-      "highlight": [
-       "rodillas"
-      ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
-     },
-     {
-      "title": "Talones despegados",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
+      "title": "Cadera que se despega del respaldo",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "Al final del descenso la pelvis rota y la zona lumbar se redondea contra el carro.",
+      "callout": "Baja solo hasta donde tu cadera siga pegada al respaldo."
+     },
+     {
+      "title": "Talones que se levantan",
+      "highlight": [
+       "pies"
+      ],
+      "why": "El peso pasa a los dedos y la rodilla recibe un empuje brusco al cambiar de dirección.",
+      "callout": "Sube los pies unos centímetros en la plataforma si los talones se despegan."
+     },
+     {
+      "title": "Rebote en el fondo",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Usar el rebote de la máquina quita tensión al músculo y golpea la articulación.",
+      "callout": "Haz una pausa breve abajo y sube con control."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Llena el pecho de aire antes de quitar los seguros, mantenlo mientras bajas y suéltalo poco a poco cuando hayas pasado la mitad de la subida.",
+    "frames": [],
+    "suits": "Personas que quieren piernas fuertes sin la técnica de la sentadilla libre, o que buscan rematar el cuádriceps tras el ejercicio principal.",
+    "adjust": "Pies bajos en la plataforma cargan más el cuádriceps y exigen más a la rodilla; pies altos reparten el trabajo hacia el glúteo. Ajusta la altura de las hombreras para que el cuerpo quede encajado sin encogerte.",
+    "cautions": {
+     "rodilla": "Es una carga alta para la rodilla: con molestia, sube los pies en la plataforma, recorta la profundidad y usa un peso con el que puedas bajar en tres segundos sin dolor."
+    },
+    "variants": [
+     "Más fácil: prensa de piernas con los pies a media altura.",
+     "Más difícil: hack con pausa de dos segundos abajo o con tempo de cuatro segundos en la bajada."
+    ]
    }
   },
   {
@@ -6045,47 +6056,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla péndulo: ejercicio compuesto con la máquina que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Máquina de sentadilla en la que el carro describe un arco como un péndulo: el respaldo acompaña al cuerpo hacia atrás y abajo, de modo que el torso se mantiene casi vertical y el cuádriceps trabaja con mucho recorrido.",
+    "purpose": "Llevar el cuádriceps a un estiramiento profundo con una trayectoria curva que resulta cómoda para muchas espaldas.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Ponte de espaldas al respaldo con las hombreras sobre los hombros y la espalda completamente apoyada.",
+     "Coloca los pies en la parte media o baja de la plataforma, separados al ancho de la cadera.",
+     "Libera el seguro y deja que el carro baje describiendo su arco mientras las rodillas avanzan hacia delante.",
+     "Desciende hasta que los glúteos queden cerca de los talones siempre que la pelvis no se separe del respaldo.",
+     "Empuja la plataforma con el pie entero y sigue el arco de la máquina hasta casi estirar las piernas.",
+     "Al acabar, vuelve a colocar el seguro antes de salir de la máquina."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Recorrido profundo con el torso protegido",
+     "Trayectoria curva que reduce la compresión sobre la espalda",
+     "Muy buen estímulo para la parte baja del cuádriceps"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Medias repeticiones",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Quedarse arriba recorta la parte del arco donde el cuádriceps más se estira.",
+      "callout": "Busca la profundidad completa que tu rodilla tolere sin dolor."
      },
      {
-      "title": "Talones despegados",
+      "title": "Empujar con los dedos",
       "highlight": [
        "pies"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
+      "why": "La rodilla se adelanta de golpe y aumenta la tensión en el tendón rotuliano.",
+      "callout": "Reparte la presión entre el talón y la planta."
      },
      {
-      "title": "Rebotar abajo",
+      "title": "Soltar la espalda del respaldo",
       "highlight": [
-       "lumbar"
+       "espalda"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "El torso se flexiona y el arco deja de ser estable.",
+      "callout": "Aprieta las hombreras con las manos y mantén la espalda pegada."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Toma aire arriba, bloquea el abdomen durante la bajada y suelta el aire de forma controlada al recorrer el último tercio de la subida.",
+    "frames": [],
+    "suits": "Intermedios que ya dominan la sentadilla guiada y quieren un estímulo de cuádriceps muy completo con el tronco apoyado.",
+    "adjust": "Cuanto más abajo coloques los pies, más avanzan las rodillas y más se aísla el cuádriceps. Si la máquina tiene topes de profundidad, úsalos para limitar el rango mientras aprendes.",
+    "cautions": {
+     "rodilla": "La rodilla se flexiona mucho bajo carga: si tienes molestias rotulianas, limita la bajada con el tope, sube los pies y evita el rebote."
+    },
+    "variants": [
+     "Más fácil: sentadilla hack con rango parcial.",
+     "Más difícil: péndulo con pausa abajo o con una repetición y media (bajar, subir a la mitad, volver a bajar y subir)."
+    ]
    }
   },
   {
@@ -6124,47 +6146,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla en Smith: ejercicio compuesto con la máquina que trabaja sobre todo los cuádriceps y también los glúteos, los aductores.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla con la barra guiada por los rieles de la máquina Smith: la barra solo sube y baja en línea recta, lo que te permite colocar los pies algo adelantados y centrarte en empujar sin preocuparte por el equilibrio.",
+    "purpose": "Trabajar cuádriceps y glúteos con carga externa y seguros a mano, ideal para aprender a empujar fuerte con poco riesgo de perder la barra.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Ajusta la barra a la altura de tus hombros y fija los topes de seguridad un poco por debajo de tu profundidad máxima.",
+     "Colócate debajo con la barra sobre los trapecios y los pies unos 15 a 20 cm por delante de la línea de la barra.",
+     "Desengancha la barra girando las muñecas y quédate con las rodillas casi estiradas.",
+     "Baja llevando la cadera atrás y abajo mientras el pecho se mantiene alto y las rodillas siguen la línea de los pies.",
+     "Detente cuando los muslos queden al menos paralelos al suelo y la espalda siga neutra.",
+     "Sube empujando el suelo hasta arriba y engancha la barra girando las muñecas al terminar."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Seguridad para entrenar sin compañero",
+     "Permite adelantar los pies y repartir la carga",
+     "Buena transición hacia la sentadilla con barra libre"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Pies justo debajo de la barra",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "En una guía vertical eso obliga a la rodilla a adelantarse mucho y a levantar los talones.",
+      "callout": "Adelanta los pies hasta que la tibia quede casi vertical en el fondo."
      },
      {
-      "title": "Talones despegados",
+      "title": "Topes mal colocados",
       "highlight": [
-       "pies"
+       "barra"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
+      "why": "Si están demasiado altos cortan el rango; si están muy bajos no te protegen.",
+      "callout": "Prueba la profundidad sin peso y deja los topes justo debajo."
      },
      {
-      "title": "Rebotar abajo",
+      "title": "Espalda que se redondea al fondo",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "Bajar más de lo que permite tu cadera traslada la carga a la zona lumbar.",
+      "callout": "Para un poco antes y mantén el abdomen apretado."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Inspira por la nariz antes de bajar, aguanta el aire con el abdomen firme y exhala al pasar el punto más difícil de la subida.",
+    "frames": [],
+    "suits": "Principiantes que aún no controlan la sentadilla libre y personas que entrenan solas y quieren seguros automáticos.",
+    "adjust": "Pies adelantados y más separados implican más glúteo y menos rodilla; pies más cerca de la vertical de la barra cargan más el cuádriceps. Un banco o un disco bajo los talones ayuda si tu tobillo es rígido.",
+    "cautions": {
+     "rodilla": "Carga alta en la rodilla: usa topes que limiten la profundidad y adelanta los pies para que la rodilla avance menos.",
+     "lumbar": "Carga media en la zona lumbar: mantén la barra sobre los trapecios y no bajes si notas que la pelvis se mete hacia dentro."
+    },
+    "variants": [
+     "Más fácil: sentadilla al cajón con peso corporal.",
+     "Más difícil: sentadilla trasera con barra libre o Smith con pausa abajo."
+    ]
    }
   },
   {
@@ -6197,47 +6231,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Prensa a una pierna: ejercicio compuesto con la máquina que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Prensa de piernas trabajando una sola pierna cada vez: la plataforma se empuja con un pie mientras el otro descansa en el suelo o en el borde, lo que revela y corrige diferencias de fuerza entre lados.",
+    "purpose": "Equilibrar la fuerza de ambas piernas y cargar el cuádriceps y el glúteo sin que la pierna fuerte compense.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Siéntate con la espalda y la cadera apoyadas por completo en el respaldo de la prensa.",
+     "Apoya un pie en el centro de la plataforma, alineado con la cadera y con la punta algo abierta.",
+     "Deja el otro pie apoyado en el suelo o sobre el borde inferior de la máquina, sin empujar con él.",
+     "Quita los seguros y baja la plataforma hasta que la rodilla quede cerca del pecho sin que la cadera se levante del asiento.",
+     "Empuja con el talón y el medio pie hasta casi extender la pierna, manteniendo la rodilla alineada con el pie.",
+     "Termina todas las repeticiones de un lado y repite con la otra pierna empezando por la más débil."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Detecta y corrige desequilibrios entre piernas",
+     "Gran estabilidad comparada con la zancada",
+     "Permite usar menos peso total con el mismo esfuerzo"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Rodilla que se va hacia dentro",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Al trabajar una sola pierna, el valgo aparece con facilidad y estresa el lateral de la rodilla.",
+      "callout": "Dirige la rodilla hacia el segundo dedo del pie en todo el recorrido."
      },
      {
-      "title": "Talones despegados",
+      "title": "Cadera que gira en el asiento",
       "highlight": [
-       "pies"
+       "cadera"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
+      "why": "La pelvis rota hacia el lado que trabaja y la zona lumbar se despega.",
+      "callout": "Sujeta las asas y mantén ambos glúteos apoyados."
      },
      {
-      "title": "Rebotar abajo",
+      "title": "Peso excesivo para un lado",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "Usar la carga de dos piernas obliga a recortar el rango y a redondear la espalda.",
+      "callout": "Empieza con algo menos de la mitad de tu peso habitual."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Coge aire mientras la plataforma baja y suéltalo a lo largo del empuje, sin quedarte en apnea durante toda la serie.",
+    "frames": [],
+    "suits": "Quien nota una pierna más débil, vuelve de una lesión de un lado o quiere trabajo unilateral sin la inestabilidad de una zancada.",
+    "adjust": "Colocar el pie más arriba en la plataforma pasa el trabajo al glúteo; más abajo aumenta la flexión de rodilla y el cuádriceps. Centra el pie respecto a tu cadera, no respecto al centro de la plataforma.",
+    "cautions": {
+     "rodilla": "Carga media: limita la bajada a unos 90 grados de rodilla si te molesta y sube el pie en la plataforma para reducir la tensión rotuliana."
+    },
+    "variants": [
+     "Más fácil: prensa a dos piernas con poco peso.",
+     "Más difícil: prensa a una pierna con pausa de dos segundos abajo o sentadilla búlgara."
+    ]
    }
   },
   {
@@ -6275,47 +6320,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Prensa pies altos (glúteo): ejercicio compuesto con la máquina que trabaja sobre todo los glúteos y también los isquiotibiales, los cuádriceps.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Prensa de piernas con los pies colocados en la parte alta de la plataforma: la rodilla se dobla menos y la cadera más, de modo que los glúteos y los isquiotibiales asumen buena parte del empuje.",
+    "purpose": "Cargar el glúteo con una máquina estable y reducir la flexión de rodilla respecto a la prensa clásica.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Siéntate con la espalda pegada al respaldo y sujeta las asas laterales.",
+     "Coloca los pies en el borde superior de la plataforma, a la anchura de los hombros y con las puntas un poco abiertas.",
+     "Quita los seguros y estira las piernas sin bloquear las rodillas.",
+     "Baja la plataforma llevando las rodillas hacia los hombros hasta que notes estiramiento en el glúteo.",
+     "Para antes de que el coxis se levante del asiento.",
+     "Empuja con los talones hasta arriba y aprieta los glúteos al final del recorrido."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Más trabajo de glúteo e isquiotibiales",
+     "Menor ángulo de rodilla que la prensa estándar",
+     "Fácil de cargar de forma progresiva"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
-      "highlight": [
-       "rodillas"
-      ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
-     },
-     {
-      "title": "Talones despegados",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
+      "title": "Coxis que se despega",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "La pelvis se enrolla y la zona lumbar se flexiona bajo carga.",
+      "callout": "Baja menos y sube el respaldo si la máquina lo permite."
+     },
+     {
+      "title": "Empujar con las puntas",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Con los pies altos, empujar con los dedos levanta el talón y pierdes el glúteo.",
+      "callout": "Siente el talón clavado durante todo el empuje."
+     },
+     {
+      "title": "Bloquear las rodillas arriba",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Extender de golpe deja el peso sobre la articulación.",
+      "callout": "Para justo antes de estirar del todo."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Inhala con calma durante la bajada y exhala empujando con los talones; mantén el abdomen apretado sobre todo en el fondo.",
+    "frames": [],
+    "suits": "Personas que quieren más glúteo en su rutina o que toleran mal la flexión profunda de rodilla.",
+    "adjust": "Más separación de pies y puntas abiertas añaden aductores; pies juntos y altos cargan más los isquiotibiales. Un respaldo más reclinado da más rango de cadera.",
+    "cautions": {
+     "rodilla": "Carga media: suele ser mejor tolerada que la prensa baja, pero evita bloquear y para si aparece dolor en la parte frontal.",
+     "lumbar": "Carga media: el riesgo está en el fondo, cuando la pelvis rueda; recorta el rango antes de que se despegue el coxis."
+    },
+    "variants": [
+     "Más fácil: puente de glúteo en el suelo.",
+     "Más difícil: hip thrust con barra o prensa pies altos a una pierna."
+    ]
    }
   },
   {
@@ -6348,47 +6405,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Prensa horizontal sentado: ejercicio compuesto con la máquina que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Prensa sentada en la que empujas una plataforma horizontal hacia delante y el asiento o la carga se desplaza: no levantas el peso contra la gravedad en vertical, por lo que la entrada y salida son muy sencillas.",
+    "purpose": "Aprender el patrón de empujar con las piernas con una máquina muy fácil de ajustar y de usar.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Ajusta el respaldo para que, con los pies en la plataforma, las rodillas queden dobladas a unos 90 grados.",
+     "Siéntate con la espalda apoyada y los pies en el centro de la plataforma, a la anchura de la cadera.",
+     "Sujeta las asas y empuja hasta casi extender las piernas sin bloquearlas.",
+     "Vuelve despacio dejando que las rodillas se doblen hacia el pecho.",
+     "Detén la vuelta cuando la cadera empiece a despegarse del asiento.",
+     "Repite manteniendo las rodillas apuntando en la misma dirección que los pies."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Muy fácil de aprender",
+     "Ajuste rápido para cualquier altura",
+     "Carga moderada en la espalda"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Asiento demasiado adelantado",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Empiezas con la rodilla muy flexionada y la primera repetición es la más dura para la articulación.",
+      "callout": "Ajusta el respaldo para empezar con unos 90 grados."
      },
      {
-      "title": "Talones despegados",
+      "title": "Separar la espalda",
       "highlight": [
-       "pies"
+       "espalda"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
+      "why": "Al empujar fuerte el tronco se adelanta y pierdes el apoyo.",
+      "callout": "Mantén hombros y cabeza contra el respaldo."
      },
      {
-      "title": "Rebotar abajo",
+      "title": "Volver de golpe",
       "highlight": [
-       "lumbar"
+       "rodillas"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "Dejar caer la carga hace que el peso choque al final.",
+      "callout": "Controla la vuelta en dos segundos."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Exhala mientras empujas la plataforma y toma aire cuando las rodillas se acercan al pecho.",
+    "frames": [],
+    "suits": "Principiantes, personas mayores o cualquiera que quiera un ejercicio de pierna seguro para empezar.",
+    "adjust": "Pies más altos y separados reparten el trabajo al glúteo; pies bajos y juntos se centran en el cuádriceps. Si la máquina tiene ajuste de rango, limítalo al principio.",
+    "cautions": {
+     "rodilla": "Carga media: mantén un rango cómodo, sin bajar más allá de 90 grados si notas dolor, y evita bloquear al extender."
+    },
+    "variants": [
+     "Más fácil: rango parcial con poco peso.",
+     "Más difícil: prensa inclinada de 45 grados o prensa horizontal a una pierna."
+    ]
    }
   },
   {
@@ -6421,47 +6489,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla en V (máquina): ejercicio compuesto con la máquina que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla en una máquina con plataforma inclinada y carro en forma de V: apoyas los hombros en almohadillas y el carro recorre una diagonal, lo que deja el torso más erguido que en la sentadilla libre.",
+    "purpose": "Cargar cuádriceps y glúteos con la trayectoria fija de la máquina y sin barra sobre la columna.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Colócate de espaldas al carro con las almohadillas sobre los hombros y las manos en las asas.",
+     "Pon los pies en el centro de la plataforma, a la anchura de la cadera y con las puntas algo abiertas.",
+     "Libera el seguro y empieza con las piernas casi extendidas.",
+     "Baja sentándote hacia atrás siguiendo la diagonal del carro hasta que los muslos queden paralelos a la plataforma.",
+     "Mantén el pecho alto y la espalda pegada a la almohadilla.",
+     "Sube empujando con todo el pie hasta casi bloquear y repite."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Torso erguido con poca carga axial directa",
+     "Recorrido guiado y repetible",
+     "Buen trabajo de cuádriceps y glúteo"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Encorvarse hacia delante",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Si los hombros se separan del carro, la carga se desplaza a la espalda.",
+      "callout": "Empuja las almohadillas hacia arriba con los hombros."
+     },
+     {
+      "title": "Rodillas que se cierran",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Al subir con esfuerzo las rodillas tienden a juntarse.",
+      "callout": "Piensa en abrir el suelo con los pies."
      },
      {
-      "title": "Talones despegados",
+      "title": "Profundidad irregular",
       "highlight": [
-       "pies"
+       "cadera"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "Cada repetición distinta impide medir el progreso y cambia la carga sobre la rodilla.",
+      "callout": "Marca una profundidad y respétala siempre."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Coge aire arriba, aguántalo bajando y suelta el aire cuando el carro haya pasado la mitad de la subida.",
+    "frames": [],
+    "suits": "Personas que buscan volumen de pierna con estabilidad y espalda cómoda, desde principiante avanzado en adelante.",
+    "adjust": "Colocar los pies más adelante desplaza el esfuerzo hacia el glúteo; más atrás y juntos aumenta el cuádriceps. Ajusta las almohadillas para que no presionen el cuello.",
+    "cautions": {
+     "rodilla": "Carga alta en la rodilla: limita la profundidad, adelanta los pies y elige un peso que puedas controlar sin dolor."
+    },
+    "variants": [
+     "Más fácil: prensa horizontal sentado.",
+     "Más difícil: sentadilla en V con pausa o con tempo lento en la bajada."
+    ]
    }
   },
   {
@@ -6494,47 +6573,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla con cinturón (belt squat): ejercicio compuesto con la máquina que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps con una opción amable para lesiones.",
+    "description": "Sentadilla con la carga colgada de un cinturón en la cadera: el peso tira hacia abajo desde la pelvis, así que las piernas trabajan duro mientras la columna y los hombros quedan libres de carga.",
+    "purpose": "Entrenar cuádriceps y glúteos con peso importante sin comprimir la columna.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Ajusta el cinturón a la cadera, con la cadena centrada entre las piernas.",
+     "Súbete a la plataforma con los pies algo más separados que la cadera y las puntas abiertas.",
+     "Sujeta las asas delanteras solo para equilibrarte y libera el seguro.",
+     "Baja llevando las rodillas hacia fuera y la cadera hacia abajo, manteniendo el tronco erguido.",
+     "Desciende hasta que los muslos queden al menos paralelos o algo más si la cadera lo permite.",
+     "Sube empujando el suelo y aprieta los glúteos al llegar arriba."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Carga en las piernas sin comprimir la columna",
+     "No exige movilidad de hombro",
+     "Permite mucho volumen con poca fatiga general"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Tirar de las asas",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "Ayudarte con los brazos quita trabajo a las piernas.",
+      "callout": "Las asas son solo para el equilibrio."
+     },
+     {
+      "title": "Cinturón mal colocado",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Si se sube a la cintura, la cadena tira de la zona lumbar.",
+      "callout": "Ajusta el cinturón sobre los huesos de la cadera."
+     },
+     {
+      "title": "Rodillas que se juntan",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
-     },
-     {
-      "title": "Talones despegados",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "Con la carga en la pelvis es fácil que las rodillas colapsen hacia dentro.",
+      "callout": "Empuja las rodillas hacia fuera en la subida."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Inspira al empezar a bajar, mantén el tronco firme y exhala al terminar la subida; con series largas, respira una vez por repetición.",
+    "frames": [],
+    "suits": "Personas con la espalda baja sensible, molestias de hombro que impiden sujetar una barra o que quieren volumen extra de pierna.",
+    "adjust": "Una postura más abierta y puntas hacia fuera añaden aductores y glúteo; pies más juntos aumentan el cuádriceps. Ajusta la longitud de la cadena para que el peso no toque el suelo en el fondo.",
+    "cautions": {
+     "rodilla": "Carga alta en la rodilla: reduce la profundidad y el peso si aparece dolor; la espalda queda libre, pero la rodilla sigue trabajando mucho."
+    },
+    "variants": [
+     "Más fácil: sentadilla goblet ligera.",
+     "Más difícil: belt squat con pausa o caminando con la carga (marcha con cinturón)."
+    ]
    }
   },
   {
@@ -6562,47 +6652,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Extensión de cuádriceps a una pierna: ejercicio de aislamiento con la máquina que trabaja sobre todo los cuádriceps.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Extensión de rodilla en máquina con una sola pierna: el rodillo se apoya sobre el tobillo y se eleva hasta estirar la rodilla, aislando el cuádriceps de un lado cada vez.",
+    "purpose": "Aislar el cuádriceps de cada pierna por separado para corregir diferencias o cuidar el lado más débil.",
     "steps": [
-     "Ajusta el asiento para que la rodilla quede alineada con el eje.",
-     "Coloca el rodillo sobre los tobillos.",
-     "Estira las piernas y aprieta un segundo arriba.",
-     "Baja despacio sin soltar la tensión."
+     "Ajusta el respaldo para que la rodilla quede alineada con el eje de giro de la máquina.",
+     "Coloca el rodillo justo por encima del tobillo de la pierna que vas a trabajar.",
+     "Sujeta las asas laterales y apoya bien la espalda.",
+     "Estira la rodilla en un segundo hasta casi bloquear y aprieta el cuádriceps arriba.",
+     "Baja en dos o tres segundos sin dejar que el peso choque.",
+     "Completa la serie y cambia de pierna."
     ],
     "benefits": [
-     "Aísla los cuádriceps",
-     "Fácil de aprender",
-     "Útil para sumar volumen"
+     "Aislamiento total del cuádriceps",
+     "Permite comparar fuerza entre piernas",
+     "Útil al final de la sesión de pierna"
     ],
     "mistakes": [
      {
-      "title": "Lanzar el peso",
+      "title": "Eje mal alineado",
       "highlight": [
        "rodillas"
       ],
-      "why": "El impulso quita tensión al músculo.",
-      "callout": "Sube en 1 s y baja en 2–3 s."
+      "why": "Si la rodilla no coincide con el eje, la articulación recibe fuerzas de cizalla.",
+      "callout": "Ajusta el respaldo antes de cargar peso."
      },
      {
       "title": "Levantar la cadera",
       "highlight": [
        "cadera"
       ],
-      "why": "Compensas con el cuerpo.",
-      "callout": "Quédate pegado al asiento."
+      "why": "Despegarse del asiento añade impulso y reduce el trabajo del músculo.",
+      "callout": "Sujeta las asas y mantén el glúteo apoyado."
      },
      {
-      "title": "Rango a medias",
+      "title": "Patada explosiva",
       "highlight": [
        "rodillas"
       ],
-      "why": "Pierdes estímulo.",
-      "callout": "Recorrido completo sin dolor."
+      "why": "Subir de golpe sobrecarga el tendón rotuliano.",
+      "callout": "Sube controlado y haz una pausa arriba."
      }
     ],
-    "breathing": "Exhala al estirar e inhala al bajar.",
-    "frames": []
+    "breathing": "Exhala mientras estiras la rodilla y vuelve a coger aire durante la bajada lenta.",
+    "frames": [],
+    "suits": "Quien rehabilita una rodilla con autorización, nota un cuádriceps más pequeño o quiere un aislamiento muy controlado.",
+    "adjust": "Un rodillo más cerca del tobillo da más palanca; más cerca de la espinilla lo hace más fácil. Limitar el rango a la mitad superior reduce la tensión sobre la rótula.",
+    "cautions": {
+     "rodilla": "Es una carga alta para la rodilla: con molestias, trabaja solo de 45 grados a la extensión, con poco peso y lento."
+    },
+    "variants": [
+     "Más fácil: contracción isométrica de cuádriceps tumbado.",
+     "Más difícil: extensión a una pierna con bajada de cuatro segundos."
+    ]
    }
   },
   {
@@ -6635,47 +6736,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Curl femoral sentado: ejercicio de aislamiento con la máquina que trabaja sobre todo los isquiotibiales y también las pantorrillas.",
-    "purpose": "Suma trabajo de calidad para los isquiotibiales y da variedad a tus rutinas.",
+    "description": "Curl femoral sentado en máquina: una almohadilla fija los muslos y otra se apoya detrás del tobillo; al doblar la rodilla tiras de ella hacia abajo con los isquiotibiales en posición alargada.",
+    "purpose": "Fortalecer los isquiotibiales con la cadera flexionada, una posición que los estira y los hace trabajar en rango largo.",
     "steps": [
-     "Ajusta la máquina para que la rodilla quede alineada con el eje.",
-     "Coloca el rodillo justo encima de los talones.",
-     "Dobla las rodillas llevando los talones hacia los glúteos.",
-     "Vuelve despacio hasta casi estirar."
+     "Ajusta el respaldo para que la rodilla coincida con el eje de la máquina.",
+     "Coloca la almohadilla inferior justo por encima del talón y baja la superior hasta fijar bien los muslos.",
+     "Sujeta las asas y apoya la espalda.",
+     "Dobla las rodillas tirando de la almohadilla hacia el asiento hasta el máximo que puedas.",
+     "Mantén un segundo la contracción con los pies en flexión hacia ti.",
+     "Vuelve en tres segundos hasta casi estirar las piernas sin perder la tensión."
     ],
     "benefits": [
-     "Fortalece los isquiotibiales",
-     "Protege la rodilla",
-     "Equilibra el trabajo de cuádriceps"
+     "Isquiotibiales fuertes en posición estirada",
+     "Ayuda a proteger la rodilla",
+     "Fácil de cargar y de controlar"
     ],
     "mistakes": [
      {
-      "title": "Levantar la cadera",
-      "highlight": [
-       "cadera"
-      ],
-      "why": "La lumbar toma el trabajo.",
-      "callout": "Cadera pegada al apoyo."
-     },
-     {
-      "title": "Bajar de golpe",
+      "title": "Almohadilla de muslos floja",
       "highlight": [
        "rodillas"
       ],
-      "why": "Pierdes la parte más útil.",
-      "callout": "Baja en 2–3 s."
+      "why": "Las piernas se levantan del asiento y el movimiento se vuelve inestable.",
+      "callout": "Baja la almohadilla hasta que quede firme."
      },
      {
-      "title": "Rodillo mal colocado",
+      "title": "Recorrido corto",
       "highlight": [
-       "pies"
+       "rodillas"
       ],
-      "why": "Molesta en el tendón de Aquiles.",
-      "callout": "Rodillo encima del talón, no en el tobillo."
+      "why": "Quedarse a medio camino reduce el estímulo en la fase más útil.",
+      "callout": "Lleva los talones lo más cerca posible del asiento."
+     },
+     {
+      "title": "Echarse hacia delante",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Separar el torso cambia el ángulo de cadera y añade impulso.",
+      "callout": "Mantén la espalda contra el respaldo."
      }
     ],
-    "breathing": "Exhala al doblar e inhala al volver.",
-    "frames": []
+    "breathing": "Suelta el aire mientras doblas las rodillas y toma aire en la vuelta lenta hacia la extensión.",
+    "frames": [],
+    "suits": "Cualquier nivel que quiera isquiotibiales fuertes, útiles para proteger la rodilla y mejorar la carrera.",
+    "adjust": "Puntas hacia ti (pie flexionado) ayudan a los gemelos; puntas estiradas aíslan más el isquiotibial. Girar ligeramente los pies hacia fuera enfatiza el bíceps femoral y hacia dentro los mediales.",
+    "cautions": {
+     "rodilla": "Carga media en la rodilla: evita bloquear al estirar y reduce el rango si notas dolor detrás de la rodilla."
+    },
+    "variants": [
+     "Más fácil: curl femoral con banda.",
+     "Más difícil: curl sentado con bajada de cuatro segundos o curl nórdico."
+    ]
    }
   },
   {
@@ -6708,47 +6820,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Curl femoral tumbado: ejercicio de aislamiento con la máquina que trabaja sobre todo los isquiotibiales y también las pantorrillas.",
-    "purpose": "Suma trabajo de calidad para los isquiotibiales y da variedad a tus rutinas.",
+    "description": "Curl femoral tumbado boca abajo en máquina: la almohadilla queda detrás de los tobillos y al doblar las rodillas la llevas hacia los glúteos con la cadera extendida.",
+    "purpose": "Trabajar los isquiotibiales en la parte final de su recorrido, donde más se contraen.",
     "steps": [
-     "Ajusta la máquina para que la rodilla quede alineada con el eje.",
-     "Coloca el rodillo justo encima de los talones.",
-     "Dobla las rodillas llevando los talones hacia los glúteos.",
-     "Vuelve despacio hasta casi estirar."
+     "Túmbate boca abajo con las rodillas justo por fuera del borde del banco y alineadas con el eje.",
+     "Coloca la almohadilla sobre la parte baja de las pantorrillas, por encima del talón.",
+     "Sujeta las asas y presiona la pelvis contra el banco.",
+     "Dobla las rodillas llevando la almohadilla hacia los glúteos.",
+     "Mantén un segundo arriba sin despegar la cadera.",
+     "Baja en tres segundos hasta casi estirar las piernas."
     ],
     "benefits": [
-     "Fortalece los isquiotibiales",
-     "Protege la rodilla",
-     "Equilibra el trabajo de cuádriceps"
+     "Contracción fuerte del isquiotibial",
+     "Complementa a los ejercicios de cadera",
+     "Buena opción para equilibrar cuádriceps e isquios"
     ],
     "mistakes": [
      {
-      "title": "Levantar la cadera",
+      "title": "Cadera que se levanta",
       "highlight": [
        "cadera"
       ],
-      "why": "La lumbar toma el trabajo.",
-      "callout": "Cadera pegada al apoyo."
+      "why": "Elevar la pelvis ayuda con el impulso y arquea la zona lumbar.",
+      "callout": "Aprieta el abdomen y empuja la pelvis contra el banco."
      },
      {
       "title": "Bajar de golpe",
       "highlight": [
        "rodillas"
       ],
-      "why": "Pierdes la parte más útil.",
-      "callout": "Baja en 2–3 s."
+      "why": "Dejar caer el peso desperdicia la fase excéntrica y tira de la rodilla.",
+      "callout": "Controla la bajada contando hasta tres."
      },
      {
-      "title": "Rodillo mal colocado",
+      "title": "Almohadilla sobre el talón de Aquiles",
       "highlight": [
        "pies"
       ],
-      "why": "Molesta en el tendón de Aquiles.",
-      "callout": "Rodillo encima del talón, no en el tobillo."
+      "why": "Presiona el tendón y resulta incómodo.",
+      "callout": "Colócala sobre la parte baja de la pantorrilla."
      }
     ],
-    "breathing": "Exhala al doblar e inhala al volver.",
-    "frames": []
+    "breathing": "Exhala al llevar los talones hacia los glúteos e inhala mientras la almohadilla vuelve.",
+    "frames": [],
+    "suits": "Todo el que quiera isquiotibiales fuertes; es un complemento clásico tras sentadilla o peso muerto.",
+    "adjust": "Con los pies en punta trabaja más el isquiotibial aislado; con el pie flexionado colaboran los gemelos. Las máquinas con banco en ángulo reducen el arqueo lumbar.",
+    "cautions": {
+     "rodilla": "Carga media: evita la hiperextensión al estirar y sube el ritmo solo si no hay dolor en la parte posterior de la rodilla."
+    },
+    "variants": [
+     "Más fácil: curl con deslizadores apoyando la espalda.",
+     "Más difícil: curl tumbado a una pierna o curl nórdico."
+    ]
    }
   },
   {
@@ -6776,47 +6899,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Curl femoral de pie a una pierna: ejercicio de aislamiento con la máquina que trabaja sobre todo los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los isquiotibiales y da variedad a tus rutinas.",
+    "description": "Curl femoral de pie a una pierna: con el muslo apoyado en una almohadilla vertical, doblas una rodilla tirando del rodillo hacia el glúteo mientras te apoyas en la otra pierna.",
+    "purpose": "Trabajar los isquiotibiales de cada pierna por separado, con una postura que no exige tumbarse.",
     "steps": [
-     "Ajusta la máquina para que la rodilla quede alineada con el eje.",
-     "Coloca el rodillo justo encima de los talones.",
-     "Dobla las rodillas llevando los talones hacia los glúteos.",
-     "Vuelve despacio hasta casi estirar."
+     "Ajusta la máquina para que la rodilla de trabajo quede a la altura del eje.",
+     "Apoya el muslo contra la almohadilla y coloca el rodillo detrás del tobillo.",
+     "Mantén la pierna de apoyo ligeramente flexionada y sujeta las asas.",
+     "Dobla la rodilla llevando el talón hacia el glúteo sin mover el muslo.",
+     "Mantén un segundo arriba con el abdomen firme.",
+     "Baja despacio hasta casi estirar y repite antes de cambiar de pierna."
     ],
     "benefits": [
-     "Fortalece los isquiotibiales",
-     "Protege la rodilla",
-     "Equilibra el trabajo de cuádriceps"
+     "Trabajo unilateral sin tumbarse",
+     "Fácil detectar diferencias entre piernas",
+     "Control fino del movimiento"
     ],
     "mistakes": [
      {
-      "title": "Levantar la cadera",
+      "title": "Mover el muslo",
       "highlight": [
        "cadera"
       ],
-      "why": "La lumbar toma el trabajo.",
-      "callout": "Cadera pegada al apoyo."
+      "why": "Si el muslo se separa de la almohadilla la cadera hace parte del trabajo.",
+      "callout": "Mantén el muslo quieto contra el apoyo."
      },
      {
-      "title": "Bajar de golpe",
+      "title": "Arquear la espalda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Inclinarse para levantar más peso carga la zona lumbar.",
+      "callout": "Mantén el tronco recto y el abdomen firme."
+     },
+     {
+      "title": "Pierna de apoyo bloqueada",
       "highlight": [
        "rodillas"
       ],
-      "why": "Pierdes la parte más útil.",
-      "callout": "Baja en 2–3 s."
-     },
-     {
-      "title": "Rodillo mal colocado",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Molesta en el tendón de Aquiles.",
-      "callout": "Rodillo encima del talón, no en el tobillo."
+      "why": "Una rodilla rígida dificulta mantener el equilibrio.",
+      "callout": "Dobla un poco la pierna de apoyo."
      }
     ],
-    "breathing": "Exhala al doblar e inhala al volver.",
-    "frames": []
+    "breathing": "Exhala mientras subes el talón y toma aire en la bajada; mantén una respiración regular durante toda la serie.",
+    "frames": [],
+    "suits": "Quien quiere corregir asimetrías o prefiere un curl sin presión en el abdomen.",
+    "adjust": "Si la máquina permite cambiar el ángulo de la almohadilla, más inclinada da más estiramiento. Girar el pie hacia fuera o hacia dentro cambia ligeramente qué parte del isquio trabaja más.",
+    "cautions": {
+     "rodilla": "Carga media: controla la extensión final para no hiperextender y usa poco peso si tienes molestias posteriores."
+    },
+    "variants": [
+     "Más fácil: curl femoral con banda de pie.",
+     "Más difícil: curl de pie con pausa de dos segundos arriba."
+    ]
    }
   },
   {
@@ -6849,47 +6983,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Curl nórdico: ejercicio de aislamiento con tu propio peso que trabaja sobre todo los isquiotibiales y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los isquiotibiales y da variedad a tus rutinas.",
+    "description": "Ejercicio de isquiotibiales con el propio peso: de rodillas, con los tobillos sujetos, dejas caer el cuerpo hacia delante lo más despacio posible frenando con la parte posterior del muslo.",
+    "purpose": "Desarrollar isquiotibiales muy fuertes en contracción excéntrica, la que más ayuda a prevenir desgarros.",
     "steps": [
-     "Ajusta la máquina para que la rodilla quede alineada con el eje.",
-     "Coloca el rodillo justo encima de los talones.",
-     "Dobla las rodillas llevando los talones hacia los glúteos.",
-     "Vuelve despacio hasta casi estirar."
+     "Arrodíllate sobre una colchoneta con los tobillos sujetos bajo un apoyo firme o por un compañero.",
+     "Alinea rodillas, cadera y hombros con el tronco recto y los brazos delante del pecho.",
+     "Inclínate hacia delante desde las rodillas sin doblar la cadera, frenando lo más lento posible.",
+     "Cuando ya no puedas frenar, cae controlando con las manos como en una flexión.",
+     "Empuja con las manos lo justo para volver y ayúdate de los isquios en la subida.",
+     "Descansa bien entre repeticiones porque cada bajada es muy exigente."
     ],
     "benefits": [
-     "Fortalece los isquiotibiales",
-     "Protege la rodilla",
-     "Equilibra el trabajo de cuádriceps"
+     "Gran fuerza excéntrica de isquiotibiales",
+     "Ayuda a prevenir lesiones del muslo posterior",
+     "No requiere máquina"
     ],
     "mistakes": [
      {
-      "title": "Levantar la cadera",
+      "title": "Doblar la cadera",
       "highlight": [
        "cadera"
       ],
-      "why": "La lumbar toma el trabajo.",
-      "callout": "Cadera pegada al apoyo."
+      "why": "Flexionar la cadera acorta la palanca y quita trabajo a los isquios.",
+      "callout": "Mantén una línea recta de rodillas a hombros."
      },
      {
-      "title": "Bajar de golpe",
+      "title": "Caer demasiado rápido",
       "highlight": [
        "rodillas"
       ],
-      "why": "Pierdes la parte más útil.",
-      "callout": "Baja en 2–3 s."
+      "why": "Sin frenar no hay estímulo excéntrico y puedes golpearte.",
+      "callout": "Intenta tardar al menos tres segundos en bajar."
      },
      {
-      "title": "Rodillo mal colocado",
+      "title": "Arquear la zona lumbar",
       "highlight": [
-       "pies"
+       "lumbar"
       ],
-      "why": "Molesta en el tendón de Aquiles.",
-      "callout": "Rodillo encima del talón, no en el tobillo."
+      "why": "Compensas la falta de fuerza con la espalda.",
+      "callout": "Aprieta glúteos y abdomen durante la bajada."
      }
     ],
-    "breathing": "Exhala al doblar e inhala al volver.",
-    "frames": []
+    "breathing": "Toma aire de rodillas, mantenlo mientras frenas la caída y suéltalo cuando apoyes las manos.",
+    "frames": [],
+    "suits": "Personas con buen nivel que corren, saltan o practican deportes de sprint; no es un ejercicio para empezar.",
+    "adjust": "Usa una banda elástica atada a un punto alto y al pecho para quitar peso al principio. Una colchoneta gruesa bajo las rodillas evita molestias en la rótula.",
+    "cautions": {
+     "rodilla": "Carga alta: la tensión en la parte posterior de la rodilla es intensa; evítalo con molestias recientes y empieza con rangos cortos."
+    },
+    "variants": [
+     "Más fácil: nórdico asistido con banda o con rango parcial.",
+     "Más difícil: nórdico completo subiendo sin ayuda de las manos."
+    ]
    }
   },
   {
@@ -6917,47 +7062,59 @@
     "restSec": 60
    },
    "content": {
-    "description": "Abductores en máquina: ejercicio de aislamiento con la máquina que trabaja sobre todo los glúteos.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Máquina sentada en la que separas las piernas contra unas almohadillas colocadas en la cara exterior de las rodillas, trabajando sobre todo el glúteo medio.",
+    "purpose": "Fortalecer el glúteo medio, clave para estabilizar la cadera y la rodilla al caminar, correr o hacer zancadas.",
     "steps": [
-     "Siéntate con la espalda apoyada y ajusta las almohadillas.",
-     "Agarra las asas y mantén la cadera quieta.",
-     "Abre o cierra las piernas con control.",
-     "Vuelve despacio sin dejar que las placas choquen."
+     "Siéntate con la espalda apoyada y coloca las almohadillas en la parte externa de las rodillas.",
+     "Ajusta la apertura inicial para que las piernas empiecen casi juntas con algo de tensión.",
+     "Sujeta las asas y separa las piernas hacia fuera de forma controlada.",
+     "Abre hasta el máximo cómodo y aprieta un segundo los glúteos.",
+     "Vuelve despacio sin dejar que las placas choquen.",
+     "Mantén la pelvis quieta y apoyada durante toda la serie."
     ],
     "benefits": [
-     "Fortalece la cadera",
-     "Ayuda a estabilizar la rodilla",
-     "Fácil de aprender"
+     "Glúteo medio más fuerte",
+     "Mejor estabilidad de rodilla y cadera",
+     "Máquina sencilla incluso el primer día"
     ],
     "mistakes": [
      {
-      "title": "Balancear el tronco",
-      "highlight": [
-       "espalda"
-      ],
-      "why": "Usas impulso en lugar del músculo.",
-      "callout": "Espalda pegada al respaldo."
-     },
-     {
-      "title": "Ir demasiado rápido",
+      "title": "Abrir con impulso",
       "highlight": [
        "cadera"
       ],
-      "why": "Pierdes tensión.",
-      "callout": "Pausa de 1 s al final."
+      "why": "El rebote hace que el peso se mueva solo y el glúteo apenas trabaje.",
+      "callout": "Abre en un segundo y cierra en dos."
      },
      {
-      "title": "Rango forzado",
+      "title": "Separar la espalda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Inclinarse para empujar más cambia el músculo trabajado y arquea la espalda.",
+      "callout": "Mantén la espalda apoyada o, si quieres inclinarte, hazlo de forma deliberada."
+     },
+     {
+      "title": "Rango muy corto",
       "highlight": [
        "cadera"
       ],
-      "why": "Puede molestar la ingle.",
-      "callout": "Solo hasta donde sea cómodo."
+      "why": "Abrir solo unos centímetros desaprovecha el ejercicio.",
+      "callout": "Busca la máxima apertura cómoda."
      }
     ],
-    "breathing": "Exhala al hacer fuerza e inhala al volver.",
-    "frames": []
+    "breathing": "Exhala mientras separas las piernas e inhala al volver a cerrarlas despacio.",
+    "frames": [],
+    "suits": "Cualquier nivel; especialmente útil si tus rodillas tienden a irse hacia dentro.",
+    "adjust": "Con la espalda apoyada trabaja más el glúteo medio; inclinado hacia delante entra más el glúteo mayor. Puntas de los pies ligeramente hacia dentro facilitan sentirlo en la cadera.",
+    "cautions": {
+     "lumbar": "No carga la espalda baja si mantienes la espalda apoyada; evita balancearte para mover más peso.",
+     "cadera": "Carga media en la cadera: si notas pinzamiento en el lateral, reduce la apertura y el peso."
+    },
+    "variants": [
+     "Más fácil: almeja con banda tumbado de lado.",
+     "Más difícil: abductores con pausa de dos segundos abierto o abducción en polea de pie."
+    ]
    }
   },
   {
@@ -6985,47 +7142,59 @@
     "restSec": 60
    },
    "content": {
-    "description": "Aducción en polea: ejercicio de aislamiento con la polea que trabaja sobre todo los aductores.",
-    "purpose": "Suma trabajo de calidad para los aductores y da variedad a tus rutinas.",
+    "description": "Aducción de cadera de pie con una polea baja atada al tobillo: llevas la pierna desde fuera hacia la línea media cruzando por delante de la de apoyo.",
+    "purpose": "Fortalecer los aductores de forma unilateral y con tensión constante gracias al cable.",
     "steps": [
-     "Siéntate con la espalda apoyada y ajusta las almohadillas.",
-     "Agarra las asas y mantén la cadera quieta.",
-     "Abre o cierra las piernas con control.",
-     "Vuelve despacio sin dejar que las placas choquen."
+     "Coloca la tobillera en la polea baja y ajústala al tobillo más cercano a la máquina.",
+     "Sepárate hasta que el cable tenga tensión con la pierna abierta hacia la polea.",
+     "Sujétate a la máquina con una mano y mantén el tronco erguido.",
+     "Lleva la pierna hacia dentro hasta cruzar ligeramente por delante de la pierna de apoyo.",
+     "Mantén un segundo la contracción y vuelve despacio hacia la polea.",
+     "Completa la serie y cambia de lado."
     ],
     "benefits": [
-     "Fortalece la cadera",
-     "Ayuda a estabilizar la rodilla",
-     "Fácil de aprender"
+     "Aductores fuertes y estables",
+     "Tensión constante del cable",
+     "Trabajo unilateral"
     ],
     "mistakes": [
      {
-      "title": "Balancear el tronco",
-      "highlight": [
-       "espalda"
-      ],
-      "why": "Usas impulso en lugar del músculo.",
-      "callout": "Espalda pegada al respaldo."
-     },
-     {
-      "title": "Ir demasiado rápido",
+      "title": "Inclinar el tronco",
       "highlight": [
        "cadera"
       ],
-      "why": "Pierdes tensión.",
-      "callout": "Pausa de 1 s al final."
+      "why": "Balancearse mueve la pelvis en lugar de la pierna.",
+      "callout": "Mantén los hombros quietos y la cadera nivelada."
      },
      {
-      "title": "Rango forzado",
+      "title": "Volver sin control",
       "highlight": [
        "cadera"
       ],
-      "why": "Puede molestar la ingle.",
-      "callout": "Solo hasta donde sea cómodo."
+      "why": "Dejar que el cable tire de golpe estira bruscamente el aductor.",
+      "callout": "Deja que la pierna vuelva hacia la polea contando dos."
+     },
+     {
+      "title": "Rodilla doblada",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Doblar la rodilla convierte el ejercicio en una mezcla de movimientos.",
+      "callout": "Mantén la pierna casi recta."
      }
     ],
-    "breathing": "Exhala al hacer fuerza e inhala al volver.",
-    "frames": []
+    "breathing": "Suelta el aire al cerrar la pierna y vuelve a cogerlo mientras se abre hacia la polea.",
+    "frames": [],
+    "suits": "Deportistas que hacen cambios de dirección y personas que quieren muslos internos más fuertes y estables.",
+    "adjust": "Cuanto más lejos te pongas de la polea, más tensión inicial. Una leve flexión en la rodilla de apoyo ayuda a mantener el equilibrio.",
+    "cautions": {
+     "lumbar": "La espalda baja no se carga si el tronco está quieto; si te balanceas, reduce el peso.",
+     "cadera": "Carga media: con molestias en la ingle, acorta el recorrido hacia fuera y usa una carga ligera."
+    },
+    "variants": [
+     "Más fácil: aducción tumbado de lado sin peso.",
+     "Más difícil: plancha Copenhague."
+    ]
    }
   },
   {
@@ -7058,47 +7227,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Patada de glúteo en máquina: ejercicio de aislamiento con la máquina que trabaja sobre todo los glúteos y también los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Patada de glúteo en máquina: apoyado en el pecho o los antebrazos, empujas una plataforma o rodillo hacia atrás extendiendo la cadera de una pierna.",
+    "purpose": "Aislar el glúteo mayor de cada lado con una trayectoria guiada.",
     "steps": [
-     "Colócate estable con el tronco firme.",
-     "Lleva la pierna hacia atrás empujando con el talón.",
-     "Aprieta el glúteo un segundo arriba.",
-     "Vuelve despacio sin arquear la espalda."
+     "Ajusta el apoyo del pecho y coloca el pie de trabajo sobre la plataforma o el rodillo detrás del talón.",
+     "Sujeta las asas con el tronco firme y la espalda neutra.",
+     "Empuja hacia atrás y arriba con el talón extendiendo la cadera.",
+     "Para cuando la pierna quede alineada con el tronco, sin arquear la espalda.",
+     "Aprieta el glúteo un segundo y vuelve despacio.",
+     "Termina la serie y cambia de pierna."
     ],
     "benefits": [
-     "Aísla el glúteo",
-     "Mejora la extensión de cadera",
-     "Bajo impacto en la rodilla"
+     "Aislamiento de glúteo",
+     "Trayectoria guiada y segura",
+     "Trabajo de cada lado por separado"
     ],
     "mistakes": [
      {
-      "title": "Arquear la lumbar",
+      "title": "Arquear la zona lumbar",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda hace el trabajo.",
-      "callout": "Abdomen firme, pelvis neutra."
+      "why": "Subir la pierna más allá de la línea del tronco se hace doblando la espalda.",
+      "callout": "Para cuando la pierna esté alineada con el cuerpo."
      },
      {
-      "title": "Usar impulso",
+      "title": "Empujar con la punta",
+      "highlight": [
+       "pies"
+      ],
+      "why": "La fuerza pasa al gemelo y al cuádriceps.",
+      "callout": "Piensa en empujar con el talón."
+     },
+     {
+      "title": "Girar la pelvis",
       "highlight": [
        "cadera"
       ],
-      "why": "Pierdes tensión en el glúteo.",
-      "callout": "Sube en 1 s y baja en 2 s."
-     },
-     {
-      "title": "Girar la cadera",
-      "highlight": [
-       "cadera"
-      ],
-      "why": "El movimiento se desvía.",
-      "callout": "Cadera mirando al suelo."
+      "why": "La cadera se abre hacia el lado de la pierna y el movimiento se desvía.",
+      "callout": "Mantén ambas caderas mirando al suelo."
      }
     ],
-    "breathing": "Exhala al empujar e inhala al volver.",
-    "frames": []
+    "breathing": "Exhala al empujar hacia atrás e inhala en la vuelta, con el abdomen firme todo el tiempo.",
+    "frames": [],
+    "suits": "Quien quiere dar más volumen al glúteo después de los ejercicios básicos.",
+    "adjust": "Una ligera inclinación del tronco hacia delante da más recorrido al glúteo. Si la máquina tiene ajuste de rango, empieza con la pierna ya algo flexionada.",
+    "cautions": {
+     "lumbar": "Carga media: el riesgo es la hiperextensión; detén el recorrido en la línea del cuerpo y aprieta el abdomen."
+    },
+    "variants": [
+     "Más fácil: patada de burro en el suelo.",
+     "Más difícil: patada en polea con pausa arriba."
+    ]
    }
   },
   {
@@ -7131,47 +7311,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Patada de glúteo en polea: ejercicio de aislamiento con la polea que trabaja sobre todo los glúteos y también los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Patada de glúteo con tobillera en polea baja: de pie e inclinado hacia delante, llevas la pierna hacia atrás contra la resistencia del cable.",
+    "purpose": "Trabajar el glúteo con tensión constante y ajustar el ángulo a tu gusto.",
     "steps": [
-     "Colócate estable con el tronco firme.",
-     "Lleva la pierna hacia atrás empujando con el talón.",
-     "Aprieta el glúteo un segundo arriba.",
-     "Vuelve despacio sin arquear la espalda."
+     "Ajusta la tobillera al tobillo y ponte frente a la polea baja.",
+     "Sujeta la máquina, inclina el tronco unos 30 a 45 grados y dobla un poco la rodilla de apoyo.",
+     "Lleva la pierna hacia atrás con la rodilla ligeramente flexionada.",
+     "Detente cuando la cadera esté extendida sin arquear la espalda.",
+     "Aprieta el glúteo un segundo y vuelve controlando.",
+     "Completa las repeticiones y cambia de pierna."
     ],
     "benefits": [
-     "Aísla el glúteo",
-     "Mejora la extensión de cadera",
-     "Bajo impacto en la rodilla"
+     "Tensión continua en todo el recorrido",
+     "Ángulo personalizable",
+     "Fácil de progresar en pequeños pasos"
     ],
     "mistakes": [
      {
-      "title": "Arquear la lumbar",
+      "title": "Balancear el cuerpo",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "El impulso del tronco mueve la pierna en lugar del glúteo.",
+      "callout": "Mantén el tronco fijo y sube despacio."
+     },
+     {
+      "title": "Arquear la espalda arriba",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda hace el trabajo.",
-      "callout": "Abdomen firme, pelvis neutra."
+      "why": "Forzar la altura transfiere la carga a la zona lumbar.",
+      "callout": "Prioriza apretar el glúteo, no subir más."
      },
      {
-      "title": "Usar impulso",
+      "title": "Pierna de apoyo rígida",
       "highlight": [
-       "cadera"
+       "rodillas"
       ],
-      "why": "Pierdes tensión en el glúteo.",
-      "callout": "Sube en 1 s y baja en 2 s."
-     },
-     {
-      "title": "Girar la cadera",
-      "highlight": [
-       "cadera"
-      ],
-      "why": "El movimiento se desvía.",
-      "callout": "Cadera mirando al suelo."
+      "why": "Te desequilibras y te cuesta sostener la postura.",
+      "callout": "Dobla un poco la rodilla de apoyo."
      }
     ],
-    "breathing": "Exhala al empujar e inhala al volver.",
-    "frames": []
+    "breathing": "Exhala mientras llevas la pierna hacia atrás y toma aire mientras vuelve hacia la polea.",
+    "frames": [],
+    "suits": "Quien entrena glúteo con frecuencia y quiere variar respecto a la máquina.",
+    "adjust": "Más inclinación del tronco da más recorrido al glúteo mayor; patear algo hacia fuera en diagonal suma glúteo medio. Coloca la polea a la altura del tobillo.",
+    "cautions": {
+     "lumbar": "Carga media: mantén el abdomen apretado y no lleves la pierna más allá de la línea del tronco."
+    },
+    "variants": [
+     "Más fácil: patada de burro sin peso.",
+     "Más difícil: patada en polea con pausa de dos segundos arriba."
+    ]
    }
   },
   {
@@ -7204,47 +7395,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Hip thrust en máquina: ejercicio compuesto con la máquina que trabaja sobre todo los glúteos y también los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Hip thrust en una máquina específica: la espalda se apoya en un respaldo y un cinturón o almohadilla sobre la cadera ofrece la resistencia mientras elevas la pelvis.",
+    "purpose": "Cargar el glúteo mayor con mucha comodidad y sin montar barra ni discos.",
     "steps": [
-     "Coloca la espalda alta o el cuerpo en posición estable.",
-     "Pies firmes a la anchura de la cadera.",
-     "Empuja con los talones extendiendo la cadera.",
-     "Aprieta los glúteos arriba y baja controlado."
+     "Siéntate con la parte alta de la espalda en el respaldo y coloca la almohadilla sobre los huesos de la cadera.",
+     "Apoya los pies en la plataforma a la anchura de la cadera, con las rodillas a unos 90 grados arriba.",
+     "Mete un poco la barbilla y mira al frente.",
+     "Eleva la pelvis empujando con los talones hasta que el tronco quede alineado con los muslos.",
+     "Aprieta los glúteos un segundo sin arquear la espalda.",
+     "Baja controlando hasta casi tocar el asiento."
     ],
     "benefits": [
-     "Gran trabajo de glúteos",
-     "Poca carga en la rodilla",
-     "Mejora la potencia de cadera"
+     "Mucho trabajo de glúteo con poca técnica",
+     "Montaje rápido y cómodo",
+     "Carga baja en la espalda"
     ],
     "mistakes": [
      {
-      "title": "Hiperextender la lumbar",
+      "title": "Hiperextender la zona lumbar",
       "highlight": [
        "lumbar"
       ],
-      "why": "Arqueas la espalda en lugar de usar el glúteo.",
-      "callout": "Costillas abajo, pelvis neutra arriba."
+      "why": "Subir de más arqueando la espalda quita trabajo al glúteo.",
+      "callout": "Termina con las costillas abajo y la pelvis en retroversión."
+     },
+     {
+      "title": "Pies demasiado lejos",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Los isquiotibiales asumen el esfuerzo.",
+      "callout": "Ajusta los pies para que la tibia quede vertical arriba."
      },
      {
       "title": "Empujar con las puntas",
       "highlight": [
-       "pies"
+       "rodillas"
       ],
-      "why": "Trabajas más el cuádriceps.",
+      "why": "La carga se va al cuádriceps y la rodilla.",
       "callout": "Empuja con los talones."
-     },
-     {
-      "title": "Bajar sin control",
-      "highlight": [
-       "cadera"
-      ],
-      "why": "Pierdes tensión.",
-      "callout": "Baja en 2 s."
      }
     ],
-    "breathing": "Exhala al subir e inhala al bajar.",
-    "frames": []
+    "breathing": "Coge aire abajo, aguántalo mientras subes y suéltalo al apretar arriba; vuelve a inspirar al bajar.",
+    "frames": [],
+    "suits": "Todos los niveles; especialmente práctico para principiantes y para quien no tolera la barra sobre la cadera.",
+    "adjust": "Pies más adelantados cargan más los isquios; más cerca del cuerpo, más cuádriceps. Si la almohadilla molesta, coloca un cojín encima.",
+    "cautions": {
+     "lumbar": "No figura en el mapa de zonas, pero evita arquear la espalda arriba si tienes molestias lumbares."
+    },
+    "variants": [
+     "Más fácil: puente de glúteo con los hombros en el suelo y sin carga.",
+     "Más difícil: hip thrust con barra o máquina a una pierna."
+    ]
    }
   },
   {
@@ -7278,47 +7480,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Hip thrust en Smith: ejercicio compuesto con la máquina que trabaja sobre todo los glúteos y también los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Hip thrust con la barra de la máquina Smith sobre la cadera y la espalda apoyada en un banco: la guía mantiene la barra estable mientras elevas la pelvis.",
+    "purpose": "Cargar el glúteo con mucho peso sin preocuparse de que la barra ruede.",
     "steps": [
-     "Coloca la espalda alta o el cuerpo en posición estable.",
-     "Pies firmes a la anchura de la cadera.",
-     "Empuja con los talones extendiendo la cadera.",
-     "Aprieta los glúteos arriba y baja controlado."
+     "Coloca un banco perpendicular a la Smith y apoya en él la parte baja de las escápulas.",
+     "Ajusta la barra para que quede sobre la cadera, protegida con una almohadilla.",
+     "Apoya los pies en el suelo a la anchura de la cadera y desengancha la barra girándola.",
+     "Eleva la pelvis empujando con los talones hasta alinear rodillas, cadera y hombros.",
+     "Aprieta los glúteos arriba con la barbilla ligeramente metida.",
+     "Baja hasta casi tocar el suelo con la cadera y repite; engancha la barra al terminar."
     ],
     "benefits": [
-     "Gran trabajo de glúteos",
-     "Poca carga en la rodilla",
-     "Mejora la potencia de cadera"
+     "Mucha carga en el glúteo con estabilidad",
+     "Seguros incorporados",
+     "Progresión fácil con discos pequeños"
     ],
     "mistakes": [
      {
-      "title": "Hiperextender la lumbar",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "Arqueas la espalda en lugar de usar el glúteo.",
-      "callout": "Costillas abajo, pelvis neutra arriba."
-     },
-     {
-      "title": "Empujar con las puntas",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Trabajas más el cuádriceps.",
-      "callout": "Empuja con los talones."
-     },
-     {
-      "title": "Bajar sin control",
+      "title": "Barra sobre el abdomen",
       "highlight": [
        "cadera"
       ],
-      "why": "Pierdes tensión.",
-      "callout": "Baja en 2 s."
+      "why": "Si la barra se sube, presiona el abdomen y resulta muy incómodo.",
+      "callout": "Coloca la barra sobre los huesos de la cadera."
+     },
+     {
+      "title": "Banco a mala altura",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Un banco muy alto o bajo cambia el arco del movimiento.",
+      "callout": "Apoya justo debajo de las escápulas."
+     },
+     {
+      "title": "Arquear al final",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "La zona lumbar compensa la falta de extensión de cadera.",
+      "callout": "Mete la pelvis y baja las costillas arriba."
      }
     ],
-    "breathing": "Exhala al subir e inhala al bajar.",
-    "frames": []
+    "breathing": "Toma aire antes de subir, mantenlo durante el empuje y suéltalo al llegar arriba; inspira de nuevo mientras bajas.",
+    "frames": [],
+    "suits": "Quien ya domina el puente de glúteo y quiere progresar con carga sin la complicación de la barra libre.",
+    "adjust": "Pies más separados con puntas abiertas suman glúteo medio. Ajusta la posición del banco para que la barra siga una vertical cómoda con tu cuerpo.",
+    "cautions": {
+     "lumbar": "Sin carga en el mapa de zonas, pero si te molesta la espalda baja reduce el peso y evita la hiperextensión arriba."
+    },
+    "variants": [
+     "Más fácil: hip thrust en máquina.",
+     "Más difícil: hip thrust con barra libre o con pausa de tres segundos arriba."
+    ]
    }
   },
   {
@@ -7351,47 +7564,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Puente de glúteo a una pierna: ejercicio de aislamiento con tu propio peso que trabaja sobre todo los glúteos y también los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Puente de glúteo tumbado boca arriba apoyando un solo pie: la otra pierna queda elevada y la cadera sube gracias al glúteo de la pierna apoyada.",
+    "purpose": "Fortalecer el glúteo de cada lado y la estabilidad de la pelvis sin material.",
     "steps": [
-     "Coloca la espalda alta o el cuerpo en posición estable.",
-     "Pies firmes a la anchura de la cadera.",
-     "Empuja con los talones extendiendo la cadera.",
-     "Aprieta los glúteos arriba y baja controlado."
+     "Túmbate boca arriba con una rodilla doblada y el pie apoyado cerca del glúteo.",
+     "Estira la otra pierna hacia arriba o mantenla doblada en el aire.",
+     "Apoya los brazos en el suelo a los lados para equilibrarte.",
+     "Eleva la cadera empujando con el talón hasta alinear rodilla, cadera y hombro.",
+     "Mantén la pelvis nivelada sin que caiga hacia el lado de la pierna libre.",
+     "Baja despacio hasta rozar el suelo y repite antes de cambiar de pierna."
     ],
     "benefits": [
-     "Gran trabajo de glúteos",
-     "Poca carga en la rodilla",
-     "Mejora la potencia de cadera"
+     "Trabajo unilateral sin material",
+     "Mejor estabilidad de pelvis",
+     "Fácil de hacer en casa"
     ],
     "mistakes": [
      {
-      "title": "Hiperextender la lumbar",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "Arqueas la espalda en lugar de usar el glúteo.",
-      "callout": "Costillas abajo, pelvis neutra arriba."
-     },
-     {
-      "title": "Empujar con las puntas",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Trabajas más el cuádriceps.",
-      "callout": "Empuja con los talones."
-     },
-     {
-      "title": "Bajar sin control",
+      "title": "Pelvis que se inclina",
       "highlight": [
        "cadera"
       ],
-      "why": "Pierdes tensión.",
-      "callout": "Baja en 2 s."
+      "why": "La cadera del lado libre cae y el glúteo pierde trabajo.",
+      "callout": "Imagina un vaso de agua sobre la pelvis."
+     },
+     {
+      "title": "Empujar con la espalda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Arquear la zona lumbar simula altura.",
+      "callout": "Sube solo hasta alinear el cuerpo."
+     },
+     {
+      "title": "Talón muy lejos",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Los isquiotibiales se acalambran y hacen el trabajo.",
+      "callout": "Acerca el talón al glúteo."
      }
     ],
-    "breathing": "Exhala al subir e inhala al bajar.",
-    "frames": []
+    "breathing": "Exhala al subir la cadera, aguanta un segundo arriba y toma aire al bajar.",
+    "frames": [],
+    "suits": "Principiantes que ya dominan el puente a dos piernas y cualquiera que entrene en casa.",
+    "adjust": "Con la pierna libre recta es más difícil que con la rodilla doblada. Apoyar la espalda alta en un banco convierte el ejercicio en un hip thrust unilateral.",
+    "cautions": {
+     "lumbar": "Sin carga en el mapa, aunque arquear la espalda arriba puede molestar; mantén las costillas abajo."
+    },
+    "variants": [
+     "Más fácil: puente de glúteo a dos piernas.",
+     "Más difícil: hip thrust a una pierna con la espalda en un banco."
+    ]
    }
   },
   {
@@ -7429,47 +7653,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Pull-through en polea: ejercicio compuesto con la polea que trabaja sobre todo los glúteos y también los isquiotibiales, la zona lumbar.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Bisagra de cadera con una cuerda en la polea baja que pasa entre las piernas: de espaldas a la máquina, llevas la cadera hacia atrás y luego la empujas al frente para ponerte de pie.",
+    "purpose": "Aprender y reforzar la bisagra de cadera trabajando glúteos e isquiotibiales con poca carga en la espalda.",
     "steps": [
-     "Coloca la espalda alta o el cuerpo en posición estable.",
-     "Pies firmes a la anchura de la cadera.",
-     "Empuja con los talones extendiendo la cadera.",
-     "Aprieta los glúteos arriba y baja controlado."
+     "Coloca la cuerda en la polea baja y sujétala con ambas manos entre las piernas.",
+     "Da dos o tres pasos hacia delante, separa los pies algo más que la cadera.",
+     "Con las rodillas ligeramente dobladas, lleva la cadera hacia atrás dejando que el cable pase entre las piernas.",
+     "Baja el tronco con la espalda recta hasta notar estiramiento en los isquiotibiales.",
+     "Empuja la cadera hacia delante apretando los glúteos para volver a estar de pie.",
+     "No tires con los brazos: actúan solo como ganchos."
     ],
     "benefits": [
-     "Gran trabajo de glúteos",
-     "Poca carga en la rodilla",
-     "Mejora la potencia de cadera"
+     "Enseña la bisagra de cadera",
+     "Glúteo con poca carga en la columna",
+     "El cable tira también arriba, donde las pesas libres no"
     ],
     "mistakes": [
      {
-      "title": "Hiperextender la lumbar",
+      "title": "Hacer una sentadilla",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Doblar mucho las rodillas convierte el ejercicio en otro distinto.",
+      "callout": "Mueve la cadera atrás con las rodillas casi fijas."
+     },
+     {
+      "title": "Tirar con los brazos",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "El esfuerzo se va a los hombros.",
+      "callout": "Brazos estirados y relajados."
+     },
+     {
+      "title": "Hiperextender arriba",
       "highlight": [
        "lumbar"
       ],
-      "why": "Arqueas la espalda en lugar de usar el glúteo.",
-      "callout": "Costillas abajo, pelvis neutra arriba."
-     },
-     {
-      "title": "Empujar con las puntas",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Trabajas más el cuádriceps.",
-      "callout": "Empuja con los talones."
-     },
-     {
-      "title": "Bajar sin control",
-      "highlight": [
-       "cadera"
-      ],
-      "why": "Pierdes tensión.",
-      "callout": "Baja en 2 s."
+      "why": "Arquearse al final carga la espalda.",
+      "callout": "Termina de pie con glúteos apretados y costillas abajo."
      }
     ],
-    "breathing": "Exhala al subir e inhala al bajar.",
-    "frames": []
+    "breathing": "Inhala mientras llevas la cadera atrás y exhala con fuerza al empujarla hacia delante.",
+    "frames": [],
+    "suits": "Principiantes que aprenden el peso muerto y quien quiere glúteo sin carga sobre la columna.",
+    "adjust": "Separarte más de la polea aumenta la tensión al final. Una postura más ancha con puntas abiertas mete más aductores y glúteo.",
+    "cautions": {
+     "lumbar": "Carga media: mantén la espalda neutra y no redondees al bajar; si te molesta, acorta el recorrido."
+    },
+    "variants": [
+     "Más fácil: bisagra de cadera con una pica en la espalda.",
+     "Más difícil: peso muerto rumano con mancuernas o swing con kettlebell."
+    ]
    }
   },
   {
@@ -7507,47 +7742,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Hiperextensión inversa: ejercicio de aislamiento con la máquina que trabaja sobre todo los glúteos y también la zona lumbar, los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Máquina de hiperextensión inversa: el tronco queda apoyado boca abajo sobre una plataforma y son las piernas, enganchadas a un péndulo, las que suben hacia atrás.",
+    "purpose": "Trabajar glúteos, lumbares e isquiotibiales con una tracción suave de la columna en la bajada.",
     "steps": [
-     "Colócate estable con la cadera apoyada o en el suelo.",
-     "Mantén el cuello en línea con la espalda.",
-     "Extiende la cadera o la espalda despacio usando glúteos y lumbar.",
-     "Vuelve con control sin perder la posición."
+     "Túmbate boca abajo en la plataforma con la cadera justo en el borde.",
+     "Engancha los tobillos en la correa o rodillo del péndulo.",
+     "Sujeta las asas con firmeza.",
+     "Eleva las piernas hacia atrás con los glúteos hasta que queden alineadas con el tronco.",
+     "Baja de forma controlada dejando que el péndulo pase por debajo de la plataforma.",
+     "Evita balancearte: cada repetición empieza parada."
     ],
     "benefits": [
-     "Fortalece la cadena posterior",
-     "Ayuda a proteger la espalda baja",
-     "Mejora la postura"
+     "Fortalece glúteos y lumbares",
+     "Descompresión suave de la columna",
+     "Trabajo de cadena posterior sin carga axial"
     ],
     "mistakes": [
      {
-      "title": "Hiperextender",
+      "title": "Balanceo excesivo",
       "highlight": [
        "lumbar"
       ],
-      "why": "Comprimes la zona lumbar.",
-      "callout": "Sube solo hasta alinear el cuerpo."
+      "why": "El impulso del péndulo dobla la espalda bruscamente.",
+      "callout": "Para el péndulo abajo antes de subir."
      },
      {
-      "title": "Ir con impulso",
+      "title": "Subir por encima de la horizontal",
       "highlight": [
-       "espalda"
+       "lumbar"
       ],
-      "why": "Pierdes control.",
-      "callout": "Movimiento lento y continuo."
+      "why": "Hiperextender mucho aumenta la compresión lumbar.",
+      "callout": "Detente con las piernas alineadas con el tronco."
      },
      {
-      "title": "Cuello tenso",
+      "title": "Doblar las rodillas",
       "highlight": [
-       "cuello"
+       "rodillas"
       ],
-      "why": "Tensión innecesaria.",
-      "callout": "Mirada al suelo."
+      "why": "Pierdes palanca y el ejercicio deja de trabajar el glúteo.",
+      "callout": "Piernas casi rectas todo el tiempo."
      }
     ],
-    "breathing": "Exhala al subir e inhala al bajar.",
-    "frames": []
+    "breathing": "Exhala al elevar las piernas y toma aire mientras el péndulo baja.",
+    "frames": [],
+    "suits": "Intermedios que quieren fortalecer la cadena posterior y gente que tolera bien la extensión de cadera.",
+    "adjust": "Con la correa en los tobillos y las rodillas rectas hay más palanca; con las rodillas dobladas es más suave. Empieza sin carga para medir el control.",
+    "cautions": {
+     "lumbar": "Carga media: evita la hiperextensión y el balanceo; si tienes una lesión discal reciente, consulta antes de hacerlo."
+    },
+    "variants": [
+     "Más fácil: hiperextensión inversa en banco sin carga.",
+     "Más difícil: añadir peso al péndulo con pausa arriba."
+    ]
    }
   },
   {
@@ -7585,47 +7831,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Extensión lumbar a 45° (glúteo): ejercicio de aislamiento con el banco que trabaja sobre todo los glúteos y también la zona lumbar, los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Extensión en el banco de 45 grados orientada al glúteo: con los pies sujetos y la cadera en el borde del apoyo, bajas el tronco y subes extendiendo la cadera, no doblando la espalda.",
+    "purpose": "Fortalecer glúteos y cadena posterior con una bisagra de cadera en un banco inclinado.",
     "steps": [
-     "Colócate estable con la cadera apoyada o en el suelo.",
-     "Mantén el cuello en línea con la espalda.",
-     "Extiende la cadera o la espalda despacio usando glúteos y lumbar.",
-     "Vuelve con control sin perder la posición."
+     "Ajusta el apoyo para que el borde quede justo por debajo de los huesos de la cadera.",
+     "Sujeta los tobillos bajo los rodillos, con los pies algo abiertos.",
+     "Cruza los brazos sobre el pecho y redondea ligeramente la espalda alta si quieres enfatizar el glúteo.",
+     "Baja el tronco doblando la cadera hasta notar estiramiento en los isquiotibiales.",
+     "Sube apretando los glúteos hasta que el tronco quede en línea con las piernas.",
+     "No subas más allá de esa línea."
     ],
     "benefits": [
-     "Fortalece la cadena posterior",
-     "Ayuda a proteger la espalda baja",
-     "Mejora la postura"
+     "Glúteo y espalda baja resistentes",
+     "Poca carga axial",
+     "Progresión fácil con un disco"
     ],
     "mistakes": [
      {
-      "title": "Hiperextender",
+      "title": "Apoyo demasiado alto",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Si el borde queda en el abdomen, la cadera no puede doblarse.",
+      "callout": "Coloca el borde bajo la cadera."
+     },
+     {
+      "title": "Subir hiperextendiendo",
       "highlight": [
        "lumbar"
       ],
-      "why": "Comprimes la zona lumbar.",
-      "callout": "Sube solo hasta alinear el cuerpo."
+      "why": "Arquear la espalda por encima de la línea traslada la carga.",
+      "callout": "Para cuando el cuerpo esté recto."
      },
      {
-      "title": "Ir con impulso",
+      "title": "Subir con impulso",
       "highlight": [
        "espalda"
       ],
-      "why": "Pierdes control.",
-      "callout": "Movimiento lento y continuo."
-     },
-     {
-      "title": "Cuello tenso",
-      "highlight": [
-       "cuello"
-      ],
-      "why": "Tensión innecesaria.",
-      "callout": "Mirada al suelo."
+      "why": "El rebote abajo reduce el trabajo muscular.",
+      "callout": "Sube en un segundo y baja en dos."
      }
     ],
-    "breathing": "Exhala al subir e inhala al bajar.",
-    "frames": []
+    "breathing": "Toma aire abajo y suéltalo al subir; mantén el abdomen firme en todo momento.",
+    "frames": [],
+    "suits": "Cualquier nivel que quiera glúteo fuerte y una espalda baja resistente.",
+    "adjust": "Pies abiertos y puntas hacia fuera favorecen el glúteo. Sujetar un disco contra el pecho aumenta la dificultad.",
+    "cautions": {
+     "lumbar": "Carga media: mantén la columna neutra o ligeramente redondeada y no hiperextiendas; reduce el rango con molestias."
+    },
+    "variants": [
+     "Más fácil: extensión a 45 grados con rango corto y brazos cruzados.",
+     "Más difícil: extensión con disco al pecho o a una sola pierna."
+    ]
    }
   },
   {
@@ -7668,47 +7925,60 @@
     "restSec": 90
    },
    "content": {
-    "description": "Peso muerto sumo: ejercicio compuesto con la barra que trabaja sobre todo los glúteos y también los aductores, los cuádriceps, la zona lumbar.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Peso muerto con postura muy abierta y las manos por dentro de las piernas: el torso queda más vertical que en el convencional y la cadera, los glúteos y los aductores asumen más trabajo.",
+    "purpose": "Levantar mucho peso desde el suelo con un recorrido más corto y un torso más erguido.",
     "steps": [
-     "Coloca los pies a la anchura indicada con el peso cerca del cuerpo.",
-     "Lleva la cadera atrás con la espalda neutra.",
-     "Sube empujando el suelo y extendiendo la cadera.",
-     "Baja controlado manteniendo el peso pegado."
+     "Colócate con los pies muy separados y las puntas abiertas unos 45 grados, con la barra sobre el medio pie.",
+     "Baja la cadera y agarra la barra a la anchura de los hombros por dentro de las piernas.",
+     "Empuja las rodillas hacia fuera hasta que queden sobre los pies y alza el pecho.",
+     "Tensa el cuerpo tirando ligeramente de la barra hasta oír cómo los discos se asientan.",
+     "Empuja el suelo hacia fuera y hacia abajo hasta que la barra pase las rodillas.",
+     "Termina de pie con la cadera extendida y baja con control por el mismo camino."
     ],
     "benefits": [
-     "Fortalece toda la cadena posterior",
-     "Mejora la fuerza para levantar cosas",
-     "Gran transferencia a otros ejercicios"
+     "Gran trabajo de glúteos y aductores",
+     "Torso más erguido que en el convencional",
+     "Recorrido más corto"
     ],
     "mistakes": [
      {
-      "title": "Espalda redondeada",
+      "title": "Cadera que sube primero",
       "highlight": [
        "lumbar"
       ],
-      "why": "Cargas los discos de la espalda.",
-      "callout": "Pecho orgulloso, espalda neutra."
+      "why": "Si la cadera se eleva antes que el pecho, la espalda hace el esfuerzo.",
+      "callout": "Cadera y pecho suben juntos."
      },
      {
-      "title": "Peso lejos del cuerpo",
+      "title": "Rodillas que se cierran",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Pierdes la posición sumo y cargas las rodillas.",
+      "callout": "Empuja las rodillas hacia fuera, sobre los pies."
+     },
+     {
+      "title": "Barra separada del cuerpo",
       "highlight": [
        "barra"
       ],
-      "why": "Aumenta la carga en la lumbar.",
-      "callout": "Peso rozando las piernas."
-     },
-     {
-      "title": "Hiperextender arriba",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "Comprimes la espalda.",
-      "callout": "Termina de pie, glúteos apretados."
+      "why": "Aumenta la palanca sobre la espalda baja.",
+      "callout": "Arrastra la barra pegada a las piernas."
      }
     ],
-    "breathing": "Inhala y bloquea el abdomen antes de subir; exhala arriba.",
-    "frames": []
+    "breathing": "Llena el abdomen de aire antes de tirar, aguántalo hasta que la barra pase las rodillas y suéltalo arriba o al bajar.",
+    "frames": [],
+    "suits": "Intermedios y avanzados con buena movilidad de cadera, sobre todo quien levanta en competición.",
+    "adjust": "Una postura menos abierta es más fácil al principio. Si tienes poca movilidad, empieza desde bloques bajos.",
+    "cautions": {
+     "lumbar": "Carga alta: mantén la espalda neutra, usa un peso controlado y evita las repeticiones al fallo.",
+     "rodilla": "No figura como carga relevante, pero las rodillas deben seguir la línea de los pies para no forzar el lateral.",
+     "cadera": "Carga media: la postura muy abierta exige movilidad; si duele la ingle, estrecha los pies."
+    },
+    "variants": [
+     "Más fácil: sentadilla sumo con mancuerna.",
+     "Más difícil: sumo con pausa justo debajo de las rodillas."
+    ]
    }
   },
   {
@@ -7751,47 +8021,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Peso muerto con barra hexagonal: ejercicio compuesto con la barra que trabaja sobre todo los cuádriceps y también los glúteos, la zona lumbar, el trapecio.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Peso muerto con barra hexagonal: te colocas dentro de la barra y agarras asas a los lados, de modo que la carga queda alineada con tu centro de gravedad y la espalda se mantiene más vertical.",
+    "purpose": "Aprender a levantar peso del suelo con menos tensión en la espalda baja que con barra recta.",
     "steps": [
-     "Coloca los pies a la anchura indicada con el peso cerca del cuerpo.",
-     "Lleva la cadera atrás con la espalda neutra.",
-     "Sube empujando el suelo y extendiendo la cadera.",
-     "Baja controlado manteniendo el peso pegado."
+     "Colócate dentro de la barra con los pies a la anchura de la cadera, centrados entre las asas.",
+     "Baja doblando cadera y rodillas y agarra el centro de las asas.",
+     "Saca pecho, mete los hombros hacia atrás y mira al frente.",
+     "Empuja el suelo con todo el pie hasta ponerte de pie.",
+     "Termina con la cadera extendida, sin echar los hombros atrás.",
+     "Baja la barra controlando con la cadera y las rodillas a la vez."
     ],
     "benefits": [
-     "Fortalece toda la cadena posterior",
-     "Mejora la fuerza para levantar cosas",
-     "Gran transferencia a otros ejercicios"
+     "Menos carga lumbar que el peso muerto recto",
+     "Más fácil de aprender",
+     "Mucha fuerza en piernas y cadera"
     ],
     "mistakes": [
+     {
+      "title": "Agarrar descentrado",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "La barra se inclina y se desequilibra.",
+      "callout": "Agarra justo en el centro de las asas."
+     },
      {
       "title": "Espalda redondeada",
       "highlight": [
        "lumbar"
       ],
-      "why": "Cargas los discos de la espalda.",
-      "callout": "Pecho orgulloso, espalda neutra."
+      "why": "Aunque la barra ayude, la espalda sigue necesitando estar neutra.",
+      "callout": "Saca pecho antes de tirar."
      },
      {
-      "title": "Peso lejos del cuerpo",
+      "title": "Convertirlo en sentadilla",
       "highlight": [
-       "barra"
+       "rodillas"
       ],
-      "why": "Aumenta la carga en la lumbar.",
-      "callout": "Peso rozando las piernas."
-     },
-     {
-      "title": "Hiperextender arriba",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "Comprimes la espalda.",
-      "callout": "Termina de pie, glúteos apretados."
+      "why": "Bajar demasiado la cadera resta trabajo al glúteo.",
+      "callout": "Encuentra una postura intermedia entre sentadilla y peso muerto."
      }
     ],
-    "breathing": "Inhala y bloquea el abdomen antes de subir; exhala arriba.",
-    "frames": []
+    "breathing": "Toma aire hondo antes de despegar la barra, mantén el tronco duro y suelta el aire arriba.",
+    "frames": [],
+    "suits": "Principiantes e intermedios que quieren fuerza general y la opción más amable de peso muerto.",
+    "adjust": "Las asas altas reducen el rango y ayudan a quien tiene poca movilidad; las bajas aumentan el recorrido. Ajusta la anchura de los pies para que los brazos rocen el exterior de los muslos.",
+    "cautions": {
+     "lumbar": "Carga media: es la variante más tolerable para la espalda, pero mantén la columna neutra.",
+     "rodilla": "Carga media: la rodilla se dobla más que en el convencional; reduce el peso si te molesta."
+    },
+    "variants": [
+     "Más fácil: peso muerto con barra hexagonal desde asas altas.",
+     "Más difícil: barra hexagonal con déficit o con pausa."
+    ]
    }
   },
   {
@@ -7829,47 +8111,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Peso muerto piernas rígidas: ejercicio compuesto con la barra que trabaja sobre todo los isquiotibiales y también los glúteos, la zona lumbar.",
-    "purpose": "Suma trabajo de calidad para los isquiotibiales y da variedad a tus rutinas.",
+    "description": "Peso muerto con las rodillas casi bloqueadas en el que la barra baja hasta cerca del suelo: la cadera se dobla mucho y los isquiotibiales se estiran al máximo bajo carga.",
+    "purpose": "Desarrollar isquiotibiales y glúteos en posición muy estirada, con un recorrido más largo que el peso muerto rumano.",
     "steps": [
-     "Coloca los pies a la anchura indicada con el peso cerca del cuerpo.",
-     "Lleva la cadera atrás con la espalda neutra.",
-     "Sube empujando el suelo y extendiendo la cadera.",
-     "Baja controlado manteniendo el peso pegado."
+     "De pie con los pies a la anchura de la cadera y la barra en las manos, agarre prono algo más ancho que los muslos.",
+     "Desbloquea solo un poco las rodillas y mantenlas en ese ángulo durante toda la serie.",
+     "Lleva la cadera hacia atrás y deja que la barra baje pegada a las piernas.",
+     "Baja hasta donde puedas sin que la espalda se redondee, a menudo a media espinilla.",
+     "Vuelve a subir empujando la cadera hacia delante con los glúteos.",
+     "Termina de pie sin echar los hombros hacia atrás."
     ],
     "benefits": [
-     "Fortalece toda la cadena posterior",
-     "Mejora la fuerza para levantar cosas",
-     "Gran transferencia a otros ejercicios"
+     "Estiramiento intenso de los isquiotibiales",
+     "Fortalece glúteos y cadena posterior",
+     "Mejora la flexibilidad activa de la cadera"
     ],
     "mistakes": [
      {
-      "title": "Espalda redondeada",
+      "title": "Redondear la espalda",
       "highlight": [
        "lumbar"
       ],
-      "why": "Cargas los discos de la espalda.",
-      "callout": "Pecho orgulloso, espalda neutra."
+      "why": "Bajar más de lo que permite tu cadera traslada el esfuerzo a los discos lumbares.",
+      "callout": "Para donde la espalda empiece a curvarse."
      },
      {
-      "title": "Peso lejos del cuerpo",
+      "title": "Rodillas totalmente bloqueadas",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Bloquear del todo tensa la parte posterior de la rodilla.",
+      "callout": "Mantén un pequeño ángulo fijo en las rodillas."
+     },
+     {
+      "title": "Barra que se aleja",
       "highlight": [
        "barra"
       ],
-      "why": "Aumenta la carga en la lumbar.",
-      "callout": "Peso rozando las piernas."
-     },
-     {
-      "title": "Hiperextender arriba",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "Comprimes la espalda.",
-      "callout": "Termina de pie, glúteos apretados."
+      "why": "Cuanto más lejos va la barra, mayor es la palanca sobre la espalda.",
+      "callout": "Roza los muslos y las espinillas con la barra."
      }
     ],
-    "breathing": "Inhala y bloquea el abdomen antes de subir; exhala arriba.",
-    "frames": []
+    "breathing": "Coge aire arriba y bloquea el abdomen antes de bajar; exhala cuando la barra supere las rodillas en la subida.",
+    "frames": [],
+    "suits": "Intermedios con buena flexibilidad de isquiotibiales y una bisagra de cadera ya aprendida.",
+    "adjust": "Ponerte sobre un disco bajo aumenta el recorrido si tu flexibilidad lo permite; un agarre mixto o correas ayudan si el agarre falla antes que las piernas.",
+    "cautions": {
+     "lumbar": "Carga alta en la espalda baja: usa poco peso, rango que mantenga la espalda neutra y evita este ejercicio en fases de dolor lumbar."
+    },
+    "variants": [
+     "Más fácil: peso muerto rumano con mancuernas y rango corto.",
+     "Más difícil: piernas rígidas desde un disco (déficit) con tempo lento."
+    ]
    }
   },
   {
@@ -7902,47 +8195,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Peso muerto rumano a una pierna: ejercicio compuesto con las mancuernas que trabaja sobre todo los isquiotibiales y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los isquiotibiales y da variedad a tus rutinas.",
+    "description": "Bisagra de cadera sobre una pierna con una mancuerna: el tronco se inclina hacia delante mientras la pierna libre sube hacia atrás, formando una T con el cuerpo.",
+    "purpose": "Fortalecer isquiotibiales y glúteos de cada lado y mejorar el equilibrio y la estabilidad del tobillo y la cadera.",
     "steps": [
-     "Coloca los pies a la anchura indicada con el peso cerca del cuerpo.",
-     "Lleva la cadera atrás con la espalda neutra.",
-     "Sube empujando el suelo y extendiendo la cadera.",
-     "Baja controlado manteniendo el peso pegado."
+     "De pie sobre una pierna con la rodilla ligeramente flexionada y la mancuerna en la mano contraria.",
+     "Aprieta el abdomen y fija la mirada en un punto del suelo a un metro.",
+     "Inclina el tronco desde la cadera mientras la pierna libre se estira hacia atrás.",
+     "Baja la mancuerna cerca de la espinilla hasta que el tronco quede casi paralelo al suelo.",
+     "Vuelve empujando la cadera hacia delante con el glúteo de la pierna de apoyo.",
+     "Completa la serie con un lado y repite con el otro."
     ],
     "benefits": [
-     "Fortalece toda la cadena posterior",
-     "Mejora la fuerza para levantar cosas",
-     "Gran transferencia a otros ejercicios"
+     "Trabajo unilateral de isquios y glúteo",
+     "Mejora el equilibrio",
+     "Necesita poco peso para ser exigente"
     ],
     "mistakes": [
+     {
+      "title": "Cadera que se abre",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "La pelvis rota hacia el lado de la pierna libre y la carga se desvía.",
+      "callout": "Mantén ambas caderas apuntando al suelo."
+     },
      {
       "title": "Espalda redondeada",
       "highlight": [
        "lumbar"
       ],
-      "why": "Cargas los discos de la espalda.",
-      "callout": "Pecho orgulloso, espalda neutra."
+      "why": "Alcanzar el suelo a cualquier precio flexiona la columna.",
+      "callout": "Baja solo hasta donde la espalda siga recta."
      },
      {
-      "title": "Peso lejos del cuerpo",
+      "title": "Rodilla de apoyo bloqueada",
       "highlight": [
-       "barra"
+       "rodillas"
       ],
-      "why": "Aumenta la carga en la lumbar.",
-      "callout": "Peso rozando las piernas."
-     },
-     {
-      "title": "Hiperextender arriba",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "Comprimes la espalda.",
-      "callout": "Termina de pie, glúteos apretados."
+      "why": "Pierdes estabilidad y cargas la parte trasera de la rodilla.",
+      "callout": "Mantén una ligera flexión."
      }
     ],
-    "breathing": "Inhala y bloquea el abdomen antes de subir; exhala arriba.",
-    "frames": []
+    "breathing": "Toma aire de pie, mantenlo mientras inclinas el tronco y suéltalo al volver a la vertical.",
+    "frames": [],
+    "suits": "Corredores, deportistas y cualquiera que quiera una cadena posterior equilibrada con poco peso.",
+    "adjust": "La mancuerna en la mano contraria activa más el glúteo; en la misma mano es más estable. Apoyar la punta del pie libre atrás (postura de patinador) facilita el equilibrio.",
+    "cautions": {
+     "lumbar": "Carga media: prioriza la espalda neutra sobre la profundidad; empieza sin peso si te molesta.",
+     "tobillo": "Carga media en el tobillo de apoyo: hazlo descalzo o con calzado plano y apóyate en una pared al principio."
+    },
+    "variants": [
+     "Más fácil: rumano a una pierna apoyando la mano libre en la pared.",
+     "Más difícil: con kettlebell pesada o con pausa de dos segundos abajo."
+    ]
    }
   },
   {
@@ -7980,18 +8285,20 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla sumo con mancuerna: ejercicio compuesto con las mancuernas que trabaja sobre todo los aductores y también los cuádriceps, los glúteos.",
-    "purpose": "Suma trabajo de calidad para los aductores y da variedad a tus rutinas.",
+    "description": "Sentadilla con postura muy abierta y una mancuerna colgando entre las piernas sujeta por un extremo: el tronco se mantiene erguido y los aductores trabajan mucho.",
+    "purpose": "Fortalecer aductores, glúteos y cuádriceps con una sola mancuerna y poca exigencia técnica.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Separa los pies bastante más que los hombros con las puntas abiertas unos 30 a 45 grados.",
+     "Sujeta una mancuerna en vertical por uno de sus discos con ambas manos y deja los brazos estirados.",
+     "Baja la cadera en vertical llevando las rodillas hacia fuera en la dirección de los pies.",
+     "Desciende hasta que los muslos queden paralelos o la mancuerna roce el suelo.",
+     "Sube empujando con los talones y apretando glúteos y aductores.",
+     "Mantén el pecho alto y la espalda recta toda la serie."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Mucho trabajo de aductores",
+     "Postura erguida y cómoda para la espalda",
+     "Solo necesitas una mancuerna"
     ],
     "mistakes": [
      {
@@ -7999,28 +8306,38 @@
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Con postura ancha, que las rodillas se cierren tuerce la articulación.",
+      "callout": "Empuja las rodillas hacia la dirección de los dedos."
      },
      {
-      "title": "Talones despegados",
+      "title": "Inclinar el tronco",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "La carga se desplaza a la espalda.",
+      "callout": "Baja en vertical, como si te deslizaras por una pared."
+     },
+     {
+      "title": "Puntas demasiado cerradas",
       "highlight": [
        "pies"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "Con pies paralelos en postura ancha la rodilla y la cadera chocan.",
+      "callout": "Abre las puntas en el mismo ángulo que los muslos."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Inspira mientras bajas y espira de forma controlada al subir, sin perder la tensión del abdomen.",
+    "frames": [],
+    "suits": "Principiantes y quien entrena en casa o con material limitado.",
+    "adjust": "Subir cada pie sobre un banco o un disco permite bajar más la mancuerna y estirar más los aductores. Una postura más estrecha mueve el trabajo hacia el cuádriceps.",
+    "cautions": {
+     "rodilla": "Carga media: limita la profundidad y vigila que la rodilla siga la punta del pie.",
+     "cadera": "Carga media: abre la postura de forma progresiva y no fuerces el estiramiento de la ingle."
+    },
+    "variants": [
+     "Más fácil: sentadilla sumo sin peso.",
+     "Más difícil: sentadilla sumo con los pies sobre dos bancos y mancuerna pesada."
+    ]
    }
   },
   {
@@ -8053,47 +8370,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Zancada hacia atrás: ejercicio compuesto con las mancuernas que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Zancada en la que das el paso hacia atrás en lugar de hacia delante: la rodilla delantera se mantiene más estable y el frenado es más suave que en la zancada frontal.",
+    "purpose": "Trabajar cuádriceps y glúteos de cada pierna con un patrón más amable para la rodilla.",
     "steps": [
-     "Ponte de pie con el peso estable y el tronco erguido.",
-     "Da el paso indicado con control.",
-     "Baja hasta que ambas rodillas formen unos 90°.",
-     "Empuja con el pie delantero para volver y alterna o repite."
+     "De pie con una mancuerna en cada mano y los pies a la anchura de la cadera.",
+     "Da un paso largo hacia atrás apoyando la punta del pie.",
+     "Baja doblando ambas rodillas hasta que la de atrás quede a un par de centímetros del suelo.",
+     "Mantén el tronco ligeramente inclinado hacia delante y el peso en el talón delantero.",
+     "Empuja con la pierna delantera para volver a la posición inicial.",
+     "Alterna piernas o termina todas las repeticiones de un lado."
     ],
     "benefits": [
+     "Menos estrés para la rodilla que la zancada frontal",
      "Trabaja cada pierna por separado",
-     "Mejora el equilibrio",
-     "Corrige diferencias entre lados"
+     "Exige mantener el equilibrio sobre una pierna en cada paso"
     ],
     "mistakes": [
      {
-      "title": "Rodilla que se cae",
+      "title": "Paso demasiado corto",
       "highlight": [
        "rodillas"
       ],
-      "why": "La rodilla se tuerce hacia dentro.",
-      "callout": "Rodilla alineada con el segundo dedo del pie."
+      "why": "La rodilla delantera avanza mucho y aumenta la tensión rotuliana.",
+      "callout": "Da un paso que deje ambas rodillas a unos 90 grados."
      },
      {
-      "title": "Tronco inclinado",
-      "highlight": [
-       "espalda"
-      ],
-      "why": "Pierdes equilibrio y cargas la lumbar.",
-      "callout": "Pecho alto, mirada al frente."
-     },
-     {
-      "title": "Paso demasiado corto",
+      "title": "Empujar con la pierna de atrás",
       "highlight": [
        "pies"
       ],
-      "why": "La rodilla se adelanta mucho.",
-      "callout": "Da un paso que te permita bajar vertical."
+      "why": "La pierna trasera hace parte del trabajo y la delantera descansa.",
+      "callout": "La pierna de atrás solo equilibra."
+     },
+     {
+      "title": "Tronco que cae",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Inclinarse en exceso traslada la carga a la espalda baja.",
+      "callout": "Pecho alto con una ligera inclinación."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al empujar.",
-    "frames": []
+    "breathing": "Toma aire al dar el paso atrás y suéltalo mientras empujas para volver.",
+    "frames": [],
+    "suits": "Principiantes e intermedios, y personas que notan molestias con la zancada hacia delante.",
+    "adjust": "Una inclinación del tronco algo mayor carga más el glúteo; el tronco vertical carga más el cuádriceps. Si te desequilibras, abre los pies como si caminaras sobre dos raíles.",
+    "cautions": {
+     "rodilla": "Carga media: suele ser la zancada mejor tolerada; reduce la profundidad si notas molestias."
+    },
+    "variants": [
+     "Más fácil: zancada atrás sin peso agarrándote a un apoyo.",
+     "Más difícil: zancada atrás desde un escalón (déficit)."
+    ]
    }
   },
   {
@@ -8131,47 +8459,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Zancada lateral: ejercicio compuesto con las mancuernas que trabaja sobre todo los aductores y también los cuádriceps, los glúteos.",
-    "purpose": "Suma trabajo de calidad para los aductores y da variedad a tus rutinas.",
+    "description": "Zancada hacia un lado: das un paso amplio lateral, flexionas la rodilla de esa pierna y mantienes la otra estirada, trabajando aductores y glúteos en el plano lateral.",
+    "purpose": "Fortalecer el movimiento lateral y la flexibilidad de los aductores, poco trabajados en las rutinas habituales.",
     "steps": [
-     "Ponte de pie con el peso estable y el tronco erguido.",
-     "Da el paso indicado con control.",
-     "Baja hasta que ambas rodillas formen unos 90°.",
-     "Empuja con el pie delantero para volver y alterna o repite."
+     "De pie con los pies juntos y una mancuerna en cada mano o una sujeta delante del pecho.",
+     "Da un paso amplio hacia un lado con la punta ligeramente abierta.",
+     "Lleva la cadera atrás y abajo sobre la pierna que dio el paso, manteniendo la otra recta.",
+     "Baja hasta que el muslo de la pierna flexionada quede casi paralelo al suelo.",
+     "Empuja con esa pierna para volver a juntar los pies.",
+     "Alterna lados o completa la serie de un lado."
     ],
     "benefits": [
-     "Trabaja cada pierna por separado",
-     "Mejora el equilibrio",
-     "Corrige diferencias entre lados"
+     "Trabaja el plano lateral",
+     "Aductores más fuertes y flexibles",
+     "Mejora los cambios de dirección"
     ],
     "mistakes": [
      {
-      "title": "Rodilla que se cae",
+      "title": "Rodilla que se cierra",
       "highlight": [
        "rodillas"
       ],
-      "why": "La rodilla se tuerce hacia dentro.",
-      "callout": "Rodilla alineada con el segundo dedo del pie."
+      "why": "La rodilla flexionada se va hacia dentro y se tuerce.",
+      "callout": "La rodilla sigue la dirección del pie."
      },
      {
-      "title": "Tronco inclinado",
-      "highlight": [
-       "espalda"
-      ],
-      "why": "Pierdes equilibrio y cargas la lumbar.",
-      "callout": "Pecho alto, mirada al frente."
-     },
-     {
-      "title": "Paso demasiado corto",
+      "title": "Talón levantado",
       "highlight": [
        "pies"
       ],
-      "why": "La rodilla se adelanta mucho.",
-      "callout": "Da un paso que te permita bajar vertical."
+      "why": "El peso va a la punta y pierdes el equilibrio.",
+      "callout": "Apoya todo el pie y siéntate sobre el talón."
+     },
+     {
+      "title": "Espalda redondeada",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Buscar profundidad doblando la espalda carga la columna.",
+      "callout": "Pecho alto y bisagra desde la cadera."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al empujar.",
-    "frames": []
+    "breathing": "Inhala al dar el paso lateral y exhala al empujar para volver al centro.",
+    "frames": [],
+    "suits": "Deportistas de equipo, corredores y cualquiera que quiera caderas más móviles y fuertes.",
+    "adjust": "Sujetar la mancuerna delante del pecho ayuda a mantener el torso erguido. Apuntar la punta de la pierna recta hacia arriba aumenta el estiramiento del aductor.",
+    "cautions": {
+     "rodilla": "Carga media: baja solo hasta donde la rodilla se sienta cómoda y no la dejes caer hacia dentro.",
+     "cadera": "Carga media: el aductor de la pierna recta se estira mucho; da pasos cortos al principio."
+    },
+    "variants": [
+     "Más fácil: zancada lateral sin peso con rango corto.",
+     "Más difícil: sentadilla cosaca."
+    ]
    }
   },
   {
@@ -8209,47 +8549,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Zancada cruzada: ejercicio compuesto con las mancuernas que trabaja sobre todo los glúteos y también los cuádriceps, los aductores.",
-    "purpose": "Suma trabajo de calidad para los glúteos y da variedad a tus rutinas.",
+    "description": "Zancada cruzada en la que una pierna da un paso hacia atrás y hacia el lado contrario, cruzando por detrás de la otra como en una reverencia.",
+    "purpose": "Enfatizar el glúteo medio y el glúteo mayor de la pierna delantera con un ángulo diferente.",
     "steps": [
-     "Ponte de pie con el peso estable y el tronco erguido.",
-     "Da el paso indicado con control.",
-     "Baja hasta que ambas rodillas formen unos 90°.",
-     "Empuja con el pie delantero para volver y alterna o repite."
+     "De pie con los pies a la anchura de la cadera y una mancuerna en cada mano.",
+     "Lleva una pierna hacia atrás en diagonal, cruzándola por detrás de la otra.",
+     "Apoya la punta del pie de atrás y baja doblando ambas rodillas.",
+     "Mantén la cadera mirando al frente y el tronco erguido.",
+     "Baja hasta que la rodilla trasera se acerque al suelo sin tocarlo.",
+     "Empuja con la pierna delantera para volver y alterna."
     ],
     "benefits": [
-     "Trabaja cada pierna por separado",
-     "Mejora el equilibrio",
-     "Corrige diferencias entre lados"
+     "Más glúteo medio que la zancada clásica",
+     "Mejora la estabilidad de la cadera",
+     "Aporta variedad sin máquinas"
     ],
     "mistakes": [
      {
-      "title": "Rodilla que se cae",
+      "title": "Girar la cadera",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Si la pelvis rota, el glúteo deja de trabajar en el ángulo buscado.",
+      "callout": "Mantén ambas caderas mirando al frente."
+     },
+     {
+      "title": "Rodilla delantera que colapsa",
       "highlight": [
        "rodillas"
       ],
-      "why": "La rodilla se tuerce hacia dentro.",
-      "callout": "Rodilla alineada con el segundo dedo del pie."
+      "why": "El cruce favorece que la rodilla se vaya hacia dentro.",
+      "callout": "Empuja la rodilla delantera hacia fuera."
      },
      {
-      "title": "Tronco inclinado",
-      "highlight": [
-       "espalda"
-      ],
-      "why": "Pierdes equilibrio y cargas la lumbar.",
-      "callout": "Pecho alto, mirada al frente."
-     },
-     {
-      "title": "Paso demasiado corto",
+      "title": "Cruzar demasiado",
       "highlight": [
        "pies"
       ],
-      "why": "La rodilla se adelanta mucho.",
-      "callout": "Da un paso que te permita bajar vertical."
+      "why": "Un cruce excesivo hace perder el equilibrio y retuerce la rodilla.",
+      "callout": "Cruza solo lo justo para sentir el glúteo."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al empujar.",
-    "frames": []
+    "breathing": "Coge aire al cruzar la pierna hacia atrás y expúlsalo mientras empujas para volver.",
+    "frames": [],
+    "suits": "Intermedios con buen control de rodilla que buscan variedad para glúteo.",
+    "adjust": "Un cruce más amplio aumenta el trabajo de glúteo medio pero también la torsión de rodilla. Puedes hacerlo con una sola mancuerna en goblet para más equilibrio.",
+    "cautions": {
+     "rodilla": "Carga alta para la rodilla por la torsión: evítalo con molestias de rodilla y cámbialo por la zancada atrás."
+    },
+    "variants": [
+     "Más fácil: zancada cruzada sin peso con apoyo en la pared.",
+     "Más difícil: zancada cruzada con mancuerna en goblet y pausa abajo."
+    ]
    }
   },
   {
@@ -8283,47 +8634,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla al cajón: ejercicio compuesto con la barra que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla con barra en la que te sientas brevemente sobre un cajón o banco antes de subir: el cajón marca la profundidad y elimina el rebote.",
+    "purpose": "Aprender a llevar la cadera atrás, controlar la profundidad y ganar fuerza desde una posición parada.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Coloca un cajón detrás de ti a una altura que deje los muslos paralelos al suelo al sentarte.",
+     "Saca la barra del rack con ella sobre los trapecios y los pies algo más abiertos que los hombros.",
+     "Lleva la cadera hacia atrás como para sentarte, con las tibias casi verticales.",
+     "Siéntate suavemente sobre el cajón sin relajar el tronco.",
+     "Haz una pausa de un segundo manteniendo la tensión del abdomen.",
+     "Sube empujando el suelo y llevando la cadera hacia delante."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Enseña la profundidad correcta",
+     "Menos tensión en la rodilla que la sentadilla libre",
+     "Mejora la fuerza desde parado"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
-      "highlight": [
-       "rodillas"
-      ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
-     },
-     {
-      "title": "Talones despegados",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
+      "title": "Dejarse caer sobre el cajón",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "El golpe comprime la columna.",
+      "callout": "Toca el cajón con suavidad."
+     },
+     {
+      "title": "Relajarse sentado",
+      "highlight": [
+       "abdomen"
+      ],
+      "why": "Al soltar la tensión, la subida se hace con la espalda.",
+      "callout": "Mantén el abdomen firme en la pausa."
+     },
+     {
+      "title": "Mecerse para subir",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Usar impulso del tronco quita trabajo a las piernas.",
+      "callout": "Sube con las piernas, no con un balanceo."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Toma aire antes de bajar, mantenlo durante la pausa en el cajón y suéltalo al terminar la subida.",
+    "frames": [],
+    "suits": "Principiantes que aprenden la sentadilla y levantadores que quieren mejorar el arranque desde abajo.",
+    "adjust": "Un cajón más alto reduce la exigencia sobre la rodilla y es útil para empezar; uno bajo aumenta el recorrido. Una postura ancha favorece el trabajo de glúteos.",
+    "cautions": {
+     "rodilla": "Carga media: ajusta el cajón para que la rodilla no pase de unos 90 grados si te molesta.",
+     "lumbar": "Carga media: nunca te dejes caer; la columna recibe el golpe si te sientas sin control."
+    },
+    "variants": [
+     "Más fácil: sentarse y levantarse de un banco sin peso.",
+     "Más difícil: sentadilla al cajón bajo con pausa de tres segundos."
+    ]
    }
   },
   {
@@ -8357,47 +8720,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla con pausa: ejercicio compuesto con la barra que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla trasera en la que te detienes dos o tres segundos en el punto más bajo antes de subir, eliminando el rebote elástico.",
+    "purpose": "Ganar fuerza en la parte más difícil de la sentadilla y mejorar el control de la posición en el fondo.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Saca la barra del rack con ella sobre los trapecios y los pies al ancho de los hombros.",
+     "Toma aire y baja con la cadera atrás y abajo hasta tu profundidad habitual.",
+     "Quédate quieto en el fondo dos o tres segundos sin relajar el abdomen.",
+     "Mantén las rodillas abiertas y el pecho alto durante la pausa.",
+     "Sube con fuerza empujando el suelo.",
+     "Usa alrededor de un 70 a 80 por ciento del peso de tu sentadilla normal."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Fuerza en la salida del fondo",
+     "Mejor control técnico",
+     "Menos peso para el mismo esfuerzo"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Pausa relajada",
+      "highlight": [
+       "abdomen"
+      ],
+      "why": "Si sueltas la tensión, la espalda se redondea en el fondo.",
+      "callout": "Aprieta como si fueras a recibir un golpe."
+     },
+     {
+      "title": "Rebotar al final",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Un pequeño rebote anula el propósito de la pausa.",
+      "callout": "Cuenta los segundos y sube desde parado."
      },
      {
-      "title": "Talones despegados",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
+      "title": "Peso demasiado alto",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "El cansancio en la pausa hace que la técnica se rompa.",
+      "callout": "Baja la carga respecto a tu sentadilla normal."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Toma una gran bocanada arriba, mantenla durante la bajada y la pausa, y suéltala al superar la mitad de la subida.",
+    "frames": [],
+    "suits": "Intermedios que ya hacen sentadilla y quieren mejorar la técnica o salir mejor del fondo.",
+    "adjust": "Una pausa más larga o más baja aumenta la dificultad. Con barra en posición baja la pausa recae más en la cadera; en posición alta, más en el cuádriceps.",
+    "cautions": {
+     "rodilla": "Carga alta: la rodilla aguanta tensión durante la pausa; acorta la pausa o la profundidad si molesta.",
+     "lumbar": "Carga media: si el abdomen no aguanta firme toda la pausa, reduce el peso."
+    },
+    "variants": [
+     "Más fácil: sentadilla goblet con pausa.",
+     "Más difícil: sentadilla con pausa de cinco segundos o con dos pausas por repetición."
+    ]
    }
   },
   {
@@ -8436,47 +8811,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla Zercher: ejercicio compuesto con la barra que trabaja sobre todo los cuádriceps y también los glúteos, el abdomen.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla con la barra sujeta en el pliegue de los codos, pegada al abdomen: la carga delantera obliga a mantener el torso muy erguido y el abdomen trabajando a fondo.",
+    "purpose": "Fortalecer piernas y tronco con una sentadilla que exige muchísima estabilidad abdominal.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Coloca la barra en el rack a la altura de la cintura y envuelve una toalla o almohadilla alrededor.",
+     "Encaja la barra en los pliegues de los codos y junta las manos delante del pecho.",
+     "Saca la barra del rack con los pies algo más abiertos que los hombros.",
+     "Baja con el pecho alto, manteniendo los codos pegados al cuerpo.",
+     "Desciende hasta que los codos queden entre las rodillas o los muslos paralelos.",
+     "Sube empujando con todo el pie sin dejar que la barra se aleje."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Tronco y espalda alta muy fuertes",
+     "Permite un torso casi vertical",
+     "Transfiere a cargar sacos y objetos pesados"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Barra que tira hacia delante",
       "highlight": [
-       "rodillas"
+       "espalda"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Si los codos caen, la espalda alta se redondea.",
+      "callout": "Mantén los codos arriba y la barra pegada."
      },
      {
-      "title": "Talones despegados",
+      "title": "Dolor en los brazos",
       "highlight": [
-       "pies"
+       "codos"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
+      "why": "La barra presiona directamente sobre la piel.",
+      "callout": "Usa una almohadilla o toalla."
      },
      {
-      "title": "Rebotar abajo",
+      "title": "Redondear la zona lumbar",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "La carga delantera hace que la espalda baja se curve.",
+      "callout": "Abdomen muy firme y no bajes más de lo controlable."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Toma aire hondo antes de cada bajada y mantenlo hasta pasar la parte dura; la presión del abdomen sostiene la barra.",
+    "frames": [],
+    "suits": "Intermedios y avanzados que buscan fuerza general y un tronco muy sólido.",
+    "adjust": "Una postura más ancha facilita bajar con el torso recto. Si no tienes rack, puedes levantar la barra desde el suelo, pero exige más técnica.",
+    "cautions": {
+     "rodilla": "Carga media: limita la profundidad si notas molestias en la rodilla.",
+     "lumbar": "Carga media: la carga delantera puede redondear la espalda; empieza con poco peso."
+    },
+    "variants": [
+     "Más fácil: sentadilla goblet con mancuerna pegada al pecho.",
+     "Más difícil: Zercher con pausa abajo o arrancando desde soportes bajos."
+    ]
    }
   },
   {
@@ -8509,47 +8896,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla sin peso: ejercicio compuesto con tu propio peso que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla básica con el peso del cuerpo y los brazos al frente para equilibrarte: aprendes a doblar cadera y rodillas a la vez manteniendo la espalda recta.",
+    "purpose": "Aprender el patrón de sentadilla y fortalecer piernas sin ningún material.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "De pie con los pies a la anchura de los hombros y las puntas ligeramente abiertas.",
+     "Extiende los brazos al frente a la altura de los hombros.",
+     "Lleva la cadera atrás y abajo como si fueras a sentarte en una silla baja.",
+     "Mantén las rodillas en la línea de los pies y los talones apoyados.",
+     "Baja hasta que los muslos queden paralelos al suelo o algo más.",
+     "Sube empujando el suelo y aprieta los glúteos arriba."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "No necesita material",
+     "Enseña el patrón base de pierna",
+     "Ideal para calentar"
     ],
     "mistakes": [
+     {
+      "title": "Talones que se levantan",
+      "highlight": [
+       "pies"
+      ],
+      "why": "El peso pasa a la punta y la rodilla sufre.",
+      "callout": "Siente el peso en el medio del pie y el talón."
+     },
      {
       "title": "Rodillas hacia dentro",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Desalinea la rodilla en cada repetición.",
+      "callout": "Abre las rodillas hacia fuera."
      },
      {
-      "title": "Talones despegados",
+      "title": "Mirar al suelo",
       "highlight": [
-       "pies"
+       "cuello"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "La cabeza baja arrastra el pecho y se redondea la espalda.",
+      "callout": "Mira al frente."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Toma aire al bajar y suéltalo al subir, manteniendo un ritmo cómodo y constante.",
+    "frames": [],
+    "suits": "Principiantes absolutos, calentamientos y entrenamientos en casa.",
+    "adjust": "Si te cuesta bajar, siéntate en una silla y levántate. Con poco tobillo, coloca un disco fino bajo los talones.",
+    "cautions": {
+     "rodilla": "Carga media: limita la profundidad a una silla si te molesta la rodilla."
+    },
+    "variants": [
+     "Más fácil: sentarse y levantarse de una silla.",
+     "Más difícil: sentadilla con salto o sentadilla goblet."
+    ]
    }
   },
   {
@@ -8587,47 +8985,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla con salto: ejercicio compuesto con tu propio peso que trabaja sobre todo los cuádriceps y también los glúteos, las pantorrillas.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla explosiva en la que, al subir, despegas los pies del suelo con un salto y aterrizas de forma suave para encadenar la siguiente.",
+    "purpose": "Desarrollar potencia en las piernas y la capacidad de aterrizar con control.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "De pie con los pies a la anchura de los hombros y los brazos relajados.",
+     "Baja hasta un cuarto o media sentadilla llevando los brazos hacia atrás.",
+     "Salta con fuerza extendiendo cadera, rodillas y tobillos mientras lanzas los brazos arriba.",
+     "Aterriza con la punta y luego todo el pie, doblando las rodillas para amortiguar.",
+     "Vuelve a la posición de sentadilla y repite.",
+     "Para cuando el aterrizaje deje de ser silencioso."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Potencia en las piernas",
+     "Aumenta el ritmo cardíaco",
+     "Mejora la capacidad de aterrizar"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Aterrizar con las piernas rígidas",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "El impacto llega directo a rodillas y espalda.",
+      "callout": "Aterriza suave y dobla las rodillas."
      },
      {
-      "title": "Talones despegados",
+      "title": "Rodillas hacia dentro al caer",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Es una posición de riesgo para los ligamentos.",
+      "callout": "Cae con las rodillas sobre los pies."
+     },
+     {
+      "title": "Encadenar sin control",
       "highlight": [
        "pies"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "El cansancio hace que el aterrizaje sea brusco.",
+      "callout": "Haz una pausa entre saltos si la técnica falla."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Exhala con fuerza al saltar y toma aire al aterrizar y preparar el siguiente.",
+    "frames": [],
+    "suits": "Personas sin molestias de rodilla ni tobillo que buscan potencia o un trabajo metabólico.",
+    "adjust": "Saltar más alto aumenta la exigencia; un salto bajo y rápido es más metabólico. Hazlo sobre una superficie que amortigüe, no sobre cemento.",
+    "cautions": {
+     "rodilla": "Carga alta por el impacto: evítalo con molestias de rodilla o cámbialo por sentadilla rápida sin salto.",
+     "tobillo": "Carga media: aterriza con todo el pie y evita superficies inestables."
+    },
+    "variants": [
+     "Más fácil: sentadilla rápida subiendo a puntillas sin saltar.",
+     "Más difícil: salto con mancuernas ligeras o salto al cajón."
+    ]
    }
   },
   {
@@ -8660,47 +9070,58 @@
     "restSec": 90
    },
    "content": {
-    "description": "Sentadilla pistol: ejercicio compuesto con tu propio peso que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla completa sobre una sola pierna mientras la otra se mantiene estirada al frente sin tocar el suelo.",
+    "purpose": "Desarrollar fuerza, equilibrio y movilidad de cada pierna sin material.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "De pie sobre una pierna con la otra estirada al frente y los brazos extendidos.",
+     "Aprieta el abdomen y baja doblando la rodilla de apoyo.",
+     "Lleva la cadera atrás y abajo mientras la pierna libre se mantiene alta.",
+     "Baja hasta que el glúteo quede cerca del talón sin perder el equilibrio.",
+     "Sube empujando con todo el pie sin que la rodilla se vaya hacia dentro.",
+     "Completa las repeticiones de un lado y cambia."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Fuerza a una pierna de alto nivel",
+     "Equilibrio y control del tobillo",
+     "Se practica sin ningún material"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
-      "highlight": [
-       "rodillas"
-      ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
-     },
-     {
-      "title": "Talones despegados",
+      "title": "Talón levantado",
       "highlight": [
        "pies"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
+      "why": "Falta de tobillo que traslada carga a la rodilla.",
+      "callout": "Pon un disco bajo el talón al principio."
      },
      {
-      "title": "Rebotar abajo",
+      "title": "Rodilla hacia dentro",
       "highlight": [
-       "lumbar"
+       "rodillas"
       ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "Con todo el peso en una pierna, el valgo es peligroso.",
+      "callout": "Mantén la rodilla sobre el pie."
+     },
+     {
+      "title": "Caer al final",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Perder el control abajo golpea la rodilla.",
+      "callout": "Baja solo hasta donde controles."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Coge aire antes de bajar, aguanta con el abdomen firme y suelta el aire al subir.",
+    "frames": [],
+    "suits": "Personas avanzadas con buena movilidad de tobillo y fuerza de pierna; no es para empezar.",
+    "adjust": "Sujetar una pequeña pesa al frente hace de contrapeso y facilita el equilibrio. Bajar hasta un banco permite progresar por alturas.",
+    "cautions": {
+     "rodilla": "Carga alta: la rodilla soporta todo el peso en flexión profunda; evítalo con molestias."
+    },
+    "variants": [
+     "Más fácil: pistol a un banco o agarrado a un poste.",
+     "Más difícil: pistol con una mancuerna en goblet."
+    ]
    }
   },
   {
@@ -8733,47 +9154,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Sentadilla en pared (isométrica): ejercicio de aislamiento con tu propio peso que trabaja sobre todo los cuádriceps y también los glúteos.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Isométrico en el que te quedas sentado contra la pared con las rodillas a unos 90 grados, como en una silla invisible, durante un tiempo determinado.",
+    "purpose": "Fortalecer el cuádriceps sin movimiento, útil cuando el movimiento completo molesta.",
     "steps": [
-     "Ajusta la máquina o la posición para que los pies queden a la anchura de la cadera.",
-     "Apoya bien la espalda y el pie completo.",
-     "Baja controlado doblando rodillas y cadera hasta donde mantengas la espalda neutra.",
-     "Empuja con todo el pie para volver arriba sin bloquear de golpe las rodillas."
+     "Apoya la espalda en una pared y separa los pies unos 50 cm de ella, a la anchura de la cadera.",
+     "Desliza la espalda por la pared hasta que las rodillas queden a unos 90 grados.",
+     "Comprueba que las rodillas estén sobre los tobillos, no por delante.",
+     "Mantén la espalda baja pegada a la pared y las manos fuera de los muslos.",
+     "Aguanta el tiempo marcado respirando con normalidad.",
+     "Sube deslizándote por la pared para terminar."
     ],
     "benefits": [
-     "Fortalece todo el tren inferior",
-     "Progresión de carga sencilla",
-     "Mejora la fuerza para el día a día"
+     "Fortalece sin impacto",
+     "Muy fácil de hacer en cualquier sitio",
+     "Permite elegir el ángulo"
     ],
     "mistakes": [
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Manos en los muslos",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "Empujar con los brazos reduce el trabajo de las piernas.",
+      "callout": "Cruza los brazos o déjalos colgando."
+     },
+     {
+      "title": "Rodillas por delante de los pies",
       "highlight": [
        "rodillas"
       ],
-      "why": "Cargas mal la rodilla.",
-      "callout": "Rodillas en la línea de los pies."
+      "why": "Aumenta la tensión en la rótula.",
+      "callout": "Separa más los pies de la pared."
      },
      {
-      "title": "Talones despegados",
+      "title": "Contener la respiración",
       "highlight": [
-       "pies"
+       "abdomen"
       ],
-      "why": "Pierdes estabilidad y fuerza.",
-      "callout": "Empuja con todo el pie, sobre todo el talón."
-     },
-     {
-      "title": "Rebotar abajo",
-      "highlight": [
-       "lumbar"
-      ],
-      "why": "La espalda se redondea al final.",
-      "callout": "Baja hasta donde mantengas la espalda neutra."
+      "why": "La tensión sube y te cansas antes.",
+      "callout": "Respira despacio por la nariz."
      }
     ],
-    "breathing": "Inhala al bajar y exhala al subir.",
-    "frames": []
+    "breathing": "Respira de forma lenta y continua durante todo el aguante; no bloquees el aire aunque cueste.",
+    "frames": [],
+    "suits": "Principiantes, personas que trabajan en casa y quien vuelve de una molestia de rodilla con autorización.",
+    "adjust": "Más alto (rodillas a 45 grados) es más fácil; más bajo, más difícil. Apretar una pelota entre las rodillas añade aductores.",
+    "cautions": {
+     "rodilla": "Carga media: si 90 grados molesta, súbete a un ángulo más abierto donde no haya dolor."
+    },
+    "variants": [
+     "Más fácil: sentadilla en pared con las rodillas a 45 grados.",
+     "Más difícil: sentadilla en pared a una pierna o con un disco sobre los muslos."
+    ]
    }
   },
   {
@@ -8801,47 +9233,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Sentadilla sissy: ejercicio de aislamiento con tu propio peso que trabaja sobre todo los cuádriceps.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps y da variedad a tus rutinas.",
+    "description": "Sentadilla en la que los talones se elevan y las rodillas avanzan mucho mientras el tronco se inclina hacia atrás, formando una línea recta de rodillas a hombros.",
+    "purpose": "Aislar el cuádriceps, sobre todo el recto femoral, con el peso corporal.",
     "steps": [
-     "Ajusta el asiento para que la rodilla quede alineada con el eje.",
-     "Coloca el rodillo sobre los tobillos.",
-     "Estira las piernas y aprieta un segundo arriba.",
-     "Baja despacio sin soltar la tensión."
+     "Ponte de pie junto a un apoyo y sujétalo con una mano.",
+     "Sube a las puntas de los pies con las rodillas ligeramente dobladas.",
+     "Lleva las rodillas hacia delante y abajo mientras inclinas el tronco hacia atrás.",
+     "Mantén la línea recta entre rodillas, cadera y hombros sin doblar la cadera.",
+     "Baja hasta donde controles, con las rodillas muy por delante de los pies.",
+     "Vuelve a subir empujando con el cuádriceps."
     ],
     "benefits": [
-     "Aísla los cuádriceps",
-     "Fácil de aprender",
-     "Útil para sumar volumen"
+     "Aislamiento intenso del cuádriceps",
+     "Trabaja el recto femoral estirado",
+     "No necesita máquina"
     ],
     "mistakes": [
      {
-      "title": "Lanzar el peso",
-      "highlight": [
-       "rodillas"
-      ],
-      "why": "El impulso quita tensión al músculo.",
-      "callout": "Sube en 1 s y baja en 2–3 s."
-     },
-     {
-      "title": "Levantar la cadera",
+      "title": "Doblar la cadera",
       "highlight": [
        "cadera"
       ],
-      "why": "Compensas con el cuerpo.",
-      "callout": "Quédate pegado al asiento."
+      "why": "Si la cadera se flexiona, se convierte en una sentadilla normal.",
+      "callout": "Mantén la cadera extendida."
      },
      {
-      "title": "Rango a medias",
+      "title": "Bajar demasiado",
       "highlight": [
        "rodillas"
       ],
-      "why": "Pierdes estímulo.",
-      "callout": "Recorrido completo sin dolor."
+      "why": "La rodilla recibe una tensión extrema.",
+      "callout": "Empieza con rangos pequeños."
+     },
+     {
+      "title": "Soltar el apoyo",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "Sin apoyo se pierde el equilibrio hacia atrás.",
+      "callout": "Agárrate siempre a algo estable."
      }
     ],
-    "breathing": "Exhala al estirar e inhala al bajar.",
-    "frames": []
+    "breathing": "Coge aire al empezar a bajar y suéltalo poco a poco mientras subes.",
+    "frames": [],
+    "suits": "Avanzados con rodillas sanas que buscan un estímulo de cuádriceps intenso sin máquina.",
+    "adjust": "Las máquinas de sissy fijan los tobillos y hacen el ejercicio más estable. Bajar menos reduce mucho la carga en la rodilla.",
+    "cautions": {
+     "rodilla": "Carga alta: es de los ejercicios más exigentes para la rótula; evítalo con dolor anterior de rodilla."
+    },
+    "variants": [
+     "Más fácil: sissy con rango parcial y apoyo firme.",
+     "Más difícil: sissy con un disco contra el pecho."
+    ]
    }
   },
   {
@@ -8869,47 +9312,59 @@
     "restSec": 60
    },
    "content": {
-    "description": "Gemelos en prensa: ejercicio de aislamiento con la máquina que trabaja sobre todo las pantorrillas.",
-    "purpose": "Suma trabajo de calidad para las pantorrillas y da variedad a tus rutinas.",
+    "description": "Elevación de talones en la prensa de piernas: con las piernas casi extendidas, empujas la plataforma solo con la parte delantera de los pies.",
+    "purpose": "Trabajar los gemelos con carga sin que la espalda soporte peso.",
     "steps": [
-     "Apoya la punta del pie con el talón libre.",
-     "Baja el talón hasta notar estiramiento.",
-     "Sube lo más alto posible y aprieta un segundo.",
-     "Repite despacio sin rebotar."
+     "Siéntate en la prensa con la espalda apoyada y las piernas casi rectas.",
+     "Coloca solo la parte delantera de los pies en el borde inferior de la plataforma.",
+     "No quites los seguros si la máquina permite trabajar con ellos puestos.",
+     "Deja que los talones bajen llevando la plataforma hacia ti hasta notar estiramiento.",
+     "Empuja con la punta de los pies hasta extender el tobillo al máximo.",
+     "Haz una pausa arriba y otra abajo."
     ],
     "benefits": [
-     "Fortalece pantorrillas y tobillo",
-     "Mejora la estabilidad al caminar y correr",
-     "Fácil de progresar"
+     "Gemelos sin carga en la espalda",
+     "Mucho rango de movimiento",
+     "Aprovecha una máquina común"
     ],
     "mistakes": [
      {
-      "title": "Rebotar",
-      "highlight": [
-       "pies"
-      ],
-      "why": "El tendón hace el trabajo.",
-      "callout": "Pausa abajo y arriba."
-     },
-     {
-      "title": "Rango corto",
-      "highlight": [
-       "pies"
-      ],
-      "why": "Pierdes estímulo.",
-      "callout": "Baja y sube completo."
-     },
-     {
-      "title": "Doblar las rodillas",
+      "title": "Doblar y estirar las rodillas",
       "highlight": [
        "rodillas"
       ],
-      "why": "Compensas con las piernas.",
-      "callout": "Rodillas fijas."
+      "why": "Si la rodilla se mueve, el cuádriceps empuja y el gemelo descansa.",
+      "callout": "Rodillas casi rectas y fijas toda la serie."
+     },
+     {
+      "title": "Pies que resbalan del borde",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Un pie que se desliza puede soltar la plataforma de golpe.",
+      "callout": "Apoya bien la parte delantera del pie y usa calzado con agarre."
+     },
+     {
+      "title": "Rebotar abajo",
+      "highlight": [
+       "pies"
+      ],
+      "why": "El tendón de Aquiles devuelve la energía y el músculo apenas trabaja.",
+      "callout": "Para un segundo estirado y otro arriba."
      }
     ],
-    "breathing": "Exhala al subir e inhala al bajar.",
-    "frames": []
+    "breathing": "Exhala al empujar con las puntas e inhala al dejar bajar los talones.",
+    "frames": [],
+    "suits": "Quien quiere gemelos fuertes y aprovecha la prensa al final de la sesión de pierna.",
+    "adjust": "Puntas hacia dentro enfatizan la cabeza lateral; hacia fuera, la medial. Mantener una ligera flexión de rodilla protege la articulación.",
+    "cautions": {
+     "tobillo": "Carga media: controla la bajada para no forzar el tendón de Aquiles.",
+     "rodilla": "Sin carga relevante, pero evita bloquear del todo la rodilla."
+    },
+    "variants": [
+     "Más fácil: elevación de talones sin peso en un escalón.",
+     "Más difícil: gemelos en prensa a una pierna."
+    ]
    }
   },
   {
