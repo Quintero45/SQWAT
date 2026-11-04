@@ -7108,7 +7108,8 @@
     "suits": "Cualquier nivel; especialmente útil si tus rodillas tienden a irse hacia dentro.",
     "adjust": "Con la espalda apoyada trabaja más el glúteo medio; inclinado hacia delante entra más el glúteo mayor. Puntas de los pies ligeramente hacia dentro facilitan sentirlo en la cadera.",
     "cautions": {
-     "lumbar": "No carga la espalda baja si mantienes la espalda apoyada; evita balancearte para mover más peso."
+     "lumbar": "No carga la espalda baja si mantienes la espalda apoyada; evita balancearte para mover más peso.",
+     "cadera": "Carga media en la cadera: si notas pinzamiento en el lateral, reduce la apertura y el peso."
     },
     "variants": [
      "Más fácil: almeja con banda tumbado de lado.",
@@ -7187,7 +7188,8 @@
     "suits": "Deportistas que hacen cambios de dirección y personas que quieren muslos internos más fuertes y estables.",
     "adjust": "Cuanto más lejos te pongas de la polea, más tensión inicial. Una leve flexión en la rodilla de apoyo ayuda a mantener el equilibrio.",
     "cautions": {
-     "lumbar": "La espalda baja no se carga si el tronco está quieto; si te balanceas, reduce el peso."
+     "lumbar": "La espalda baja no se carga si el tronco está quieto; si te balanceas, reduce el peso.",
+     "cadera": "Carga media: con molestias en la ingle, acorta el recorrido hacia fuera y usa una carga ligera."
     },
     "variants": [
      "Más fácil: aducción tumbado de lado sin peso.",
@@ -7878,8 +7880,8 @@
      "lumbar": "Carga media: mantén la columna neutra o ligeramente redondeada y no hiperextiendas; reduce el rango con molestias."
     },
     "variants": [
-     "Más fácil: puente de glúteo.",
-     "Más difícil: extensión a 45 grados con disco o a una pierna."
+     "Más fácil: extensión a 45 grados con rango corto y brazos cruzados.",
+     "Más difícil: extensión con disco al pecho o a una sola pierna."
     ]
    }
   },
@@ -7970,7 +7972,8 @@
     "adjust": "Una postura menos abierta es más fácil al principio. Si tienes poca movilidad, empieza desde bloques bajos.",
     "cautions": {
      "lumbar": "Carga alta: mantén la espalda neutra, usa un peso controlado y evita las repeticiones al fallo.",
-     "rodilla": "No figura como carga relevante, pero las rodillas deben seguir la línea de los pies para no forzar el lateral."
+     "rodilla": "No figura como carga relevante, pero las rodillas deben seguir la línea de los pies para no forzar el lateral.",
+     "cadera": "Carga media: la postura muy abierta exige movilidad; si duele la ingle, estrecha los pies."
     },
     "variants": [
      "Más fácil: sentadilla sumo con mancuerna.",
@@ -8328,7 +8331,8 @@
     "suits": "Principiantes y quien entrena en casa o con material limitado.",
     "adjust": "Subir cada pie sobre un banco o un disco permite bajar más la mancuerna y estirar más los aductores. Una postura más estrecha mueve el trabajo hacia el cuádriceps.",
     "cautions": {
-     "rodilla": "Carga media: limita la profundidad y vigila que la rodilla siga la punta del pie."
+     "rodilla": "Carga media: limita la profundidad y vigila que la rodilla siga la punta del pie.",
+     "cadera": "Carga media: abre la postura de forma progresiva y no fuerces el estiramiento de la ingle."
     },
     "variants": [
      "Más fácil: sentadilla sumo sin peso.",
@@ -8501,7 +8505,8 @@
     "suits": "Deportistas de equipo, corredores y cualquiera que quiera caderas más móviles y fuertes.",
     "adjust": "Sujetar la mancuerna delante del pecho ayuda a mantener el torso erguido. Apuntar la punta de la pierna recta hacia arriba aumenta el estiramiento del aductor.",
     "cautions": {
-     "rodilla": "Carga media: baja solo hasta donde la rodilla se sienta cómoda y no la dejes caer hacia dentro."
+     "rodilla": "Carga media: baja solo hasta donde la rodilla se sienta cómoda y no la dejes caer hacia dentro.",
+     "cadera": "Carga media: el aductor de la pierna recta se estira mucho; da pasos cortos al principio."
     },
     "variants": [
      "Más fácil: zancada lateral sin peso con rango corto.",
@@ -8817,9 +8822,9 @@
      "Sube empujando con todo el pie sin dejar que la barra se aleje."
     ],
     "benefits": [
-     "Tronco muy fuerte",
-     "Torso erguido",
-     "Transfiere a cargar objetos pesados"
+     "Tronco y espalda alta muy fuertes",
+     "Permite un torso casi vertical",
+     "Transfiere a cargar sacos y objetos pesados"
     ],
     "mistakes": [
      {
@@ -8856,8 +8861,8 @@
      "lumbar": "Carga media: la carga delantera puede redondear la espalda; empieza con poco peso."
     },
     "variants": [
-     "Más fácil: sentadilla goblet.",
-     "Más difícil: Zercher con pausa o desde el suelo."
+     "Más fácil: sentadilla goblet con mancuerna pegada al pecho.",
+     "Más difícil: Zercher con pausa abajo o arrancando desde soportes bajos."
     ]
    }
   },
@@ -9076,9 +9081,9 @@
      "Completa las repeticiones de un lado y cambia."
     ],
     "benefits": [
-     "Fuerza unilateral de alto nivel",
-     "Mucho equilibrio y control",
-     "Sin material"
+     "Fuerza a una pierna de alto nivel",
+     "Equilibrio y control del tobillo",
+     "Se practica sin ningún material"
     ],
     "mistakes": [
      {
@@ -9324,28 +9329,28 @@
     ],
     "mistakes": [
      {
-      "title": "Doblar las rodillas",
+      "title": "Doblar y estirar las rodillas",
       "highlight": [
        "rodillas"
       ],
-      "why": "El cuádriceps ayuda y el gemelo trabaja menos.",
-      "callout": "Rodillas casi rectas y fijas."
+      "why": "Si la rodilla se mueve, el cuádriceps empuja y el gemelo descansa.",
+      "callout": "Rodillas casi rectas y fijas toda la serie."
      },
      {
-      "title": "Pies que resbalan",
+      "title": "Pies que resbalan del borde",
       "highlight": [
        "pies"
       ],
-      "why": "Si el pie se desliza, la plataforma puede caer.",
-      "callout": "Asegura el apoyo y usa calzado con agarre."
+      "why": "Un pie que se desliza puede soltar la plataforma de golpe.",
+      "callout": "Apoya bien la parte delantera del pie y usa calzado con agarre."
      },
      {
-      "title": "Rebote",
+      "title": "Rebotar abajo",
       "highlight": [
        "pies"
       ],
-      "why": "El tendón hace el trabajo en lugar del músculo.",
-      "callout": "Para un segundo en cada extremo."
+      "why": "El tendón de Aquiles devuelve la energía y el músculo apenas trabaja.",
+      "callout": "Para un segundo estirado y otro arriba."
      }
     ],
     "breathing": "Exhala al empujar con las puntas e inhala al dejar bajar los talones.",
@@ -9635,9 +9640,9 @@
      "Repite hasta notar ardor en la parte frontal de la pierna."
     ],
     "benefits": [
-     "Protege la espinilla",
+     "Protege la espinilla del dolor por impacto",
      "Equilibra la fuerza alrededor del tobillo",
-     "Sin material"
+     "Basta una pared para hacerlo"
     ],
     "mistakes": [
      {
@@ -10019,8 +10024,8 @@
      "hombro": "Carga alta para el hombro en el estiramiento: limita la apertura con el tope y usa poco peso con molestias."
     },
     "variants": [
-     "Más fácil: aperturas con banda.",
-     "Más difícil: cruce de poleas."
+     "Más fácil: aperturas con banda elástica anclada detrás.",
+     "Más difícil: cruce de poleas de pie con pausa al juntar."
     ]
    }
   },
@@ -10106,7 +10111,8 @@
     "suits": "Principiantes y personas que entrenan solas.",
     "adjust": "Agarre más cerrado implica más tríceps; más ancho, más pecho y hombro. Ajusta los topes justo por debajo del pecho.",
     "cautions": {
-     "hombro": "Carga media: baja la barra más cerca de la parte baja del pecho y cierra un poco los codos."
+     "hombro": "Carga media: baja la barra más cerca de la parte baja del pecho y cierra un poco los codos.",
+     "muneca": "Carga media en la muñeca: mantenla recta sobre el antebrazo; unas muñequeras ayudan."
     },
     "variants": [
      "Más fácil: press de pecho en máquina.",
@@ -10416,9 +10422,9 @@
      "Para antes de que las mancuernas choquen."
     ],
     "benefits": [
-     "Estiramiento del pectoral",
-     "Aislamiento",
-     "Mejora la conexión con el pecho"
+     "Estira el pectoral bajo carga",
+     "Aísla el pecho sin el tríceps",
+     "Mejora la conexión mental con el pecho"
     ],
     "mistakes": [
      {
@@ -10491,7 +10497,7 @@
    },
    "content": {
     "description": "Aperturas con mancuernas en un banco inclinado: el arco de los brazos se dirige hacia la parte alta del pecho.",
-    "purpose": "Aislar el pectoral superior.",
+    "purpose": "Aislar el pectoral superior con un estiramiento amplio y sin ayuda del tríceps.",
     "steps": [
      "Ajusta el banco a 30 grados y túmbate con una mancuerna en cada mano sobre el pecho.",
      "Gira las palmas una hacia otra y dobla un poco los codos.",
@@ -10507,28 +10513,28 @@
     ],
     "mistakes": [
      {
-      "title": "Banco muy inclinado",
+      "title": "Banco demasiado inclinado",
       "highlight": [
        "hombros"
       ],
-      "why": "Por encima de 45 grados trabaja más el hombro.",
-      "callout": "Usa unos 30 grados."
+      "why": "Por encima de 45 grados el deltoides anterior toma el relevo al pecho.",
+      "callout": "Ajusta el respaldo a unos 30 grados."
      },
      {
-      "title": "Codos que se mueven",
+      "title": "Codos que se abren y se cierran",
       "highlight": [
        "codos"
       ],
-      "why": "Abrir y cerrar los codos convierte el ejercicio en un press.",
-      "callout": "Codos fijos."
+      "why": "Variar el ángulo del codo convierte la apertura en un press.",
+      "callout": "Codos con la misma flexión de principio a fin."
      },
      {
-      "title": "Peso excesivo",
+      "title": "Mancuernas demasiado pesadas",
       "highlight": [
        "hombros"
       ],
-      "why": "La palanca larga carga mucho el hombro.",
-      "callout": "Elige un peso ligero."
+      "why": "Con los brazos abiertos la palanca larga castiga la parte frontal del hombro.",
+      "callout": "Elige un peso que puedas abrir en tres segundos."
      }
     ],
     "breathing": "Al abrir los brazos entra el aire y al cerrarlos sale, sin aguantarlo arriba.",
@@ -10675,28 +10681,28 @@
     ],
     "mistakes": [
      {
-      "title": "Inclinarse demasiado",
+      "title": "Inclinarse en exceso",
       "highlight": [
        "espalda"
       ],
-      "why": "El tronco hace el trabajo.",
-      "callout": "Inclinación ligera y fija."
+      "why": "Con el tronco muy adelantado el peso corporal empuja los cables.",
+      "callout": "Inclinación ligera y fija desde el primer paso."
      },
      {
-      "title": "Codos que se doblan y estiran",
+      "title": "Doblar y estirar los codos",
       "highlight": [
        "codos"
       ],
-      "why": "Se convierte en un empuje de tríceps.",
-      "callout": "Codos fijos."
+      "why": "Cambiar el ángulo del codo lo transforma en un empuje con tríceps.",
+      "callout": "Codos suaves y congelados en el arco."
      },
      {
-      "title": "Volver sin control",
+      "title": "Dejar volver los cables de golpe",
       "highlight": [
        "hombros"
       ],
-      "why": "El cable tira del hombro hacia atrás.",
-      "callout": "Vuelta lenta."
+      "why": "El cable tira del brazo hacia atrás y estira el hombro sin control.",
+      "callout": "Vuelta en tres segundos hasta la línea del pecho."
      }
     ],
     "breathing": "Suelta el aire al bajar las manos hacia la cadera y toma aire cuando vuelven arriba.",
@@ -10933,28 +10939,28 @@
     ],
     "mistakes": [
      {
-      "title": "Cadera que se hunde",
+      "title": "Cadera hundida hacia el suelo",
       "highlight": [
        "lumbar"
       ],
-      "why": "La espalda se arquea y el abdomen no trabaja.",
-      "callout": "Aprieta glúteos y abdomen."
+      "why": "La espalda baja se arquea y el abdomen deja de sostener el cuerpo.",
+      "callout": "Aprieta glúteos y abdomen como en una plancha."
      },
      {
-      "title": "Codos totalmente abiertos",
+      "title": "Codos abiertos en cruz",
       "highlight": [
        "hombros"
       ],
-      "why": "Estresa el hombro.",
-      "callout": "Codos a 45 grados."
+      "why": "Separar los codos a 90 grados del tronco estresa la parte delantera del hombro.",
+      "callout": "Codos a unos 45 grados del cuerpo."
      },
      {
-      "title": "Cabeza que cae",
+      "title": "Adelantar la cabeza",
       "highlight": [
        "cuello"
       ],
-      "why": "El cuello se adelanta antes que el pecho.",
-      "callout": "Mira un poco más allá de las manos."
+      "why": "Si la barbilla llega antes que el pecho, el cuello carga sin necesidad.",
+      "callout": "Mira un poco por delante de las manos."
      }
     ],
     "breathing": "Inhala mientras bajas hacia el banco y exhala al empujar para volver arriba.",
@@ -11022,28 +11028,28 @@
     ],
     "mistakes": [
      {
-      "title": "Cadera muy alta",
+      "title": "Cadera muy elevada",
       "highlight": [
        "cadera"
       ],
-      "why": "Se convierte en una flexión pica.",
-      "callout": "Línea recta del cuerpo."
+      "why": "Subir la cadera transforma el ejercicio en una flexión pike de hombro.",
+      "callout": "Cuerpo en línea recta de talones a cabeza."
      },
      {
-      "title": "Espalda hundida",
+      "title": "Espalda baja hundida",
       "highlight": [
        "lumbar"
       ],
-      "why": "El abdomen se relaja.",
-      "callout": "Abdomen firme."
+      "why": "Con los pies elevados la gravedad tira de la pelvis y arquea la zona lumbar.",
+      "callout": "Abdomen firme y glúteos contraídos."
      },
      {
-      "title": "Bajar la cabeza primero",
+      "title": "Bajar con la cabeza por delante",
       "highlight": [
        "cuello"
       ],
-      "why": "El cuello se carga.",
-      "callout": "Lleva el pecho hacia el suelo."
+      "why": "Llevar la frente al suelo primero sobrecarga el cuello.",
+      "callout": "Es el pecho el que se acerca al suelo."
      }
     ],
     "breathing": "Coge aire mientras el pecho baja y expúlsalo empujando el suelo.",
@@ -11051,8 +11057,8 @@
     "suits": "Intermedios que dominan la flexión en el suelo.",
     "adjust": "Cuanto más alto el apoyo de los pies, más difícil y más hombro. Manos más juntas implican más tríceps.",
     "cautions": {
-     "muneca": "Carga media: usa asas si te molesta la muñeca.",
-     "hombro": "Carga media: baja la altura de los pies si el hombro se queja."
+     "muneca": "Carga media en la muñeca: usa asas de flexiones o apoya los puños si notas molestia al extender la mano.",
+     "hombro": "Carga media en el hombro: baja la altura del banco de los pies si aparece dolor delante del hombro."
     },
     "variants": [
      "Más fácil: flexión en el suelo.",
@@ -11133,11 +11139,11 @@
     ],
     "breathing": "Inhala al bajar el pecho hacia la colchoneta y exhala al estirar los brazos.",
     "frames": [],
-    "suits": "Principiantes.",
+    "suits": "Principiantes que aún no completan 5 flexiones normales con buena técnica.",
     "adjust": "Coloca las rodillas más atrás para aumentar la dificultad. Las manos sobre asas protegen la muñeca.",
     "cautions": {
-     "muneca": "Carga media: puedes apoyar los puños o usar asas.",
-     "rodilla": "Sin carga articular, pero pon una colchoneta bajo las rodillas."
+     "muneca": "Carga media en la muñeca: apoya los puños cerrados o usa asas para mantener la muñeca recta.",
+     "rodilla": "Sin carga articular relevante, pero coloca una colchoneta bajo las rodillas para no apoyar sobre la rótula."
     },
     "variants": [
      "Más fácil: flexión de pie con las manos en la pared y los pies cerca de ella.",
@@ -11176,7 +11182,7 @@
    },
    "content": {
     "description": "Flexión con las manos juntas bajo el pecho formando un rombo con los pulgares y los índices: los codos van pegados y el tríceps hace gran parte del trabajo.",
-    "purpose": "Fortalecer el tríceps con el peso corporal.",
+    "purpose": "Fortalecer el tríceps con el peso corporal juntando las manos bajo el pecho.",
     "steps": [
      "Apoya las manos juntas bajo el pecho formando un rombo con los dedos.",
      "Estira las piernas atrás y forma una línea recta con el cuerpo.",
@@ -11186,34 +11192,34 @@
      "Mantén el abdomen y los glúteos firmes."
     ],
     "benefits": [
-     "Tríceps fuerte",
-     "Sin material",
-     "Progresión de la flexión normal"
+     "Tríceps muy fuerte sin pesas",
+     "No requiere ningún material",
+     "Progresión natural tras la flexión"
     ],
     "mistakes": [
      {
-      "title": "Codos abiertos",
+      "title": "Codos abiertos hacia fuera",
       "highlight": [
        "codos"
       ],
-      "why": "Pierdes el énfasis en el tríceps.",
-      "callout": "Codos pegados al tronco."
+      "why": "Si los codos se separan, el pecho asume el empuje y el tríceps pierde énfasis.",
+      "callout": "Codos rozando las costillas al bajar."
      },
      {
       "title": "Manos bajo la cara",
       "highlight": [
        "munecas"
       ],
-      "why": "Aumenta el estrés en la muñeca y el hombro.",
-      "callout": "Manos bajo el esternón."
+      "why": "Adelantar las manos aumenta el estrés en la muñeca y en el hombro.",
+      "callout": "Manos en diamante bajo el esternón."
      },
      {
-      "title": "Cadera que sube",
+      "title": "Cadera que se eleva",
       "highlight": [
        "cadera"
       ],
-      "why": "Reduce el recorrido.",
-      "callout": "Cuerpo recto."
+      "why": "Subir la cadera acorta el recorrido y quita trabajo al brazo.",
+      "callout": "Cuerpo recto como una tabla."
      }
     ],
     "breathing": "Toma aire mientras te acercas a las manos y suéltalo con el empuje.",
@@ -11222,7 +11228,8 @@
     "adjust": "Separar un poco las manos reduce la tensión en la muñeca sin perder el tríceps. Puedes empezar de rodillas.",
     "cautions": {
      "muneca": "Carga alta para la muñeca: separa un poco las manos o apóyalas en mancuernas.",
-     "hombro": "Sin carga relevante en el mapa; mantén los hombros lejos de las orejas."
+     "hombro": "Sin carga relevante en el mapa; mantén los hombros lejos de las orejas.",
+     "codo": "Carga media en el codo: baja despacio y evita bloquear de golpe arriba."
     },
     "variants": [
      "Más fácil: diamante de rodillas.",
@@ -11483,8 +11490,8 @@
      "codo": "Carga media: no bloquees los codos de golpe abajo."
     },
     "variants": [
-     "Más fácil: jalón al pecho.",
-     "Más difícil: dominadas negativas o dominadas completas."
+     "Más fácil: jalón al pecho en polea con agarre igual.",
+     "Más difícil: dominadas negativas de cinco segundos o dominadas completas."
     ]
    }
   },
@@ -11561,14 +11568,14 @@
     ],
     "breathing": "Saca el aire tirando del triángulo hacia el pecho y vuelve a coger aire cuando sube.",
     "frames": [],
-    "suits": "Todos los niveles.",
+    "suits": "Todos los niveles; muy útil para quien siente poco el dorsal en el jalón ancho.",
     "adjust": "Inclinarte un poco más atrás mete más dorsal medio. Puedes usar un agarre neutro ancho si la máquina lo tiene.",
     "cautions": {
      "hombro": "Carga media: no estires bruscamente arriba y usa un rango cómodo."
     },
     "variants": [
-     "Más fácil: jalón con banda.",
-     "Más difícil: dominadas con agarre neutro."
+     "Más fácil: jalón con banda elástica anclada arriba.",
+     "Más difícil: dominadas con agarre neutro en barra paralela."
     ]
    }
   },
@@ -11624,33 +11631,33 @@
     ],
     "mistakes": [
      {
-      "title": "Tirar tras la nuca",
+      "title": "Tirar por detrás de la nuca",
       "highlight": [
        "cuello"
       ],
-      "why": "Fuerza el hombro en una posición extrema.",
-      "callout": "Tira siempre hacia el pecho."
+      "why": "Bajar la barra tras la cabeza lleva el hombro a una rotación externa extrema.",
+      "callout": "Lleva la barra siempre a la parte alta del pecho."
      },
      {
-      "title": "Agarre demasiado ancho",
+      "title": "Agarre exageradamente ancho",
       "highlight": [
        "hombros"
       ],
-      "why": "Reduce el recorrido y estresa el hombro.",
-      "callout": "Un poco más ancho que los hombros basta."
+      "why": "Las manos demasiado separadas acortan el recorrido y tensan la articulación.",
+      "callout": "Un palmo más ancho que los hombros es suficiente."
      },
      {
-      "title": "Balancear el tronco",
+      "title": "Balancearse hacia atrás",
       "highlight": [
        "lumbar"
       ],
-      "why": "Usas impulso.",
-      "callout": "Tronco fijo."
+      "why": "Echar el tronco atrás con impulso convierte el jalón en un remo con espalda baja.",
+      "callout": "Inclinación ligera fija, unos 10 grados."
      }
     ],
     "breathing": "Exhala mientras la barra baja hacia tu pecho e inhala mientras la dejas subir.",
     "frames": [],
-    "suits": "Todos los niveles.",
+    "suits": "Todos los niveles que buscan una espalda más ancha y aún no hacen dominadas.",
     "adjust": "Un agarre algo menos ancho permite más recorrido. Inclinar un poco el tronco atrás ayuda a llevar la barra al pecho.",
     "cautions": {
      "hombro": "Carga media: evita el tirón tras la nuca y estrecha el agarre si molesta."
@@ -11698,13 +11705,13 @@
      "Agarra la barra con las palmas hacia ti a la anchura de los hombros.",
      "Eleva el esternón y baja las escápulas antes de flexionar los codos.",
      "Tira de la barra hacia la parte alta del pecho con los codos pegados.",
-     "Aprieta un segundo.",
-     "Vuelve despacio a estirar los brazos."
+     "Aprieta un segundo con la barra rozando la clavícula.",
+     "Vuelve despacio a estirar los brazos sin soltar la tensión del dorsal."
     ],
     "benefits": [
-     "Dorsales y bíceps",
-     "Agarre fuerte",
-     "Preparación para las dominadas supinas"
+     "Dorsales y bíceps a la vez",
+     "Refuerza el agarre supino",
+     "Prepara las dominadas supinas"
     ],
     "mistakes": [
      {
@@ -11819,7 +11826,7 @@
     ],
     "breathing": "Exhala llevando el codo hacia la cadera e inhala al estirar el brazo arriba.",
     "frames": [],
-    "suits": "Todos los niveles.",
+    "suits": "Todos los niveles, sobre todo quien nota que un lado de la espalda tira más que el otro.",
     "adjust": "Tirar hacia la cadera trabaja más el dorsal bajo. Puedes hacerlo arrodillado frente a la polea.",
     "cautions": {
      "hombro": "Carga media: controla el estiramiento arriba si tienes molestias."
@@ -11861,7 +11868,7 @@
    },
    "content": {
     "description": "Pullover de pie en polea alta: con los brazos casi rectos, llevas la barra o la cuerda desde arriba hasta los muslos en un arco.",
-    "purpose": "Aislar el dorsal sin que el bíceps ayude.",
+    "purpose": "Aislar el dorsal ancho con los brazos rectos para que el bíceps no ayude en el tirón.",
     "steps": [
      "Coloca una barra recta o cuerda en la polea alta y agárrala a la anchura de los hombros.",
      "Da un paso atrás e inclina el tronco unos 30 grados con las rodillas un poco dobladas.",
@@ -11877,33 +11884,33 @@
     ],
     "mistakes": [
      {
-      "title": "Doblar los codos",
+      "title": "Doblar los codos al bajar",
       "highlight": [
        "codos"
       ],
-      "why": "Se convierte en una extensión de tríceps.",
-      "callout": "Brazos casi rectos."
+      "why": "Flexionar el codo convierte el gesto en una extensión de tríceps.",
+      "callout": "Brazos casi rectos de arriba a abajo."
      },
      {
-      "title": "Mover el tronco",
+      "title": "Mover el tronco con impulso",
       "highlight": [
        "espalda"
       ],
-      "why": "El impulso del cuerpo hace el trabajo.",
-      "callout": "Tronco fijo."
+      "why": "Bascular el cuerpo hacia delante empuja la barra con el peso corporal.",
+      "callout": "Cadera atrás y tronco fijo con leve inclinación."
      },
      {
-      "title": "Encoger los hombros",
+      "title": "Hombros pegados a las orejas",
       "highlight": [
        "trapecio"
       ],
-      "why": "El trapecio se activa.",
-      "callout": "Hombros bajos."
+      "why": "Encoger los hombros pasa el trabajo al trapecio superior.",
+      "callout": "Hombros abajo antes de iniciar cada repetición."
      }
     ],
     "breathing": "Toma aire con los brazos arriba y suéltalo mientras los bajas hacia los muslos.",
     "frames": [],
-    "suits": "Todos los niveles.",
+    "suits": "Todos los niveles; ideal como activación antes del jalón o las dominadas.",
     "adjust": "La cuerda permite separar las manos al final. Más inclinación da más estiramiento.",
     "cautions": {
      "hombro": "Carga media: limita el arco por encima de la cabeza si te molesta."
@@ -11952,11 +11959,11 @@
     "description": "Remo en máquina sentado con el pecho apoyado en una almohadilla: tiras de unas asas hacia ti sin que la espalda baja tenga que sostener el tronco.",
     "purpose": "Trabajar dorsales, trapecio medio y bíceps sin carga lumbar.",
     "steps": [
-     "Ajusta el asiento para que las asas queden a la altura del pecho bajo.",
-     "Apoya el pecho en la almohadilla y agarra las asas.",
+     "Sube o baja el sillín hasta que los agarres queden frente a tu esternón bajo.",
+     "Apoya el pecho en la almohadilla y agarra las asas sin redondear los hombros.",
      "Estira los brazos dejando que los hombros se adelanten un poco.",
      "Tira llevando los codos hacia atrás y juntando las escápulas.",
-     "Aprieta un segundo.",
+     "Aprieta un segundo con las asas junto a las costillas.",
      "Deja que las asas avancen hasta estirar los codos y separar un poco las escápulas."
     ],
     "benefits": [
@@ -11970,24 +11977,24 @@
       "highlight": [
        "espalda"
       ],
-      "why": "Usas el tronco para tirar.",
-      "callout": "Pecho pegado."
+      "why": "Echar el tronco hacia atrás añade impulso y quita trabajo a la espalda.",
+      "callout": "Pecho pegado a la almohadilla durante toda la serie."
      },
      {
-      "title": "Encoger los hombros",
+      "title": "Encoger los hombros al tirar",
       "highlight": [
        "trapecio"
       ],
-      "why": "El trapecio superior toma el control.",
-      "callout": "Codos atrás, hombros abajo."
+      "why": "Con los hombros subidos el trapecio superior toma el control.",
+      "callout": "Piensa en codos atrás y hombros abajo."
      },
      {
-      "title": "Recorrido corto",
+      "title": "Recortar la vuelta",
       "highlight": [
        "espalda"
       ],
-      "why": "Pierdes el estiramiento.",
-      "callout": "Estira los brazos del todo."
+      "why": "Sin estirar los brazos se pierde la fase de estiramiento del dorsal.",
+      "callout": "Estira los codos del todo en cada repetición."
      }
     ],
     "breathing": "Exhala al tirar de las asas hacia ti e inhala al estirar los brazos.",
@@ -11998,8 +12005,8 @@
      "lumbar": "Sin carga lumbar en el mapa: es una de las mejores opciones de remo con molestias de espalda baja."
     },
     "variants": [
-     "Más fácil: remo con banda.",
-     "Más difícil: remo en máquina a un brazo."
+     "Más fácil: remo sentado con banda elástica en los pies.",
+     "Más difícil: remo en máquina a un brazo con pausa atrás."
     ]
    }
   },
@@ -12043,9 +12050,9 @@
     "steps": [
      "Ajusta el asiento para que las asas queden a la altura de los hombros.",
      "Apoya el pecho y agarra las asas con las palmas hacia abajo.",
-     "Estira los brazos.",
+     "Estira los brazos dejando que las escápulas se separen.",
      "Tira llevando los codos hacia atrás y hacia fuera a la altura de los hombros.",
-     "Junta las escápulas un segundo.",
+     "Junta las escápulas un segundo con los codos abiertos.",
      "Deja que las asas regresen hasta estirar los brazos sin que las placas choquen."
     ],
     "benefits": [
@@ -12055,28 +12062,28 @@
     ],
     "mistakes": [
      {
-      "title": "Codos bajos",
+      "title": "Codos que bajan pegados al cuerpo",
       "highlight": [
        "codos"
       ],
-      "why": "Se convierte en un remo normal.",
-      "callout": "Codos a la altura del hombro."
+      "why": "Con los codos bajos se convierte en un remo bajo de dorsal.",
+      "callout": "Codos abiertos a la altura del hombro."
      },
      {
-      "title": "Encoger los hombros",
+      "title": "Encoger los hombros arriba",
       "highlight": [
        "trapecio"
       ],
-      "why": "El trapecio superior trabaja en exceso.",
-      "callout": "Hombros bajos."
+      "why": "El trapecio superior trabaja en exceso y tensa el cuello.",
+      "callout": "Hombros bajos mientras los codos van atrás."
      },
      {
-      "title": "Peso excesivo",
+      "title": "Cargar más de lo controlable",
       "highlight": [
        "espalda"
       ],
-      "why": "Usas impulso.",
-      "callout": "Peso controlable."
+      "why": "Con demasiado peso despegas el pecho y tiras con impulso.",
+      "callout": "Peso que permita una pausa de un segundo atrás."
      }
     ],
     "breathing": "Suelta el aire cuando los codos van hacia atrás y vuelve a inspirar al estirar los brazos.",
@@ -12133,7 +12140,7 @@
    },
    "content": {
     "description": "Remo con una barra anclada por un extremo en una esquina o soporte: te inclinas sobre ella y tiras del extremo cargado hacia el pecho con un agarre en V.",
-    "purpose": "Ganar grosor en la espalda con mucha carga.",
+    "purpose": "Ganar grosor en la espalda media con una carga alta y un agarre cercano al cuerpo.",
     "steps": [
      "Colócate a horcajadas sobre la barra con los pies a la anchura de los hombros.",
      "Inclina el tronco unos 45 grados con la espalda recta.",
@@ -12149,28 +12156,28 @@
     ],
     "mistakes": [
      {
-      "title": "Redondear la espalda",
+      "title": "Redondear la espalda baja",
       "highlight": [
        "lumbar"
       ],
-      "why": "La zona lumbar sufre.",
-      "callout": "Espalda recta."
+      "why": "Con la columna curvada bajo carga la zona lumbar soporta mucha tensión.",
+      "callout": "Espalda neutra y pecho orgulloso."
      },
      {
-      "title": "Levantar el tronco",
+      "title": "Levantar el tronco al tirar",
       "highlight": [
        "espalda"
       ],
-      "why": "Usas impulso.",
-      "callout": "Inclinación fija."
+      "why": "Erguirse en cada repetición mueve la barra con impulso de cadera.",
+      "callout": "Mantén la inclinación fija, unos 45 grados."
      },
      {
-      "title": "Recorrido corto",
+      "title": "Recorrido corto abajo",
       "highlight": [
        "espalda"
       ],
-      "why": "Menos estímulo.",
-      "callout": "Estira los brazos abajo."
+      "why": "Sin estirar los brazos el dorsal no se estira y el estímulo baja.",
+      "callout": "Estira los brazos del todo antes de tirar otra vez."
      }
     ],
     "breathing": "Llena el abdomen de aire antes de tirar y suéltalo al llevar el peso al pecho.",
@@ -12233,9 +12240,9 @@
      "Mantén el pecho pegado al banco."
     ],
     "benefits": [
-     "Sin carga lumbar",
-     "Sin trampas",
-     "Trabajo equilibrado"
+     "Remo sin carga en la zona lumbar",
+     "Imposible hacer trampa con el tronco",
+     "Trabajo igual de cada lado"
     ],
     "mistakes": [
      {
@@ -12265,7 +12272,7 @@
     ],
     "breathing": "Exhala mientras las mancuernas suben hacia las costillas e inhala al bajarlas.",
     "frames": [],
-    "suits": "Todos los niveles.",
+    "suits": "Todos los niveles, especialmente con molestias lumbares que impiden el remo inclinado libre.",
     "adjust": "Codos abiertos para la espalda alta; pegados para el dorsal. Puedes alternar brazos.",
     "cautions": {
      "lumbar": "Sin carga lumbar en el mapa; ideal con molestias de espalda baja."
@@ -12312,7 +12319,7 @@
    },
    "content": {
     "description": "Remo con barra desde el suelo con el tronco paralelo al suelo: cada repetición empieza con la barra parada en el suelo y se tira de forma explosiva hacia el pecho.",
-    "purpose": "Desarrollar fuerza explosiva en la espalda.",
+    "purpose": "Desarrollar fuerza explosiva en la espalda arrancando la barra parada desde el suelo en cada repetición.",
     "steps": [
      "Colócate con la barra sobre el medio pie y los pies a la anchura de la cadera.",
      "Inclina el tronco hasta casi paralelo al suelo con la espalda recta.",
@@ -12404,42 +12411,42 @@
     "description": "Remo tumbado boca abajo en un banco alto con la barra colgando debajo: tiras de la barra hacia el banco sin que el tronco pueda ayudar.",
     "purpose": "Trabajar la espalda de forma estricta y sin carga lumbar.",
     "steps": [
-     "Coloca un banco alto sobre dos soportes y túmbate boca abajo.",
-     "Agarra la barra que está debajo con las palmas hacia abajo.",
-     "Estira los brazos.",
+     "Coloca un banco plano sobre dos soportes o cajones altos y túmbate boca abajo.",
+     "Agarra la barra que queda debajo con las palmas hacia abajo, algo más ancho que los hombros.",
+     "Estira los brazos por completo dejando colgar la barra.",
      "Tira de la barra hacia el banco llevando los codos atrás.",
-     "Aprieta un segundo.",
-     "Baja despacio."
+     "Aprieta un segundo con la barra tocando la tabla del banco.",
+     "Baja despacio hasta estirar de nuevo los brazos."
     ],
     "benefits": [
-     "Sin carga lumbar",
-     "Remo estricto",
-     "Mucho estímulo de espalda"
+     "Remo sin carga lumbar",
+     "Técnica estricta sin impulso",
+     "Mucho estímulo para la espalda media"
     ],
     "mistakes": [
      {
-      "title": "Levantar el pecho",
+      "title": "Levantar el pecho del banco",
       "highlight": [
        "espalda"
       ],
-      "why": "Rompe la estrictez.",
-      "callout": "Pecho pegado al banco."
+      "why": "Despegar el pecho rompe la estrictez y añade impulso.",
+      "callout": "Pecho y cadera pegados al banco."
      },
      {
-      "title": "Bajar de golpe",
+      "title": "Bajar la barra de golpe",
       "highlight": [
        "hombros"
       ],
-      "why": "Tira del hombro.",
-      "callout": "Bajada lenta."
+      "why": "La caída brusca tira del hombro en su posición más estirada.",
+      "callout": "Bajada en tres segundos."
      },
      {
-      "title": "Banco bajo",
+      "title": "Banco demasiado bajo",
       "highlight": [
        "barra"
       ],
-      "why": "La barra toca el suelo antes de estirar los brazos.",
-      "callout": "Eleva el banco."
+      "why": "La barra toca el suelo antes de que estires los brazos.",
+      "callout": "Eleva el banco hasta que la barra cuelgue libre."
      }
     ],
     "breathing": "Exhala mientras la barra sube hacia el banco y toma aire mientras desciende.",
@@ -13006,8 +13013,8 @@
      "Baja despacio y relaja antes de la siguiente repetición."
     ],
     "benefits": [
-     "Espalda y glúteos más fuertes",
-     "Sin material",
+     "Espalda baja y glúteos más fuertes",
+     "Se hace en el suelo sin material",
      "Mejora la resistencia de la musculatura postural"
     ],
     "mistakes": [
@@ -13117,11 +13124,11 @@
       "callout": "Pierna a la altura de la cadera."
      },
      {
-      "title": "Prisa",
+      "title": "Moverse con prisa",
       "highlight": [
        "abdomen"
       ],
-      "why": "El ritmo rápido elimina el control.",
+      "why": "El ritmo rápido elimina el control del tronco que busca el ejercicio.",
       "callout": "Cada repetición dura unos cuatro segundos."
      }
     ],
@@ -13550,8 +13557,8 @@
      "hombro": "Carga alta: usa agarre neutro y limita la bajada; sáltalo si sientes un pinchazo al subir los brazos por encima de la cabeza."
     },
     "variants": [
-     "Más fácil: press de hombros en máquina.",
-     "Más difícil: press Arnold."
+     "Más fácil: press en máquina sentado con respaldo vertical.",
+     "Más difícil: press Arnold sentado con giro de palmas."
     ]
    }
   },
@@ -13641,8 +13648,8 @@
      "lumbar": "Carga media: evita arquearte; mantén abdomen y glúteos firmes."
     },
     "variants": [
-     "Más fácil: press militar con mancuernas.",
-     "Más difícil: push jerk."
+     "Más fácil: press militar estricto con mancuernas.",
+     "Más difícil: push jerk recibiendo la barra con flexión de rodillas."
     ]
    }
   },
@@ -13702,7 +13709,7 @@
       "highlight": [
        "lumbar"
       ],
-      "why": "Inclinarse hacia atrás reduce el trabajo del hombro.",
+      "why": "Inclinarse hacia atrás reduce el trabajo del hombro y carga la zona lumbar.",
       "callout": "Tronco firme y ligeramente adelantado."
      },
      {
@@ -13710,16 +13717,16 @@
       "highlight": [
        "codos"
       ],
-      "why": "Estresa el hombro.",
+      "why": "Con el codo en cruz el hombro empuja en una posición poco estable.",
       "callout": "Codo a 45 grados del cuerpo."
      },
      {
-      "title": "Postura inestable",
+      "title": "Pies juntos y postura inestable",
       "highlight": [
        "pies"
       ],
-      "why": "Los pies juntos no dan estabilidad.",
-      "callout": "Postura en tijera."
+      "why": "Sin una base amplia el tronco se tuerce al empujar.",
+      "callout": "Postura en tijera con el pie contrario delante."
      }
     ],
     "breathing": "Exhala al empujar la barra en diagonal e inhala al bajarla hacia el hombro.",
@@ -19977,57 +19984,57 @@
     "restSec": 90
    },
    "content": {
-    "description": "Remo sentado en máquina con asas anchas y palmas hacia abajo: los codos salen hacia los lados y el tirón llega a la parte alta del pecho.",
-    "purpose": "Trabajar la espalda alta, el deltoides posterior y los romboides.",
+    "description": "Remo sentado en máquina usando las asas exteriores con las palmas hacia abajo: los codos viajan abiertos, a unos 70 grados del tronco, y el tirón termina a la altura de la parte alta del pecho.",
+    "purpose": "Desarrollar romboides, trapecio medio y deltoides posterior, la musculatura que mantiene los hombros atrás.",
     "steps": [
-     "Ajusta el asiento para que las asas anchas queden a la altura del pecho.",
-     "Apoya el pecho en la almohadilla y agarra las asas con las palmas hacia abajo.",
-     "Estira los brazos dejando que las escápulas se separen.",
-     "Tira llevando los codos hacia los lados y atrás, a unos 70 grados del tronco.",
-     "Junta las escápulas un segundo al final.",
-     "Vuelve despacio estirando los brazos."
+     "Coloca el sillín de forma que las asas exteriores queden frente a tus pectorales.",
+     "Apoya el esternón contra el cojín y toma las asas anchas con los nudillos hacia arriba.",
+     "Empieza con los codos estirados y los omóplatos abiertos, como si abrazaras un árbol.",
+     "Lleva los codos hacia atrás y afuera, abiertos como alas, hasta que pasen la línea del torso.",
+     "Pellizca un lápiz imaginario entre los omóplatos durante un segundo.",
+     "Devuelve las asas sin prisa hasta que los brazos vuelvan a quedar largos."
     ],
     "benefits": [
-     "Espalda alta y romboides",
-     "Mejora la postura",
-     "Trabaja el deltoides posterior"
+     "Espalda alta más densa",
+     "Contrarresta los hombros caídos hacia delante",
+     "Deltoide posterior trabajado con carga"
     ],
     "mistakes": [
      {
-      "title": "Encoger los hombros",
+      "title": "Hombros pegados a las orejas",
       "highlight": [
        "trapecio"
       ],
-      "why": "Subir los hombros pasa el trabajo al trapecio superior.",
-      "callout": "Hombros bajos mientras los codos van atrás."
+      "why": "Si se encogen, el trapecio superior roba el trabajo a los romboides.",
+      "callout": "Cuello largo y hombros hacia los bolsillos traseros."
      },
      {
-      "title": "Despegar el pecho",
+      "title": "Tirar con el cuerpo",
       "highlight": [
        "espalda"
       ],
-      "why": "Separar el pecho permite tirar con impulso.",
-      "callout": "Pecho contra la almohadilla."
+      "why": "Separar el pecho del cojín convierte el remo en un balanceo.",
+      "callout": "El esternón no pierde contacto con el cojín."
      },
      {
-      "title": "Recorrido corto",
+      "title": "Codos que caen pegados al cuerpo",
       "highlight": [
-       "hombros"
+       "codos"
       ],
-      "why": "Sin estirar ni juntar, el estímulo se reduce.",
-      "callout": "Estira del todo y junta las escápulas."
+      "why": "Cerrar los codos desplaza el esfuerzo al dorsal y pierdes el objetivo.",
+      "callout": "Codos abiertos a la altura de las axilas."
      }
     ],
     "breathing": "Exhala mientras tiras y juntas las escápulas e inhala al estirar los brazos.",
     "frames": [],
     "suits": "Todos los niveles que buscan una espalda alta más fuerte y una mejor postura.",
-    "adjust": "Codos más abiertos implican más deltoides posterior; más cerrados, más dorsal.",
+    "adjust": "Abrir más los codos acerca el ejercicio a un pájaro y suma deltoides posterior; algo más cerrados entra el dorsal. El cojín alto evita que la cadera empuje.",
     "cautions": {
      "hombro": "Carga media: no lleves los codos por detrás del cuerpo si notas molestia delante del hombro."
     },
     "variants": [
-     "Más fácil: remo con banda agarre ancho.",
-     "Más difícil: remo ancho en máquina a un brazo."
+     "Más fácil: remo abierto con banda anclada en una puerta.",
+     "Más difícil: remo abierto a un brazo con pausa de dos segundos atrás."
     ]
    }
   },
@@ -20066,20 +20073,20 @@
     "restSec": 90
    },
    "content": {
-    "description": "Remo en máquina con asas bajas: el tirón va desde los brazos estirados hacia la parte baja del abdomen, con los codos pegados al cuerpo.",
-    "purpose": "Trabajar el dorsal en su parte baja con un recorrido guiado.",
+    "description": "Remo en máquina con agarres bajos: desde los brazos estirados hacia delante y abajo, llevas las manos hacia la parte baja del abdomen y los codos rozan las costillas camino de la cadera.",
+    "purpose": "Cargar el dorsal ancho en su recorrido largo, desde el estiramiento hasta la extensión del hombro.",
     "steps": [
-     "Ajusta el asiento para que las asas queden a la altura del ombligo.",
-     "Apoya el pecho en la almohadilla y agarra las asas con agarre neutro.",
-     "Estira los brazos con los hombros ligeramente adelantados.",
-     "Tira llevando los codos hacia atrás y hacia las caderas.",
-     "Aprieta el dorsal un segundo.",
-     "Vuelve despacio hasta estirar los brazos."
+     "Ajusta el sillín para que los agarres bajos queden a la altura del ombligo.",
+     "Planta los pies en los apoyos y toma los agarres con las palmas enfrentadas.",
+     "Deja que los brazos se estiren y los hombros avancen un poco para estirar el dorsal.",
+     "Arrastra los codos rozando el costado hacia los bolsillos del pantalón.",
+     "Contrae los costados de la espalda con las manos junto a la cadera.",
+     "Deja que los agarres avancen frenándolos hasta que los brazos vuelvan a estar largos."
     ],
     "benefits": [
-     "Dorsal bajo y ancho",
-     "Recorrido guiado",
-     "Suave para la espalda baja"
+     "Dorsal ancho trabajado en todo su recorrido",
+     "Movimiento guiado fácil de aprender",
+     "Apenas exige a la zona lumbar"
     ],
     "mistakes": [
      {
@@ -20087,36 +20094,36 @@
       "highlight": [
        "codos"
       ],
-      "why": "Tirar alto cambia el énfasis a la espalda alta.",
-      "callout": "Manos hacia el ombligo."
+      "why": "Si las manos suben, trabaja más la espalda alta que el dorsal.",
+      "callout": "Las manos terminan junto al ombligo."
      },
      {
-      "title": "Echarse atrás",
+      "title": "Usar el tronco como palanca",
       "highlight": [
        "espalda"
       ],
-      "why": "Usar el tronco añade impulso.",
-      "callout": "Pecho pegado a la almohadilla."
+      "why": "Echarse atrás en cada repetición suma impulso y resta dorsal.",
+      "callout": "Tronco quieto; solo se mueven brazos y omóplatos."
      },
      {
-      "title": "Hombros que suben",
+      "title": "Cuello tenso al final",
       "highlight": [
        "trapecio"
       ],
-      "why": "Los hombros encogidos tensan el cuello.",
-      "callout": "Hombros bajos y lejos de las orejas."
+      "why": "Encoger los hombros arriba carga el trapecio y el cuello.",
+      "callout": "Baja los hombros antes de empezar a tirar."
      }
     ],
-    "breathing": "Exhala mientras llevas los codos hacia las caderas e inhala al estirar los brazos.",
+    "breathing": "Saca el aire mientras los codos viajan hacia la cadera y vuelve a llenar los pulmones al estirar los brazos.",
     "frames": [],
-    "suits": "Todos los niveles, especialmente quien busca una espalda más ancha.",
-    "adjust": "Con agarre supino, palmas arriba, entra más bíceps. Asas más bajas aumentan el recorrido del dorsal.",
+    "suits": "Todos los niveles que buscan una espalda más ancha con un movimiento guiado.",
+    "adjust": "Con palmas hacia arriba participa más el bíceps; con agarre neutro, el dorsal manda. Inclinar ligeramente el tronco hacia delante al estirar aumenta el recorrido.",
     "cautions": {
      "hombro": "Carga media: estira sin dejar que el hombro se descuelgue hacia delante."
     },
     "variants": [
-     "Más fácil: remo sentado con banda.",
-     "Más difícil: remo bajo a un brazo con pausa."
+     "Más fácil: remo sentado con banda elástica alrededor de los pies.",
+     "Más difícil: remo bajo a un brazo con bajada de cuatro segundos."
     ]
    }
   },
@@ -20155,57 +20162,57 @@
     "restSec": 90
    },
    "content": {
-    "description": "Remo en T con el pecho apoyado sobre una almohadilla inclinada: el tirón con barra en T se hace sin cargar la espalda baja.",
-    "purpose": "Ganar grosor en la espalda media con mucha carga y sin estrés lumbar.",
+    "description": "Remo en T sobre una máquina con almohadilla para el pecho: tumbado en diagonal, tiras de la palanca hacia el torso sin que la espalda baja tenga que sostener el peso.",
+    "purpose": "Ganar grosor en la espalda media moviendo cargas altas con la columna apoyada.",
     "steps": [
-     "Sube a la plataforma y apoya el pecho en la almohadilla inclinada.",
-     "Agarra las asas, neutras o anchas, con los brazos estirados.",
-     "Levanta la palanca de los soportes manteniendo el pecho apoyado.",
-     "Tira llevando los codos hacia atrás hasta que las asas toquen o casi toquen la almohadilla.",
-     "Aprieta un segundo juntando las escápulas.",
-     "Baja despacio hasta estirar los brazos."
+     "Ajusta la plataforma de los pies para que el borde superior del cojín quede a la altura del esternón.",
+     "Túmbate en diagonal sobre el cojín y agarra las asas con los brazos colgando.",
+     "Despega la palanca de sus apoyos sin levantar el pecho.",
+     "Rema llevando los codos hacia el techo hasta que las asas rocen el cojín.",
+     "Sostén un instante con los omóplatos juntos.",
+     "Desciende con la palanca bajo control hasta que los codos queden estirados."
     ],
     "benefits": [
-     "Espalda gruesa sin carga lumbar",
-     "Mucha carga con seguridad",
-     "Agarres variados"
+     "Grosor de espalda con cargas altas",
+     "Zona lumbar libre de carga",
+     "Varios agarres en la misma máquina"
     ],
     "mistakes": [
      {
-      "title": "Despegar el pecho",
+      "title": "Levantar el pecho del cojín",
       "highlight": [
        "espalda"
       ],
-      "why": "Levantar el pecho usa la espalda baja e impulso.",
-      "callout": "Pecho pegado a la almohadilla."
+      "why": "Despegarse convierte el remo en un tirón de espalda baja con impulso.",
+      "callout": "El esternón se queda pegado al cojín."
      },
      {
-      "title": "Recorrido corto",
+      "title": "Bajar solo hasta la mitad",
       "highlight": [
-       "espalda"
+       "brazos"
       ],
-      "why": "Sin estirar, el dorsal no trabaja completo.",
-      "callout": "Estira los brazos del todo."
+      "why": "Sin estirar los codos el dorsal pierde la fase de estiramiento.",
+      "callout": "Baja hasta tener los brazos colgando."
      },
      {
-      "title": "Encoger los hombros",
+      "title": "Encoger el cuello al remar",
       "highlight": [
        "trapecio"
       ],
-      "why": "El trapecio superior toma el control.",
-      "callout": "Codos atrás, hombros abajo."
+      "why": "El trapecio superior toma el control y tensa el cuello.",
+      "callout": "Codos atrás y hombros lejos de las orejas."
      }
     ],
-    "breathing": "Exhala mientras tiras de las asas hacia el pecho e inhala al bajarlas.",
+    "breathing": "Exhala durante el tirón de las asas hacia el cojín e inhala mientras la palanca baja.",
     "frames": [],
-    "suits": "Todos los niveles, especialmente con molestias lumbares que impiden el remo inclinado libre.",
-    "adjust": "Agarre ancho, más espalda alta; agarre neutro, más dorsal. Ajusta la almohadilla para que el pecho quede alto.",
+    "suits": "Cualquier nivel; es la opción de remo pesado para quien tiene la zona lumbar delicada.",
+    "adjust": "Asas anchas y codos abiertos: más espalda alta. Asas neutras y codos pegados: más dorsal. Sube la plataforma si el cojín te presiona el abdomen.",
     "cautions": {
      "hombro": "Carga media: no lleves los codos demasiado atrás si el hombro molesta."
     },
     "variants": [
-     "Más fácil: remo en máquina sentado.",
-     "Más difícil: remo en T con apoyo y pausa arriba."
+     "Más fácil: remo sentado en máquina con apoyo de pecho.",
+     "Más difícil: remo en T con apoyo y pausa de dos segundos arriba."
     ]
    }
   },
@@ -20244,45 +20251,45 @@
     "restSec": 90
    },
    "content": {
-    "description": "Dominada en máquina con plataforma de rodillas y contrapeso: el peso que eliges se resta de tu peso corporal y te ayuda a subir.",
-    "purpose": "Aprender y fortalecer la dominada con ayuda regulable.",
+    "description": "Dominada en máquina con contrapeso: arrodillado o de pie sobre una plataforma, el peso seleccionado empuja hacia arriba y descuenta esa cantidad de tu peso corporal.",
+    "purpose": "Aprender el patrón completo de la dominada y acumular repeticiones mientras ganas fuerza para hacerla sola.",
     "steps": [
-     "Elige el contrapeso: más peso significa más ayuda.",
-     "Sube a los escalones y agarra las asas de la parte superior.",
-     "Apoya las rodillas en la plataforma con cuidado.",
-     "Baja hasta estirar los brazos con los hombros activos.",
-     "Tira hasta que la barbilla supere las asas llevando los codos hacia las costillas.",
-     "Baja despacio hasta estirar los brazos."
+     "Selecciona la ayuda en la columna de placas: cuanto más peso, más fácil resulta subir.",
+     "Sube por los escalones y toma los agarres superiores antes de bajar la plataforma.",
+     "Coloca las rodillas sobre la plataforma una a una, con cuidado de no soltarla de golpe.",
+     "Cuelga con los brazos estirados y los hombros activos, lejos de las orejas.",
+     "Sube llevando los codos hacia las costillas hasta que la barbilla pase los agarres.",
+     "Desciende en tres segundos hasta tener los brazos completamente estirados."
     ],
     "benefits": [
-     "Progresión hacia la dominada",
-     "Ayuda regulable",
-     "Movimiento completo de tirón"
+     "Camino directo hacia la primera dominada",
+     "Ayuda regulable placa a placa",
+     "Patrón de tirón vertical completo"
     ],
     "mistakes": [
      {
-      "title": "Dejar caer el cuerpo",
+      "title": "Soltarse desde arriba",
       "highlight": [
        "hombros"
       ],
-      "why": "Bajar de golpe tira del hombro.",
-      "callout": "Baja en tres segundos."
+      "why": "Una bajada sin freno tira de golpe de la articulación del hombro.",
+      "callout": "Cuenta tres segundos en cada descenso."
      },
      {
-      "title": "Recorrido corto",
+      "title": "Quedarse a medio camino",
       "highlight": [
        "brazos"
       ],
-      "why": "Sin estirar abajo, no se trabaja todo el recorrido.",
-      "callout": "Brazos estirados en cada repetición."
+      "why": "Sin estirar abajo ni pasar la barbilla arriba se trabaja medio ejercicio.",
+      "callout": "Brazos largos abajo y barbilla sobre las asas arriba."
      },
      {
-      "title": "Balancear las piernas",
+      "title": "Mover la plataforma con las piernas",
       "highlight": [
        "cadera"
       ],
-      "why": "El impulso resta trabajo a la espalda.",
-      "callout": "Cuerpo quieto sobre la plataforma."
+      "why": "Empujar con las rodillas añade ayuda extra que no ves en las placas.",
+      "callout": "Las piernas solo se apoyan; tira con la espalda."
      }
     ],
     "breathing": "Exhala mientras subes la barbilla sobre las asas e inhala al bajar.",
@@ -20293,8 +20300,8 @@
      "hombro": "Carga media: baja con control y evita estirar del todo el hombro si molesta."
     },
     "variants": [
-     "Más fácil: jalón al pecho.",
-     "Más difícil: dominadas negativas."
+     "Más fácil: jalón al pecho con agarre igual al de la máquina.",
+     "Más difícil: dominadas negativas de cinco segundos en barra."
     ]
    }
   },
@@ -20333,57 +20340,57 @@
     "restSec": 90
    },
    "content": {
-    "description": "Face pull: tiras de una cuerda en polea alta hacia la cara, separando los extremos y llevando las manos a los lados de las orejas con los codos altos.",
-    "purpose": "Fortalecer el deltoides posterior y los rotadores externos para equilibrar el hombro.",
+    "description": "Face pull con cuerda en polea alta: tiras de los extremos hacia la cara mientras los separas, hasta que las manos quedan a los lados de las orejas con los codos altos y los antebrazos apuntando arriba.",
+    "purpose": "Fortalecer deltoides posterior, trapecio medio y rotadores externos para equilibrar todo el trabajo de empuje.",
     "steps": [
-     "Coloca la polea a la altura de la frente con una cuerda.",
-     "Agarra los extremos con las palmas hacia abajo o enfrentadas.",
-     "Da un paso atrás hasta tensar el cable.",
-     "Tira hacia la cara separando los extremos.",
-     "Lleva las manos a los lados de las orejas con los codos altos.",
-     "Vuelve despacio estirando los brazos."
+     "Coloca la polea a la altura de la frente y engancha la cuerda doble.",
+     "Toma cada extremo con los pulgares hacia ti y retrocede hasta tensar el cable.",
+     "Ponte con los pies a la anchura de la cadera, rodillas suaves y brazos estirados hacia la polea.",
+     "Tira hacia la frente separando los extremos de la cuerda mientras los codos suben.",
+     "Termina con las manos junto a las orejas y los nudillos mirando atrás, como un doble bíceps.",
+     "Deja que la cuerda vuelva en tres segundos hasta estirar los brazos."
     ],
     "benefits": [
-     "Hombros sanos",
-     "Mejora la postura",
-     "Rotadores externos fuertes"
+     "Hombros más estables y protegidos",
+     "Corrige los hombros adelantados",
+     "Refuerza los rotadores externos"
     ],
     "mistakes": [
      {
-      "title": "Tirar hacia el cuello",
+      "title": "Llevar la cuerda al cuello",
       "highlight": [
        "cuello"
       ],
-      "why": "Tirar bajo convierte el ejercicio en un remo.",
-      "callout": "Lleva la cuerda a la altura de los ojos."
+      "why": "Un tirón bajo se convierte en remo y deja fuera la rotación externa.",
+      "callout": "La cuerda llega a la altura de los ojos."
      },
      {
-      "title": "Echarse atrás",
+      "title": "Balancear el cuerpo hacia atrás",
       "highlight": [
        "lumbar"
       ],
-      "why": "Inclinarse usa el peso del cuerpo.",
-      "callout": "Tronco erguido."
+      "why": "Inclinarse usa el peso corporal en lugar de los hombros.",
+      "callout": "Pies plantados y el torso inmóvil como un poste."
      },
      {
-      "title": "Codos bajos",
+      "title": "Codos por debajo de las manos",
       "highlight": [
        "codos"
       ],
-      "why": "Codos bajos reducen la rotación externa.",
-      "callout": "Codos a la altura de los hombros."
+      "why": "Con los codos bajos no hay rotación externa y el hombro se cierra.",
+      "callout": "Codos a la altura de los hombros al final."
      }
     ],
-    "breathing": "Exhala mientras tiras de la cuerda hacia la cara e inhala al estirar los brazos.",
+    "breathing": "Saca el aire mientras separas la cuerda hacia la cara y recupéralo con los brazos volviendo a la polea.",
     "frames": [],
     "suits": "Todos los niveles; uno de los mejores ejercicios para la salud del hombro.",
-    "adjust": "Separar más los extremos al final aumenta la rotación externa. Sentado reduces el impulso.",
+    "adjust": "Agarrar la cuerda con las palmas hacia abajo trabaja más el deltoides posterior; con los pulgares hacia ti, más rotación externa. Tumbado en el suelo bajo la polea se elimina el balanceo.",
     "cautions": {
      "hombro": "Carga media: usa peso ligero y mantén un rango sin dolor."
     },
     "variants": [
-     "Más fácil: face pull con banda.",
-     "Más difícil: face pull con pausa de dos segundos."
+     "Más fácil: face pull con banda elástica anclada a una puerta.",
+     "Más difícil: face pull con pausa de dos segundos en la posición de doble bíceps."
     ]
    }
   },
@@ -21662,57 +21669,57 @@
     "restSec": 60
    },
    "content": {
-    "description": "Pájaro de pie entre dos poleas altas sin estribos: cruzas los cables y abres los brazos hacia atrás a la altura de los hombros hasta formar una T.",
-    "purpose": "Aislar el deltoides posterior y los músculos de entre los omóplatos con tensión continua.",
+    "description": "Pájaro inclinado hacia delante con las dos poleas en su posición más baja: con el torso casi paralelo al suelo, cada mano sube el cable del lado contrario hacia fuera hasta la altura de los hombros.",
+    "purpose": "Cargar el deltoides posterior en el plano horizontal con el cable empujando desde abajo, como un pájaro con mancuernas pero sin zonas muertas.",
     "steps": [
-     "Sube las dos poleas a la altura de los ojos y retira los estribos.",
-     "Agarra el cable de la izquierda con la mano derecha y el de la derecha con la izquierda.",
-     "Retrocede hasta que los cables tensen con los brazos cruzados al frente.",
-     "Abre los brazos hacia atrás y afuera con los codos suaves.",
-     "Detente cuando los brazos formen una T con el cuerpo.",
-     "Vuelve a cruzar los brazos lentamente."
+     "Baja ambas poleas al mínimo y quita los estribos para tomar directamente las bolas del cable.",
+     "Colócate en medio, toma el cable izquierdo con la mano derecha y el derecho con la izquierda.",
+     "Flexiona las rodillas y bascula la cadera hasta dejar el torso casi horizontal, con los cables cruzados bajo el pecho.",
+     "Separa las manos hacia los lados y ligeramente hacia arriba, como alas que se despliegan.",
+     "Para cuando los brazos queden en línea con los hombros, vistos desde arriba como una T.",
+     "Deja que los cables vuelvan a cruzarse bajo el pecho frenándolos en tres segundos."
     ],
     "benefits": [
-     "Deltoides posterior con tensión continua",
-     "Mejora la postura de la espalda alta",
-     "Ángulo regulable con la polea"
+     "Deltoide posterior sin tramos sin carga",
+     "Torso inclinado que aísla la parte trasera del hombro",
+     "Cables cruzados que dan un arco natural"
     ],
     "mistakes": [
      {
-      "title": "Tirar con los codos doblados",
+      "title": "Erguir el torso a mitad de serie",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Al levantar el pecho el ángulo cambia y entra el deltoides medio.",
+      "callout": "Mantén la espalda casi paralela al suelo."
+     },
+     {
+      "title": "Remar en lugar de abrir",
       "highlight": [
        "codos"
       ],
-      "why": "Doblar los brazos convierte el pájaro en un remo con dorsal.",
-      "callout": "Codos con una flexión mínima y fija."
+      "why": "Doblar los codos convierte el gesto en un remo con dorsal.",
+      "callout": "Brazos casi rectos, como alas rígidas."
      },
      {
-      "title": "Arquear la espalda",
+      "title": "Espalda baja redondeada",
       "highlight": [
        "lumbar"
       ],
-      "why": "Sacar el pecho para abrir más compensa con la zona lumbar.",
-      "callout": "Costillas abajo y abdomen firme."
-     },
-     {
-      "title": "Pasar las manos detrás del cuerpo",
-      "highlight": [
-       "hombros"
-      ],
-      "why": "Ir más allá de la T pinza la parte delantera del hombro.",
-      "callout": "Las manos se quedan en la línea del cuerpo."
+      "why": "Sostener el torso horizontal con la columna curvada carga los discos.",
+      "callout": "Cadera atrás y pecho largo."
      }
     ],
-    "breathing": "Exhala mientras abres los brazos en T e inhala cuando vuelven a cruzarse.",
+    "breathing": "Expulsa el aire mientras las manos se separan hacia los lados y vuelve a inspirar con los cables cruzándose bajo el pecho.",
     "frames": [],
-    "suits": "Intermedios que ya hacen pájaros con mancuernas y quieren otro ángulo.",
-    "adjust": "Poleas por encima de los ojos enfatizan el deltoides posterior; a la altura del pecho, más trapecio medio. Usa poco peso.",
+    "suits": "Quien ya domina el pájaro con mancuernas y busca resistencia constante sin depender de la gravedad.",
+    "adjust": "Si la espalda baja se cansa, apoya la frente en un banco inclinado colocado entre las poleas. Con las palmas hacia atrás entra más trapecio medio.",
     "cautions": {
      "hombro": "Carga alta: evita forzar el final del arco y usa pesos ligeros; si molesta, cambia a separación con banda."
     },
     "variants": [
-     "Más fácil: pájaros con banda elástica.",
-     "Más difícil: pájaros en polea con pausa de dos segundos en T."
+     "Más fácil: pájaro inclinado con mancuernas de 2 kilos.",
+     "Más difícil: pájaro en poleas bajas con la frente apoyada y pausa en T."
     ]
    }
   },
@@ -21746,57 +21753,57 @@
     "restSec": 60
    },
    "content": {
-    "description": "Rotación interna de hombro en polea: de lado a la máquina, con el codo pegado al costado y doblado a 90 grados, llevas la mano desde fuera hacia el ombligo.",
-    "purpose": "Fortalecer el subescapular y los rotadores internos para equilibrar el manguito rotador.",
+    "description": "Rotación interna en polea: de lado a la máquina con el brazo más cercano a ella, el codo pegado al cuerpo a 90 grados y la palma hacia el abdomen, giras el antebrazo desde fuera hacia el ombligo cerrando como una puerta.",
+    "purpose": "Reforzar el subescapular, el rotador interno más grande del manguito, para equilibrar el trabajo de rotación externa.",
     "steps": [
-     "Ajusta la polea a la altura del codo y colócate de lado con el brazo de trabajo cerca de la máquina.",
-     "Agarra el estribo con la mano más cercana a la polea.",
-     "Pega el codo al costado con una toalla enrollada entre ambos.",
-     "Gira el antebrazo hacia el ombligo sin separar el codo.",
-     "Detente con la mano frente al abdomen.",
-     "Vuelve despacio hacia fuera y cambia de brazo al terminar."
+     "Pon la polea a la altura del ombligo y colócate de lado con el hombro que trabaja junto a la máquina.",
+     "Toma el estribo con la mano cercana a la polea y deja que el cable tire del antebrazo hacia fuera.",
+     "Sujeta una toalla enrollada entre el codo y las costillas para fijar la posición.",
+     "Cierra el antebrazo hacia tu vientre, como una puerta que se cierra, sin mover el codo.",
+     "Termina con la mano frente al ombligo y el hombro relajado.",
+     "Deja que el cable abra el antebrazo de nuevo en tres segundos, sin pasar de donde notas tensión cómoda."
     ],
     "benefits": [
-     "Manguito rotador equilibrado",
-     "Previene molestias del hombro",
-     "Carga baja y controlada"
+     "Subescapular más fuerte",
+     "Equilibra la rotación interna y externa",
+     "Trabajo de hombro con muy poca carga"
     ],
     "mistakes": [
      {
-      "title": "Separar el codo del cuerpo",
+      "title": "Despegar el codo para cerrar",
       "highlight": [
        "codos"
       ],
-      "why": "Al despegarse, el pectoral asume el trabajo.",
-      "callout": "La toalla no debe caerse."
+      "why": "Si el codo se separa, el pectoral y el dorsal cierran el brazo por el rotador.",
+      "callout": "La toalla se queda en su sitio toda la serie."
      },
      {
-      "title": "Girar el tronco",
+      "title": "Ayudarse girando la cadera",
       "highlight": [
-       "espalda"
+       "cadera"
       ],
-      "why": "Rotar el cuerpo imita el gesto sin el hombro.",
-      "callout": "Ombligo mirando al frente."
+      "why": "Rotar la pelvis hacia dentro mueve la mano sin trabajo del hombro.",
+      "callout": "Cadera y pecho fijos hacia delante."
      },
      {
-      "title": "Peso excesivo",
+      "title": "Dejar que el cable abra de golpe",
       "highlight": [
        "hombros"
       ],
-      "why": "Una carga alta convierte el gesto en un tirón brusco.",
-      "callout": "Peso para 15 repeticiones lentas."
+      "why": "Una vuelta brusca lleva el hombro a rotación externa forzada.",
+      "callout": "Frena la apertura igual que el cierre."
      }
     ],
-    "breathing": "Exhala mientras llevas la mano hacia el ombligo e inhala al volver hacia fuera.",
+    "breathing": "Expulsa el aire cerrando el antebrazo hacia el vientre y recupéralo durante la apertura lenta.",
     "frames": [],
-    "suits": "Todos los niveles como trabajo de prevención; útil en deportes de lanzamiento.",
-    "adjust": "Con banda funciona igual. Hacerlo con el brazo elevado a 90 grados es más avanzado.",
+    "suits": "Cualquier nivel como trabajo de prevención; especialmente útil en tenis, pádel, natación o lanzamientos.",
+    "adjust": "Alejarte un paso de la polea aumenta la tensión en todo el recorrido. Con el brazo separado del cuerpo a 45 grados el trabajo se parece más al gesto deportivo.",
     "cautions": {
      "hombro": "Carga alta en el mapa: trabaja siempre sin dolor y con poco peso; detente ante cualquier pinchazo."
     },
     "variants": [
-     "Más fácil: rotación interna con banda ligera.",
-     "Más difícil: rotación interna en polea con el brazo elevado a 90 grados."
+     "Más fácil: rotación interna con banda ligera atada a un pomo.",
+     "Más difícil: rotación interna en polea con el brazo abierto a 90 grados."
     ]
    }
   },
@@ -23623,7 +23630,7 @@
     "description": "Press Tate: tumbado en banco con dos mancuernas sobre el pecho, los codos se abren hacia los lados y las mancuernas bajan girando hasta tocar el esternón, para luego volver a extender.",
     "purpose": "Trabajar el tríceps, en especial la cabeza lateral, con un movimiento poco habitual que se nota mucho.",
     "steps": [
-     "Túmbate en un banco plano con una mancuerna en cada mano y los brazos estirados sobre el pecho.",
+     "Túmbate en un banco plano con dos mancuernas extendidas sobre el esternón.",
      "Gira las mancuernas para que las palmas miren hacia los pies y los extremos se toquen.",
      "Dobla los codos hacia los lados dejando que las mancuernas bajen hacia el pecho.",
      "Toca suavemente el esternón con los extremos de las mancuernas.",
@@ -23631,7 +23638,7 @@
      "Mantén la parte superior del brazo quieta durante todo el gesto."
     ],
     "benefits": [
-     "Cabeza lateral del tríceps",
+     "Porción lateral del tríceps",
      "Movimiento que añade variedad",
      "Pesos moderados bastan"
     ],
@@ -23729,7 +23736,7 @@
        "cabeza"
       ],
       "why": "Una bajada rápida puede golpear la frente.",
-      "callout": "Baja en tres segundos."
+      "callout": "Desciende en tres tiempos lentos."
      },
      {
       "title": "Mover los hombros",
@@ -23783,7 +23790,7 @@
     "steps": [
      "Ancla la banda en lo alto de una puerta o barra.",
      "Agarra los extremos con las palmas enfrentadas o hacia abajo.",
-     "Pega los codos a los costados con los antebrazos horizontales.",
+     "Coloca los codos junto a la cintura y los antebrazos paralelos al suelo.",
      "Extiende los codos estirando la banda hacia los muslos.",
      "Separa las manos al final para apretar.",
      "Vuelve despacio hasta la horizontal."
@@ -23857,20 +23864,20 @@
     "restSec": 60
    },
    "content": {
-    "description": "Curl de muñeca con mancuerna dejando que la mancuerna ruede hasta la punta de los dedos abajo y cerrando el puño al subir: añade trabajo de los flexores de los dedos.",
+    "description": "Flexión de muñeca con rodado de dedos: la mancuerna se deja resbalar hasta las falanges abajo y se recupera cerrando el puño antes de doblar la muñeca, de forma que trabajan los flexores de los dedos además de los de la muñeca.",
     "purpose": "Fortalecer los flexores del antebrazo y la fuerza de cierre de la mano.",
     "steps": [
-     "Arrodíllate junto a un banco y apoya el antebrazo sobre él con la palma hacia arriba.",
-     "Deja la muñeca fuera del borde con una mancuerna ligera.",
-     "Abre los dedos para que la mancuerna ruede hasta las falanges.",
-     "Cierra el puño y flexiona la muñeca subiendo la mancuerna lo más alto posible.",
-     "Mantén un segundo arriba con el puño apretado.",
-     "Desciende despacio y repite antes de cambiar de mano."
+     "Ponte de rodillas frente al banco y deja el antebrazo encima con la palma al techo.",
+     "La mano queda en el aire, más allá del borde, con una mancuerna corta.",
+     "Estira los dedos y deja que el mango ruede hasta la última falange.",
+     "Recoge el mango cerrando los dedos uno a uno y después dobla la muñeca hacia ti.",
+     "Arriba, estruja el mango como si quisieras exprimirlo.",
+     "Invierte el gesto con lentitud y cambia de mano al terminar."
     ],
     "benefits": [
-     "Flexores de los dedos más fuertes",
-     "Agarre de cierre potente",
-     "Antebrazo más resistente"
+     "Dedos que cierran con más fuerza",
+     "Mejor agarre en tirones pesados",
+     "Antebrazo que aguanta más series"
     ],
     "mistakes": [
      {
@@ -23943,7 +23950,7 @@
      "Deja la mano fuera del borde con una mancuerna muy ligera.",
      "Deja caer la mano hacia el suelo.",
      "Levanta el dorso de la mano hacia el techo sin mover el antebrazo.",
-     "Mantén un segundo arriba.",
+     "Sostén arriba con los nudillos apuntando al techo.",
      "Baja despacio y completa la serie antes de cambiar."
     ],
     "benefits": [
@@ -24183,13 +24190,13 @@
     "steps": [
      "Siéntate en la prensa con la espalda apoyada y la cadera pegada al respaldo.",
      "Coloca los pies juntos o separados un palmo en la parte baja de la plataforma.",
-     "Quita los seguros y estira las piernas sin bloquear las rodillas.",
+     "Libera los topes y empuja hasta tener las piernas casi rectas.",
      "Baja la plataforma doblando las rodillas, que avanzan por encima de los pies.",
      "Detente antes de que la cadera se despegue del respaldo.",
      "Empuja con todo el pie hasta casi estirar las piernas."
     ],
     "benefits": [
-     "Cuádriceps muy implicado",
+     "Cuádriceps como protagonista",
      "Trayectoria guiada",
      "Útil para la definición del muslo"
     ],
@@ -24224,7 +24231,7 @@
     "suits": "Intermedios sin molestias de rodilla.",
     "adjust": "Si la rodilla molesta, sube un poco los pies en la plataforma. Usa menos peso que en la prensa normal.",
     "cautions": {
-     "rodilla": "Carga alta: evítalo con dolor de rodilla; usa la prensa normal con los pies más altos."
+     "rodilla": "Carga alta: la rodilla avanza mucho; con dolor rotuliano usa la prensa normal con los pies más altos."
     },
     "variants": [
      "Más fácil: prensa con pies a la anchura de la cadera.",
@@ -24299,7 +24306,7 @@
       "highlight": [
        "rodillas"
       ],
-      "why": "La rodilla que cae hacia dentro sufre.",
+      "why": "Con la barra guiada es fácil dejar caer la rodilla hacia dentro sin notarlo.",
       "callout": "Rodilla alineada con el pie."
      }
     ],
@@ -24379,12 +24386,12 @@
       "callout": "Espalda pegada."
      },
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Rodillas que se cierran",
       "highlight": [
        "rodillas"
       ],
       "why": "Las rodillas que se juntan sufren.",
-      "callout": "Rodillas en línea con los pies."
+      "callout": "Rodillas apuntando al segundo dedo del pie."
      }
     ],
     "breathing": "Toma aire al bajar y exhala al empujar la plataforma.",
@@ -24441,9 +24448,9 @@
      "Sube empujando con todo el pie."
     ],
     "benefits": [
-     "Cuádriceps muy implicado",
-     "Torso erguido",
-     "Compensa la falta de movilidad de tobillo"
+     "Cuádriceps cargado al máximo",
+     "Torso vertical sin esfuerzo",
+     "Sortea la falta de movilidad de tobillo"
     ],
     "mistakes": [
      {
@@ -24471,7 +24478,7 @@
       "callout": "Mancuerna pegada al pecho."
      }
     ],
-    "breathing": "Toma aire al bajar y exhala al subir.",
+    "breathing": "Inspira arriba, desciende con el aire retenido y exhala cuando las rodillas empiecen a estirarse.",
     "frames": [],
     "suits": "Todos los niveles, sobre todo quien no puede bajar en sentadilla sin levantar los talones.",
     "adjust": "Más altura bajo los talones, más trabajo de cuádriceps. Con los pies juntos se parece a una sentadilla ciclista.",
@@ -24514,57 +24521,57 @@
     "restSec": 90
    },
    "content": {
-    "description": "Zancada hacia atrás con mancuernas: das un paso atrás y bajas la rodilla trasera, lo que mantiene la tibia delantera más vertical y suele ser más amable para la rodilla.",
-    "purpose": "Fortalecer cuádriceps y glúteos de cada pierna con menos estrés en la rodilla delantera.",
+    "description": "Zancada atrás con dos mancuernas a los costados planteada para el glúteo: el tronco se inclina unos 30 grados sobre la pierna delantera y las pesas bajan junto a la espinilla, de modo que la cadera se dobla más que la rodilla.",
+    "purpose": "Cargar el glúteo mayor de la pierna adelantada con un patrón unilateral fácil de dosificar.",
     "steps": [
-     "De pie con una mancuerna en cada mano y los pies a la anchura de la cadera.",
-     "Da un paso largo hacia atrás apoyando la punta del pie.",
-     "Baja la rodilla trasera hacia el suelo con el tronco erguido.",
-     "Detente justo antes de tocar el suelo.",
-     "Empuja con el talón delantero para volver a la posición inicial.",
-     "Alterna piernas o completa un lado antes de cambiar."
+     "Sujeta las mancuernas con los brazos colgando y los pies separados como para caminar.",
+     "Desliza un pie hacia atrás unos dos tercios de tu altura de pierna y apóyalo sobre los dedos.",
+     "Mientras desciendes, inclina el pecho hacia delante con la espalda larga hasta que las pesas rocen la espinilla delantera.",
+     "Para cuando la rodilla trasera quede a un dedo del suelo y notes estirar el glúteo delantero.",
+     "Empuja el suelo con el mediopié y el talón de delante y recupera el tronco a medida que te levantas.",
+     "Junta el pie trasero al delantero, reequilíbrate y cambia de pierna o sigue en el mismo lado."
     ],
     "benefits": [
-     "Más amable para la rodilla",
-     "Glúteo y cuádriceps",
-     "Mejora el equilibrio unilateral"
+     "Glúteo mayor trabajado en estiramiento",
+     "Rodilla delantera con poca traslación",
+     "Carga sencilla de progresar con mancuernas"
     ],
     "mistakes": [
      {
-      "title": "Paso corto",
+      "title": "Inclinarse doblando la espalda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "La inclinación debe salir de la cadera; si se curva la columna, la zona lumbar recibe la carga.",
+      "callout": "Espalda larga del cuello al sacro al inclinarte."
+     },
+     {
+      "title": "Mancuernas balanceándose",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "Pesas que se mueven te sacan del equilibrio en el apoyo estrecho.",
+      "callout": "Brazos colgando quietos como cuerdas."
+     },
+     {
+      "title": "Rodilla delantera hundida hacia la línea media",
       "highlight": [
        "rodillas"
       ],
-      "why": "Un paso corto adelanta la rodilla delantera.",
-      "callout": "Paso largo y controlado."
-     },
-     {
-      "title": "Tronco inclinado",
-      "highlight": [
-       "espalda"
-      ],
-      "why": "Inclinarse carga la espalda y reduce el glúteo.",
-      "callout": "Pecho alto."
-     },
-     {
-      "title": "Rodilla delantera hacia dentro",
-      "highlight": [
-       "rodillas"
-      ],
-      "why": "La rodilla que cae hacia dentro sufre.",
-      "callout": "Rodilla en línea con el pie."
+      "why": "En la subida la rodilla tiende a colapsar y se tensa el lado interno.",
+      "callout": "Empuja la rodilla hacia el meñique del pie al subir."
      }
     ],
-    "breathing": "Toma aire al bajar y exhala al empujar con el talón.",
+    "breathing": "Inspira mientras el pie viaja hacia atrás, retén el aire en el punto más bajo y suéltalo al ponerte de pie.",
     "frames": [],
-    "suits": "Todos los niveles; buena alternativa a la zancada hacia delante.",
-    "adjust": "Inclinar ligeramente el tronco hacia delante aumenta el trabajo del glúteo. Desde un escalón (déficit) aumenta el recorrido.",
+    "suits": "Quien ya domina la zancada atrás sin peso y quiere orientar el trabajo al glúteo.",
+    "adjust": "Con el tronco vertical el trabajo pasa al cuádriceps. Una sola mancuerna en la mano contraria a la pierna delantera añade trabajo del glúteo medio. Un disco de 5 cm bajo el pie delantero alarga el recorrido.",
     "cautions": {
-     "rodilla": "Carga alta: es la zancada más amable, pero reduce el rango si la rodilla duele."
+     "rodilla": "Carga alta: el paso atrás protege la rodilla, pero acorta el descenso si notas dolor delante de la rótula."
     },
     "variants": [
-     "Más fácil: zancada atrás sin peso.",
-     "Más difícil: zancada atrás con déficit."
+     "Más fácil: zancada atrás inclinada sin pesas, con una mano en una pared.",
+     "Más difícil: zancada atrás inclinada con una mancuerna contralateral y pie delantero elevado."
     ]
    }
   },
@@ -24636,7 +24643,7 @@
        "lumbar"
       ],
       "why": "Curvar la espalda carga la zona lumbar.",
-      "callout": "Pecho alto y espalda recta."
+      "callout": "Tronco largo con el pecho al frente."
      }
     ],
     "breathing": "Toma aire al bajar hacia el lado y exhala al volver al centro.",
@@ -24712,7 +24719,7 @@
        "rodillas"
       ],
       "why": "La rodilla que cae hacia dentro se sobrecarga.",
-      "callout": "Rodilla alineada con el pie."
+      "callout": "Rodilla sobre los cordones."
      },
      {
       "title": "Bajar dejándose caer",
@@ -24720,10 +24727,10 @@
        "rodillas"
       ],
       "why": "Caer al suelo golpea la rodilla y pierde la fase excéntrica.",
-      "callout": "Baja en dos segundos."
+      "callout": "Desciende contando hasta dos."
      }
     ],
-    "breathing": "Exhala al subir al cajón e inhala al bajar.",
+    "breathing": "Exhala mientras subes al cajón; inspira durante el descenso controlado con la pierna de arriba.",
     "frames": [],
     "suits": "Intermedios con buena estabilidad de rodilla.",
     "adjust": "Un cajón más bajo es más fácil. Con la mancuerna en el lado contrario trabaja más el glúteo medio.",
@@ -24804,7 +24811,7 @@
        "lumbar"
       ],
       "why": "Curvar la espalda hace que la barra caiga.",
-      "callout": "Pecho alto y espalda recta."
+      "callout": "Esternón alto y espalda firme."
      }
     ],
     "breathing": "Toma aire antes de bajar, mantén el abdomen firme y suéltalo al subir.",
@@ -24815,8 +24822,8 @@
      "rodilla": "Carga alta: limita la profundidad si molesta la rodilla."
     },
     "variants": [
-     "Más fácil: sentadilla goblet.",
-     "Más difícil: sentadilla frontal con pausa abajo."
+     "Más fácil: sentadilla goblet con kettlebell.",
+     "Más difícil: sentadilla frontal cruzada con pausa abajo."
     ]
    }
   },
@@ -24850,57 +24857,57 @@
     "restSec": 90
    },
    "content": {
-    "description": "Zancada caminando o estática con barra sobre la espalda: exige equilibrio y estabilidad, ya que la carga queda alta y el apoyo es estrecho.",
-    "purpose": "Fortalecer piernas y glúteos con carga alta en un patrón unilateral.",
+    "description": "Zancada estática con barra sobre el trapecio: los pies quedan fijos en posición escalonada y solo subes y bajas, lo que permite cargar más que caminando y concentrarse en la estabilidad bajo una carga alta.",
+    "purpose": "Desarrollar fuerza de piernas en apoyo escalonado con la carga más alta que admite una zancada.",
     "steps": [
-     "Coloca la barra sobre el trapecio en el rack y desengánchala.",
-     "Da dos pasos atrás y coloca los pies a la anchura de la cadera.",
-     "Da un paso largo al frente y baja la rodilla trasera hacia el suelo.",
-     "Mantén la rodilla delantera sobre el tobillo.",
-     "Empuja con el talón delantero para volver.",
-     "Alterna piernas con el tronco erguido."
+     "Saca la barra del rack con ella en lo alto de la espalda y aléjate dos pasos.",
+     "Adelanta un pie y atrasa el otro hasta tener una separación de casi un metro, con anchura de cadera entre ellos.",
+     "Aprieta el abdomen y tira de la barra contra la espalda con las manos.",
+     "Desciende en vertical, como en un ascensor, hasta que la rodilla trasera roce una colchoneta.",
+     "Sube empujando con el talón delantero sin cambiar los pies de sitio.",
+     "Termina todas las repeticiones de un lado, devuelve la barra o cambia la posición de los pies con pasos cortos."
     ],
     "benefits": [
-     "Piernas fuertes con mucha carga",
-     "Equilibrio y estabilidad",
-     "Glúteo muy implicado"
+     "Mayor carga posible en una zancada",
+     "Estabilidad del tronco bajo la barra",
+     "Fuerza equilibrada entre piernas"
     ],
     "mistakes": [
      {
-      "title": "Pies en línea",
+      "title": "Apoyo en línea recta",
       "highlight": [
        "pies"
       ],
-      "why": "Pisar sobre una línea estrecha desequilibra.",
-      "callout": "Pies separados como sobre raíles."
+      "why": "Con un pie delante del otro como en una cuerda floja, la barra oscila y te caes de lado.",
+      "callout": "Cada pie en su propio carril."
      },
      {
-      "title": "Rodilla delantera hacia dentro",
+      "title": "Bajar desplazándose hacia delante",
       "highlight": [
        "rodillas"
       ],
-      "why": "La rodilla que cae hacia dentro sufre.",
-      "callout": "Rodilla alineada con el pie."
+      "why": "Si el cuerpo avanza al bajar, la rodilla delantera recibe el impacto.",
+      "callout": "Descenso vertical entre ambos pies."
      },
      {
-      "title": "Tronco que se inclina",
+      "title": "Barra suelta en la espalda",
       "highlight": [
-       "lumbar"
+       "barra"
       ],
-      "why": "Con la barra alta, inclinarse carga la espalda baja.",
-      "callout": "Pecho alto."
+      "why": "Sin tensión en las manos, la barra se mueve con cada repetición.",
+      "callout": "Tira de la barra hacia abajo contra el trapecio."
      }
     ],
-    "breathing": "Toma aire al bajar y exhala al empujar para volver.",
+    "breathing": "Toma aire y bloquéalo con el abdomen firme antes de descender; expúlsalo cuando superes el punto más difícil de la subida.",
     "frames": [],
-    "suits": "Intermedios y avanzados con buen equilibrio.",
-    "adjust": "Zancada hacia atrás reduce el estrés en la rodilla. Empieza con barra vacía.",
+    "suits": "Avanzados con buen control en la zancada con mancuernas y en la sentadilla con barra.",
+    "adjust": "La barra baja, sobre los deltoides posteriores, da más estabilidad. Usa un rack con barras de seguridad bajas. Empieza con la barra sola y sube de 5 en 5 kilos.",
     "cautions": {
-     "rodilla": "Carga alta: elige la zancada hacia atrás si molesta la rodilla."
+     "rodilla": "Carga alta: con dolor de rodilla sustitúyela por la zancada atrás con mancuernas y menos rango."
     },
     "variants": [
-     "Más fácil: zancada con mancuernas.",
-     "Más difícil: zancada caminando con barra."
+     "Más fácil: zancada estática con mancuernas.",
+     "Más difícil: zancada estática con barra y pausa de dos segundos abajo."
     ]
    }
   },
@@ -24941,7 +24948,7 @@
      "Baja la cadera sobre la pierna derecha doblando la rodilla.",
      "Gira la punta del pie izquierdo hacia arriba con la pierna estirada.",
      "Baja tanto como puedas con el talón derecho apoyado.",
-     "Empuja con la pierna derecha para volver al centro.",
+     "Remonta desde el fondo apoyándote en el pie doblado hasta quedar con ambas piernas casi rectas.",
      "Repite hacia el otro lado."
     ],
     "benefits": [
@@ -24951,36 +24958,36 @@
     ],
     "mistakes": [
      {
-      "title": "Talón que se levanta",
+      "title": "Talón de la pierna doblada despegado",
       "highlight": [
        "pies"
       ],
-      "why": "Despegar el talón carga la rodilla.",
-      "callout": "Talón apoyado, aunque bajes menos."
+      "why": "Al levantar el talón el peso pasa a la punta y la rodilla flexionada se sobrecarga.",
+      "callout": "Baja menos, pero con el talón clavado."
      },
      {
-      "title": "Espalda redondeada",
+      "title": "Tronco desplomado sobre el muslo",
       "highlight": [
        "lumbar"
       ],
-      "why": "Curvar la espalda compensa la falta de movilidad.",
-      "callout": "Pecho alto."
+      "why": "Compensar la falta de movilidad redondeando la espalda la carga.",
+      "callout": "Brazos al frente como contrapeso y pecho alto."
      },
      {
-      "title": "Rodilla hacia dentro",
+      "title": "Pierna estirada con la rodilla doblada",
       "highlight": [
-       "rodillas"
+       "cadera"
       ],
-      "why": "La rodilla que cae hacia dentro sufre.",
-      "callout": "Rodilla en línea con el pie."
+      "why": "Si la pierna larga se dobla, no se estira el aductor y pierdes el sentido del ejercicio.",
+      "callout": "Rodilla estirada, dedos del pie hacia el techo."
      }
     ],
-    "breathing": "Toma aire al bajar y exhala al subir.",
+    "breathing": "Inspira mientras te desplazas hacia la pierna que se dobla y suelta el aire despacio al regresar al centro.",
     "frames": [],
     "suits": "Intermedios con buena movilidad; principiantes con un apoyo para las manos.",
     "adjust": "Sujetar una mancuerna al pecho ayuda a equilibrar. Agarrarse a un poste facilita aprender.",
     "cautions": {
-     "rodilla": "Carga alta: baja solo hasta donde no haya dolor."
+     "rodilla": "Carga alta: la flexión profunda sobre una pierna exige mucho a la rodilla; quédate a media altura si duele."
     },
     "variants": [
      "Más fácil: sentadilla cosaca agarrado a un poste.",
@@ -25022,44 +25029,44 @@
     "purpose": "Fortalecer piernas sin pesas y con resistencia creciente.",
     "steps": [
      "Pisa la banda con los pies a la anchura de los hombros.",
-     "Pasa la banda por detrás del cuello o sobre los hombros sujetándola con las manos.",
-     "Baja en sentadilla con el pecho alto.",
+     "Pasa la banda sobre los trapecios sujetándola con las manos junto a los hombros.",
+     "Desciende con el esternón alto y las rodillas abriéndose.",
      "Llega a paralelo o tan abajo como puedas.",
-     "Sube empujando con todo el pie.",
+     "Asciende repartiendo la presión entre talón y dedos.",
      "Estira la cadera arriba donde la banda está más tensa."
     ],
     "benefits": [
      "Piernas sin pesas",
      "Resistencia creciente arriba",
-     "Fácil de transportar"
+     "Cabe en la maleta de viaje"
     ],
     "mistakes": [
      {
-      "title": "Banda que tira del cuello",
+      "title": "Banda sobre la nuca",
       "highlight": [
        "cuello"
       ],
-      "why": "La banda sobre el cuello lo presiona.",
-      "callout": "Pásala por los hombros, no por la nuca."
+      "why": "La banda apoyada en el cuello lo comprime con cada subida.",
+      "callout": "Banda en los trapecios y sujeta con las manos."
      },
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Rodillas arrastradas hacia dentro",
       "highlight": [
        "rodillas"
       ],
-      "why": "La banda tira de las rodillas hacia dentro.",
-      "callout": "Empuja las rodillas hacia fuera."
+      "why": "La banda tira hacia la línea media al subir.",
+      "callout": "Separa activamente las rodillas al subir."
      },
      {
-      "title": "Banda que resbala del pie",
+      "title": "Banda mal pisada",
       "highlight": [
        "pies"
       ],
-      "why": "Una banda mal pisada se suelta.",
-      "callout": "Pisa con firmeza."
+      "why": "Si resbala, sale disparada.",
+      "callout": "Toda la planta encima de la banda."
      }
     ],
-    "breathing": "Toma aire al bajar y exhala al subir.",
+    "breathing": "Llena el abdomen de aire arriba, desciende con él y suéltalo en la mitad alta, donde la banda más aprieta.",
     "frames": [],
     "suits": "Todos los niveles; útil en casa.",
     "adjust": "Una banda más gruesa aumenta la resistencia. Combínala con mancuernas para más carga.",
@@ -25105,17 +25112,17 @@
     "description": "Sentadilla goblet con kettlebell sujeta por los cuernos: la bola cuelga delante del pecho y los codos bajan por dentro de las rodillas.",
     "purpose": "Fortalecer cuádriceps y glúteos y aprender la sentadilla con la carga delante.",
     "steps": [
-     "Sujeta la kettlebell por los cuernos con la bola hacia abajo, pegada al pecho.",
-     "Separa los pies a la anchura de los hombros con las puntas algo abiertas.",
-     "Baja en sentadilla con el pecho alto.",
-     "Deja que los codos pasen por dentro de las rodillas abajo.",
-     "Sube empujando con todo el pie.",
-     "Estira la cadera arriba sin balancear la kettlebell."
+     "Agarra la kettlebell por los cuernos con la bola colgando a la altura del esternón.",
+     "Separa los pies algo más que los hombros con las puntas 15 grados hacia fuera.",
+     "Siéntate entre los talones llevando la cadera abajo, no atrás.",
+     "Abajo, usa los codos para abrir suavemente las rodillas.",
+     "Levántate apretando el suelo con los pies.",
+     "Arriba, estira la cadera sin balancear la kettlebell."
     ],
     "benefits": [
-     "Aprendizaje de la sentadilla",
-     "Torso erguido",
-     "Cuádriceps y glúteos"
+     "Enseña el patrón de sentadilla",
+     "Kettlebell que actúa de contrapeso",
+     "Cuádriceps y glúteos con poca carga"
     ],
     "mistakes": [
      {
@@ -25123,27 +25130,27 @@
       "highlight": [
        "espalda"
       ],
-      "why": "Alejar la pesa carga la espalda.",
-      "callout": "Kettlebell pegada al esternón."
+      "why": "Si la pesa se separa, la palanca tira de la espalda.",
+      "callout": "Bola pegada al esternón."
      },
      {
-      "title": "Rodillas hacia dentro",
+      "title": "Rodillas que se cierran al subir",
       "highlight": [
        "rodillas"
       ],
-      "why": "Las rodillas que caen hacia dentro sufren.",
+      "why": "Hundirse hacia dentro carga el lado interno de la rodilla.",
       "callout": "Codos empujan las rodillas hacia fuera."
      },
      {
-      "title": "Talones despegados",
+      "title": "Puntas que cargan el peso",
       "highlight": [
        "pies"
       ],
-      "why": "Apoyar las puntas carga la rodilla.",
-      "callout": "Todo el pie en el suelo."
+      "why": "Apoyar las puntas desplaza la carga a la rodilla.",
+      "callout": "Peso en el mediopié y el talón."
      }
     ],
-    "breathing": "Toma aire al bajar y exhala al subir.",
+    "breathing": "Inspira por la nariz antes de bajar, mantén el aire mientras los codos rozan las rodillas y sopla al ponerte de pie.",
     "frames": [],
     "suits": "Todos los niveles, especialmente principiantes.",
     "adjust": "Una pausa abajo mejora la movilidad. Talones elevados si falta tobillo.",
@@ -25186,19 +25193,19 @@
     "restSec": 60
    },
    "content": {
-    "description": "Curl femoral de pie a una pierna en máquina: la pierna de apoyo queda recta y la otra dobla la rodilla llevando el talón hacia el glúteo contra un rodillo.",
+    "description": "Curl femoral de pie unilateral con los dedos del pie en punta, alejados de la espinilla: así el gemelo apenas ayuda y el isquiotibial hace solo el trabajo, con una bajada lenta de cuatro segundos.",
     "purpose": "Aislar los isquiotibiales de cada pierna por separado.",
     "steps": [
      "Ajusta la máquina para que el rodillo quede justo encima del talón.",
      "Apoya el pecho o las manos en el soporte y la rodilla contra la almohadilla.",
      "Dobla la rodilla llevando el talón hacia el glúteo.",
-     "Aprieta un segundo arriba.",
+     "Sostén la flexión un instante sin que la cadera se mueva.",
      "Baja despacio hasta casi estirar la pierna.",
-     "Completa la serie y cambia de pierna."
+     "Termina la serie con una pierna antes de pasar a la otra."
     ],
     "benefits": [
      "Isquiotibiales de cada pierna",
-     "Corrige desequilibrios",
+     "Muestra si un lado flojea",
      "Poca carga lumbar"
     ],
     "mistakes": [
@@ -25224,19 +25231,19 @@
        "rodillas"
       ],
       "why": "Soltar el peso estira la rodilla bruscamente.",
-      "callout": "Baja en tres segundos."
+      "callout": "Estira la pierna en tres tiempos."
      }
     ],
     "breathing": "Exhala al llevar el talón al glúteo e inhala al bajar.",
     "frames": [],
     "suits": "Todos los niveles, especialmente quien tiene un isquiotibial más débil.",
-    "adjust": "Apuntar el pie hacia ti enfatiza más el isquiotibial.",
+    "adjust": "Apuntar los dedos del pie hacia la espinilla enfatiza el isquiotibial y limita la ayuda del gemelo. Ajusta el rodillo justo sobre el tendón de Aquiles, no en la pantorrilla.",
     "cautions": {
      "lumbar": "Carga media: mantén el abdomen firme para no arquear la espalda."
     },
     "variants": [
-     "Más fácil: curl femoral con banda de pie.",
-     "Más difícil: curl de pie con pausa arriba."
+     "Más fácil: curl femoral de pie con tobillera lastrada.",
+     "Más difícil: subir con las dos piernas y bajar solo con una."
     ]
    }
   },
@@ -25300,7 +25307,7 @@
        "rodillas"
       ],
       "why": "Bajar de golpe castiga la rodilla.",
-      "callout": "Baja en tres segundos."
+      "callout": "Frena la caída durante tres segundos."
      },
      {
       "title": "Pies mal sujetos",
@@ -25311,7 +25318,7 @@
       "callout": "Ajusta bien los rodillos."
      }
     ],
-    "breathing": "Toma aire al bajar y exhala al subir.",
+    "breathing": "Inspira mientras el tronco desciende hacia delante y sopla con fuerza al tirar con los talones para subir.",
     "frames": [],
     "suits": "Intermedios y avanzados; los principiantes pueden usar ayuda con las manos.",
     "adjust": "Usa una banda o las manos para ayudarte al principio. Con disco al pecho aumenta la dificultad.",
@@ -25319,8 +25326,8 @@
      "lumbar": "Carga media: mantén el cuerpo recto y detente si molesta la espalda baja."
     },
     "variants": [
-     "Más fácil: GHR con ayuda de banda.",
-     "Más difícil: GHR con disco."
+     "Más fácil: GHR con banda elástica atada al frente que ayuda a subir.",
+     "Más difícil: GHR sujetando un disco contra el pecho."
     ]
    }
   },
@@ -25953,8 +25960,8 @@
      "Baja despacio y completa todas las repeticiones antes de cambiar."
     ],
     "benefits": [
-     "Glúteo de cada lado",
-     "Corrige desequilibrios",
+     "Glúteo de cada lado por separado",
+     "Iguala un glúteo rezagado",
      "Estabilidad de pelvis"
     ],
     "mistakes": [
@@ -26121,9 +26128,9 @@
      "Baja hasta casi tocar el suelo y repite a buen ritmo."
     ],
     "benefits": [
-     "Activación rápida del glúteo",
-     "Calentamiento eficaz",
-     "Sin material"
+     "Glúteo encendido en un minuto",
+     "Calentamiento previo al hip thrust",
+     "Cero material necesario"
     ],
     "mistakes": [
      {
@@ -26197,7 +26204,7 @@
     "description": "Hidrante: en cuadrupedia, separas una rodilla doblada hacia el lado hasta la altura de la cadera, como un perro junto a una boca de riego.",
     "purpose": "Fortalecer el glúteo medio y mejorar la estabilidad de la cadera.",
     "steps": [
-     "Colócate a cuatro patas con las manos bajo los hombros y las rodillas bajo la cadera.",
+     "Apoya manos y rodillas en la esterilla, muñecas bajo hombros y rodillas bajo la pelvis.",
      "Mantén la espalda plana y la mirada al suelo.",
      "Separa una rodilla hacia el lado manteniendo los 90 grados de flexión.",
      "Sube hasta que el muslo quede casi paralelo al suelo.",
@@ -26205,9 +26212,9 @@
      "Baja despacio y completa el lado antes de cambiar."
     ],
     "benefits": [
-     "Glúteo medio fuerte",
-     "Estabilidad de cadera",
-     "Sin material"
+     "Glúteo medio más resistente",
+     "Cadera estable al caminar y correr",
+     "Se hace sobre una esterilla"
     ],
     "mistakes": [
      {
@@ -26285,13 +26292,13 @@
      "Mantén una rodilla doblada a 90 grados y flexiona el pie.",
      "Empuja el talón hacia el techo elevando el muslo.",
      "Sube hasta que el muslo quede paralelo al suelo.",
-     "Aprieta el glúteo un segundo arriba.",
+     "Arriba, imagina que dejas la huella del talón en el techo.",
      "Baja sin apoyar la rodilla y repite."
     ],
     "benefits": [
-     "Glúteo mayor activo",
-     "Sin material",
-     "Poca carga en la espalda"
+     "Glúteo mayor trabajando en extensión",
+     "Ejercicio de salón sin equipo",
+     "Zona lumbar descargada"
     ],
     "mistakes": [
      {
@@ -26373,9 +26380,9 @@
      "Cierra despacio y completa la serie antes de cambiar de lado."
     ],
     "benefits": [
-     "Glúteo medio aislado",
-     "Útil en rehabilitación",
-     "Sin material"
+     "Glúteo medio y rotadores trabajando juntos",
+     "Clásico de la fisioterapia de rodilla",
+     "Solo necesitas el suelo"
     ],
     "mistakes": [
      {
@@ -26408,7 +26415,7 @@
     "suits": "Todos los niveles; muy usado en rehabilitación de rodilla y cadera.",
     "adjust": "Una banda sobre las rodillas aumenta la resistencia. Elevar los pies del suelo aumenta la dificultad.",
     "cautions": {
-     "cadera": "Carga media: abre solo hasta donde no haya dolor."
+     "cadera": "Carga media: abre solo hasta donde no aparezca dolor en el trocánter, la parte ósea lateral de la cadera."
     },
     "variants": [
      "Más fácil: almeja con poco recorrido.",
@@ -26664,8 +26671,8 @@
      "lumbar": "Sin carga en el mapa, pero una bisagra mal hecha la castiga; aprende antes el swing a dos manos."
     },
     "variants": [
-     "Más fácil: swing a dos manos.",
-     "Más difícil: swing a una mano con cambio de mano en el aire."
+     "Más fácil: swing ruso a dos manos hasta la altura del pecho.",
+     "Más difícil: swing a una mano cambiando de mano en el punto alto."
     ]
    }
   },
@@ -26724,7 +26731,7 @@
        "hombros"
       ],
       "why": "Dejarse caer sobre el hombro lo comprime.",
-      "callout": "Empuja el suelo con el antebrazo."
+      "callout": "Separa el suelo con el codo de apoyo."
      },
      {
       "title": "Empezar con la versión larga",
@@ -26774,9 +26781,9 @@
    },
    "content": {
     "description": "Aducción tumbado de lado: la pierna de arriba se dobla y apoya delante, mientras la de abajo, estirada, se eleva unos centímetros del suelo usando los aductores.",
-    "purpose": "Fortalecer los aductores sin material.",
+    "purpose": "Fortalecer los aductores de la pierna de abajo sin material ni máquina.",
     "steps": [
-     "Túmbate de lado con la cabeza apoyada en el brazo de abajo.",
+     "Recuéstate sobre un costado con la cabeza descansando sobre el antebrazo inferior.",
      "Cruza la pierna de arriba por delante y apoya el pie en el suelo.",
      "Deja la pierna de abajo estirada con el pie flexionado.",
      "Eleva la pierna de abajo unos 15 a 20 centímetros.",
@@ -26785,8 +26792,8 @@
     ],
     "benefits": [
      "Aductores fuertes sin máquina",
-     "Útil en rehabilitación",
-     "Suave para las articulaciones"
+     "Clásico en rehabilitación de ingle",
+     "Sin impacto ni carga axial"
     ],
     "mistakes": [
      {
@@ -26937,7 +26944,7 @@
      "Ponte de pie en el borde de un escalón con las puntas apoyadas y los talones fuera.",
      "Sujétate a una barandilla o a la pared para equilibrarte.",
      "Deja que los talones bajen por debajo del escalón.",
-     "Sube a la punta de los pies lo más alto posible.",
+     "Empuja con la base de los dedos hasta quedar de puntillas.",
      "Mantén arriba un instante sin que los tobillos se abran.",
      "Baja despacio y repite."
     ],
@@ -27054,7 +27061,7 @@
     "breathing": "Exhala al girar contra la resistencia y toma aire al volver al centro.",
     "frames": [],
     "suits": "Principiantes e intermedios sin problemas de disco lumbar.",
-    "adjust": "Empieza con poco peso. Con banda o polea de pie se hace sin máquina.",
+    "adjust": "Elige un peso con el que completes 12 a 15 giros lentos. Limita el rango con el selector de la máquina si lo tiene; con banda o polea de pie se hace sin máquina.",
     "cautions": {
      "lumbar": "Carga media: evítalo con hernia discal o dolor al girar; sustitúyelo por el Pallof."
     },
@@ -27133,7 +27140,7 @@
     "breathing": "Exhala con fuerza al bajar el agarre en diagonal e inhala al volver arriba.",
     "frames": [],
     "suits": "Intermedios y deportistas de raqueta, golf o lanzamientos.",
-    "adjust": "Con banda se hace en casa. Arrodillado aísla más el tronco.",
+    "adjust": "Cuanto más vertical la diagonal, más trabaja el recto abdominal; más horizontal, más oblicuo. Arrodillado se elimina la ayuda de las piernas y se aísla el tronco.",
     "cautions": {
      "lumbar": "Carga media: pivota siempre la cadera y usa poco peso si molesta la espalda."
     },
@@ -27413,7 +27420,7 @@
      "Despega la cadera del suelo.",
      "Eleva las piernas juntas y rectas hasta que queden horizontales.",
      "Aguanta con las puntas de los pies estiradas.",
-     "Baja con control al terminar el tiempo."
+     "Cuando acabe el tiempo, apoya primero los talones y después la cadera."
     ],
     "benefits": [
      "Isometría de abdomen muy intensa",
@@ -27452,7 +27459,7 @@
     "adjust": "Con una pierna doblada (L-sit a una pierna) o con ambas recogidas (tuck sit) es más fácil. Las paralelas facilitan respecto al suelo.",
     "cautions": {
      "lumbar": "Carga media: si molesta la espalda, practica la posición recogida.",
-     "muneca": "Sin carga en el mapa, pero apoyas el peso en las manos; las paralelas son más cómodas que el suelo."
+     "muneca": "Fuera del mapa de carga, pero todo el cuerpo descansa sobre las palmas; las paralelas son más cómodas que el suelo."
     },
     "variants": [
      "Más fácil: tuck sit con las rodillas al pecho.",
@@ -27490,7 +27497,7 @@
     "steps": [
      "Colócate en plancha alta con las manos bajo los hombros.",
      "Separa los pies algo más que la cadera para tener más base.",
-     "Aprieta glúteos y abdomen.",
+     "Contrae nalgas y vientre como si fueran a empujarte de lado.",
      "Levanta la mano derecha y toca el hombro izquierdo.",
      "Vuelve a apoyar la mano y repite con la izquierda.",
      "Alterna despacio sin que la pelvis oscile."
@@ -27690,8 +27697,8 @@
     "suits": "Avanzados que dominan la plancha alta con los pies sobre la fitball.",
     "adjust": "El encogimiento con rodillas sobre la pelota es la progresión previa. Más cerca de los pies, la bola, más difícil.",
     "cautions": {
-     "lumbar": "Carga media: mantén la plancha recta al volver.",
-     "hombro": "Sin carga en el mapa, pero apoyas el peso en las manos; evítalo con hombro inestable."
+     "lumbar": "Carga media: mantén la plancha recta al volver y no dejes que la pelvis caiga por debajo de la línea.",
+     "hombro": "No figura en el mapa, aunque el hombro soporta tu peso invertido; evítalo con hombro inestable o luxaciones previas."
     },
     "variants": [
      "Más fácil: encogimiento de rodillas sobre fitball.",
@@ -27730,7 +27737,7 @@
      "Ancla la banda a la altura del pecho y ponte de lado a ella.",
      "Sujeta la banda con ambas manos pegadas al esternón.",
      "Aléjate hasta que la banda tense y separa los pies como la cadera.",
-     "Empuja las manos al frente hasta estirar los brazos.",
+     "Proyecta las manos hacia delante en línea con el esternón.",
      "Aguanta dos o tres segundos sin girar.",
      "Vuelve al pecho y completa el lado antes de cambiar."
     ],
@@ -27746,7 +27753,7 @@
        "espalda"
       ],
       "why": "Dejar que la banda gane anula el ejercicio.",
-      "callout": "Pecho mirando al frente."
+      "callout": "Esternón fijo apuntando hacia delante."
      },
      {
       "title": "Hombros encogidos",
@@ -27816,7 +27823,7 @@
      "Cruza los brazos sobre el pecho o sujeta las asas.",
      "Empuja la almohadilla hacia atrás extendiendo el tronco.",
      "Detente con la espalda recta, sin hiperextender.",
-     "Vuelve despacio a la posición inicial."
+     "Deja que la almohadilla te devuelva hacia delante sin perder el control."
     ],
     "benefits": [
      "Erectores de la columna fuertes",
@@ -28020,7 +28027,7 @@
     "breathing": "Exhala mientras las piernas suben e inspira al bajarlas.",
     "frames": [],
     "suits": "Intermedios sin dolor lumbar agudo.",
-    "adjust": "Con las rodillas dobladas es más fácil. Una tobillera lastrada añade carga.",
+    "adjust": "Con las rodillas dobladas la palanca es más corta y resulta más fácil. Unas tobilleras de 1 a 2 kilos aumentan la exigencia; colócate de modo que el borde del banco quede justo en la ingle.",
     "cautions": {
      "lumbar": "Carga alta: evítala con dolor lumbar agudo; limita la altura."
     },
@@ -28062,13 +28069,13 @@
      "Agarra la barra con las manos a la anchura de los hombros.",
      "Ponte de pie con los brazos estirados.",
      "Eleva los hombros hacia las orejas en vertical.",
-     "Mantén un segundo arriba.",
+     "Retén los hombros arriba contando hasta dos.",
      "Baja despacio hasta notar el estiramiento."
     ],
     "benefits": [
      "Trapecio superior fuerte",
-     "Tensión continua",
-     "Sin rebotes"
+     "Tensión del cable sin pausas",
+     "Movimiento sin rebote posible"
     ],
     "mistakes": [
      {
@@ -28098,13 +28105,13 @@
     ],
     "breathing": "Exhala al subir los hombros e inhala al bajarlos.",
     "frames": [],
-    "suits": "Todos los niveles.",
+    "suits": "Quien busca trapecios más grandes y prefiere evitar las mancuernas pesadas en las manos.",
     "adjust": "Con estribos a un brazo puedes corregir diferencias. De espaldas a la polea cambia el ángulo.",
     "cautions": {
      "cuello": "Carga media: evita pesos altos con dolor cervical."
     },
     "variants": [
-     "Más fácil: encogimientos con mancuernas ligeras.",
+     "Más fácil: encogimientos en polea con estribos y poco peso.",
      "Más difícil: encogimientos en polea con pausa de tres segundos."
     ]
    }
@@ -28135,56 +28142,56 @@
    },
    "content": {
     "description": "Encogimiento con barra hexagonal: la carga queda a los lados del cuerpo y permite subir los hombros con mucho peso y la columna en una posición neutra.",
-    "purpose": "Fortalecer el trapecio con cargas altas.",
+    "purpose": "Fortalecer el trapecio superior con cargas altas manteniendo la espalda en una posición cómoda.",
     "steps": [
-     "Colócate dentro de la barra hexagonal.",
-     "Agarra las asas con los brazos estirados.",
-     "Levanta la barra con las piernas como en un peso muerto.",
-     "Eleva los hombros hacia las orejas.",
-     "Mantén un segundo arriba.",
-     "Baja despacio."
+     "Carga la barra hexagonal y colócate en su centro con los pies a la anchura de la cadera.",
+     "Agarra las asas altas o bajas por el centro para que la barra quede equilibrada.",
+     "Levántala con las piernas y la espalda recta, como en un peso muerto.",
+     "Con los brazos colgando, sube los hombros en vertical hacia las orejas.",
+     "Sostén la contracción dos segundos sin doblar los codos.",
+     "Deja caer los hombros despacio hasta notar el trapecio estirado y repite."
     ],
     "benefits": [
-     "Trapecio con carga alta",
-     "Columna neutra",
-     "Agarre fuerte"
+     "Trapecio cargado más que con mancuernas",
+     "Columna neutra con la carga a los lados",
+     "Agarre neutro más fuerte"
     ],
     "mistakes": [
      {
-      "title": "Rebotar",
+      "title": "Rebotar con las rodillas",
       "highlight": [
-       "trapecio"
+       "rodillas"
       ],
-      "why": "El impulso resta trabajo.",
-      "callout": "Pausa arriba."
+      "why": "Doblar las piernas para impulsar la barra resta trabajo al trapecio.",
+      "callout": "Piernas estiradas; solo se mueven los hombros."
      },
      {
       "title": "Doblar los codos",
       "highlight": [
        "codos"
       ],
-      "why": "Los bíceps ayudan.",
-      "callout": "Brazos rectos."
+      "why": "Si los codos se doblan, el bíceps tira y el trapecio descansa.",
+      "callout": "Brazos colgando como ganchos."
      },
      {
       "title": "Adelantar la cabeza",
       "highlight": [
        "cuello"
       ],
-      "why": "Tensa el cuello.",
-      "callout": "Cuello largo."
+      "why": "Sacar la barbilla hacia delante tensa la musculatura cervical.",
+      "callout": "Barbilla recogida y mirada al horizonte."
      }
     ],
-    "breathing": "Exhala al subir e inhala al bajar.",
+    "breathing": "Toma aire con los hombros abajo, súbelos manteniendo el abdomen firme y suelta el aire al bajarlos.",
     "frames": [],
-    "suits": "Intermedios y avanzados.",
-    "adjust": "Correas ayudan con el agarre.",
+    "suits": "Intermedios y avanzados que ya hacen peso muerto con barra hexagonal y quieren más trapecio.",
+    "adjust": "Las asas altas reducen el recorrido para levantar la barra del suelo. Usa correas si el agarre falla antes que el trapecio; deja la barra en el suelo entre series.",
     "cautions": {
-     "cuello": "Carga media: evita pesos altos con dolor cervical."
+     "cuello": "Carga media: con molestias cervicales baja el peso y evita mantener la contracción arriba."
     },
     "variants": [
-     "Más fácil: con mancuernas.",
-     "Más difícil: con pausa."
+     "Más fácil: encogimientos con mancuernas a los lados.",
+     "Más difícil: encogimientos con barra hexagonal y pausa de tres segundos."
     ]
    }
   },
@@ -28539,11 +28546,11 @@
       "callout": "Trayectoria pegada al torso."
      },
      {
-      "title": "Espalda redonda al recoger",
+      "title": "Recoger la pesa con la columna flexionada",
       "highlight": [
        "lumbar"
       ],
-      "why": "Agacharse curvando la espalda la carga.",
+      "why": "Iniciar desde una espalda redonda concentra el tirón en las vértebras lumbares.",
       "callout": "Pecho alto al agarrar la mancuerna."
      },
      {
@@ -28655,8 +28662,8 @@
     "suits": "Intermedios y avanzados que dominan cada parte por separado.",
     "adjust": "Sin flexión o sin press es más fácil. Usa mancuernas ligeras: el volumen de trabajo por repetición es enorme.",
     "cautions": {
-     "hombro": "Carga media: quita el press si el hombro molesta.",
-     "muneca": "Carga media: apóyate en mancuernas hexagonales para mantener la muñeca recta."
+     "hombro": "Carga media: suprime el press final si el hombro duele al elevar el brazo y deja solo la cargada.",
+     "muneca": "Carga media: apóyate en mancuernas hexagonales para que la muñeca quede recta en flexiones y remos."
     },
     "variants": [
      "Más fácil: man maker sin flexión ni press.",
@@ -28702,7 +28709,7 @@
     "description": "Gateo de oso: a cuatro patas con las rodillas suspendidas a pocos centímetros del suelo, avanzas moviendo a la vez la mano y el pie contrarios.",
     "purpose": "Trabajar coordinación, hombros, tronco y resistencia sin material.",
     "steps": [
-     "Ponte a cuatro patas con las manos bajo los hombros y las rodillas bajo la cadera.",
+     "Apoya manos y rodillas con los brazos verticales bajo los hombros.",
      "Despega las rodillas unos cinco centímetros del suelo.",
      "Avanza la mano derecha y el pie izquierdo a la vez, un palmo.",
      "Repite con la mano izquierda y el pie derecho.",
@@ -28712,7 +28719,7 @@
     "benefits": [
      "Coordinación cruzada",
      "Hombros y tronco resistentes",
-     "Calentamiento completo"
+     "Activa todo el cuerpo en segundos"
     ],
     "mistakes": [
      {
@@ -28791,7 +28798,7 @@
     "description": "Cargada con kettlebell: la pesa sube desde entre las piernas hasta la posición de rack en el antebrazo, girando alrededor de la mano sin golpear la muñeca.",
     "purpose": "Desarrollar potencia de cadera y aprender a colocar la kettlebell en rack.",
     "steps": [
-     "Coloca la kettlebell entre los pies y agárrala con una mano.",
+     "Deja la kettlebell en el suelo entre tus pies y toma el asa con una sola mano.",
      "Lánzala hacia atrás entre las piernas con una bisagra de cadera.",
      "Extiende la cadera y tira del codo pegado al cuerpo.",
      "Mete la mano por el asa para que la kettlebell gire alrededor y se apoye en el antebrazo.",
@@ -28834,8 +28841,8 @@
     "suits": "Intermedios que dominan el swing.",
     "adjust": "Con dos kettlebells se trabajan ambos lados. Una muñequera evita moratones al aprender.",
     "cautions": {
-     "lumbar": "Carga media: aprende primero el swing.",
-     "muneca": "Carga media: practica con poco peso hasta que la kettlebell gire suave."
+     "lumbar": "Carga media: domina antes el swing para que la bisagra proteja la espalda baja.",
+     "muneca": "Carga media: practica con una kettlebell ligera hasta que gire sin golpear el antebrazo."
     },
     "variants": [
      "Más fácil: cargada colgante con kettlebell ligera.",
@@ -28890,7 +28897,7 @@
     ],
     "benefits": [
      "Potencia y resistencia",
-     "Hombro estable bajo carga",
+     "Hombro bloqueado sobre la cabeza",
      "Gran gasto energético"
     ],
     "mistakes": [
@@ -28922,10 +28929,10 @@
     "breathing": "Exhala con la extensión de cadera e inhala al bajar la kettlebell.",
     "frames": [],
     "suits": "Avanzados que dominan el swing y la cargada.",
-    "adjust": "Empieza con una kettlebell ligera. Una muñequera evita moratones al aprender.",
+    "adjust": "Empieza con una kettlebell de 8 a 12 kilos. Un calcetín cortado o una muñequera protege el antebrazo mientras afinas el giro; con la palma más abierta en el asa el giro es más suave.",
     "cautions": {
-     "hombro": "Carga media: evítalo con hombro inestable.",
-     "lumbar": "Carga media: domina primero el swing."
+     "hombro": "Carga media: evítala con hombro inestable o dolor al bloquear el brazo arriba.",
+     "lumbar": "Carga media: domina primero el swing; la cadera, no la espalda, debe impulsar la pesa."
     },
     "variants": [
      "Más fácil: arrancada desde colgante.",
@@ -28979,9 +28986,9 @@
      "Deja la kettlebell en el suelo con las piernas."
     ],
     "benefits": [
-     "Tronco firme",
-     "Espalda alta activa",
-     "Brazos resistentes"
+     "Tronco firme frente a la carga delantera",
+     "Espalda alta que sostiene la postura",
+     "Brazos y agarre resistentes"
     ],
     "mistakes": [
      {
@@ -29009,11 +29016,13 @@
       "callout": "Hombros abajo."
      }
     ],
-    "breathing": "Respira de forma tranquila mientras caminas.",
+    "breathing": "Respira corto y por la nariz manteniendo el abdomen firme; no contengas el aire durante todo el paseo.",
     "frames": [],
-    "suits": "Todos los niveles.",
-    "adjust": "Con más peso o más distancia aumenta la dificultad.",
-    "cautions": {},
+    "suits": "Todos los niveles; especialmente quien pierde la postura al cargar objetos delante, como cajas o niños.",
+    "adjust": "Una kettlebell más pesada o una distancia mayor aumentan la exigencia. Sujetarla por la bola, con el asa hacia abajo, exige más a los antebrazos.",
+    "cautions": {
+     "lumbar": "Fuera del mapa de carga; aun así, si la espalda baja se arquea al caminar, reduce el peso."
+    },
     "variants": [
      "Más fácil: paseo goblet con poco peso.",
      "Más difícil: paseo goblet con kettlebell pesada."
@@ -29093,7 +29102,7 @@
        "lumbar"
       ],
       "why": "Balancearse resta potencia a las ondas.",
-      "callout": "Abdomen firme y cadera quieta."
+      "callout": "Pelvis anclada mientras los brazos baten."
      }
     ],
     "breathing": "Respira rítmicamente con las ondas, sin aguantar el aire en los intervalos.",
@@ -29165,16 +29174,16 @@
       "highlight": [
        "rodillas"
       ],
-      "why": "Zancadas largas sobrecargan la rodilla.",
-      "callout": "Pasos cortos y rápidos."
+      "why": "Zancadas largas sobrecargan la rodilla y frenan el trineo a tirones.",
+      "callout": "Pisadas cortas y frecuentes, como de puntillas."
      },
      {
       "title": "Espalda redondeada",
       "highlight": [
        "lumbar"
       ],
-      "why": "Curvarse para tirar carga la espalda.",
-      "callout": "Pecho alto."
+      "why": "Curvarse para tirar del trineo concentra la carga en la espalda baja.",
+      "callout": "Pecho alto y mirada al trineo."
      },
      {
       "title": "Tirar con los brazos",
@@ -29244,9 +29253,9 @@
      "Repite enlazando lanzamientos."
     ],
     "benefits": [
-     "Potencia de todo el cuerpo",
-     "Pulso alto",
-     "Libera estrés"
+     "Potencia de la cadena anterior",
+     "Pulso alto en pocos segundos",
+     "Descarga el estrés acumulado"
     ],
     "mistakes": [
      {
@@ -29334,8 +29343,8 @@
     ],
     "benefits": [
      "Piernas y hombros juntos",
-     "Alta demanda cardiovascular",
-     "Coordinación"
+     "Pulso disparado en series largas",
+     "Coordinación de lanzar y recibir"
     ],
     "mistakes": [
      {
@@ -29368,7 +29377,7 @@
     "suits": "Intermedios que dominan la sentadilla.",
     "adjust": "Una diana más baja o un balón más ligero facilitan. Lo estándar es 3 metros con 9 kilos.",
     "cautions": {
-     "rodilla": "Carga media: limita la profundidad si molesta la rodilla.",
+     "rodilla": "Carga media: recorta la sentadilla a medio rango si duele la rodilla y sigue lanzando.",
      "hombro": "Carga media: baja la diana si duele el hombro al lanzar."
     },
     "variants": [
@@ -29419,7 +29428,7 @@
      "Baja la inclinación y la velocidad al final para enfriar."
     ],
     "benefits": [
-     "Pulso alto sin impacto",
+     "Pulso elevado sin saltos ni carrera",
      "Glúteos y gemelos activos",
      "Fácil de dosificar"
     ],
@@ -29502,7 +29511,7 @@
     "benefits": [
      "Cardio con mínimo impacto",
      "Espalda apoyada",
-     "Apto para casi todos"
+     "Accesible con sobrepeso o artrosis"
     ],
     "mistakes": [
      {
@@ -29539,7 +29548,7 @@
     },
     "variants": [
      "Más fácil: pedaleo suave de 15 minutos.",
-     "Más difícil: intervalos con resistencia alta."
+     "Más difícil: bloques de un minuto con resistencia alta y dos minutos suaves."
     ]
    }
   },
@@ -29667,12 +29676,12 @@
      "Tira hacia abajo doblando ligeramente la cadera y las rodillas.",
      "Termina con las manos junto a los muslos.",
      "Vuelve a estirar el cuerpo llevando las asas arriba.",
-     "Mantén un ritmo constante."
+     "Encadena los tirones con una cadencia que puedas sostener."
     ],
     "benefits": [
-     "Cardio con tren superior",
-     "Dorsales y tríceps",
-     "Poco impacto"
+     "Cardio que también trabaja el tren superior",
+     "Dorsales y tríceps resistentes",
+     "Sin impacto en las piernas"
     ],
     "mistakes": [
      {
@@ -29696,13 +29705,13 @@
       "highlight": [
        "hombros"
       ],
-      "why": "Subir los hombros tensa el cuello.",
+      "why": "Llevar los hombros a las orejas al empezar el tirón sobrecarga el trapecio.",
       "callout": "Hombros abajo."
      }
     ],
     "breathing": "Exhala en el tirón hacia abajo e inhala al estirar el cuerpo.",
     "frames": [],
-    "suits": "Todos los niveles.",
+    "suits": "Todos los niveles; muy útil para quien no puede correr o quiere cardio que implique la espalda.",
     "adjust": "La palanca de aire regula la resistencia. Intervalos cortos son muy intensos.",
     "cautions": {
      "hombro": "Carga media: limita la altura del inicio si duele el hombro."
@@ -29790,8 +29799,8 @@
     "suits": "Todos los niveles sin dolor de rodilla o tobillo al saltar.",
     "adjust": "Marchar sin saltar es la versión de bajo impacto. Sobre una superficie blanda se reduce el golpe.",
     "cautions": {
-     "rodilla": "Carga media: haz la versión marchando si duele la rodilla.",
-     "tobillo": "Carga media: evita saltar con tobillo inestable."
+     "rodilla": "Carga media: pasa a la versión marchando, sin fase de vuelo, si la rodilla protesta al aterrizar.",
+     "tobillo": "Carga media: con un tobillo inestable o un esguince reciente evita los saltos y marcha."
     },
     "variants": [
      "Más fácil: marcha con rodillas altas sin saltar.",
@@ -29843,7 +29852,7 @@
     "benefits": [
      "Cardio sin material",
      "Coordinación y velocidad",
-     "Desestresante"
+     "Válvula de escape para el estrés"
     ],
     "mistakes": [
      {
@@ -29876,7 +29885,7 @@
     "suits": "Todos los niveles; útil en casa como cardio sin material.",
     "adjust": "Pequeñas mancuernas de 0,5 a 1 kilo añaden carga, pero aumentan el estrés en el codo. Más velocidad o más asaltos aumentan la intensidad.",
     "cautions": {
-     "hombro": "Fuera del mapa de carga; si el hombro molesta, lanza golpes más cortos y lentos."
+     "hombro": "No aparece en el mapa; si el hombro molesta, lanza golpes más cortos y lentos sin extender del todo."
     },
     "variants": [
      "Más fácil: asaltos de un minuto a ritmo suave.",
@@ -29956,12 +29965,12 @@
       "callout": "Brazos acompañando el paso."
      }
     ],
-    "breathing": "Respira de forma natural; si te falta el aire para hablar, reduce el ritmo.",
+    "breathing": "Deja que la respiración fluya sola; si no puedes decir una frase completa, afloja el paso.",
     "frames": [],
     "suits": "Todo el mundo, desde principiantes hasta personas en recuperación.",
     "adjust": "Cuestas o terreno irregular aumentan la intensidad. Bastones nórdicos implican los brazos.",
     "cautions": {
-     "rodilla": "Fuera del mapa de carga; en bajadas largas acorta el paso si la rodilla molesta."
+     "rodilla": "El mapa no la carga; aun así, en bajadas largas acorta el paso si la rodilla molesta."
     },
     "variants": [
      "Más fácil: paseos de 15 minutos en llano.",
@@ -30012,8 +30021,8 @@
     ],
     "benefits": [
      "Capacidad cardiovascular",
-     "Resistencia mental",
-     "Sin material"
+     "Fortaleza mental en tiradas largas",
+     "Solo necesitas zapatillas"
     ],
     "mistakes": [
      {
@@ -30135,8 +30144,8 @@
      "hombro": "Carga media: elige espalda o reduce el volumen de crol si duele el hombro."
     },
     "variants": [
-     "Más fácil: largos con tabla.",
-     "Más difícil: series rápidas de crol."
+     "Más fácil: largos de patada con tabla.",
+     "Más difícil: series de 100 metros de crol a ritmo alto."
     ]
    }
   },
@@ -30209,12 +30218,12 @@
     "breathing": "Respira con normalidad, exhalando cada vez que estiras la rodilla contra la banda.",
     "frames": [],
     "suits": "Personas en rehabilitación de rodilla, tras cirugía o con dolor rotuliano, y corredores.",
-    "adjust": "Más distancia al anclaje, más resistencia. Al principio puedes hacerlo con apoyo de las manos en una pared.",
+    "adjust": "Aléjate del poste para endurecer la banda o acércate para suavizarla. En las primeras semanas apoya las manos en una pared; más adelante, hazlo de pie sobre un cojín.",
     "cautions": {
-     "rodilla": "Sin carga en el mapa: es un ejercicio de rehabilitación; sigue las indicaciones de tu fisioterapeuta."
+     "rodilla": "No figura en el mapa porque es terapéutico; tras una operación, respeta los grados de extensión que te haya autorizado el cirujano."
     },
     "variants": [
-     "Más fácil: contracción isométrica de cuádriceps tumbado.",
+     "Más fácil: isometría de cuádriceps con una toalla bajo la rodilla.",
      "Más difícil: extensión terminal a una pierna sobre un cojín inestable."
     ]
    }
@@ -30251,7 +30260,7 @@
      "Ata la banda a un mueble frente a ti y pásala por el empeine.",
      "Retrocede hasta notar tensión con el pie relajado hacia delante.",
      "Tira de los dedos y del pie hacia la espinilla.",
-     "Mantén un segundo arriba.",
+     "Sostén la punta del pie arriba un instante.",
      "Vuelve despacio a la posición relajada."
     ],
     "benefits": [
@@ -30290,7 +30299,7 @@
     "suits": "Personas en rehabilitación de tobillo, con espinilla dolorida al correr o con caídas frecuentes.",
     "adjust": "Una banda más gruesa o más distancia aumentan la resistencia. De pie contra una pared puedes hacer elevaciones de puntas.",
     "cautions": {
-     "tobillo": "Sin carga en el mapa: es un ejercicio de rehabilitación; usa bandas suaves si hay dolor."
+     "tobillo": "El mapa no lo carga; si el empeine duele por una tendinitis, usa la banda más fina y menos repeticiones."
     },
     "variants": [
      "Más fácil: dorsiflexión sin banda.",
@@ -30331,7 +30340,7 @@
      "Pasa la banda alrededor de la parte delantera del pie.",
      "Gira la planta del pie hacia fuera contra la banda.",
      "Mantén un segundo en la posición girada.",
-     "Vuelve despacio al centro."
+     "Deja que la banda devuelva el pie a la posición neutra sin soltarlo."
     ],
     "benefits": [
      "Peroneos fuertes",
@@ -30369,7 +30378,7 @@
     "suits": "Personas con esguinces repetidos o en rehabilitación de tobillo.",
     "adjust": "Más tensión en la banda aumenta la dificultad. De pie sobre una superficie inestable trabajas la propiocepción.",
     "cautions": {
-     "tobillo": "Sin carga en el mapa: ejercicio de rehabilitación; sigue las indicaciones si hay un esguince reciente."
+     "tobillo": "Ejercicio sin carga mapeada; tras un esguince reciente espera a que baje la inflamación y empieza sin banda."
     },
     "variants": [
      "Más fácil: eversión sin banda.",
@@ -30409,7 +30418,7 @@
      "Pisa un extremo de la banda y sujeta el otro con la mano.",
      "Deja caer la mano hacia el suelo con la banda algo tensa.",
      "Levanta el dorso de la mano hacia el techo.",
-     "Mantén un segundo arriba.",
+     "Quédate un instante con los nudillos apuntando arriba.",
      "Baja la mano frenando la banda durante tres segundos."
     ],
     "benefits": [
@@ -30419,27 +30428,27 @@
     ],
     "mistakes": [
      {
-      "title": "Levantar el antebrazo",
+      "title": "Levantar el antebrazo del muslo",
       "highlight": [
        "brazos"
       ],
-      "why": "Mover el antebrazo usa el codo.",
-      "callout": "Antebrazo apoyado."
+      "why": "Si el antebrazo se despega, el codo hace parte del gesto y la muñeca trabaja menos.",
+      "callout": "Antebrazo inmóvil sobre la pierna."
      },
      {
       "title": "Banda demasiado dura",
       "highlight": [
        "munecas"
       ],
-      "why": "Mucha tensión irrita el tendón.",
-      "callout": "Banda fina."
+      "why": "Una tensión alta irrita el tendón de los extensores.",
+      "callout": "Elige la banda más fina."
      },
      {
       "title": "Bajada rápida",
       "highlight": [
        "codos"
       ],
-      "why": "La fase de bajada es la terapéutica para el codo.",
+      "why": "La fase de bajada es la que ayuda al tendón del codo; si la saltas, pierdes el efecto.",
       "callout": "Bajada de tres segundos."
      }
     ],
@@ -30448,7 +30457,7 @@
     "suits": "Personas con codo de tenista, en rehabilitación de muñeca o que teclean mucho.",
     "adjust": "Una botella de agua sirve si no tienes banda. La bajada lenta es la parte más útil para el codo de tenista.",
     "cautions": {
-     "muneca": "Sin carga en el mapa: ejercicio de rehabilitación; detente con dolor agudo."
+     "muneca": "Fuera del mapa: es un ejercicio terapéutico; un dolor punzante en el codo o la muñeca indica que debes parar."
     },
     "variants": [
      "Más fácil: extensión sin resistencia.",
@@ -30489,10 +30498,10 @@
      "Abre los antebrazos hacia fuera estirando la banda.",
      "Junta los omóplatos al final del movimiento.",
      "Mantén dos segundos la posición en W.",
-     "Vuelve despacio al centro."
+     "Cierra los antebrazos con lentitud hasta que la banda quede casi floja."
     ],
     "benefits": [
-     "Rotadores externos fuertes",
+     "Rotación externa y retracción a la vez",
      "Mejora la postura",
      "Omóplatos más estables"
     ],
@@ -30503,7 +30512,7 @@
        "codos"
       ],
       "why": "Despegar los codos cambia el músculo que trabaja.",
-      "callout": "Codos pegados al cuerpo."
+      "callout": "Codos clavados en la cintura."
      },
      {
       "title": "Arquear la espalda",
@@ -30527,10 +30536,10 @@
     "suits": "Personas que pasan muchas horas sentadas o en rehabilitación de hombro.",
     "adjust": "Una banda más fina facilita el movimiento. Tumbado boca abajo sin banda es otra opción.",
     "cautions": {
-     "hombro": "Sin carga en el mapa: ejercicio de cuidado; usa bandas suaves y detente con dolor."
+     "hombro": "El mapa no lo carga; en rehabilitación de manguito usa la banda más suave y quédate lejos del dolor."
     },
     "variants": [
-     "Más fácil: W sin banda.",
+     "Más fácil: W sin banda frente a un espejo.",
      "Más difícil: W con banda más gruesa y pausa de tres segundos."
     ]
    }
@@ -30568,7 +30577,7 @@
      "Aprieta el cuádriceps empujando la rodilla contra la toalla.",
      "Notarás que la rótula sube ligeramente.",
      "Mantén la contracción cinco segundos.",
-     "Relaja y repite."
+     "Relaja del todo durante otros cinco segundos y repite diez veces."
     ],
     "benefits": [
      "Reactiva el cuádriceps",
@@ -30606,7 +30615,7 @@
     "suits": "Personas en las primeras fases de rehabilitación de rodilla.",
     "adjust": "Tirar de los dedos del pie hacia ti aumenta la activación. Repite varias veces al día.",
     "cautions": {
-     "rodilla": "Sin carga en el mapa: ejercicio de rehabilitación; sigue las indicaciones de tu fisioterapeuta."
+     "rodilla": "Ninguna carga mapeada; es seguro incluso tras cirugía, pero si la rodilla está muy hinchada consulta antes."
     },
     "variants": [
      "Más fácil: contracción de tres segundos.",
@@ -30835,7 +30844,7 @@
        "trapecio"
       ],
       "why": "Encoger los hombros añade tensión.",
-      "callout": "Hombros relajados abajo."
+      "callout": "Clavículas anchas y hombros sueltos."
      }
     ],
     "breathing": "Respira con calma durante los cinco segundos, sin bloquear el aire.",
@@ -30909,12 +30918,12 @@
       "callout": "El movimiento nace de la pelvis."
      },
      {
-      "title": "Codos bloqueados",
+      "title": "Codos bloqueados hacia atrás",
       "highlight": [
        "codos"
       ],
-      "why": "Bloquear los codos carga la articulación.",
-      "callout": "Codos suaves."
+      "why": "Hiperextender los codos carga la articulación mientras la espalda se mueve.",
+      "callout": "Codos rectos pero sin bloquear."
      }
     ],
     "breathing": "Exhala al redondear la espalda e inhala al arquearla, dejando que la respiración marque el ritmo.",
@@ -30959,16 +30968,16 @@
     "purpose": "Aprender a controlar la pelvis y activar el abdomen profundo.",
     "steps": [
      "Túmbate boca arriba con las rodillas dobladas y los pies apoyados.",
-     "Coloca una mano bajo la zona lumbar.",
+     "Desliza una mano bajo la curva de la zona lumbar.",
      "Aplana la espalda contra la mano inclinando la pelvis hacia atrás.",
      "Mantén cinco segundos sin despegar los glúteos.",
-     "Vuelve a la curva natural.",
-     "Repite diez veces."
+     "Deja que la pelvis vuelva a su curva natural.",
+     "Repite diez veces con movimientos pequeños y lentos."
     ],
     "benefits": [
-     "Control de la pelvis",
+     "Control fino de la pelvis",
      "Abdomen profundo activo",
-     "Alivio lumbar"
+     "Alivio de la zona lumbar"
     ],
     "mistakes": [
      {
@@ -31041,11 +31050,11 @@
      "Coloca los brazos en W con codos y dorso de las manos tocando la pared.",
      "Desliza los brazos hacia arriba manteniendo el contacto.",
      "Sube hasta donde puedas sin despegar los codos ni la zona lumbar.",
-     "Baja despacio a la W.",
-     "Repite diez veces."
+     "Regresa a la W contando hasta tres.",
+     "Haz diez repeticiones sin perder el contacto con la pared."
     ],
     "benefits": [
-     "Movilidad del hombro",
+     "Elevación del brazo más libre",
      "Omóplatos estables",
      "Mejora la postura"
     ],
@@ -31071,7 +31080,7 @@
       "highlight": [
        "trapecio"
       ],
-      "why": "Subir los hombros tensa el cuello.",
+      "why": "Llevar los hombros a las orejas al subir los brazos mete al trapecio superior.",
       "callout": "Hombros abajo."
      }
     ],
