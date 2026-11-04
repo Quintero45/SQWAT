@@ -29631,8 +29631,8 @@
   {
    "id": "ski_erg",
    "nameEs": "SkiErg",
-   "nameEn": "Ski Erg",
-   "slug": "skierg ski erg",
+   "nameEn": "SkiErg",
+   "slug": "skierg skierg",
    "type": "compuesto",
    "logType": "tiempo",
    "equipment": [
@@ -29659,53 +29659,64 @@
     "restSec": 90
    },
    "content": {
-    "description": "SkiErg: ejercicio compuesto con la máquina que trabaja sobre todo los dorsales y también el abdomen.",
-    "purpose": "Mejora la resistencia y el corazón; úsalo para calentar o como cardio suave.",
+    "description": "SkiErg: de pie frente a la máquina, tiras de dos asas desde arriba hacia abajo simulando el empuje de bastones de esquí de fondo, con una bisagra de cadera.",
+    "purpose": "Mejorar la capacidad cardiovascular con trabajo de dorsales, tríceps y tronco.",
     "steps": [
-     "Ajusta la máquina o el espacio a tu altura.",
-     "Empieza 3–5 min suave para calentar.",
-     "Mantén un ritmo con el que puedas hablar a frases cortas.",
-     "Termina bajando el ritmo 2–3 min."
+     "Ponte frente a la máquina con los pies a la anchura de la cadera.",
+     "Agarra las asas con los brazos estirados por encima de la cabeza.",
+     "Tira hacia abajo doblando ligeramente la cadera y las rodillas.",
+     "Termina con las manos junto a los muslos.",
+     "Vuelve a estirar el cuerpo llevando las asas arriba.",
+     "Mantén un ritmo constante."
     ],
     "benefits": [
-     "Mejora la resistencia cardiovascular",
-     "Bueno para calentar o recuperar",
-     "Bajo coste técnico"
+     "Cardio con tren superior",
+     "Dorsales y tríceps",
+     "Poco impacto"
     ],
     "mistakes": [
      {
-      "title": "Empezar demasiado fuerte",
-      "highlight": [
-       "pecho"
-      ],
-      "why": "Te agotas pronto.",
-      "callout": "Sube el ritmo poco a poco."
-     },
-     {
-      "title": "Postura encorvada",
-      "highlight": [
-       "espalda"
-      ],
-      "why": "Cargas la espalda.",
-      "callout": "Tronco erguido, hombros relajados."
-     },
-     {
-      "title": "Apoyarse en las asas",
+      "title": "Tirar solo con los brazos",
       "highlight": [
        "brazos"
       ],
-      "why": "Reduces el trabajo de las piernas.",
-      "callout": "Asas solo para equilibrio."
+      "why": "Sin cadera falta potencia y se agotan los brazos.",
+      "callout": "La cadera inicia el tirón."
+     },
+     {
+      "title": "Espalda redonda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Encorvarse al tirar carga la espalda.",
+      "callout": "Bisagra con la espalda recta."
+     },
+     {
+      "title": "Hombros encogidos",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Subir los hombros tensa el cuello.",
+      "callout": "Hombros abajo."
      }
     ],
-    "breathing": "Respira por la nariz a ritmo suave; por la boca cuando subas la intensidad.",
-    "frames": []
+    "breathing": "Exhala en el tirón hacia abajo e inhala al estirar el cuerpo.",
+    "frames": [],
+    "suits": "Todos los niveles.",
+    "adjust": "La palanca de aire regula la resistencia. Intervalos cortos son muy intensos.",
+    "cautions": {
+     "hombro": "Carga media: limita la altura del inicio si duele el hombro."
+    },
+    "variants": [
+     "Más fácil: SkiErg suave de 5 minutos.",
+     "Más difícil: intervalos de 30 segundos intensos."
+    ]
    }
   },
   {
    "id": "high_knees",
    "nameEs": "Rodillas altas",
-   "nameEn": "High Knees",
+   "nameEn": "High knees",
    "slug": "rodillas altas high knees",
    "type": "compuesto",
    "logType": "tiempo",
@@ -29733,53 +29744,65 @@
     "restSec": 90
    },
    "content": {
-    "description": "Rodillas altas: ejercicio compuesto con tu propio peso que trabaja sobre todo los cuádriceps y también las pantorrillas.",
-    "purpose": "Mejora la resistencia y el corazón; úsalo para calentar o como cardio suave.",
+    "description": "Rodillas altas: trotas en el sitio subiendo cada rodilla hasta la altura de la cadera y apoyando solo la parte delantera del pie, a un ritmo rápido.",
+    "purpose": "Elevar el pulso y activar flexores de cadera y gemelos como calentamiento o intervalo.",
     "steps": [
-     "Ajusta la máquina o el espacio a tu altura.",
-     "Empieza 3–5 min suave para calentar.",
-     "Mantén un ritmo con el que puedas hablar a frases cortas.",
-     "Termina bajando el ritmo 2–3 min."
+     "Ponte de pie con los pies a la anchura de la cadera y los brazos doblados a 90 grados.",
+     "Sube la rodilla derecha hasta la altura de la cadera.",
+     "Apóyala en la parte delantera del pie y sube enseguida la izquierda.",
+     "Acompaña con los brazos en oposición, como al esprintar.",
+     "Mantén el tronco erguido y la mirada al frente.",
+     "Sigue durante el intervalo marcado, por ejemplo 30 segundos."
     ],
     "benefits": [
-     "Mejora la resistencia cardiovascular",
-     "Bueno para calentar o recuperar",
-     "Bajo coste técnico"
+     "Pulso arriba en segundos",
+     "Flexores de cadera activos",
+     "Mejora la técnica de carrera"
     ],
     "mistakes": [
      {
-      "title": "Empezar demasiado fuerte",
+      "title": "Inclinarse hacia atrás",
       "highlight": [
-       "pecho"
+       "lumbar"
       ],
-      "why": "Te agotas pronto.",
-      "callout": "Sube el ritmo poco a poco."
+      "why": "Echarse atrás para subir las rodillas arquea la espalda.",
+      "callout": "Tronco vertical o algo adelantado."
      },
      {
-      "title": "Postura encorvada",
+      "title": "Apoyar los talones",
       "highlight": [
-       "espalda"
+       "pies"
       ],
-      "why": "Cargas la espalda.",
-      "callout": "Tronco erguido, hombros relajados."
+      "why": "Aterrizar con el talón golpea la rodilla.",
+      "callout": "Contacto con la parte delantera del pie."
      },
      {
-      "title": "Apoyarse en las asas",
+      "title": "Rodillas que no suben",
       "highlight": [
-       "brazos"
+       "cadera"
       ],
-      "why": "Reduces el trabajo de las piernas.",
-      "callout": "Asas solo para equilibrio."
+      "why": "Sin altura se convierte en un trote suave.",
+      "callout": "Muslo paralelo al suelo."
      }
     ],
-    "breathing": "Respira por la nariz a ritmo suave; por la boca cuando subas la intensidad.",
-    "frames": []
+    "breathing": "Respira de forma rápida y rítmica, coordinando con los brazos.",
+    "frames": [],
+    "suits": "Todos los niveles sin dolor de rodilla o tobillo al saltar.",
+    "adjust": "Marchar sin saltar es la versión de bajo impacto. Sobre una superficie blanda se reduce el golpe.",
+    "cautions": {
+     "rodilla": "Carga media: haz la versión marchando si duele la rodilla.",
+     "tobillo": "Carga media: evita saltar con tobillo inestable."
+    },
+    "variants": [
+     "Más fácil: marcha con rodillas altas sin saltar.",
+     "Más difícil: rodillas altas en sprint de 15 segundos."
+    ]
    }
   },
   {
    "id": "shadow_boxing",
    "nameEs": "Boxeo de sombra",
-   "nameEn": "Shadow Boxing",
+   "nameEn": "Shadow boxing",
    "slug": "boxeo de sombra shadow boxing",
    "type": "compuesto",
    "logType": "tiempo",
@@ -29807,53 +29830,64 @@
     "restSec": 90
    },
    "content": {
-    "description": "Boxeo de sombra: ejercicio compuesto con tu propio peso que trabaja sobre todo los hombros y también el abdomen.",
-    "purpose": "Mejora la resistencia y el corazón; úsalo para calentar o como cardio suave.",
+    "description": "Boxeo de sombra: lanzas combinaciones de golpes al aire con guardia y desplazamientos, imaginando un rival, sin sacos ni guantes.",
+    "purpose": "Mejorar la capacidad cardiovascular, la coordinación y la velocidad de brazos.",
     "steps": [
-     "Ajusta la máquina o el espacio a tu altura.",
-     "Empieza 3–5 min suave para calentar.",
-     "Mantén un ritmo con el que puedas hablar a frases cortas.",
-     "Termina bajando el ritmo 2–3 min."
+     "Ponte en guardia: pie dominante atrás, rodillas sueltas y puños a la altura de la barbilla.",
+     "Lanza un directo con el brazo adelantado y recógelo enseguida.",
+     "Lanza un cruzado con el brazo de atrás girando la cadera y el pie.",
+     "Añade ganchos y desplazamientos laterales.",
+     "Mantén la guardia alta entre combinaciones.",
+     "Trabaja en asaltos de dos o tres minutos con un minuto de descanso."
     ],
     "benefits": [
-     "Mejora la resistencia cardiovascular",
-     "Bueno para calentar o recuperar",
-     "Bajo coste técnico"
+     "Cardio sin material",
+     "Coordinación y velocidad",
+     "Desestresante"
     ],
     "mistakes": [
      {
-      "title": "Empezar demasiado fuerte",
+      "title": "Bloquear el codo",
       "highlight": [
-       "pecho"
+       "codos"
       ],
-      "why": "Te agotas pronto.",
-      "callout": "Sube el ritmo poco a poco."
+      "why": "Estirar el brazo al máximo en el aire golpea la articulación.",
+      "callout": "Codo ligeramente flexionado al final del golpe."
      },
      {
-      "title": "Postura encorvada",
+      "title": "Guardia baja",
       "highlight": [
-       "espalda"
+       "cabeza"
       ],
-      "why": "Cargas la espalda.",
-      "callout": "Tronco erguido, hombros relajados."
+      "why": "Bajar las manos es un mal hábito y descoloca los hombros.",
+      "callout": "Puños a la altura de la barbilla."
      },
      {
-      "title": "Apoyarse en las asas",
+      "title": "Pies quietos",
       "highlight": [
-       "brazos"
+       "pies"
       ],
-      "why": "Reduces el trabajo de las piernas.",
-      "callout": "Asas solo para equilibrio."
+      "why": "Golpear sin mover los pies resta potencia y coordinación.",
+      "callout": "Gira el pie de atrás en el cruzado."
      }
     ],
-    "breathing": "Respira por la nariz a ritmo suave; por la boca cuando subas la intensidad.",
-    "frames": []
+    "breathing": "Exhala con un soplido corto en cada golpe y respira entre combinaciones.",
+    "frames": [],
+    "suits": "Todos los niveles; útil en casa como cardio sin material.",
+    "adjust": "Pequeñas mancuernas de 0,5 a 1 kilo añaden carga, pero aumentan el estrés en el codo. Más velocidad o más asaltos aumentan la intensidad.",
+    "cautions": {
+     "hombro": "Fuera del mapa de carga; si el hombro molesta, lanza golpes más cortos y lentos."
+    },
+    "variants": [
+     "Más fácil: asaltos de un minuto a ritmo suave.",
+     "Más difícil: asaltos de tres minutos con desplazamientos rápidos."
+    ]
    }
   },
   {
    "id": "outdoor_walk",
    "nameEs": "Caminata",
-   "nameEn": "Outdoor Walk",
+   "nameEn": "Outdoor walk",
    "slug": "caminata outdoor walk",
    "type": "compuesto",
    "logType": "tiempo",
@@ -29881,53 +29915,64 @@
     "restSec": 90
    },
    "content": {
-    "description": "Caminata: ejercicio compuesto con tu propio peso que trabaja sobre todo las pantorrillas y también los cuádriceps.",
-    "purpose": "Mejora la resistencia y el corazón; úsalo para calentar o como cardio suave.",
+    "description": "Caminata al aire libre a paso vivo: el ejercicio cardiovascular más accesible, que se puede ajustar con la velocidad, el terreno y la duración.",
+    "purpose": "Mejorar la salud cardiovascular y la movilidad diaria con impacto mínimo.",
     "steps": [
-     "Ajusta la máquina o el espacio a tu altura.",
-     "Empieza 3–5 min suave para calentar.",
-     "Mantén un ritmo con el que puedas hablar a frases cortas.",
-     "Termina bajando el ritmo 2–3 min."
+     "Elige un calzado cómodo y una ruta segura.",
+     "Empieza a ritmo suave los primeros cinco minutos.",
+     "Aumenta a un paso vivo con el que puedas hablar pero no cantar.",
+     "Mantén la espalda erguida y los brazos en movimiento natural.",
+     "Apoya primero el talón y rueda hacia la punta.",
+     "Baja el ritmo los últimos minutos para enfriar."
     ],
     "benefits": [
-     "Mejora la resistencia cardiovascular",
-     "Bueno para calentar o recuperar",
-     "Bajo coste técnico"
+     "Salud cardiovascular",
+     "Impacto mínimo",
+     "Mejora el estado de ánimo"
     ],
     "mistakes": [
      {
-      "title": "Empezar demasiado fuerte",
+      "title": "Mirar al suelo",
       "highlight": [
-       "pecho"
+       "cuello"
       ],
-      "why": "Te agotas pronto.",
-      "callout": "Sube el ritmo poco a poco."
+      "why": "Llevar la cabeza baja tensa el cuello.",
+      "callout": "Mirada a unos metros por delante."
      },
      {
-      "title": "Postura encorvada",
+      "title": "Pasos demasiado largos",
       "highlight": [
-       "espalda"
+       "rodillas"
       ],
-      "why": "Cargas la espalda.",
-      "callout": "Tronco erguido, hombros relajados."
+      "why": "Alargar la zancada golpea con el talón muy adelantado.",
+      "callout": "Pasos más cortos y frecuentes."
      },
      {
-      "title": "Apoyarse en las asas",
+      "title": "Brazos quietos",
       "highlight": [
-       "brazos"
+       "hombros"
       ],
-      "why": "Reduces el trabajo de las piernas.",
-      "callout": "Asas solo para equilibrio."
+      "why": "Sin brazos se pierde ritmo y equilibrio.",
+      "callout": "Brazos acompañando el paso."
      }
     ],
-    "breathing": "Respira por la nariz a ritmo suave; por la boca cuando subas la intensidad.",
-    "frames": []
+    "breathing": "Respira de forma natural; si te falta el aire para hablar, reduce el ritmo.",
+    "frames": [],
+    "suits": "Todo el mundo, desde principiantes hasta personas en recuperación.",
+    "adjust": "Cuestas o terreno irregular aumentan la intensidad. Bastones nórdicos implican los brazos.",
+    "cautions": {
+     "rodilla": "Fuera del mapa de carga; en bajadas largas acorta el paso si la rodilla molesta."
+    },
+    "variants": [
+     "Más fácil: paseos de 15 minutos en llano.",
+     "Más difícil: caminata rápida con cuestas o marcha nórdica."
+    ]
    }
   },
   {
    "id": "outdoor_run",
    "nameEs": "Carrera",
-   "nameEn": "Outdoor Run",
+   "nameEn": "Outdoor run",
    "slug": "carrera outdoor run",
    "type": "compuesto",
    "logType": "tiempo",
@@ -29955,47 +30000,59 @@
     "restSec": 90
    },
    "content": {
-    "description": "Carrera: ejercicio compuesto con tu propio peso que trabaja sobre todo los cuádriceps y también las pantorrillas.",
-    "purpose": "Mejora la resistencia y el corazón; úsalo para calentar o como cardio suave.",
+    "description": "Carrera al aire libre: corres a un ritmo continuo o en intervalos, con zancada corta y frecuente para reducir el impacto en las articulaciones.",
+    "purpose": "Mejorar la capacidad cardiovascular y la resistencia.",
     "steps": [
-     "Ajusta la máquina o el espacio a tu altura.",
-     "Empieza 3–5 min suave para calentar.",
-     "Mantén un ritmo con el que puedas hablar a frases cortas.",
-     "Termina bajando el ritmo 2–3 min."
+     "Calienta caminando cinco minutos.",
+     "Empieza a trotar a un ritmo en el que puedas hablar.",
+     "Aterriza con el pie bajo la cadera, no por delante.",
+     "Mantén una cadencia alta de unos 170 pasos por minuto.",
+     "Relaja hombros y manos.",
+     "Termina caminando para enfriar."
     ],
     "benefits": [
-     "Mejora la resistencia cardiovascular",
-     "Bueno para calentar o recuperar",
-     "Bajo coste técnico"
+     "Capacidad cardiovascular",
+     "Resistencia mental",
+     "Sin material"
     ],
     "mistakes": [
      {
-      "title": "Empezar demasiado fuerte",
+      "title": "Zancada demasiado larga",
       "highlight": [
-       "pecho"
+       "rodillas"
       ],
-      "why": "Te agotas pronto.",
-      "callout": "Sube el ritmo poco a poco."
+      "why": "Aterrizar con el pie por delante frena y golpea la rodilla.",
+      "callout": "Pie bajo la cadera."
      },
      {
-      "title": "Postura encorvada",
+      "title": "Hombros tensos",
       "highlight": [
-       "espalda"
+       "hombros"
       ],
-      "why": "Cargas la espalda.",
-      "callout": "Tronco erguido, hombros relajados."
+      "why": "Subir los hombros gasta energía y tensa el cuello.",
+      "callout": "Hombros relajados."
      },
      {
-      "title": "Apoyarse en las asas",
+      "title": "Aumentar el volumen muy rápido",
       "highlight": [
-       "brazos"
+       "pies"
       ],
-      "why": "Reduces el trabajo de las piernas.",
-      "callout": "Asas solo para equilibrio."
+      "why": "Subir los kilómetros de golpe causa lesiones.",
+      "callout": "Aumenta un 10 % por semana como máximo."
      }
     ],
-    "breathing": "Respira por la nariz a ritmo suave; por la boca cuando subas la intensidad.",
-    "frames": []
+    "breathing": "Respira por la nariz y la boca a la vez, con un ritmo que puedas mantener.",
+    "frames": [],
+    "suits": "Personas que ya caminan 30 minutos sin molestias.",
+    "adjust": "Alternar correr y caminar es una buena forma de empezar. Superficies blandas reducen el impacto.",
+    "cautions": {
+     "rodilla": "Carga media: alterna con caminata y elige superficies blandas si duele la rodilla.",
+     "tobillo": "Carga media: evita terrenos irregulares con tobillo inestable."
+    },
+    "variants": [
+     "Más fácil: correr un minuto y caminar dos.",
+     "Más difícil: intervalos de series rápidas."
+    ]
    }
   },
   {
@@ -30029,54 +30086,65 @@
     "restSec": 90
    },
    "content": {
-    "description": "Natación: ejercicio compuesto con tu propio peso que trabaja sobre todo los dorsales y también los hombros.",
-    "purpose": "Mejora la resistencia y el corazón; úsalo para calentar o como cardio suave.",
+    "description": "Natación: nadas largos en piscina con el estilo que domines, trabajando todo el cuerpo sin impacto gracias al agua.",
+    "purpose": "Mejorar la capacidad cardiovascular y la resistencia muscular sin impacto.",
     "steps": [
-     "Ajusta la máquina o el espacio a tu altura.",
-     "Empieza 3–5 min suave para calentar.",
-     "Mantén un ritmo con el que puedas hablar a frases cortas.",
-     "Termina bajando el ritmo 2–3 min."
+     "Calienta con un par de largos suaves.",
+     "Elige el estilo: crol, espalda o braza.",
+     "Mantén el cuerpo horizontal y alineado.",
+     "Respira de forma regular según el estilo.",
+     "Alterna series de largos con descansos cortos.",
+     "Termina con largos suaves."
     ],
     "benefits": [
-     "Mejora la resistencia cardiovascular",
-     "Bueno para calentar o recuperar",
-     "Bajo coste técnico"
+     "Cardio sin impacto",
+     "Trabajo de todo el cuerpo",
+     "Apto con problemas articulares"
     ],
     "mistakes": [
      {
-      "title": "Empezar demasiado fuerte",
+      "title": "Cabeza fuera del agua",
       "highlight": [
-       "pecho"
+       "cuello"
       ],
-      "why": "Te agotas pronto.",
-      "callout": "Sube el ritmo poco a poco."
+      "why": "Llevar la cabeza alta hunde las piernas y tensa el cuello.",
+      "callout": "Mirada al fondo."
      },
      {
-      "title": "Postura encorvada",
+      "title": "Brazada cruzada",
       "highlight": [
-       "espalda"
+       "hombros"
       ],
-      "why": "Cargas la espalda.",
-      "callout": "Tronco erguido, hombros relajados."
+      "why": "Cruzar la línea media fuerza el hombro.",
+      "callout": "Entra con la mano a la anchura del hombro."
      },
      {
-      "title": "Apoyarse en las asas",
+      "title": "Patada desde las rodillas",
       "highlight": [
-       "brazos"
+       "rodillas"
       ],
-      "why": "Reduces el trabajo de las piernas.",
-      "callout": "Asas solo para equilibrio."
+      "why": "Patear doblando mucho las rodillas frena.",
+      "callout": "Patada desde la cadera."
      }
     ],
-    "breathing": "Respira por la nariz a ritmo suave; por la boca cuando subas la intensidad.",
-    "frames": []
+    "breathing": "Exhala bajo el agua y toma aire rápido al girar o levantar la cabeza.",
+    "frames": [],
+    "suits": "Personas que saben nadar; ideal con problemas articulares.",
+    "adjust": "Espalda es más amable para el hombro que crol. Tabla o pull buoy aíslan piernas o brazos.",
+    "cautions": {
+     "hombro": "Carga media: elige espalda o reduce el volumen de crol si duele el hombro."
+    },
+    "variants": [
+     "Más fácil: largos con tabla.",
+     "Más difícil: series rápidas de crol."
+    ]
    }
   },
   {
    "id": "band_terminal_knee_ext",
    "nameEs": "Extensión terminal de rodilla con banda",
-   "nameEn": "Band Terminal Knee Ext",
-   "slug": "extension terminal de rodilla con banda band terminal knee ext",
+   "nameEn": "Banded terminal knee extension",
+   "slug": "extension terminal de rodilla con banda banded terminal knee extension",
    "type": "aislado",
    "logType": "reps",
    "equipment": [
@@ -30097,47 +30165,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Extensión terminal de rodilla con banda: ejercicio de aislamiento con la banda elástica que trabaja sobre todo los cuádriceps.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps con una opción amable para lesiones.",
+    "description": "Extensión terminal de rodilla con banda: con una banda anclada detrás de la rodilla, estiras los últimos grados de la pierna contra la resistencia, justo el tramo que más cuesta recuperar tras una lesión.",
+    "purpose": "Recuperar la extensión completa de la rodilla y activar el vasto interno del cuádriceps.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Ancla una banda a un poste a la altura de la rodilla y pásala por detrás de la rodilla de trabajo.",
+     "Retrocede hasta que la banda tire de la rodilla hacia delante.",
+     "Deja la rodilla ligeramente doblada con el talón apoyado.",
+     "Estira la rodilla apretando el cuádriceps contra la banda.",
+     "Mantén la pierna recta dos segundos notando el músculo duro encima de la rótula.",
+     "Afloja despacio hasta la flexión ligera y repite antes de cambiar de pierna."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Recupera los últimos grados de extensión",
+     "Activa el vasto interno",
+     "Ejercicio clave tras cirugía de rodilla"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Hiperextender la rodilla",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Bloquear la rodilla hacia atrás estresa los ligamentos.",
+      "callout": "Estira hasta recto, no más."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Mover la cadera",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Empujar con la cadera estira la pierna sin el cuádriceps.",
+      "callout": "Pelvis quieta; solo trabaja la rodilla."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Banda demasiado dura",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Con mucha tensión el talón se despega y pierdes la postura.",
+      "callout": "Talón siempre apoyado."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Respira con normalidad, exhalando cada vez que estiras la rodilla contra la banda.",
+    "frames": [],
+    "suits": "Personas en rehabilitación de rodilla, tras cirugía o con dolor rotuliano, y corredores.",
+    "adjust": "Más distancia al anclaje, más resistencia. Al principio puedes hacerlo con apoyo de las manos en una pared.",
+    "cautions": {
+     "rodilla": "Sin carga en el mapa: es un ejercicio de rehabilitación; sigue las indicaciones de tu fisioterapeuta."
+    },
+    "variants": [
+     "Más fácil: contracción isométrica de cuádriceps tumbado.",
+     "Más difícil: extensión terminal a una pierna sobre un cojín inestable."
+    ]
    }
   },
   {
    "id": "band_ankle_dorsiflexion",
    "nameEs": "Dorsiflexión de tobillo con banda",
-   "nameEn": "Band Ankle Dorsiflexion",
+   "nameEn": "Band ankle dorsiflexion",
    "slug": "dorsiflexion de tobillo con banda band ankle dorsiflexion",
    "type": "aislado",
    "logType": "reps",
@@ -30159,47 +30244,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Dorsiflexión de tobillo con banda: ejercicio de aislamiento con la banda elástica que trabaja sobre todo las pantorrillas.",
-    "purpose": "Suma trabajo de calidad para las pantorrillas con una opción amable para lesiones.",
+    "description": "Dorsiflexión de tobillo con banda: sentado con la pierna estirada y una banda anclada delante tirando del empeine, llevas los dedos del pie hacia la espinilla contra la resistencia.",
+    "purpose": "Fortalecer el tibial anterior y mejorar el control del tobillo.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Siéntate en el suelo con la pierna estirada.",
+     "Ata la banda a un mueble frente a ti y pásala por el empeine.",
+     "Retrocede hasta notar tensión con el pie relajado hacia delante.",
+     "Tira de los dedos y del pie hacia la espinilla.",
+     "Mantén un segundo arriba.",
+     "Vuelve despacio a la posición relajada."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Tibial anterior fuerte",
+     "Mejor control del tobillo",
+     "Previene el dolor de espinilla"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Mover la rodilla",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Doblar la rodilla cambia el ángulo y resta trabajo.",
+      "callout": "Pierna estirada y quieta."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Girar el pie hacia dentro",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Torcer el pie trabaja otros músculos.",
+      "callout": "El pie sube recto hacia ti."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Volver de golpe",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Soltar la banda tira del tobillo.",
+      "callout": "Regresa en tres segundos."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala mientras el pie sube hacia la espinilla e inhala al relajarlo.",
+    "frames": [],
+    "suits": "Personas en rehabilitación de tobillo, con espinilla dolorida al correr o con caídas frecuentes.",
+    "adjust": "Una banda más gruesa o más distancia aumentan la resistencia. De pie contra una pared puedes hacer elevaciones de puntas.",
+    "cautions": {
+     "tobillo": "Sin carga en el mapa: es un ejercicio de rehabilitación; usa bandas suaves si hay dolor."
+    },
+    "variants": [
+     "Más fácil: dorsiflexión sin banda.",
+     "Más difícil: elevación de puntas de pie contra la pared."
+    ]
    }
   },
   {
    "id": "band_ankle_eversion",
    "nameEs": "Eversión de tobillo con banda",
-   "nameEn": "Band Ankle Eversion",
+   "nameEn": "Band ankle eversion",
    "slug": "eversion de tobillo con banda band ankle eversion",
    "type": "aislado",
    "logType": "reps",
@@ -30221,47 +30323,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Eversión de tobillo con banda: ejercicio de aislamiento con la banda elástica que trabaja sobre todo las pantorrillas.",
-    "purpose": "Suma trabajo de calidad para las pantorrillas con una opción amable para lesiones.",
+    "description": "Eversión de tobillo con banda: sentado con la banda alrededor del antepié tirando hacia dentro, giras la planta hacia fuera contra la resistencia.",
+    "purpose": "Fortalecer los peroneos para prevenir esguinces de tobillo.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Siéntate con la pierna estirada y el talón apoyado en el suelo.",
+     "Ancla la banda a un lado del pie de trabajo, por la parte interna.",
+     "Pasa la banda alrededor de la parte delantera del pie.",
+     "Gira la planta del pie hacia fuera contra la banda.",
+     "Mantén un segundo en la posición girada.",
+     "Vuelve despacio al centro."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Peroneos fuertes",
+     "Previene esguinces",
+     "Estabilidad del tobillo"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Mover la pierna entera",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Girar la pierna desde la cadera evita el trabajo del tobillo.",
+      "callout": "Rodilla apuntando al techo."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Rango excesivo",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Forzar el giro puede irritar el tobillo.",
+      "callout": "Gira solo hasta notar el esfuerzo."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Movimiento rápido",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Ir rápido pierde el control.",
+      "callout": "Dos segundos fuera, dos dentro."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Mantén una respiración tranquila, exhalando al girar la planta hacia fuera.",
+    "frames": [],
+    "suits": "Personas con esguinces repetidos o en rehabilitación de tobillo.",
+    "adjust": "Más tensión en la banda aumenta la dificultad. De pie sobre una superficie inestable trabajas la propiocepción.",
+    "cautions": {
+     "tobillo": "Sin carga en el mapa: ejercicio de rehabilitación; sigue las indicaciones si hay un esguince reciente."
+    },
+    "variants": [
+     "Más fácil: eversión sin banda.",
+     "Más difícil: eversión con banda gruesa y pausa."
+    ]
    }
   },
   {
    "id": "band_wrist_extension",
    "nameEs": "Extensión de muñeca con banda",
-   "nameEn": "Band Wrist Extension",
+   "nameEn": "Band wrist extension",
    "slug": "extension de muneca con banda band wrist extension",
    "type": "aislado",
    "logType": "reps",
@@ -30283,47 +30402,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Extensión de muñeca con banda: ejercicio de aislamiento con la banda elástica que trabaja sobre todo los bíceps.",
-    "purpose": "Suma trabajo de calidad para los bíceps con una opción amable para lesiones.",
+    "description": "Extensión de muñeca con banda: con el antebrazo apoyado en el muslo y la banda pisada bajo el pie, levantas el dorso de la mano contra la resistencia elástica.",
+    "purpose": "Fortalecer los extensores del antebrazo con una carga muy suave.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Siéntate con el antebrazo apoyado en el muslo y la palma hacia abajo.",
+     "Pisa un extremo de la banda y sujeta el otro con la mano.",
+     "Deja caer la mano hacia el suelo con la banda algo tensa.",
+     "Levanta el dorso de la mano hacia el techo.",
+     "Mantén un segundo arriba.",
+     "Baja la mano frenando la banda durante tres segundos."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Extensores del antebrazo",
+     "Ayuda en el codo de tenista",
+     "Carga muy suave"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Levantar el antebrazo",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "Mover el antebrazo usa el codo.",
+      "callout": "Antebrazo apoyado."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Banda demasiado dura",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "Mucha tensión irrita el tendón.",
+      "callout": "Banda fina."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Bajada rápida",
+      "highlight": [
+       "codos"
+      ],
+      "why": "La fase de bajada es la terapéutica para el codo.",
+      "callout": "Bajada de tres segundos."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala al levantar la mano e inhala durante la bajada lenta.",
+    "frames": [],
+    "suits": "Personas con codo de tenista, en rehabilitación de muñeca o que teclean mucho.",
+    "adjust": "Una botella de agua sirve si no tienes banda. La bajada lenta es la parte más útil para el codo de tenista.",
+    "cautions": {
+     "muneca": "Sin carga en el mapa: ejercicio de rehabilitación; detente con dolor agudo."
+    },
+    "variants": [
+     "Más fácil: extensión sin resistencia.",
+     "Más difícil: extensión con banda más gruesa."
+    ]
    }
   },
   {
    "id": "band_shoulder_w",
    "nameEs": "W de hombros con banda",
-   "nameEn": "Band Shoulder W",
+   "nameEn": "Band shoulder W",
    "slug": "w de hombros con banda band shoulder w",
    "type": "aislado",
    "logType": "reps",
@@ -30345,47 +30481,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "W de hombros con banda: ejercicio de aislamiento con la banda elástica que trabaja sobre todo los hombros.",
-    "purpose": "Suma trabajo de calidad para los hombros con una opción amable para lesiones.",
+    "description": "W de hombros con banda: con los codos pegados a las costillas y doblados a 90 grados, abres los antebrazos hacia fuera estirando la banda y juntando los omóplatos, formando una W.",
+    "purpose": "Fortalecer los rotadores externos y los músculos entre los omóplatos para mejorar la postura.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Sujeta una banda con ambas manos y las palmas hacia arriba.",
+     "Pega los codos a las costillas con los antebrazos al frente.",
+     "Abre los antebrazos hacia fuera estirando la banda.",
+     "Junta los omóplatos al final del movimiento.",
+     "Mantén dos segundos la posición en W.",
+     "Vuelve despacio al centro."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Rotadores externos fuertes",
+     "Mejora la postura",
+     "Omóplatos más estables"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Codos que se separan",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Despegar los codos cambia el músculo que trabaja.",
+      "callout": "Codos pegados al cuerpo."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Arquear la espalda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Sacar el pecho arqueando la espalda compensa.",
+      "callout": "Costillas abajo."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Encoger los hombros",
+      "highlight": [
+       "trapecio"
+      ],
+      "why": "Subir los hombros mete al trapecio superior.",
+      "callout": "Hombros lejos del cuello."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala mientras abres la banda e inhala al volver.",
+    "frames": [],
+    "suits": "Personas que pasan muchas horas sentadas o en rehabilitación de hombro.",
+    "adjust": "Una banda más fina facilita el movimiento. Tumbado boca abajo sin banda es otra opción.",
+    "cautions": {
+     "hombro": "Sin carga en el mapa: ejercicio de cuidado; usa bandas suaves y detente con dolor."
+    },
+    "variants": [
+     "Más fácil: W sin banda.",
+     "Más difícil: W con banda más gruesa y pausa de tres segundos."
+    ]
    }
   },
   {
    "id": "quad_set",
    "nameEs": "Contracción isométrica de cuádriceps",
-   "nameEn": "Quad Set",
+   "nameEn": "Quad set",
    "slug": "contraccion isometrica de cuadriceps quad set",
    "type": "aislado",
    "logType": "tiempo",
@@ -30407,47 +30560,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Contracción isométrica de cuádriceps: ejercicio de aislamiento con tu propio peso que trabaja sobre todo los cuádriceps.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps con una opción amable para lesiones.",
+    "description": "Contracción isométrica de cuádriceps: sentado o tumbado con la pierna estirada, aprietas el músculo del muslo empujando la parte de atrás de la rodilla contra el suelo o una toalla.",
+    "purpose": "Reactivar el cuádriceps tras una lesión o cirugía de rodilla sin mover la articulación.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Siéntate o túmbate con la pierna estirada.",
+     "Coloca una toalla enrollada bajo la rodilla.",
+     "Aprieta el cuádriceps empujando la rodilla contra la toalla.",
+     "Notarás que la rótula sube ligeramente.",
+     "Mantén la contracción cinco segundos.",
+     "Relaja y repite."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Reactiva el cuádriceps",
+     "Sin movimiento articular",
+     "Primera fase de rehabilitación"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "No contraer de verdad",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Una contracción débil no activa el músculo.",
+      "callout": "Rótula que sube al apretar."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Contener el aire",
+      "highlight": [
+       "pecho"
+      ],
+      "why": "Bloquear la respiración sube la presión.",
+      "callout": "Respira durante la contracción."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Mover la cadera",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Empujar con la cadera evita el cuádriceps.",
+      "callout": "Cadera quieta."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Mantén una respiración tranquila durante los cinco segundos de contracción.",
+    "frames": [],
+    "suits": "Personas en las primeras fases de rehabilitación de rodilla.",
+    "adjust": "Tirar de los dedos del pie hacia ti aumenta la activación. Repite varias veces al día.",
+    "cautions": {
+     "rodilla": "Sin carga en el mapa: ejercicio de rehabilitación; sigue las indicaciones de tu fisioterapeuta."
+    },
+    "variants": [
+     "Más fácil: contracción de tres segundos.",
+     "Más difícil: elevación de pierna recta."
+    ]
    }
   },
   {
    "id": "straight_leg_raise",
    "nameEs": "Elevación de pierna recta",
-   "nameEn": "Straight Leg Raise",
+   "nameEn": "Straight leg raise",
    "slug": "elevacion de pierna recta straight leg raise",
    "type": "aislado",
    "logType": "reps",
@@ -30469,47 +30639,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Elevación de pierna recta: ejercicio de aislamiento con tu propio peso que trabaja sobre todo los cuádriceps.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps con una opción amable para lesiones.",
+    "description": "Elevación de pierna recta tumbado boca arriba: una rodilla doblada con el pie apoyado y la otra pierna estirada, que sube con el cuádriceps contraído hasta la altura del muslo contrario.",
+    "purpose": "Fortalecer el cuádriceps y el flexor de cadera sin doblar la rodilla, una fase clásica tras lesión o cirugía.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Túmbate boca arriba con una rodilla doblada y la planta de ese pie en el suelo.",
+     "Estira la otra pierna y tensa el muslo hasta que la rótula suba.",
+     "Tira de los dedos del pie hacia la espinilla para fijar la rodilla recta.",
+     "Eleva la pierna estirada hasta que el muslo quede a la altura del de la pierna doblada.",
+     "Sostén dos segundos arriba sin que la rodilla se afloje.",
+     "Desciende en tres segundos y roza el suelo con el talón antes de repetir."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Cuádriceps fuerte sin flexionar la rodilla",
+     "Paso intermedio antes de cargar de pie",
+     "Se hace en la cama o la esterilla"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Rodilla que se dobla al subir",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Si la rodilla cede, el cuádriceps deja de trabajar como queremos.",
+      "callout": "Tensa el muslo antes de despegar el talón."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Espalda baja despegada",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Subir con la pierna doblada al otro lado mal colocada arquea la lumbar.",
+      "callout": "Mantén la otra rodilla doblada y la espalda apoyada."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Dejar caer la pierna",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Soltar la pierna pierde la mitad del trabajo.",
+      "callout": "El descenso dura más que la subida."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala mientras la pierna se eleva y toma aire durante el descenso lento.",
+    "frames": [],
+    "suits": "Personas en rehabilitación de rodilla que ya contraen bien el cuádriceps en isometría.",
+    "adjust": "Una tobillera de medio kilo o un kilo añade carga cuando hagas 15 repeticiones fáciles. Apoyarte en los codos aumenta la exigencia del abdomen.",
+    "cautions": {
+     "rodilla": "Fuera del mapa: si notas que la rodilla cede o se hincha, vuelve a la isometría de cuádriceps unos días."
+    },
+    "variants": [
+     "Más fácil: contracción de cuádriceps con toalla bajo la rodilla.",
+     "Más difícil: elevación de pierna recta con tobillera de un kilo."
+    ]
    }
   },
   {
    "id": "heel_slide",
    "nameEs": "Deslizamiento de talón",
-   "nameEn": "Heel Slide",
+   "nameEn": "Heel slide",
    "slug": "deslizamiento de talon heel slide",
    "type": "aislado",
    "logType": "reps",
@@ -30531,47 +30718,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Deslizamiento de talón: ejercicio de aislamiento con tu propio peso que trabaja sobre todo los isquiotibiales.",
-    "purpose": "Suma trabajo de calidad para los isquiotibiales con una opción amable para lesiones.",
+    "description": "Deslizamiento de talón: tumbado boca arriba, arrastras el talón por el suelo hacia el glúteo doblando la rodilla y vuelves a estirarla, para recuperar movilidad.",
+    "purpose": "Recuperar la flexión de rodilla de forma suave y progresiva.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Túmbate boca arriba con las piernas estiradas sobre una superficie lisa.",
+     "Pon un calcetín o una bolsa bajo el talón para que deslice mejor.",
+     "Arrastra el talón hacia el glúteo doblando la rodilla tanto como toleres.",
+     "Quédate tres segundos en la flexión máxima cómoda.",
+     "Desliza el talón de vuelta hasta estirar por completo.",
+     "Repite buscando unos grados más cada vez sin forzar."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Recupera la flexión de rodilla",
+     "Movimiento suave y controlado",
+     "Sin carga sobre la articulación"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Forzar el dolor",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Empujar más allá del dolor inflama la rodilla.",
+      "callout": "Para en la tensión, no en el dolor."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Levantar la cadera",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Despegar la pelvis compensa la falta de flexión.",
+      "callout": "Pelvis apoyada todo el tiempo."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Pie que se tuerce",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Dejar caer el pie hacia fuera gira la rodilla.",
+      "callout": "Dedos del pie hacia el techo."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Respira tranquilo y suelta el aire al llegar a la flexión máxima.",
+    "frames": [],
+    "suits": "Personas en las primeras semanas tras cirugía o lesión de rodilla.",
+    "adjust": "Una toalla alrededor del pie permite ayudarte con las manos al final del recorrido. Sentado en una silla se hace igual deslizando el pie hacia atrás.",
+    "cautions": {
+     "rodilla": "Fuera del mapa: es movilidad pasiva; respeta los grados de flexión que te indique el cirujano."
+    },
+    "variants": [
+     "Más fácil: deslizamiento de talón con rango corto.",
+     "Más difícil: deslizamiento de talón sentado con ayuda de una toalla."
+    ]
    }
   },
   {
    "id": "chin_tuck",
    "nameEs": "Retracción cervical",
-   "nameEn": "Chin Tuck",
+   "nameEn": "Chin tuck",
    "slug": "retraccion cervical chin tuck",
    "type": "aislado",
    "logType": "tiempo",
@@ -30593,48 +30797,65 @@
     "restSec": 60
    },
    "content": {
-    "description": "Retracción cervical: ejercicio de aislamiento con tu propio peso que trabaja sobre todo el trapecio.",
-    "purpose": "Suma trabajo de calidad para el trapecio con una opción amable para lesiones.",
+    "description": "Retracción cervical: sentado o de pie, llevas la barbilla hacia atrás en horizontal, como si hicieras papada, alineando la cabeza sobre los hombros.",
+    "purpose": "Corregir la postura de cabeza adelantada y fortalecer los flexores profundos del cuello.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Siéntate erguido con la mirada al frente.",
+     "Coloca un dedo en la barbilla como referencia.",
+     "Desliza la cabeza hacia atrás alejando la barbilla del dedo, sin inclinarla.",
+     "Notarás un ligero estiramiento en la base del cráneo.",
+     "Mantén cinco segundos.",
+     "Relaja y repite diez veces."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Mejora la postura de la cabeza",
+     "Alivia tensión cervical",
+     "Se hace en cualquier lugar"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Inclinar la cabeza hacia abajo",
+      "highlight": [
+       "cabeza"
+      ],
+      "why": "Bajar la barbilla en lugar de retraerla no corrige la postura.",
+      "callout": "Movimiento horizontal, como un cajón."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Forzar demasiado",
+      "highlight": [
+       "cuello"
+      ],
+      "why": "Empujar con fuerza tensa el cuello.",
+      "callout": "Movimiento suave."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Hombros que suben",
+      "highlight": [
+       "trapecio"
+      ],
+      "why": "Encoger los hombros añade tensión.",
+      "callout": "Hombros relajados abajo."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Respira con calma durante los cinco segundos, sin bloquear el aire.",
+    "frames": [],
+    "suits": "Personas que trabajan con ordenador o móvil y tienen molestias cervicales.",
+    "adjust": "Tumbado boca arriba apoyando la cabeza es más fácil. Contra una pared tienes referencia.",
+    "cautions": {
+     "cuello": "Fuera del mapa: si aparecen hormigueos en los brazos, detente y consulta."
+    },
+    "variants": [
+     "Más fácil: retracción tumbado boca arriba.",
+     "Más difícil: retracción con la cabeza despegada del suelo."
+    ]
    }
   },
   {
    "id": "cat_cow",
    "nameEs": "Gato-camello",
-   "nameEn": "Cat Cow",
-   "slug": "gato camello cat cow",
+   "nameEn": "Cat-cow",
+   "slug": "gato-camello cat-cow",
    "type": "aislado",
    "logType": "tiempo",
    "equipment": [
@@ -30655,47 +30876,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Gato-camello: ejercicio de aislamiento con tu propio peso que trabaja sobre todo la zona lumbar.",
-    "purpose": "Suma trabajo de calidad para la zona lumbar con una opción amable para lesiones.",
+    "description": "Gato-camello: a cuatro patas, alternas entre redondear la espalda hacia el techo y arquearla hacia el suelo, movilizando toda la columna vértebra a vértebra.",
+    "purpose": "Movilizar la columna y aliviar la rigidez de espalda.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Apoya las manos bajo los hombros y las rodillas bajo la cadera.",
+     "Al exhalar, redondea la espalda llevando el ombligo hacia dentro y la barbilla al pecho.",
+     "Mantén un instante la postura de gato.",
+     "Al inhalar, arquea la espalda llevando el pecho al frente y la mirada arriba.",
+     "Mantén un instante la postura de camello.",
+     "Alterna despacio durante un minuto."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Columna más móvil",
+     "Alivia la rigidez",
+     "Calentamiento suave"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Movimiento brusco",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Ir rápido no moviliza vértebra a vértebra.",
+      "callout": "Despacio, siguiendo la respiración."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Solo mover el cuello",
+      "highlight": [
+       "cuello"
+      ],
+      "why": "Mover solo la cabeza deja la columna quieta.",
+      "callout": "El movimiento nace de la pelvis."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Codos bloqueados",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Bloquear los codos carga la articulación.",
+      "callout": "Codos suaves."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala al redondear la espalda e inhala al arquearla, dejando que la respiración marque el ritmo.",
+    "frames": [],
+    "suits": "Todo el mundo; ideal al levantarse o como calentamiento.",
+    "adjust": "Si te duelen las rodillas, coloca un cojín. Sentado en una silla funciona igual.",
+    "cautions": {
+     "lumbar": "Fuera del mapa: reduce la amplitud del arco si molesta la espalda."
+    },
+    "variants": [
+     "Más fácil: gato-camello sentado.",
+     "Más difícil: gato-camello con pausa en cada postura."
+    ]
    }
   },
   {
    "id": "pelvic_tilt",
    "nameEs": "Báscula pélvica",
-   "nameEn": "Pelvic Tilt",
+   "nameEn": "Pelvic tilt",
    "slug": "bascula pelvica pelvic tilt",
    "type": "aislado",
    "logType": "tiempo",
@@ -30717,47 +30955,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Báscula pélvica: ejercicio de aislamiento con tu propio peso que trabaja sobre todo el abdomen.",
-    "purpose": "Suma trabajo de calidad para el abdomen con una opción amable para lesiones.",
+    "description": "Báscula pélvica: tumbado boca arriba con las rodillas dobladas, aplanas la zona lumbar contra el suelo inclinando la pelvis hacia atrás y vuelves a la posición neutra.",
+    "purpose": "Aprender a controlar la pelvis y activar el abdomen profundo.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Túmbate boca arriba con las rodillas dobladas y los pies apoyados.",
+     "Coloca una mano bajo la zona lumbar.",
+     "Aplana la espalda contra la mano inclinando la pelvis hacia atrás.",
+     "Mantén cinco segundos sin despegar los glúteos.",
+     "Vuelve a la curva natural.",
+     "Repite diez veces."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Control de la pelvis",
+     "Abdomen profundo activo",
+     "Alivio lumbar"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Levantar los glúteos",
+      "highlight": [
+       "gluteos"
+      ],
+      "why": "Despegar la pelvis convierte el ejercicio en un puente.",
+      "callout": "Glúteos apoyados."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Contener el aire",
+      "highlight": [
+       "abdomen"
+      ],
+      "why": "Bloquear la respiración tensa el abdomen superficial.",
+      "callout": "Exhala mientras aplanas."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Empujar con los pies",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Empujar con los pies activa los muslos.",
+      "callout": "El abdomen hace el trabajo."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala mientras aplanas la espalda y toma aire al volver a la curva natural.",
+    "frames": [],
+    "suits": "Personas con dolor lumbar, embarazadas o en las primeras fases de rehabilitación de espalda.",
+    "adjust": "De pie contra una pared se hace igual. Combinarlo con la respiración profunda relaja la espalda.",
+    "cautions": {
+     "lumbar": "Fuera del mapa: es un ejercicio de alivio; si aumenta el dolor, reduce el recorrido."
+    },
+    "variants": [
+     "Más fácil: báscula con poco recorrido.",
+     "Más difícil: báscula con elevación de una pierna."
+    ]
    }
   },
   {
    "id": "wall_slide",
    "nameEs": "Deslizamiento en pared",
-   "nameEn": "Wall Slide",
+   "nameEn": "Wall slide",
    "slug": "deslizamiento en pared wall slide",
    "type": "aislado",
    "logType": "reps",
@@ -30779,48 +31034,65 @@
     "restSec": 60
    },
    "content": {
-    "description": "Deslizamiento en pared: ejercicio de aislamiento con tu propio peso que trabaja sobre todo los hombros.",
-    "purpose": "Suma trabajo de calidad para los hombros con una opción amable para lesiones.",
+    "description": "Deslizamiento en pared: con la espalda y los brazos apoyados en la pared en forma de W, deslizas los brazos hacia arriba hasta formar una Y sin despegarlos.",
+    "purpose": "Mejorar la movilidad del hombro y la activación de los músculos que estabilizan el omóplato.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Apoya la espalda, la cabeza y los glúteos contra la pared.",
+     "Coloca los brazos en W con codos y dorso de las manos tocando la pared.",
+     "Desliza los brazos hacia arriba manteniendo el contacto.",
+     "Sube hasta donde puedas sin despegar los codos ni la zona lumbar.",
+     "Baja despacio a la W.",
+     "Repite diez veces."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Movilidad del hombro",
+     "Omóplatos estables",
+     "Mejora la postura"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Despegar la zona lumbar",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Arquear la espalda compensa la falta de movilidad.",
+      "callout": "Costillas abajo y espalda en contacto."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Brazos que se separan de la pared",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "Despegar las manos pierde el estímulo.",
+      "callout": "Sube solo hasta donde mantengas el contacto."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Encoger los hombros",
+      "highlight": [
+       "trapecio"
+      ],
+      "why": "Subir los hombros tensa el cuello.",
+      "callout": "Hombros abajo."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala mientras los brazos suben hacia la Y e inhala al bajarlos.",
+    "frames": [],
+    "suits": "Personas con hombros rígidos o postura encorvada.",
+    "adjust": "Separarte un poco de la pared lo facilita. Una banda en las muñecas añade resistencia.",
+    "cautions": {
+     "hombro": "Fuera del mapa: limita la altura si duele el hombro."
+    },
+    "variants": [
+     "Más fácil: deslizamiento con rango corto.",
+     "Más difícil: deslizamiento con banda en las muñecas."
+    ]
    }
   },
   {
    "id": "prone_y_t",
    "nameEs": "Y-T tumbado boca abajo",
-   "nameEn": "Prone Y T",
-   "slug": "y t tumbado boca abajo prone y t",
+   "nameEn": "Prone Y-T raise",
+   "slug": "y-t tumbado boca abajo prone y-t raise",
    "type": "aislado",
    "logType": "reps",
    "equipment": [
@@ -30841,48 +31113,65 @@
     "restSec": 60
    },
    "content": {
-    "description": "Y-T tumbado boca abajo: ejercicio de aislamiento con tu propio peso que trabaja sobre todo el trapecio.",
-    "purpose": "Suma trabajo de calidad para el trapecio con una opción amable para lesiones.",
+    "description": "Y-T tumbado boca abajo: con la frente apoyada en una toalla, elevas los brazos estirados primero en forma de Y, por encima de la cabeza, y después en forma de T, a los lados, con los pulgares hacia el techo.",
+    "purpose": "Fortalecer el trapecio medio e inferior y los romboides, los músculos que mantienen los omóplatos en su sitio.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Túmbate boca abajo sobre una esterilla con una toalla doblada bajo la frente.",
+     "Estira los brazos por encima de la cabeza en diagonal, formando una Y, con los pulgares hacia arriba.",
+     "Despega los brazos del suelo unos centímetros juntando los omóplatos hacia abajo.",
+     "Sostén dos segundos y apóyalos de nuevo.",
+     "Abre los brazos en cruz, formando una T, y elévalos del mismo modo.",
+     "Alterna Y y T hasta completar diez de cada."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Trapecio inferior y medio más fuertes",
+     "Omóplatos que no se despegan",
+     "Abre unos hombros caídos hacia delante"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Levantar la cabeza",
+      "highlight": [
+       "cuello"
+      ],
+      "why": "Mirar al frente arquea el cuello y tensa la nuca.",
+      "callout": "Frente sobre la toalla durante toda la serie."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Subir arqueando la zona lumbar",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Despegar el pecho del suelo traslada el trabajo a la espalda baja.",
+      "callout": "El esternón se queda sobre la esterilla."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Encoger los hombros en la Y",
+      "highlight": [
+       "trapecio"
+      ],
+      "why": "Llevar los hombros a las orejas activa el trapecio superior en lugar del inferior.",
+      "callout": "Omóplatos hacia los bolsillos traseros."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Espira lentamente en cada elevación de los brazos e inspira al apoyarlos.",
+    "frames": [],
+    "suits": "Personas con hombros caídos hacia delante, oficinistas y deportistas de lanzamiento en fase de cuidado.",
+    "adjust": "Un banco inclinado boca abajo permite más recorrido. Discos de medio kilo o latas pequeñas en las manos añaden carga cuando 15 repeticiones resulten fáciles.",
+    "cautions": {
+     "hombro": "Sin carga mapeada: si la Y molesta por encima de la cabeza, haz solo la T hasta que el hombro lo tolere."
+    },
+    "variants": [
+     "Más fácil: solo la T con los codos doblados.",
+     "Más difícil: Y-T en banco inclinado con discos de medio kilo."
+    ]
    }
   },
   {
    "id": "single_leg_balance",
    "nameEs": "Equilibrio a una pierna",
-   "nameEn": "Single Leg Balance",
-   "slug": "equilibrio a una pierna single leg balance",
+   "nameEn": "Single-leg balance",
+   "slug": "equilibrio a una pierna single-leg balance",
    "type": "aislado",
    "logType": "tiempo",
    "equipment": [
@@ -30903,47 +31192,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Equilibrio a una pierna: ejercicio de aislamiento con tu propio peso que trabaja sobre todo las pantorrillas.",
-    "purpose": "Suma trabajo de calidad para las pantorrillas con una opción amable para lesiones.",
+    "description": "Equilibrio a una pierna: de pie sobre un solo pie con la rodilla ligeramente flexionada, mantienes la pelvis nivelada el máximo tiempo posible para entrenar la propiocepción del tobillo y la cadera.",
+    "purpose": "Mejorar la estabilidad del tobillo, la rodilla y la cadera y reducir el riesgo de caídas y esguinces.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Ponte de pie descalzo junto a una pared o una silla por si necesitas apoyo.",
+     "Pasa el peso a un pie y despega el otro unos centímetros del suelo.",
+     "Mantén la rodilla de apoyo suave, sin bloquearla.",
+     "Agarra el suelo con los dedos del pie y mantén la pelvis horizontal.",
+     "Aguanta 30 segundos mirando a un punto fijo.",
+     "Cambia de pie y repite tres veces por lado."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Tobillo más estable",
+     "Menos riesgo de caídas",
+     "Cadera que controla la rodilla"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Cadera que cae hacia un lado",
+      "highlight": [
+       "cadera"
+      ],
+      "why": "Si la pelvis se ladea, el glúteo medio no está sujetando.",
+      "callout": "Ambas crestas de la cadera a la misma altura."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Rodilla bloqueada",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Bloquear la rodilla quita el trabajo a los músculos estabilizadores.",
+      "callout": "Una flexión mínima en la rodilla de apoyo."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Mirar los pies",
+      "highlight": [
+       "cabeza"
+      ],
+      "why": "Bajar la mirada desequilibra y tensa el cuello.",
+      "callout": "Fija la vista en un punto a la altura de los ojos."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Respira lento por la nariz; aguantar el aire endurece el cuerpo y empeora el equilibrio.",
+    "frames": [],
+    "suits": "Todo el mundo, desde personas mayores hasta deportistas tras un esguince.",
+    "adjust": "Cerrar los ojos, apoyarte en un cojín o mover la otra pierna aumentan la dificultad. Con calzado es algo más fácil que descalzo.",
+    "cautions": {
+     "tobillo": "Sin carga mapeada: tras un esguince, hazlo junto a un apoyo y empieza con 10 segundos."
+    },
+    "variants": [
+     "Más fácil: equilibrio con la punta del otro pie apoyada.",
+     "Más difícil: equilibrio sobre un cojín con los ojos cerrados."
+    ]
    }
   },
   {
    "id": "spanish_squat",
    "nameEs": "Sentadilla española",
-   "nameEn": "Spanish Squat",
+   "nameEn": "Spanish squat",
    "slug": "sentadilla espanola spanish squat",
    "type": "aislado",
    "logType": "reps",
@@ -30965,47 +31271,64 @@
     "restSec": 60
    },
    "content": {
-    "description": "Sentadilla española: ejercicio de aislamiento con la banda elástica que trabaja sobre todo los cuádriceps.",
-    "purpose": "Suma trabajo de calidad para los cuádriceps con una opción amable para lesiones.",
+    "description": "Sentadilla española: con una banda gruesa anclada a un poste pasada por detrás de las rodillas, te sientas hacia atrás manteniendo las tibias verticales, de modo que el cuádriceps trabaja intensamente sin presión sobre el tendón rotuliano.",
+    "purpose": "Fortalecer el cuádriceps con tibias verticales, una herramienta habitual frente a la tendinopatía rotuliana.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Ancla una banda gruesa a un poste firme a la altura de las rodillas.",
+     "Pasa las dos piernas por dentro y coloca la banda justo detrás de las rodillas.",
+     "Retrocede hasta que la banda quede muy tensa y separa los pies a la anchura de la cadera.",
+     "Siéntate hacia atrás dejando que la banda sujete las rodillas, con las tibias verticales.",
+     "Baja hasta unos 60 a 90 grados de flexión con el tronco erguido.",
+     "Mantén la posición 30 a 45 segundos o haz repeticiones lentas."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Cuádriceps intenso con tibias verticales",
+     "Herramienta frente a la tendinopatía rotuliana",
+     "Analgesia por isometría"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Banda floja",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Sin tensión, las rodillas avanzan y desaparece el efecto.",
+      "callout": "Aléjate hasta que la banda te sostenga."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Inclinar el tronco hacia delante",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Doblarse hacia delante pasa la carga al glúteo.",
+      "callout": "Tronco casi vertical."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Talones que se despegan",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Apoyar las puntas carga el tendón.",
+      "callout": "Peso en los talones."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Respira con calma durante la isometría, sin aguantar el aire.",
+    "frames": [],
+    "suits": "Personas con dolor en el tendón rotuliano o de rodilla por delante y deportistas de salto.",
+    "adjust": "Las isometrías de 45 segundos alivian el dolor de tendón. Sujetar una mancuerna al pecho aumenta la carga.",
+    "cautions": {
+     "rodilla": "Sin carga mapeada: está pensada para el tendón rotuliano, pero detente si el dolor pasa de 3 sobre 10."
+    },
+    "variants": [
+     "Más fácil: sentadilla española con poca flexión.",
+     "Más difícil: sentadilla española con mancuerna al pecho."
+    ]
    }
   },
   {
    "id": "eccentric_calf_drop",
    "nameEs": "Bajada excéntrica de gemelo",
-   "nameEn": "Eccentric Calf Drop",
+   "nameEn": "Eccentric calf drop",
    "slug": "bajada excentrica de gemelo eccentric calf drop",
    "type": "aislado",
    "logType": "reps",
@@ -31027,48 +31350,65 @@
     "restSec": 60
    },
    "content": {
-    "description": "Bajada excéntrica de gemelo: ejercicio de aislamiento con tu propio peso que trabaja sobre todo las pantorrillas.",
-    "purpose": "Suma trabajo de calidad para las pantorrillas con una opción amable para lesiones.",
+    "description": "Bajada excéntrica de gemelo: subes de puntillas con las dos piernas en el borde de un escalón y bajas solo con una, despacio, hasta dejar el talón por debajo del escalón.",
+    "purpose": "Fortalecer el tendón de Aquiles y el gemelo con carga excéntrica, un protocolo clásico para la tendinopatía de Aquiles.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Ponte de pie en el borde de un escalón con las puntas apoyadas y sujétate a una barandilla.",
+     "Sube de puntillas con las dos piernas.",
+     "Pasa todo el peso a una pierna.",
+     "Baja el talón de esa pierna en tres a cinco segundos hasta por debajo del escalón.",
+     "Vuelve a subir con las dos piernas.",
+     "Haz 15 repeticiones con la rodilla estirada y otras 15 con ella algo doblada."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Tendón de Aquiles más resistente",
+     "Protocolo para la tendinopatía",
+     "Gemelo y sóleo trabajados"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Bajar demasiado rápido",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Sin la bajada lenta se pierde el efecto en el tendón.",
+      "callout": "Cuenta hasta cuatro en cada bajada."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Subir con una pierna",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Subir con la pierna lesionada la sobrecarga.",
+      "callout": "Sube con las dos, baja con una."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Tobillo que se tuerce",
+      "highlight": [
+       "pies"
+      ],
+      "why": "Bajar con el tobillo hacia fuera carga mal el tendón.",
+      "callout": "Mantén el talón alineado con la pantorrilla."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala durante la bajada lenta y toma aire al volver a subir con ambas piernas.",
+    "frames": [],
+    "suits": "Personas con molestias en el tendón de Aquiles y corredores.",
+    "adjust": "Una mochila con peso aumenta la carga cuando no haya dolor. El protocolo clásico es de tres series de 15, dos veces al día.",
+    "cautions": {
+     "tobillo": "Sin carga mapeada: es habitual una molestia leve en el tendón; detente si es intensa o aumenta al día siguiente."
+    },
+    "variants": [
+     "Más fácil: bajada excéntrica en el suelo plano.",
+     "Más difícil: bajada excéntrica con mochila lastrada."
+    ]
    }
   },
   {
    "id": "wrist_rotation_db",
    "nameEs": "Pronación y supinación con mancuerna",
-   "nameEn": "Wrist Rotation Dumbbell",
-   "slug": "pronacion y supinacion con mancuerna wrist rotation dumbbell",
+   "nameEn": "Dumbbell wrist rotation",
+   "slug": "pronacion y supinacion con mancuerna dumbbell wrist rotation",
    "type": "aislado",
    "logType": "reps",
    "equipment": [
@@ -31089,48 +31429,65 @@
     "restSec": 60
    },
    "content": {
-    "description": "Pronación y supinación con mancuerna: ejercicio de aislamiento con las mancuernas que trabaja sobre todo los bíceps.",
-    "purpose": "Suma trabajo de calidad para los bíceps con una opción amable para lesiones.",
+    "description": "Pronación y supinación con mancuerna: con el antebrazo apoyado y sujetando la mancuerna por un extremo, giras la palma hacia arriba y hacia abajo como un limpiaparabrisas.",
+    "purpose": "Fortalecer los músculos que giran el antebrazo y mejorar la estabilidad del codo y la muñeca.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Siéntate con el antebrazo apoyado en el muslo y la muñeca fuera de la rodilla.",
+     "Sujeta una mancuerna por un extremo, o un martillo, con el peso hacia arriba.",
+     "Gira la palma hacia abajo despacio hasta que el peso quede horizontal.",
+     "Vuelve a la vertical y gira la palma hacia arriba hasta el otro lado.",
+     "Mantén el codo y el antebrazo inmóviles.",
+     "Haz 15 giros por lado."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Antebrazo que gira con fuerza",
+     "Codo y muñeca más estables",
+     "Útil en codo de tenista y golfista"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Peso demasiado lejos",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "Sujetar muy lejos del peso multiplica la palanca.",
+      "callout": "Agarra cerca del peso al empezar."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Mover el codo",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Girar desde el hombro quita trabajo al antebrazo.",
+      "callout": "Antebrazo fijo sobre el muslo."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Giro rápido",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "Girar deprisa convierte el ejercicio en un balanceo del peso.",
+      "callout": "Dos segundos en cada sentido."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Mantén una respiración tranquila, exhalando en cada giro de la palma.",
+    "frames": [],
+    "suits": "Personas con codo de tenista o de golfista, escaladores y deportistas de raqueta.",
+    "adjust": "Agarrar más lejos del peso aumenta la dificultad. Un martillo es una alternativa clásica.",
+    "cautions": {
+     "muneca": "Sin carga mapeada: si el giro provoca dolor agudo en el codo, agarra más cerca del peso."
+    },
+    "variants": [
+     "Más fácil: giros con una mancuerna sujeta por el centro.",
+     "Más difícil: giros con martillo agarrado por el extremo."
+    ]
    }
   },
   {
    "id": "side_lying_ext_rotation",
    "nameEs": "Rotación externa tumbado de lado",
-   "nameEn": "Side Lying Ext Rotation",
-   "slug": "rotacion externa tumbado de lado side lying ext rotation",
+   "nameEn": "Side-lying external rotation",
+   "slug": "rotacion externa tumbado de lado side-lying external rotation",
    "type": "aislado",
    "logType": "reps",
    "equipment": [
@@ -31151,41 +31508,58 @@
     "restSec": 60
    },
    "content": {
-    "description": "Rotación externa tumbado de lado: ejercicio de aislamiento con las mancuernas que trabaja sobre todo los hombros.",
-    "purpose": "Suma trabajo de calidad para los hombros con una opción amable para lesiones.",
+    "description": "Rotación externa tumbado de lado con mancuerna: con el codo del brazo de arriba apoyado en el costado sobre una toalla, giras el antebrazo hacia el techo.",
+    "purpose": "Fortalecer el infraespinoso y el redondo menor en el rango donde más activación muestran.",
     "steps": [
-     "Colócate en la posición indicada, cómodo y sin dolor.",
-     "Haz el movimiento lento y en un rango sin molestias.",
-     "Mantén 1–2 s la posición final si te lo indican.",
-     "Vuelve despacio y repite; si duele, para."
+     "Túmbate de lado sobre el hombro sano con una toalla enrollada entre el codo de arriba y el costado.",
+     "Dobla el codo de arriba a 90 grados con una mancuerna ligera delante del abdomen.",
+     "Gira el antebrazo hacia el techo sin despegar el codo de la toalla.",
+     "Detente cuando el antebrazo quede casi vertical.",
+     "Baja despacio hasta delante del abdomen.",
+     "Termina todas las repeticiones antes de girarte al otro lado."
     ],
     "benefits": [
-     "Recupera fuerza y movilidad con seguridad",
-     "Prepara la zona para volver a entrenar",
-     "Se puede hacer a diario con poca carga"
+     "Infraespinoso y redondo menor activos",
+     "Ideal en rehabilitación",
+     "Hombro más estable"
     ],
     "mistakes": [
      {
-      "title": "Ir demasiado rápido",
-      "highlight": [],
-      "why": "Con prisa se pierde el control y no trabaja el músculo que buscas.",
-      "callout": "Lento y controlado"
+      "title": "Codo que se separa",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Despegar el codo cambia el ejercicio.",
+      "callout": "Codo sobre la toalla."
      },
      {
-      "title": "Forzar con dolor",
-      "highlight": [],
-      "why": "El dolor indica que la zona aún no tolera ese rango o carga.",
-      "callout": "Solo hasta donde no duela"
+      "title": "Rodar hacia atrás",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Girar el tronco simula más rango.",
+      "callout": "Cadera y hombros apilados."
      },
      {
-      "title": "Aguantar la respiración",
-      "highlight": [],
-      "why": "Contener el aire sube la tensión y la presión sin necesidad.",
-      "callout": "Respira suave y continuo"
+      "title": "Peso excesivo",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Los rotadores son pequeños y se sobrecargan.",
+      "callout": "Entre medio y dos kilos."
      }
     ],
-    "breathing": "Respira suave y continuo durante todo el ejercicio; no contengas el aire.",
-    "frames": []
+    "breathing": "Exhala mientras el antebrazo sube hacia el techo e inhala al bajarlo.",
+    "frames": [],
+    "suits": "Personas en rehabilitación de hombro o con molestias del manguito rotador.",
+    "adjust": "Sin peso es suficiente al principio. Más adelante la versión con banda de pie añade variedad.",
+    "cautions": {
+     "hombro": "Sin carga mapeada: si el hombro duele, reduce el peso a cero y el recorrido a la mitad."
+    },
+    "variants": [
+     "Más fácil: rotación tumbado de lado solo con el peso del brazo.",
+     "Más difícil: rotación con mancuerna y pausa de tres segundos arriba."
+    ]
    }
   }
  ],
