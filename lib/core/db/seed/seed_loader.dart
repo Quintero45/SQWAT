@@ -4,7 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../app_database.dart';
 
-/// Carga la biblioteca (60 ejercicios, seedVersion 3) y plantillas desde `assets/seed/seed_v1.json`.
+/// Carga la biblioteca (364 ejercicios, seedVersion 4) y plantillas desde `assets/seed/seed_v1.json`.
 ///
 /// Aprenderás:
 /// - **Idempotente**: puedes llamarlo 100 veces y el resultado es el mismo
@@ -48,12 +48,44 @@ class SeedLoader {
     return true;
   }
 
-  Future<void> _seedExercise(Map<String, dynamic> e, int version) {
+  /// Si otro ejercicio (p. ej. uno personalizado) ya usa el `slug` de este
+  /// ejercicio del seed, se le pone un slug libre (`… mio`, `… mio 2`…).
+  /// El id, el nombre y el historial del personalizado no cambian: la
+  /// actualización nunca falla por `UNIQUE(slug)`.
+  Future<void> _freeSlug(String id, String slug) async {
+    final clash = await _db
+        .customSelect(
+          'SELECT id FROM exercises WHERE slug = ? AND id != ?',
+          variables: [Variable<String>(slug), Variable<String>(id)],
+        )
+        .get();
+    for (final r in clash) {
+      var n = 1;
+      String candidate() => n == 1 ? '$slug mio' : '$slug mio $n';
+      while ((await _db
+              .customSelect(
+                'SELECT 1 FROM exercises WHERE slug = ?',
+                variables: [Variable<String>(candidate())],
+              )
+              .get())
+          .isNotEmpty) {
+        n++;
+      }
+      await _db.customUpdate(
+        'UPDATE exercises SET slug = ? WHERE id = ?',
+        variables: [Variable<String>(candidate()), Variable<String>(r.read<String>('id'))],
+        updates: {_db.exercises},
+      );
+    }
+  }
+
+  Future<void> _seedExercise(Map<String, dynamic> e, int version) async {
     final id = e['id'] as String;
+    await _freeSlug(id, e['slug'] as String);
     List<String> strings(Object? v) => (v as List<dynamic>).cast<String>();
     final muscles = (e['muscles'] as List<dynamic>).cast<Map<String, dynamic>>();
     final content = e['content'] as Map<String, dynamic>?;
-    return _db.exercisesDao.upsertSeedExercise(
+    await _db.exercisesDao.upsertSeedExercise(
       ExercisesCompanion.insert(
         id: id,
         nameEs: e['nameEs'] as String,

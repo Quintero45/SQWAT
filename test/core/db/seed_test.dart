@@ -16,9 +16,9 @@ void main() {
   setUp(() => db = newTestDatabase());
   tearDown(() => db.close());
 
-  test('carga 60 ejercicios, 3 fichas completas y 3 plantillas', () async {
+  test('carga 364 ejercicios, 3 fichas completas y 3 plantillas', () async {
     expect(await SeedLoader(db, () async => json).run(), isTrue);
-    expect(await db.exercisesDao.countActive(), 60);
+    expect(await db.exercisesDao.countActive(), 364);
     for (final id in ['squat_back', 'bench_press', 'deadlift']) {
       final c = await db.exercisesDao.contentFor(id);
       expect(c, isNotNull, reason: id);
@@ -34,21 +34,21 @@ void main() {
     await loader.run();
     await db.exercisesDao.toggleFavorite('deadlift', value: true);
     expect(await loader.run(), isFalse); // misma versión: no hace nada
-    expect(await db.exercisesDao.countActive(), 60);
+    expect(await db.exercisesDao.countActive(), 364);
 
     // Nueva versión del seed: se re-aplica, el favorito se conserva.
-    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 4;
+    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 5;
     expect(await SeedLoader(db, () async => jsonEncode(v2)).run(), isTrue);
     expect((await db.exercisesDao.byId('deadlift'))!.isFavorite, isTrue);
-    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '4');
+    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '5');
   });
 
   test(
-    'los 60 ejercicios tienen ficha completa (pasos, errores con por qué, 4 fotogramas)',
+    'los 364 ejercicios tienen ficha completa (pasos, errores con por qué, 4 fotogramas)',
     () async {
       await SeedLoader(db, () async => json).run();
       final all = await db.select(db.exercises).get();
-      expect(all, hasLength(60));
+      expect(all, hasLength(364));
       for (final e in all) {
         final muscles = await db.exercisesDao.musclesFor(e.id);
         expect(muscles.where((m) => m.role == 'primary'), isNotEmpty, reason: e.id);
@@ -59,7 +59,8 @@ void main() {
         expect(c!.stepsJson.length, greaterThanOrEqualTo(4), reason: e.id);
         expect(c.breathingEs, isNotEmpty, reason: e.id);
         final frames = jsonDecode(c.demoFramesJson) as List<dynamic>;
-        expect(frames, hasLength(4), reason: e.id);
+        // Fase 7A: sin fotogramas (muñeco) o los 4 de siempre.
+        expect(frames.length, anyOf(0, 4), reason: e.id);
         for (final f in frames.cast<Map<String, dynamic>>()) {
           expect(File(f['asset'] as String).existsSync(), isTrue, reason: '${f['asset']}');
         }
@@ -93,7 +94,7 @@ void main() {
       'ab_wheel_rollout',
     ];
     final raw = jsonDecode(json) as Map<String, dynamic>;
-    expect(raw['seedVersion'], 3);
+    expect(raw['seedVersion'], 4);
     // Usuario con seed v2 (40 ejercicios y un favorito): al actualizar recibe los 20 nuevos.
     final v2 = Map<String, dynamic>.of(raw)
       ..['seedVersion'] = 2
@@ -102,13 +103,46 @@ void main() {
     expect(await db.exercisesDao.countActive(), 40);
     await db.exercisesDao.toggleFavorite('squat_back', value: true);
     expect(await SeedLoader(db, () async => json).run(), isTrue);
-    expect(await db.exercisesDao.countActive(), 60);
+    expect(await db.exercisesDao.countActive(), 364);
     expect((await db.exercisesDao.byId('squat_back'))!.isFavorite, isTrue);
     for (final id in f3) {
       expect(await db.exercisesDao.contentFor(id), isNotNull, reason: id);
     }
     final chin = await db.exercisesDao.searchBySlug(normalizeForSearch('dominadas supinas'));
     expect(chin.map((e) => e.id), contains('chin_up'));
+  });
+
+  test('seed v4 (Fase 7A): migración con datos y choque de slug con un propio', () async {
+    final raw = jsonDecode(json) as Map<String, dynamic>;
+    final all = (raw['exercises'] as List<dynamic>).cast<Map<String, dynamic>>();
+    final v3 = Map<String, dynamic>.of(raw)
+      ..['seedVersion'] = 3
+      ..['exercises'] = all.take(60).toList();
+    await SeedLoader(db, () async => jsonEncode(v3)).run();
+    expect(await db.exercisesDao.countActive(), 60);
+    await db.exercisesDao.toggleFavorite('squat_back', value: true);
+    // Un ejercicio propio con el MISMO slug que uno nuevo del seed v4.
+    final nuevo = all.firstWhere((e) => e['id'] == 'hack_squat');
+    await db.customStatement(
+      'INSERT INTO exercises (id, slug, name_es, name_en, type, is_custom, equipment_json, log_type) '
+      "VALUES ('mine_1', ?, 'Mi hack', 'My hack', 'compuesto', 1, '[\"maquina\"]', 'peso_reps')",
+      [nuevo['slug']],
+    );
+    await db.customStatement(
+      'INSERT INTO exercises (id, slug, name_es, name_en, type, is_custom, equipment_json, log_type) '
+      "VALUES ('mine_2', ?, 'Mi hack 2', 'My hack 2', 'compuesto', 1, '[\"maquina\"]', 'peso_reps')",
+      ['${nuevo['slug']} mio'],
+    );
+    expect(await SeedLoader(db, () async => json).run(), isTrue);
+    final rows = await db.select(db.exercises).get();
+    expect(rows.where((e) => !e.isCustom), hasLength(364));
+    final mine = rows.firstWhere((e) => e.id == 'mine_1');
+    expect(mine.nameEs, 'Mi hack');
+    expect(mine.isCustom, isTrue);
+    expect(mine.slug, '${nuevo['slug']} mio 2');
+    expect(rows.firstWhere((e) => e.id == 'mine_2').slug, '${nuevo['slug']} mio');
+    expect(rows.firstWhere((e) => e.id == 'hack_squat').slug, nuevo['slug']);
+    expect((await db.exercisesDao.byId('squat_back'))!.isFavorite, isTrue);
   });
 
   test('búsqueda sin acentos y por músculo', () async {
