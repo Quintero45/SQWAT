@@ -48,7 +48,7 @@ class SwapRepository {
   }) async {
     final src = await _db
         .customSelect(
-          'SELECT type, log_type FROM exercises WHERE id = ?',
+          'SELECT type, log_type, equipment_json FROM exercises WHERE id = ?',
           variables: [Variable.withString(exerciseId)],
         )
         .getSingleOrNull();
@@ -79,10 +79,18 @@ class SwapRepository {
             score:
                 r.read<int>('overlap') +
                 (r.read<String>('type') == src.read<String>('type') ? 15 : 0) +
-                (r.read<String>('log_type') == src.read<String>('log_type') ? 10 : -30),
+                (r.read<String>('log_type') == src.read<String>('log_type') ? 10 : -30) +
+                // Fase 7A (211 ejercicios): desempata por equipo compartido.
+                5 * _shared(r.read<String>('equipment_json'), src.read<String>('equipment_json')),
           ),
     ]..sort((a, b) => b.score != a.score ? b.score.compareTo(a.score) : a.name.compareTo(b.name));
     return out.take(limit).toList();
+  }
+
+  static int _shared(String a, String b) {
+    List<String> l(String j) => (jsonDecode(j) as List<dynamic>).cast<String>();
+    final sb = l(b).toSet();
+    return l(a).where(sb.contains).length;
   }
 
   /// Búsqueda libre por nombre (para "Buscar otro ejercicio…").

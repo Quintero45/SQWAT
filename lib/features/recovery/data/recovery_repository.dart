@@ -149,18 +149,22 @@ class RecoveryRepository {
     final from = _now().subtract(const Duration(days: 6));
     final rows = await _db
         .customSelect(
-          'SELECT m.muscle, m.role, l.done_at FROM set_logs l '
+          'SELECT m.muscle, m.role, l.done_at, '
+          "(e.equipment_json LIKE '%\"cardio\"%') AS cardio FROM set_logs l "
           'JOIN exercise_muscles m ON m.exercise_id = l.exercise_id '
+          'LEFT JOIN exercises e ON e.id = l.exercise_id '
           "WHERE l.set_type != 'warmup' AND l.done_at >= ?",
           variables: [Variable<DateTime>(from)],
-          readsFrom: {_db.setLogs, _db.exerciseMuscles},
+          readsFrom: {_db.setLogs, _db.exerciseMuscles, _db.exercises},
         )
         .get();
     return [
       for (final r in rows)
         Stimulus(
           r.read<String>('muscle'),
-          r.read<String>('role') == 'primary' ? 1 : 0.5,
+          // Cardio pesa poco en la recuperación (Fase 7A).
+          (r.read<String>('role') == 'primary' ? 1 : 0.5) *
+              ((r.read<int?>('cardio') ?? 0) == 1 ? 0.25 : 1),
           r.read<DateTime>('done_at'),
         ),
     ];

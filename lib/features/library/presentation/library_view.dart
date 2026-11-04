@@ -53,11 +53,6 @@ class _LibraryViewState extends ConsumerState<LibraryView> {
 
   void _set(LibraryFilter f) => ref.read(libraryFilterProvider.notifier).set(f);
 
-  Future<void> _createCustom(String name) async {
-    final id = await ref.read(exerciseRepositoryProvider).createCustom(name);
-    if (mounted) await context.push<void>(Routes.exercise(id));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -128,8 +123,7 @@ class _LibraryViewState extends ConsumerState<LibraryView> {
               child: SqEmptyState(
                 title: l.noResultsTitle,
                 body: l.noResultsBody,
-                actionLabel: f.query.trim().isEmpty ? null : l.createNamed(f.query.trim()),
-                onAction: () => _createCustom(f.query),
+                // Fase 7A: sin ejercicios personalizados; solo la biblioteca de SQWAT.
               ),
             ),
             AsyncData(:final value) => ListView.separated(

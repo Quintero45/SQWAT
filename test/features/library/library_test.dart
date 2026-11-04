@@ -18,7 +18,7 @@ void main() {
     final c = await pumpSqwat(t, db, location: Routes.workouts);
     await openWorkoutsSection(t, 'Biblioteca');
 
-    expect(textCi('60 ejercicios'), findsOneWidget);
+    expect(textCi('364 ejercicios'), findsOneWidget);
     await t.enterText(find.byKey(const Key('library-search')), 'biceps');
     await settle(t);
     expect(textCi('Curl de bíceps con barra'), findsOneWidget);
@@ -32,25 +32,41 @@ void main() {
     await settle(t);
     await t.tap(textCi('Pecho').first);
     await settle(t);
+    // Fase 7A: 364 ejercicios; se acota con texto para que entre en pantalla.
+    await t.enterText(find.byKey(const Key('library-search')), 'press de banca');
+    await settle(t);
     expect(textCi('Press de banca'), findsOneWidget);
     expect(textCi('Sentadilla trasera'), findsNothing);
     await tearDownApp(t, c, db);
   });
 
-  testWidgets('sin resultados ofrece crear el ejercicio', (t) async {
+  testWidgets('sin resultados NO ofrece crear (Fase 7A: solo biblioteca SQWAT)', (t) async {
     final db = await seededDb(t);
     final c = await pumpSqwat(t, db, location: Routes.workouts);
     await openWorkoutsSection(t, 'Biblioteca');
-    await t.enterText(find.byKey(const Key('library-search')), 'Press Landmine');
+    await t.enterText(find.byKey(const Key('library-search')), 'Ejercicio zzz inexistente');
     await settle(t);
     expect(textCi('Nada con ese nombre'), findsOneWidget);
-    await t.tap(textCi('CREAR “Press Landmine”'));
-    await settle(t, rounds: 4);
-    late int n;
-    await t.runAsync(() async => n = await db.exercisesDao.countActive());
-    expect(n, 61);
+    expect(find.textContaining('CREAR'), findsNothing);
     await tearDownApp(t, c, db);
   });
+
+  // Fase 7A: ficha nueva sin fotogramas → Demo muestra el muñeco, sin huecos ni errores.
+  for (final id in const ['hack_squat', 'treadmill_run', 'quad_set']) {
+    testWidgets('ficha 7A $id: Demo con muñeco y Técnica sin fotogramas', (t) async {
+      final db = await seededDb(t);
+      final c = await pumpSqwat(t, db, location: Routes.exercise(id));
+      expect(textCi('Qué es'), findsOneWidget);
+      await t.tap(find.byKey(const Key('tab-1')));
+      await settle(t);
+      expect(find.byKey(const Key('tab-demo-body')), findsOneWidget);
+      expect(find.byType(BodyMap), findsOneWidget);
+      await t.tap(find.byKey(const Key('tab-2')));
+      await settle(t);
+      expect(t.takeException(), isNull);
+      await tearDownApp(t, c, db);
+    });
+  }
 
   // Tres fichas completas, una por tiempo (plancha: las "reps" son segundos).
   for (final (id, name, step, muscle) in const [

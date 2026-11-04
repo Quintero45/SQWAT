@@ -41,7 +41,7 @@ void main() {
       alts.every((a) => a.muscle == 'pecho' || a.muscle == 'triceps' || a.muscle == 'hombros'),
       isTrue,
     );
-    expect(alts.first.id, 'bench_press_db');
+    expect(['bench_press_db', 'wide_grip_bench'], contains(alts.first.id));
     await t.runAsync(db.close);
   });
 

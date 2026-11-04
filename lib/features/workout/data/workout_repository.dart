@@ -344,6 +344,14 @@ class WorkoutRepository {
     );
   }
 
+  /// Ejercicio de cardio (equipo `cardio`): no suma volumen, 1RM ni récords.
+  Future<bool> isCardio(String exerciseId) async {
+    final e = await (_db.select(
+      _db.exercises,
+    )..where((x) => x.id.equals(exerciseId))).getSingleOrNull();
+    return e?.equipmentJson.contains('cardio') ?? false;
+  }
+
   Stream<List<SetLog>> watchSets(String sessionId) => _db.sessionsDao.watchSets(sessionId);
 
   Future<List<PrRecord>> records(String exerciseId) async => [
@@ -364,8 +372,12 @@ class WorkoutRepository {
     int? restTakenSec,
     String? swappedFrom,
   }) => _db.transaction(() async {
+    // Cardio: sin récords, 1RM ni volumen (Fase 7A).
+    final cardio = await isCardio(exerciseId);
     final current = await records(exerciseId);
-    final hits = PrDetector.detect(kg: kg, reps: reps, type: type, current: current);
+    final hits = cardio
+        ? const <PrHit>[]
+        : PrDetector.detect(kg: kg, reps: reps, type: type, current: current);
     final id = _uuid.v4();
     final at = _now();
     await _db.sessionsDao.logSet(
@@ -374,20 +386,22 @@ class WorkoutRepository {
         sessionId: sessionId,
         exerciseId: exerciseId,
         setIndex: setIndex,
-        kg: kg,
+        kg: cardio ? 0 : kg,
         reps: reps,
         setType: Value(type.code),
         rir: Value(rir),
         isPr: Value(hits.isNotEmpty),
-        e1rm: Value(type.countsForStats ? Progression.e1rm(kg, reps) : 0),
+        e1rm: Value(type.countsForStats && !cardio ? Progression.e1rm(kg, reps) : 0),
         supersetGroup: Value(supersetGroup),
         restTakenSec: Value(restTakenSec),
         swappedFromExerciseId: Value(swappedFrom),
         doneAt: at,
       ),
     );
-    for (final r in PrDetector.updated(kg: kg, reps: reps, type: type, current: current)) {
-      await _upsertRecord(exerciseId, r, id, at);
+    if (!cardio) {
+      for (final r in PrDetector.updated(kg: kg, reps: reps, type: type, current: current)) {
+        await _upsertRecord(exerciseId, r, id, at);
+      }
     }
     return LoggedSet(id: id, hits: hits);
   });
@@ -430,6 +444,7 @@ class WorkoutRepository {
   /// Reconstruye los récords de un ejercicio desde cero (sin calentamiento).
   Future<void> rebuildRecords(String exerciseId) async {
     await (_db.delete(_db.personalRecords)..where((r) => r.exerciseId.equals(exerciseId))).go();
+    if (await isCardio(exerciseId)) return;
     final sets =
         await (_db.select(_db.setLogs)
               ..where((l) => l.exerciseId.equals(exerciseId) & l.setType.equals('warmup').not())

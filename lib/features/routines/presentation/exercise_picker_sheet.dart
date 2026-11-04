@@ -30,16 +30,6 @@ class _PickerState extends ConsumerState<_Picker> {
   var _filter = const LibraryFilter();
   final _picked = <Exercise>[];
 
-  Future<void> _createCustom() async {
-    final repo = ref.read(exerciseRepositoryProvider);
-    final id = await repo.createCustom(_filter.query);
-    final all = await repo.watchAll().first;
-    setState(() {
-      _picked.add(all.firstWhere((e) => e.id == id));
-      _filter = const LibraryFilter();
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -87,14 +77,7 @@ class _PickerState extends ConsumerState<_Picker> {
             Expanded(
               child: list.isEmpty
                   ? SingleChildScrollView(
-                      child: SqEmptyState(
-                        title: l.noResultsTitle,
-                        body: l.noResultsBody,
-                        actionLabel: _filter.query.trim().isEmpty
-                            ? null
-                            : l.createNamed(_filter.query.trim()),
-                        onAction: _createCustom,
-                      ),
+                      child: SqEmptyState(title: l.noResultsTitle, body: l.noResultsBody),
                     )
                   : ListView.separated(
                       itemCount: list.length,

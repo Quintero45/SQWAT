@@ -340,7 +340,15 @@ class _DemoTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final frames = d.frames;
-    if (frames.isEmpty) return const SingleChildScrollView(child: _GenericEmpty());
+    if (frames.isEmpty) {
+      if (d.muscles.isEmpty) return const SingleChildScrollView(child: _GenericEmpty());
+      // Fase 7A: sin fotogramas, el muñeco con los músculos que trabaja.
+      return ListView(
+        key: const Key('tab-demo-body'),
+        padding: const EdgeInsets.all(SqSpace.screen),
+        children: [BodyMap(muscles: d.muscles)],
+      );
+    }
     return ListView(
       key: const Key('tab-demo'),
       padding: const EdgeInsets.all(SqSpace.screen),
