@@ -7,6 +7,7 @@ import 'package:sqwat/app/router.dart';
 import 'package:sqwat/core/db/app_database.dart';
 import 'package:sqwat/core/widgets/sq_body.dart';
 import 'package:sqwat/features/injuries/presentation/body_map.dart' show BodyGeometry;
+import 'package:sqwat/features/library/presentation/exercise_motion.dart';
 import 'package:sqwat/features/library/presentation/exercise_sheet_widgets.dart';
 
 import '../../helpers/app_harness.dart';
@@ -53,13 +54,14 @@ void main() {
 
   // Fase 7A: ficha nueva sin fotogramas → Demo muestra el muñeco, sin huecos ni errores.
   for (final id in const ['hack_squat', 'treadmill_run', 'quad_set']) {
-    testWidgets('ficha 7A $id: Demo con muñeco y Técnica sin fotogramas', (t) async {
+    testWidgets('ficha 7A $id: Demo con ilustracion y muñeco y Técnica sin fotogramas', (t) async {
       final db = await seededDb(t);
       final c = await pumpSqwat(t, db, location: Routes.exercise(id));
       expect(textCi('Qué es'), findsOneWidget);
       await t.tap(find.byKey(const Key('tab-1')));
       await settle(t);
-      expect(find.byKey(const Key('tab-demo-body')), findsOneWidget);
+      expect(find.byKey(const Key('tab-demo')), findsOneWidget);
+      expect(find.byType(ExerciseMotion), findsOneWidget);
       expect(find.byType(BodyMap), findsOneWidget);
       await t.tap(find.byKey(const Key('tab-2')));
       await settle(t);
@@ -82,25 +84,21 @@ void main() {
       expect(textCi('Beneficios'), findsOneWidget);
       if (id == 'plank') expect(textCi('Por tiempo'), findsOneWidget);
 
-      // Demo: 4 fotogramas, pausa/play, velocidad y salto a un fotograma.
+      // Demo (Fase 7B): ilustracion 3D animada; tocar pausa y reanuda.
       await t.tap(find.byKey(const Key('tab-1')));
       await settle(t);
-      expect(find.byKey(const Key('demo-thumb-3')), findsOneWidget);
-      await t.tap(find.byKey(const Key('demo-play'))); // pausa
-      await t.pump();
-      await t.tap(find.byKey(const Key('demo-thumb-2')));
-      await t.pump();
-      expect(textCi('PASO 3 DE 4'), findsOneWidget);
-      final st = t.state<DemoViewerState>(find.byType(DemoViewer));
-      expect(st.playing, isFalse);
-      await t.tap(find.byKey(const Key('demo-speed-2×')));
-      await t.tap(find.byKey(const Key('demo-play'))); // play a 2×
-      await t.pump(const Duration(milliseconds: 460));
-      expect(st.index, 3);
-      await t.pump(const Duration(milliseconds: 460));
-      expect(st.index, 0, reason: 'el bucle vuelve al primer fotograma');
-      await t.tap(find.byKey(const Key('demo-play')));
-      await t.pump();
+      expect(find.byKey(const Key('tab-demo')), findsOneWidget);
+      final st = t.state<ExerciseMotionState>(find.byType(ExerciseMotion));
+      expect(st.frames, isNotEmpty);
+      if (st.frames.length > 1) {
+        await t.tap(find.byKey(const Key('motion-toggle')));
+        await t.pump();
+        expect(st.paused, isTrue);
+        expect(find.byKey(const Key('motion-paused')), findsOneWidget);
+        await t.tap(find.byKey(const Key('motion-toggle')));
+        await t.pump();
+        expect(st.paused, isFalse);
+      }
 
       await t.tap(find.byKey(const Key('tab-2')));
       await settle(t);

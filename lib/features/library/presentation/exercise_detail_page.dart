@@ -12,6 +12,7 @@ import '../../injuries/domain/injury_rules.dart';
 import '../../injuries/presentation/injury_widgets.dart';
 import '../../routines/data/routine_repository.dart';
 import '../data/exercise_repository.dart';
+import 'exercise_motion.dart';
 import 'exercise_sheet_widgets.dart';
 
 /// Ficha de ejercicio F05-03/05…18 (tarea 1.11): Resumen · Técnica y errores · Músculos.
@@ -389,20 +390,24 @@ class _DemoTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final frames = d.frames;
-    if (frames.isEmpty) {
-      if (d.muscles.isEmpty) return const SingleChildScrollView(child: _GenericEmpty());
-      // Fase 7A: sin fotogramas, el muñeco con los músculos que trabaja.
-      return ListView(
-        key: const Key('tab-demo-body'),
-        padding: const EdgeInsets.all(SqSpace.screen),
-        children: [BodyMap(muscles: d.muscles)],
-      );
-    }
+    // Fase 7B: ilustración 3D animada (1–3 cuadros) reemplaza la tira de 4.
+    final hasIllus = ExerciseIllustrations.framesFor(d.exercise.id).isNotEmpty;
+    if (!hasIllus && d.muscles.isEmpty) return const SingleChildScrollView(child: _GenericEmpty());
     return ListView(
-      key: const Key('tab-demo'),
+      key: Key(hasIllus ? 'tab-demo' : 'tab-demo-body'),
       padding: const EdgeInsets.all(SqSpace.screen),
-      children: [DemoViewer(frames: frames, autoplay: !context.reduceMotion)],
+      children: [
+        if (hasIllus) ...[
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: ExerciseMotion(exerciseId: d.exercise.id),
+            ),
+          ),
+          const SizedBox(height: SqSpace.l),
+        ],
+        if (d.muscles.isNotEmpty) BodyMap(muscles: d.muscles),
+      ],
     );
   }
 }

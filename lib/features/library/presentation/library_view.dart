@@ -9,6 +9,7 @@ import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../data/exercise_repository.dart';
+import 'exercise_motion.dart';
 
 /// Filtro actual de la biblioteca (se conserva al cambiar de pestaña).
 class LibraryFilterController extends Notifier<LibraryFilter> {
@@ -186,7 +187,7 @@ class ExerciseTile extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.fitness_center, color: c.accent, size: 20),
+              ExerciseThumb(exerciseId: exercise.id),
               const SizedBox(width: SqSpace.m),
               Expanded(
                 child: Column(

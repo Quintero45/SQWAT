@@ -156,8 +156,8 @@ void main() {
     await t.tap(find.byKey(Key('tab-$i')));
     await settle(t);
     if (demo) {
-      await t.tap(find.byKey(const Key('demo-play')));
-      await t.tap(find.byKey(const Key('demo-thumb-2')));
+      // Fase 7B: pausa la animacion en el primer cuadro para una captura estable.
+      await t.tap(find.byKey(const Key('motion-toggle')));
     }
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
     await settle(t);
