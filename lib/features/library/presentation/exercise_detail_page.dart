@@ -208,6 +208,8 @@ class _SummaryTab extends StatelessWidget {
         else ...[
           _Section(l.whatIsIt, Text(content.descriptionEs, style: body)),
           _Section(l.whatFor, Text(content.purposeEs, style: body)),
+          if (d.extras.suits case final t? when t.isNotEmpty)
+            _Section(l.sheetSuits, Text(t, style: body)),
           if (d.isTimed) _Section(l.timedTitle, Text(l.timedNote, style: body)),
           _Section(
             l.benefits,
@@ -228,6 +230,31 @@ class _SummaryTab extends StatelessWidget {
               ],
             ),
           ),
+          if (d.extras.cautions.isNotEmpty)
+            _Section(
+              l.sheetCautions,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final x in d.extras.cautions)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: SqSpace.s),
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '${l.zoneName(x.zone)}: ',
+                              style: body.copyWith(color: c.ember, fontWeight: FontWeight.w600),
+                            ),
+                            TextSpan(text: x.text),
+                          ],
+                        ),
+                        style: body,
+                      ),
+                    ),
+                ],
+              ),
+            ),
         ],
         if (d.exercise.equipmentJson.isNotEmpty)
           _Section(
@@ -327,6 +354,29 @@ class _TechniqueTab extends StatelessWidget {
           ),
         if (content.breathingEs case final b? when b.isNotEmpty)
           _Section(l.breathing, Text(b, style: context.sqType.bodyM)),
+        if (d.extras.adjust case final a? when a.isNotEmpty)
+          _Section(l.sheetAdjust, Text(a, style: context.sqType.bodyM)),
+        if (d.extras.variants.isNotEmpty)
+          _Section(
+            l.sheetVariants,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final v in d.extras.variants)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: SqSpace.s),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(Icons.trending_up, size: 18, color: c.accent),
+                        const SizedBox(width: SqSpace.s),
+                        Expanded(child: Text(v, style: context.sqType.bodyM)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
       ],
     );
   }

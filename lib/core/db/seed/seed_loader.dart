@@ -4,7 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../app_database.dart';
 
-/// Carga la biblioteca (364 ejercicios, seedVersion 4) y plantillas desde `assets/seed/seed_v1.json`.
+/// Carga la biblioteca (364 ejercicios, seedVersion 5) y plantillas desde `assets/seed/seed_v1.json`.
 ///
 /// Aprenderás:
 /// - **Idempotente**: puedes llamarlo 100 veces y el resultado es el mismo
@@ -85,6 +85,11 @@ class SeedLoader {
     List<String> strings(Object? v) => (v as List<dynamic>).cast<String>();
     final muscles = (e['muscles'] as List<dynamic>).cast<Map<String, dynamic>>();
     final content = e['content'] as Map<String, dynamic>?;
+    // Fase 7D (seed v5): ficha ampliada, solo si el ejercicio la trae.
+    final extras = {
+      for (final k in const ['suits', 'adjust', 'cautions', 'variants'])
+        if (content?[k] != null) k: content![k],
+    };
     await _db.exercisesDao.upsertSeedExercise(
       ExercisesCompanion.insert(
         id: id,
@@ -117,6 +122,7 @@ class SeedLoader {
               mistakesJson: jsonEncode(content['mistakes']),
               demoFramesJson: Value(jsonEncode(content['frames'] ?? const [])),
               breathingEs: Value(content['breathing'] as String?),
+              extrasJson: Value(extras.isEmpty ? null : jsonEncode(extras)),
             ),
     );
   }

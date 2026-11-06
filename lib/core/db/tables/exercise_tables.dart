@@ -56,6 +56,10 @@ class ExerciseContents extends Table {
   TextColumn get breathingEs => text().nullable()();
   TextColumn get videoUrl => text().nullable()();
 
+  /// Ficha ampliada (v8, Fase 7D): JSON con `suits`, `adjust`, `cautions`
+  /// (zona → texto) y `variants`. null = ficha sin ampliar.
+  TextColumn get extrasJson => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {exerciseId};
 }

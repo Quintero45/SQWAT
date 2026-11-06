@@ -37,10 +37,10 @@ void main() {
     expect(await db.exercisesDao.countActive(), 364);
 
     // Nueva versión del seed: se re-aplica, el favorito se conserva.
-    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 5;
+    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 6;
     expect(await SeedLoader(db, () async => jsonEncode(v2)).run(), isTrue);
     expect((await db.exercisesDao.byId('deadlift'))!.isFavorite, isTrue);
-    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '5');
+    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '6');
   });
 
   test(
@@ -94,7 +94,7 @@ void main() {
       'ab_wheel_rollout',
     ];
     final raw = jsonDecode(json) as Map<String, dynamic>;
-    expect(raw['seedVersion'], 4);
+    expect(raw['seedVersion'], 5);
     // Usuario con seed v2 (40 ejercicios y un favorito): al actualizar recibe los 20 nuevos.
     final v2 = Map<String, dynamic>.of(raw)
       ..['seedVersion'] = 2

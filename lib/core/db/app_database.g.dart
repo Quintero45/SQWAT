@@ -2876,6 +2876,15 @@ class $ExerciseContentsTable extends ExerciseContents
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _extrasJsonMeta = const VerificationMeta('extrasJson');
+  @override
+  late final GeneratedColumn<String> extrasJson = GeneratedColumn<String>(
+    'extras_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     exerciseId,
@@ -2889,6 +2898,7 @@ class $ExerciseContentsTable extends ExerciseContents
     demoFramesJson,
     breathingEs,
     videoUrl,
+    extrasJson,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2964,6 +2974,12 @@ class $ExerciseContentsTable extends ExerciseContents
         videoUrl.isAcceptableOrUnknown(data['video_url']!, _videoUrlMeta),
       );
     }
+    if (data.containsKey('extras_json')) {
+      context.handle(
+        _extrasJsonMeta,
+        extrasJson.isAcceptableOrUnknown(data['extras_json']!, _extrasJsonMeta),
+      );
+    }
     return context;
   }
 
@@ -3021,6 +3037,10 @@ class $ExerciseContentsTable extends ExerciseContents
         DriftSqlType.string,
         data['${effectivePrefix}video_url'],
       ),
+      extrasJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}extras_json'],
+      ),
     );
   }
 
@@ -3053,6 +3073,10 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
   /// Consejo de respiración (v3).
   final String? breathingEs;
   final String? videoUrl;
+
+  /// Ficha ampliada (v8, Fase 7D): JSON con `suits`, `adjust`, `cautions`
+  /// (zona → texto) y `variants`. null = ficha sin ampliar.
+  final String? extrasJson;
   const ExerciseContent({
     required this.exerciseId,
     required this.descriptionEs,
@@ -3065,6 +3089,7 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
     required this.demoFramesJson,
     this.breathingEs,
     this.videoUrl,
+    this.extrasJson,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3096,6 +3121,9 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
     if (!nullToAbsent || videoUrl != null) {
       map['video_url'] = Variable<String>(videoUrl);
     }
+    if (!nullToAbsent || extrasJson != null) {
+      map['extras_json'] = Variable<String>(extrasJson);
+    }
     return map;
   }
 
@@ -3114,6 +3142,7 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
       demoFramesJson: Value(demoFramesJson),
       breathingEs: breathingEs == null && nullToAbsent ? const Value.absent() : Value(breathingEs),
       videoUrl: videoUrl == null && nullToAbsent ? const Value.absent() : Value(videoUrl),
+      extrasJson: extrasJson == null && nullToAbsent ? const Value.absent() : Value(extrasJson),
     );
   }
 
@@ -3131,6 +3160,7 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
       demoFramesJson: serializer.fromJson<String>(json['demoFramesJson']),
       breathingEs: serializer.fromJson<String?>(json['breathingEs']),
       videoUrl: serializer.fromJson<String?>(json['videoUrl']),
+      extrasJson: serializer.fromJson<String?>(json['extrasJson']),
     );
   }
   @override
@@ -3148,6 +3178,7 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
       'demoFramesJson': serializer.toJson<String>(demoFramesJson),
       'breathingEs': serializer.toJson<String?>(breathingEs),
       'videoUrl': serializer.toJson<String?>(videoUrl),
+      'extrasJson': serializer.toJson<String?>(extrasJson),
     };
   }
 
@@ -3163,6 +3194,7 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
     String? demoFramesJson,
     Value<String?> breathingEs = const Value.absent(),
     Value<String?> videoUrl = const Value.absent(),
+    Value<String?> extrasJson = const Value.absent(),
   }) => ExerciseContent(
     exerciseId: exerciseId ?? this.exerciseId,
     descriptionEs: descriptionEs ?? this.descriptionEs,
@@ -3175,6 +3207,7 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
     demoFramesJson: demoFramesJson ?? this.demoFramesJson,
     breathingEs: breathingEs.present ? breathingEs.value : this.breathingEs,
     videoUrl: videoUrl.present ? videoUrl.value : this.videoUrl,
+    extrasJson: extrasJson.present ? extrasJson.value : this.extrasJson,
   );
   ExerciseContent copyWithCompanion(ExerciseContentsCompanion data) {
     return ExerciseContent(
@@ -3189,6 +3222,7 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
       demoFramesJson: data.demoFramesJson.present ? data.demoFramesJson.value : this.demoFramesJson,
       breathingEs: data.breathingEs.present ? data.breathingEs.value : this.breathingEs,
       videoUrl: data.videoUrl.present ? data.videoUrl.value : this.videoUrl,
+      extrasJson: data.extrasJson.present ? data.extrasJson.value : this.extrasJson,
     );
   }
 
@@ -3205,7 +3239,8 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
           ..write('mistakesJson: $mistakesJson, ')
           ..write('demoFramesJson: $demoFramesJson, ')
           ..write('breathingEs: $breathingEs, ')
-          ..write('videoUrl: $videoUrl')
+          ..write('videoUrl: $videoUrl, ')
+          ..write('extrasJson: $extrasJson')
           ..write(')'))
         .toString();
   }
@@ -3223,6 +3258,7 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
     demoFramesJson,
     breathingEs,
     videoUrl,
+    extrasJson,
   );
   @override
   bool operator ==(Object other) =>
@@ -3238,7 +3274,8 @@ class ExerciseContent extends DataClass implements Insertable<ExerciseContent> {
           other.mistakesJson == this.mistakesJson &&
           other.demoFramesJson == this.demoFramesJson &&
           other.breathingEs == this.breathingEs &&
-          other.videoUrl == this.videoUrl);
+          other.videoUrl == this.videoUrl &&
+          other.extrasJson == this.extrasJson);
 }
 
 class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
@@ -3253,6 +3290,7 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
   final Value<String> demoFramesJson;
   final Value<String?> breathingEs;
   final Value<String?> videoUrl;
+  final Value<String?> extrasJson;
   final Value<int> rowid;
   const ExerciseContentsCompanion({
     this.exerciseId = const Value.absent(),
@@ -3266,6 +3304,7 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
     this.demoFramesJson = const Value.absent(),
     this.breathingEs = const Value.absent(),
     this.videoUrl = const Value.absent(),
+    this.extrasJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ExerciseContentsCompanion.insert({
@@ -3280,6 +3319,7 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
     this.demoFramesJson = const Value.absent(),
     this.breathingEs = const Value.absent(),
     this.videoUrl = const Value.absent(),
+    this.extrasJson = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : exerciseId = Value(exerciseId),
        descriptionEs = Value(descriptionEs),
@@ -3299,6 +3339,7 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
     Expression<String>? demoFramesJson,
     Expression<String>? breathingEs,
     Expression<String>? videoUrl,
+    Expression<String>? extrasJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3313,6 +3354,7 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
       if (demoFramesJson != null) 'demo_frames_json': demoFramesJson,
       if (breathingEs != null) 'breathing_es': breathingEs,
       if (videoUrl != null) 'video_url': videoUrl,
+      if (extrasJson != null) 'extras_json': extrasJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3329,6 +3371,7 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
     Value<String>? demoFramesJson,
     Value<String?>? breathingEs,
     Value<String?>? videoUrl,
+    Value<String?>? extrasJson,
     Value<int>? rowid,
   }) {
     return ExerciseContentsCompanion(
@@ -3343,6 +3386,7 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
       demoFramesJson: demoFramesJson ?? this.demoFramesJson,
       breathingEs: breathingEs ?? this.breathingEs,
       videoUrl: videoUrl ?? this.videoUrl,
+      extrasJson: extrasJson ?? this.extrasJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3387,6 +3431,9 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
     if (videoUrl.present) {
       map['video_url'] = Variable<String>(videoUrl.value);
     }
+    if (extrasJson.present) {
+      map['extras_json'] = Variable<String>(extrasJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3407,6 +3454,7 @@ class ExerciseContentsCompanion extends UpdateCompanion<ExerciseContent> {
           ..write('demoFramesJson: $demoFramesJson, ')
           ..write('breathingEs: $breathingEs, ')
           ..write('videoUrl: $videoUrl, ')
+          ..write('extrasJson: $extrasJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -14580,6 +14628,7 @@ typedef $$ExerciseContentsTableCreateCompanionBuilder =
       Value<String> demoFramesJson,
       Value<String?> breathingEs,
       Value<String?> videoUrl,
+      Value<String?> extrasJson,
       Value<int> rowid,
     });
 typedef $$ExerciseContentsTableUpdateCompanionBuilder =
@@ -14595,6 +14644,7 @@ typedef $$ExerciseContentsTableUpdateCompanionBuilder =
       Value<String> demoFramesJson,
       Value<String?> breathingEs,
       Value<String?> videoUrl,
+      Value<String?> extrasJson,
       Value<int> rowid,
     });
 
@@ -14664,6 +14714,9 @@ class $$ExerciseContentsTableFilterComposer
   ColumnFilters<String> get videoUrl =>
       $composableBuilder(column: $table.videoUrl, builder: (column) => ColumnFilters(column));
 
+  ColumnFilters<String> get extrasJson =>
+      $composableBuilder(column: $table.extrasJson, builder: (column) => ColumnFilters(column));
+
   $$ExercisesTableFilterComposer get exerciseId {
     final $$ExercisesTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -14728,6 +14781,9 @@ class $$ExerciseContentsTableOrderingComposer
   ColumnOrderings<String> get videoUrl =>
       $composableBuilder(column: $table.videoUrl, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get extrasJson =>
+      $composableBuilder(column: $table.extrasJson, builder: (column) => ColumnOrderings(column));
+
   $$ExercisesTableOrderingComposer get exerciseId {
     final $$ExercisesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -14785,6 +14841,9 @@ class $$ExerciseContentsTableAnnotationComposer
 
   GeneratedColumn<String> get videoUrl =>
       $composableBuilder(column: $table.videoUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get extrasJson =>
+      $composableBuilder(column: $table.extrasJson, builder: (column) => column);
 
   $$ExercisesTableAnnotationComposer get exerciseId {
     final $$ExercisesTableAnnotationComposer composer = $composerBuilder(
@@ -14844,6 +14903,7 @@ class $$ExerciseContentsTableTableManager
                 Value<String> demoFramesJson = const Value.absent(),
                 Value<String?> breathingEs = const Value.absent(),
                 Value<String?> videoUrl = const Value.absent(),
+                Value<String?> extrasJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExerciseContentsCompanion(
                 exerciseId: exerciseId,
@@ -14857,6 +14917,7 @@ class $$ExerciseContentsTableTableManager
                 demoFramesJson: demoFramesJson,
                 breathingEs: breathingEs,
                 videoUrl: videoUrl,
+                extrasJson: extrasJson,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -14872,6 +14933,7 @@ class $$ExerciseContentsTableTableManager
                 Value<String> demoFramesJson = const Value.absent(),
                 Value<String?> breathingEs = const Value.absent(),
                 Value<String?> videoUrl = const Value.absent(),
+                Value<String?> extrasJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExerciseContentsCompanion.insert(
                 exerciseId: exerciseId,
@@ -14885,6 +14947,7 @@ class $$ExerciseContentsTableTableManager
                 demoFramesJson: demoFramesJson,
                 breathingEs: breathingEs,
                 videoUrl: videoUrl,
+                extrasJson: extrasJson,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

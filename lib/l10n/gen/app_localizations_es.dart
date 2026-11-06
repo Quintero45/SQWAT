@@ -3757,4 +3757,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get equipBand => 'Banda elástica';
+
+  @override
+  String get sheetSuits => 'A quién conviene';
+
+  @override
+  String get sheetAdjust => 'Ajustes';
+
+  @override
+  String get sheetCautions => 'Precauciones por lesión';
+
+  @override
+  String get sheetVariants => 'Variantes y progresiones';
 }

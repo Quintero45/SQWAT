@@ -64,7 +64,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -189,6 +189,11 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(sharePrefsTable, sharePrefsTable.inkColor);
         // Quien ya usaba la app no ve el tutorial de golpe (se repite desde Ajustes).
         await customStatement('UPDATE user_profile SET tutorial_done = onboarding_done');
+      }
+      if (from < 8 && to >= 8) {
+        // Fase 7D: ficha ampliada (a quién conviene, ajustes, precauciones,
+        // variantes). Solo se AÑADE; la rellena el seed v5.
+        await m.addColumn(exerciseContents, exerciseContents.extrasJson);
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

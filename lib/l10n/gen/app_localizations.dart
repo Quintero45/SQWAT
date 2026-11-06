@@ -6691,6 +6691,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Banda elástica'**
   String get equipBand;
+
+  /// No description provided for @sheetSuits.
+  ///
+  /// In es, this message translates to:
+  /// **'A quién conviene'**
+  String get sheetSuits;
+
+  /// No description provided for @sheetAdjust.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes'**
+  String get sheetAdjust;
+
+  /// No description provided for @sheetCautions.
+  ///
+  /// In es, this message translates to:
+  /// **'Precauciones por lesión'**
+  String get sheetCautions;
+
+  /// No description provided for @sheetVariants.
+  ///
+  /// In es, this message translates to:
+  /// **'Variantes y progresiones'**
+  String get sheetVariants;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

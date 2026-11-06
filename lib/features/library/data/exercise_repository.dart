@@ -14,6 +14,14 @@ typedef ExerciseMistake = ({String title, String callout, String why, List<Strin
 /// Un fotograma de la demo (F05-06): SVG 200×200 + texto bajo la demo.
 typedef DemoFrame = ({int index, String caption, String asset});
 
+/// Ficha ampliada (Fase 7D). null o lista vacía = sección oculta.
+typedef ExerciseExtras = ({
+  String? suits,
+  String? adjust,
+  List<({String zone, String text})> cautions,
+  List<String> variants,
+});
+
 /// Todo lo que muestra la ficha de un ejercicio (tarea 1.11).
 class ExerciseDetail {
   const ExerciseDetail({required this.exercise, required this.muscles, this.content});
@@ -45,6 +53,20 @@ class ExerciseDetail {
       for (final f in (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>())
         (index: f['index'] as int, caption: f['caption'] as String, asset: f['asset'] as String),
     ];
+  }
+
+  ExerciseExtras get extras {
+    final raw = content?.extrasJson;
+    if (raw == null) return (suits: null, adjust: null, cautions: const [], variants: const []);
+    final m = jsonDecode(raw) as Map<String, dynamic>;
+    List<String> list(String k) => ((m[k] as List<dynamic>?) ?? const []).cast<String>();
+    final c = (m['cautions'] as Map<String, dynamic>?) ?? const {};
+    return (
+      suits: m['suits'] as String?,
+      adjust: m['adjust'] as String?,
+      cautions: [for (final e in c.entries) (zone: e.key, text: e.value as String)],
+      variants: list('variants'),
+    );
   }
 
   /// `tiempo` (plancha, paseo del granjero): las "reps" son segundos.

@@ -2205,5 +2205,9 @@
   "stName_f22ListaEjercicios": "Lista",
   "stName_f22MinimalCentrado": "Minimal centrado",
   "equipCardio": "Cardio",
-  "equipBand": "Banda elástica"
+  "equipBand": "Banda elástica",
+  "sheetSuits": "A quién conviene",
+  "sheetAdjust": "Ajustes",
+  "sheetCautions": "Precauciones por lesión",
+  "sheetVariants": "Variantes y progresiones"
 }

@@ -14,8 +14,8 @@ void main() {
       jsonDecode(File('assets/seed/seed_v1.json').readAsStringSync()) as Map<String, dynamic>;
   final ex = (raw['exercises'] as List<dynamic>).cast<Map<String, dynamic>>();
 
-  test('364 ejercicios, seedVersion 4, ids/slugs/nombres ES únicos', () {
-    expect(raw['seedVersion'], 4);
+  test('364 ejercicios, seedVersion 5, ids/slugs/nombres ES únicos', () {
+    expect(raw['seedVersion'], 5);
     expect(ex, hasLength(364));
     expect(ex.map((e) => e['id']).toSet(), hasLength(364));
     expect(ex.map((e) => e['slug']).toSet(), hasLength(364));

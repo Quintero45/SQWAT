@@ -9,6 +9,7 @@ import '../../generated_migrations/schema_v3.dart' as v3;
 import '../../generated_migrations/schema_v4.dart' as v4;
 import '../../generated_migrations/schema_v5.dart' as v5;
 import '../../generated_migrations/schema_v6.dart' as v6;
+import '../../generated_migrations/schema_v7.dart' as v7;
 import '../../helpers/test_db.dart';
 
 /// Aprenderás: los esquemas de cada versión se guardan en `drift_schemas/`
@@ -260,6 +261,40 @@ void main() {
     final sp = (await db.select(db.sharePrefsTable).get()).single;
     expect((sp.template, sp.inkColor), ('streak', 'volt'));
     expect(await db.select(db.injuries).get(), isEmpty);
+    await db.close();
+  });
+
+  test('v7 → v8: el esquema migrado coincide con el esquema nuevo', () async {
+    final connection = await verifier.startAt(7);
+    final db = AppDatabase(connection);
+    await verifier.migrateAndValidate(db, 8);
+    await db.close();
+  });
+
+  test('v7 → v8: conserva ficha, favoritos e historial; la ficha ampliada empieza vacía', () async {
+    final schema = await verifier.schemaAt(7);
+    final old = v7.DatabaseAtV7(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO exercises (id, name_es, name_en, slug, type, is_favorite) '
+      "VALUES ('pike_pushup', 'Flexión pica', 'Pike push-up', 'flexion pica', 'compuesto', 1)",
+    );
+    await old.customStatement(
+      'INSERT INTO exercise_content (exercise_id, description_es, purpose_es, steps_json, '
+      'benefits_json, mistakes_json, breathing_es) '
+      "VALUES ('pike_pushup', 'Desc', 'Para', '[\"a\"]', '[\"b\"]', '[]', 'Aire')",
+    );
+    await old.customStatement("INSERT INTO sessions (id, started_at) VALUES ('s1', 0)");
+    await old.customStatement(
+      'INSERT INTO set_logs (id, session_id, exercise_id, set_index, kg, reps, set_type, done_at) '
+      "VALUES ('a', 's1', 'pike_pushup', 0, 0, 12, 'normal', 0)",
+    );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    expect((await db.exercisesDao.byId('pike_pushup'))!.isFavorite, isTrue);
+    final c = (await db.exercisesDao.contentFor('pike_pushup'))!;
+    expect((c.descriptionEs, c.breathingEs, c.extrasJson), ('Desc', 'Aire', null));
+    expect((await db.select(db.setLogs).get()).single.reps, 12);
     await db.close();
   });
 }
