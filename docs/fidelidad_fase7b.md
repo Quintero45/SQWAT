@@ -26,3 +26,8 @@ Respecto a a0d9774: 48 imágenes sustituidas y 9 cuadros incorporados; mapa gene
 
 ## Validación
 Los resultados de análisis, suite completa, auditoría de goldens, compilación y smoke test se agregan al cierre de esta entrega. No se regeneran goldens indiscriminadamente para ocultar errores.
+
+## Resultado de empaquetado
+APK generado correctamente: 33.239.985 bytes (31,70 MiB), versi?n 0.8.0, versionCode 10, paquete com.miller.sqwat, solo arm64-v8a. Contiene los 712 WebP. SHA256: 6e054a1a725fa9d439f499d99dcf242c89b8444b6a51d03fe3391f5c59792d9f.
+
+Drive 06_APK: https://drive.google.com/file/d/1qRH_C562sbNxXolhvm1AakRkqmaf4JCb/view
