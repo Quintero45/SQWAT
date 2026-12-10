@@ -6,7 +6,7 @@ import 'package:sqwat/core/utils/normalize.dart';
 import 'package:sqwat/features/injuries/domain/injury_rules.dart';
 import 'package:sqwat/features/library/data/exercise_illustrations.g.dart';
 
-/// Ninguno de los 364 ejercicios queda sin ficha completa ni ilustración:
+/// Ninguno de los 375 ejercicios (364 + 11 de banda de la Fase 7C) queda sin ficha completa ni ilustración:
 /// los 60 originales también llevan `suits`, `adjust`, `cautions` y `variants`,
 /// y solo los ejercicios realmente estáticos (o de gesto cíclico/mínimo) usan 1 fotograma.
 void main() {
@@ -18,8 +18,8 @@ void main() {
     s,
   ).replaceAll(RegExp('[^a-z0-9 ]'), ' ').split(' ').where((w) => w.isNotEmpty).toList();
 
-  test('los 364 ejercicios tienen ficha ampliada con longitudes mínimas', () {
-    expect(all, hasLength(364));
+  test('los 375 ejercicios tienen ficha ampliada con longitudes mínimas', () {
+    expect(all, hasLength(375));
     for (final e in all) {
       final id = e['id'];
       final c = e['content'] as Map<String, dynamic>;
@@ -44,10 +44,11 @@ void main() {
     }
   });
 
-  test('los 60 originales tienen precaución para cada zona que cargan', () {
+  test('los 60 originales y los de banda (7C) tienen precaución para cada zona que cargan', () {
     for (final e in all) {
       final id = e['id'] as String;
-      final zones = exerciseZoneLoad[id];
+      // Los 60 originales y los 11 de banda de 7C llevan precaución por cada zona que cargan.
+      final zones = exerciseZoneLoad[id] ?? exerciseZoneLoad7c[id];
       if (zones == null && exerciseZoneLoad7a.containsKey(id)) continue;
       final cautions = (e['content'] as Map<String, dynamic>)['cautions'] as Map<String, dynamic>;
       expect(cautions, isNotEmpty, reason: id);
@@ -83,6 +84,24 @@ void main() {
       }
     }
     expect(dups, isEmpty);
+  });
+
+  test('los 11 ejercicios de banda de 7C: ficha, 2 fotogramas, zonas y patrón', () {
+    const nuevos = [
+      'band_hammer_curl', 'band_reverse_curl', 'band_concentration_curl', //
+      'band_overhead_triceps_ext', 'band_triceps_kickback', 'band_overhead_press',
+      'band_front_raise', 'band_face_pull', 'band_upright_row', 'band_reverse_fly', 'band_pushup',
+    ];
+    expect(exerciseZoneLoad7c.keys, unorderedEquals(nuevos));
+    for (final id in nuevos) {
+      final e = all.singleWhere((x) => x['id'] == id);
+      expect(e['equipment'], ['banda'], reason: id);
+      expect(e['pattern'], isNotNull, reason: id);
+      expect(kExerciseIllustrationFrames[id], [1, 2], reason: id);
+      for (final n in [1, 2]) {
+        expect(File('assets/exercises/illus/${id}_$n.webp').existsSync(), isTrue, reason: id);
+      }
+    }
   });
 
   test('1 fotograma solo en ejercicios estáticos o de gesto cíclico/mínimo', () {

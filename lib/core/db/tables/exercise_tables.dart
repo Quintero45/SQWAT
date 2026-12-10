@@ -26,6 +26,17 @@ class Exercises extends Table {
   IntColumn get contentVersion => integer().withDefault(const Constant(1))();
   DateTimeColumn get deletedAt => dateTime().nullable()();
 
+  /// v9 (Fase 7C): patrón de movimiento (`sentadilla`, `empuje_h`…). null = sin
+  /// etiquetar (p. ej. ejercicios propios): el generador de planes no lo usa.
+  TextColumn get pattern => text().nullable()();
+
+  /// v9: 1 = básico · 2 = variante habitual · 3 = accesorio (dentro del patrón).
+  IntColumn get rank => integer().withDefault(const Constant(3))();
+
+  /// v9: principiante · intermedio · avanzado (del seed). El generador filtra por
+  /// esto; `difficulty` queda solo como dato de la ficha.
+  TextColumn get level => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

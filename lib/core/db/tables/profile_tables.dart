@@ -16,6 +16,9 @@ class UserProfileTable extends Table {
   TextColumn get level => text().withDefault(const Constant('principiante'))();
   IntColumn get daysPerWeek => integer().withDefault(const Constant(3))();
 
+  /// v9 (Fase 7C): equipo disponible · gym · mancuernas · casa.
+  TextColumn get equipmentProfile => text().withDefault(const Constant('gym'))();
+
   /// kg · lb (se GUARDA siempre en kg; esto es solo cómo se muestra).
   TextColumn get units => text().withDefault(const Constant('kg'))();
   RealColumn get bodyweightKg => real().nullable()();

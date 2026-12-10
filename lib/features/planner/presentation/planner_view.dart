@@ -10,6 +10,7 @@ import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../plans/data/plan_repository.dart';
+import '../../plans/presentation/plans_pages.dart' show planDisplayName;
 import '../../routines/data/routine_repository.dart';
 import '../../routines/presentation/templates_view.dart';
 import 'day_menu.dart';
@@ -169,7 +170,7 @@ class _PlansTile extends ConsumerWidget {
       title: l.plansTileTitle,
       hint: active == null
           ? l.plansTileHint
-          : l.planActiveTileHint(active.plan.name, active.week, active.plan.weeks),
+          : l.planActiveTileHint(planDisplayName(l, active.plan), active.week, active.plan.weeks),
       onTap: () => context.go(active == null ? Routes.plans : Routes.activePlan),
     );
   }

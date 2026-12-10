@@ -21,7 +21,7 @@ void main() {
     });
   });
 
-  testWidgets('recorre los 5 pasos, guarda todo y entra a Hoy', (t) async {
+  testWidgets('recorre los 6 pasos, guarda todo y entra a Hoy', (t) async {
     final db = await seededDb(t, onboarded: false);
     final c = await pumpSqwat(t, db);
 
@@ -46,6 +46,13 @@ void main() {
     await t.tap(find.text('LISTO, A ENTRENAR'));
     await settle(t);
 
+    // Fase 7C: dónde entrenas → en casa.
+    expect(find.text('¿DÓNDE\nENTRENAS?'), findsOneWidget);
+    await t.tap(find.byKey(const Key('equip-casa')));
+    await t.pump();
+    await t.tap(find.text('SIGUIENTE'));
+    await settle(t);
+
     // F18-03: molestias → marcamos rodilla desde los chips.
     await t.tap(find.text('SIGUIENTE'));
     await settle(t);
@@ -67,7 +74,16 @@ void main() {
     await t.tap(find.byKey(const Key('tut-skip')));
     await settle(t, rounds: 4);
 
-    late final ({String? name, String goal, String? level, int? days, String units, bool done}) p;
+    late final ({
+      String? name,
+      String goal,
+      String? level,
+      int? days,
+      String units,
+      bool done,
+      String equipment,
+    })
+    p;
     late final ({int sets, int reps, int rest}) s;
     await t.runAsync(() async {
       final pr = await db.profileDao.getProfile();
@@ -78,6 +94,7 @@ void main() {
         days: pr.daysPerWeek,
         units: pr.units,
         done: pr.onboardingDone,
+        equipment: pr.equipmentProfile,
       );
       final st = await db.profileDao.getSettings();
       s = (sets: st.defaultSets, reps: st.defaultReps, rest: st.defaultRestSec);
@@ -89,6 +106,7 @@ void main() {
       days: 4,
       units: 'lb',
       done: true,
+      equipment: 'casa',
     ));
     expect(s, (sets: 4, reps: 5, rest: 180));
     expect(find.text('EMPEZAR'), findsNothing);

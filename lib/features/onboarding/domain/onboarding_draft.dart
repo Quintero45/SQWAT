@@ -16,7 +16,11 @@ class OnboardingDraft {
     this.ageYears,
     this.heightCm,
     this.injuries = const [],
+    this.equipment = 'gym',
   });
+
+  /// F01 (Fase 7C): dónde entrenas · gym · mancuernas · casa.
+  final String equipment;
 
   /// F18-01 (opcionales): hombre · mujer · otro · nd.
   final String? gender;
@@ -49,7 +53,9 @@ class OnboardingDraft {
     int? Function()? ageYears,
     double? Function()? heightCm,
     List<InjuryMark>? injuries,
+    String? equipment,
   }) => OnboardingDraft(
+    equipment: equipment ?? this.equipment,
     gender: gender == null ? this.gender : gender(),
     ageYears: ageYears == null ? this.ageYears : ageYears(),
     heightCm: heightCm == null ? this.heightCm : heightCm(),

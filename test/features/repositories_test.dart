@@ -24,10 +24,10 @@ void main() {
     });
   });
 
-  test('exercisesProvider emite los 364 ejercicios', () async {
+  test('exercisesProvider emite los 375 ejercicios', () async {
     // Riverpod 3 pausa providers sin oyentes: escuchamos mientras esperamos.
     final list = await container.listen(exercisesProvider.future, (_, _) {}).read();
-    expect(list, hasLength(364));
+    expect(list, hasLength(375));
   });
 
   test('búsqueda sin acentos vía repositorio', () async {

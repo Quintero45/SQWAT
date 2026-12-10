@@ -10,8 +10,10 @@ import '../../../core/utils/clock.dart';
 import '../../stats/domain/stats.dart';
 import '../../workout/domain/progression.dart';
 import '../../workout/domain/set_type.dart';
+import '../domain/plan_builder.dart';
 import '../domain/plan_engine.dart';
 import '../domain/plan_models.dart';
+import 'plan_library.dart';
 
 String ymd(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-'
@@ -19,9 +21,17 @@ String ymd(DateTime d) =>
 
 /// Fila de la lista F11-01.
 class PlanListItem {
-  const PlanListItem({required this.plan, required this.progression, this.activeWeek});
+  const PlanListItem({
+    required this.plan,
+    required this.progression,
+    this.activeWeek,
+    this.request,
+  });
   final Plan plan;
   final PlanProgression progression;
+
+  /// Fase 7C: con qué se generó (null = plan antiguo de lista fija).
+  final PlanRequest? request;
 
   /// Semana actual si es el plan activo.
   final int? activeWeek;
@@ -123,16 +133,44 @@ class PlanRepository {
     final q = _db.select(_db.plans)..orderBy([(p) => OrderingTerm.asc(p.position)]);
     return q.watch().asyncMap((plans) async {
       final act = await activeEnrollment();
+      final params = await paramsByPlan();
       return [
         for (final p in plans)
           PlanListItem(
             plan: p,
             progression: PlanProgression.fromJson(p.progressionJson),
             activeWeek: act?.planId == p.id ? act!.currentWeek : null,
+            request: params[p.id],
           ),
       ]..sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0));
     });
   }
+
+  /// Fase 7C: planId → petición con la que se generó.
+  Future<Map<String, PlanRequest>> paramsByPlan() async => {
+    for (final r in await _db.select(_db.planParams).get())
+      r.planId: PlanRequest.fromJson(r.paramsJson),
+  };
+
+  /// Fase 7C · «Tu plan»: guarda el plan generado (propio, no seed) y devuelve su id.
+  /// No lo inscribe: eso lo hace [enroll], igual que con un plan del catálogo.
+  Future<String> saveGenerated(
+    GeneratedPlan plan, {
+    required String name,
+    required String Function(String key) dayLabel,
+  }) => _db.transaction(() async {
+    final id = 'gen_${_uuid.v4()}';
+    await writeGeneratedPlan(
+      _db,
+      id: id,
+      name: name,
+      plan: plan,
+      dayLabel: dayLabel,
+      tag: 'generated',
+      position: -1,
+    );
+    return id;
+  });
 
   Future<Plan> plan(String id) =>
       (_db.select(_db.plans)..where((p) => p.id.equals(id))).getSingle();
@@ -591,6 +629,11 @@ double deloadFactor(double pct) => pct / 100;
 
 /// "110" / "112,5".
 String kgLabel(double? kg) => kg == null ? '' : fmtKg(kg);
+
+/// Fase 7C: el generador con la biblioteca de la BD (se crea una vez).
+final planBuilderProvider = FutureProvider<PlanBuilder>(
+  (ref) async => PlanBuilder(await loadExerciseMetas(ref.watch(databaseProvider))),
+);
 
 final planExercisesProvider = FutureProvider.autoDispose<Map<String, Set<String>>>(
   (ref) => ref.watch(planRepositoryProvider).exerciseIdsByPlan(),

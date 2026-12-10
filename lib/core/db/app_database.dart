@@ -57,6 +57,7 @@ part 'app_database.g.dart';
     EnergyCheckins,
     WidgetConfigs,
     Injuries,
+    PlanParams,
   ],
   daos: [ProfileDao, ExercisesDao, RoutinesDao, SessionsDao],
 )
@@ -64,7 +65,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -194,6 +195,16 @@ class AppDatabase extends _$AppDatabase {
         // Fase 7D: ficha ampliada (a quién conviene, ajustes, precauciones,
         // variantes). Solo se AÑADE; la rellena el seed v5.
         await m.addColumn(exerciseContents, exerciseContents.extrasJson);
+      }
+      if (from < 9 && to >= 9) {
+        // Fase 7C: rutinas adaptadas. Solo se AÑADE: patrón/rango/nivel (los
+        // rellena el seed v7), equipo del usuario y tabla de parámetros del plan generado.
+        // Los planes ya inscritos no se tocan.
+        await m.addColumn(exercises, exercises.pattern);
+        await m.addColumn(exercises, exercises.rank);
+        await m.addColumn(exercises, exercises.level);
+        await m.addColumn(userProfileTable, userProfileTable.equipmentProfile);
+        await m.createTable(planParams);
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

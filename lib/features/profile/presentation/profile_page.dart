@@ -17,6 +17,8 @@ import '../../injuries/presentation/profile_widgets.dart';
 import '../../notifications/data/notif_repository.dart';
 import '../../notifications/domain/notif_plan.dart';
 import '../../onboarding/data/profile_repository.dart';
+import '../../plans/presentation/equipment_picker.dart';
+import '../../plans/presentation/plan_labels.dart';
 import '../../routines/data/routine_repository.dart';
 import '../../stats/data/stats_repository.dart';
 import '../../theme/data/theme_prefs.dart';
@@ -40,11 +42,9 @@ class ProfilePage extends ConsumerWidget {
       for (final d in plan..sort((a, b) => a.weekday.compareTo(b.weekday)))
         if (d.routineId != null && !d.isRest) 'LMXJVSD'[d.weekday - 1],
     ].join(' ');
-    final level = switch (p?.level) {
-      'beginner' => l.levelBeginner,
-      'advanced' => l.levelAdvanced,
-      _ => l.levelIntermediate,
-    };
+    // La BD guarda principiante/intermedio/avanzado (antes se miraba beginner/advanced
+    // y siempre salía «Intermedio»).
+    final level = levelLabel(l, p?.level ?? 'principiante');
 
     Widget value(String v) => Text(
       v,
@@ -108,6 +108,17 @@ class ProfilePage extends ConsumerWidget {
           labelOf: (u) => u.toUpperCase(),
           onChanged: (u) => db.profileDao.updateProfile(UserProfileTableCompanion(units: Value(u))),
         ),
+      ),
+      // Fase 7C: equipo disponible (lo usa el generador de planes).
+      SqSettingRow(
+        key: const Key('row-equipment'),
+        icon: SqIcons.mancuerna,
+        label: l.equipRow,
+        value: equipmentLabel(l, p?.equipmentProfile ?? 'gym'),
+        onTap: () async {
+          final v = await showEquipmentSheet(context, p?.equipmentProfile ?? 'gym');
+          if (v != null) await ref.read(profileRepositoryProvider).setEquipment(v);
+        },
       ),
       SqSettingRow(
         icon: SqIcons.notificacion,

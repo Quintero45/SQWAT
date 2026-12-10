@@ -8,11 +8,12 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../help/presentation/tutorial.dart';
 import '../../injuries/presentation/injury_widgets.dart';
 import '../../injuries/presentation/profile_widgets.dart';
+import '../../plans/presentation/equipment_picker.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_draft.dart';
 
 /// Onboarding F01 + F18 (tareas 1.9, 1.20 y Fase 5): Bienvenida → Perfil rápido →
-/// Objetivo → Nivel y días → Molestias → Nombre y unidades → Notificaciones → Tutorial F19.
+/// Objetivo → Nivel y días → Equipo (7C) → Molestias → Nombre y unidades → Notificaciones → Tutorial F19.
 ///
 /// Aprenderás:
 /// - Cada paso es UNA pregunta con opciones grandes; nada obligatorio salvo elegir.
@@ -45,7 +46,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         .complete(ref.read(onboardingDraftProvider));
   }
 
-  static const _tutorial = 7;
+  static const _tutorial = 8;
 
   void _next() => setState(() => _step++);
 
@@ -105,8 +106,20 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         body: _LevelStep(draft: draft, onChanged: update),
         cta: SqButton(label: l.onboardingLevelCta, onPressed: _next),
       ),
-      // F18-03/04: lesiones o molestias.
+      // Fase 7C: dónde entrenas (el generador de planes solo usa ese equipo).
       4 => _Frame(
+        step: 1,
+        onSkip: _saving ? null : _finish,
+        header: _Header(kicker: l.stepOf(2, 4), title: l.equipTitle, body: l.equipBody),
+        body: EquipmentOptions(
+          key: const Key('onb-equipment'),
+          selected: draft.equipment,
+          onSelect: (p) => update((d) => d.copyWith(equipment: p)),
+        ),
+        cta: SqButton(label: l.next, onPressed: _next),
+      ),
+      // F18-03/04: lesiones o molestias.
+      5 => _Frame(
         step: 2,
         onSkip: _saving ? null : _finish,
         header: _Header(kicker: l.injKicker, title: l.injTitle, body: l.injBody, titleSize: 44),
@@ -116,14 +129,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         ),
         cta: SqButton(label: l.next, onPressed: _next),
       ),
-      5 => _Frame(
+      6 => _Frame(
         step: 3,
         onSkip: null,
         header: _Header(kicker: l.almostDone, title: l.nameTitle),
         body: _NameStep(draft: draft, onChanged: update),
         cta: SqButton(label: l.onboardingFinish, onPressed: _next),
       ),
-      6 => _NotificationsStep(
+      7 => _NotificationsStep(
         saving: _saving,
         onEnable: () => _finish(askNotifications: true),
         onLater: _finish,
@@ -137,7 +150,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         if (!didPop && !_saving && _step != _tutorial) setState(() => _step--);
       },
       child: Scaffold(
-        resizeToAvoidBottomInset: _step == 5,
+        resizeToAvoidBottomInset: _step == 6,
         body: AnimatedSwitcher(
           duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 260),
           switchInCurve: Curves.easeOutCubic,

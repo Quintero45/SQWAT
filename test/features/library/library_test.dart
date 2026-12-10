@@ -19,7 +19,7 @@ void main() {
     final c = await pumpSqwat(t, db, location: Routes.workouts);
     await openWorkoutsSection(t, 'Biblioteca');
 
-    expect(textCi('364 ejercicios'), findsOneWidget);
+    expect(textCi('375 ejercicios'), findsOneWidget);
     await t.enterText(find.byKey(const Key('library-search')), 'biceps');
     await settle(t);
     expect(textCi('Curl de bíceps con barra'), findsOneWidget);
@@ -33,7 +33,7 @@ void main() {
     await settle(t);
     await t.tap(textCi('Pecho').first);
     await settle(t);
-    // Fase 7A: 364 ejercicios; se acota con texto para que entre en pantalla.
+    // Fase 7A: 375 ejercicios; se acota con texto para que entre en pantalla.
     await t.enterText(find.byKey(const Key('library-search')), 'press de banca');
     await settle(t);
     expect(textCi('Press de banca'), findsOneWidget);

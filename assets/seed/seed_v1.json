@@ -1,5 +1,5 @@
 {
- "seedVersion": 6,
+ "seedVersion": 7,
  "exercises": [
   {
    "id": "squat_back",
@@ -132,7 +132,9 @@
      "Más fácil: sentadilla goblet con una mancuerna o kettlebell al pecho.",
      "Más difícil: sentadilla trasera con pausa de dos segundos debajo del paralelo."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 1
   },
   {
    "id": "squat_front",
@@ -246,7 +248,9 @@
      "Más fácil: sentadilla goblet manteniendo el peso pegado al esternón.",
      "Más difícil: sentadilla frontal con pausa abajo o con tempo de cuatro segundos en la bajada."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "squat_goblet",
@@ -357,7 +361,9 @@
      "Más fácil: sentadilla al cajón sin peso, tocando el cajón en cada repetición.",
      "Más difícil: goblet con pausa de tres segundos abajo o con kettlebell más pesada."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 1
   },
   {
    "id": "leg_press",
@@ -467,7 +473,9 @@
      "Más fácil: prensa a una altura de recorrido corto con peso ligero y pausa arriba.",
      "Más difícil: prensa a una pierna o con pausa de dos segundos en la parte baja."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 1
   },
   {
    "id": "lunge_db",
@@ -580,7 +588,9 @@
      "Más fácil: zancada estática con apoyo de una mano en una pared o barra.",
      "Más difícil: zancada hacia atrás con déficit sobre un disco o con mancuernas más pesadas."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 1
   },
   {
    "id": "split_squat_bulgarian",
@@ -693,7 +703,9 @@
      "Más fácil: sentadilla dividida con el pie de atrás en el suelo.",
      "Más difícil: búlgara con pausa abajo o con el pie delantero sobre un disco."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 1
   },
   {
    "id": "leg_extension",
@@ -792,7 +804,9 @@
      "Más fácil: extensión a una pierna con muy poco peso y pausa arriba.",
      "Más difícil: extensión con tres segundos de bajada y una pausa de dos segundos en la contracción."
     ]
-   }
+   },
+   "pattern": "ext_cuadriceps",
+   "rank": 1
   },
   {
    "id": "leg_curl",
@@ -896,7 +910,9 @@
      "Más fácil: curl femoral con fitball tumbado boca arriba.",
      "Más difícil: curl nórdico asistido con banda o curl femoral a una pierna."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 1
   },
   {
    "id": "deadlift",
@@ -1024,7 +1040,9 @@
      "Más fácil: peso muerto con kettlebell entre los pies o desde bloques.",
      "Más difícil: peso muerto con pausa justo bajo la rodilla o desde un déficit."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 1
   },
   {
    "id": "deadlift_romanian",
@@ -1134,7 +1152,9 @@
      "Más fácil: bisagra con palo de escoba apoyado en la espalda.",
      "Más difícil: rumano a una pierna con mancuerna o con pausa abajo."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 1
   },
   {
    "id": "hip_thrust",
@@ -1241,7 +1261,9 @@
      "Más fácil: puente de glúteos en el suelo sin peso.",
      "Más difícil: hip thrust a una pierna o con pausa de tres segundos arriba."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 1
   },
   {
    "id": "calf_raise_standing",
@@ -1340,7 +1362,9 @@
      "Más fácil: elevaciones de talones en el suelo con las dos piernas.",
      "Más difícil: elevación a una pierna con pausa arriba y bajada de cuatro segundos."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 1
   },
   {
    "id": "bench_press",
@@ -1452,7 +1476,9 @@
      "Más fácil: press en máquina o flexiones con las manos elevadas.",
      "Más difícil: press de banca con pausa de dos segundos sobre el pecho."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 1
   },
   {
    "id": "bench_press_incline_db",
@@ -1562,7 +1588,9 @@
      "Más fácil: press inclinado en máquina o con mancuernas ligeras y agarre neutro.",
      "Más difícil: inclinado con pausa abajo o alternando un brazo cada vez."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 1
   },
   {
    "id": "bench_press_db",
@@ -1672,7 +1700,9 @@
      "Más fácil: press con mancuernas en el suelo, que limita el recorrido.",
      "Más difícil: press con mancuernas con pausa abajo o con una sola mancuerna."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 1
   },
   {
    "id": "chest_fly_cable",
@@ -1776,7 +1806,9 @@
      "Más fácil: aperturas en máquina contractora con recorrido corto.",
      "Más difícil: aperturas a un brazo o con pausa de dos segundos en la contracción."
     ]
-   }
+   },
+   "pattern": "aperturas",
+   "rank": 1
   },
   {
    "id": "push_up",
@@ -1887,7 +1919,9 @@
      "Más fácil: flexiones con las manos en un banco o en la pared.",
      "Más difícil: flexiones con los pies elevados o con pausa abajo."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 1
   },
   {
    "id": "dips",
@@ -1997,7 +2031,9 @@
      "Más fácil: fondos asistidos con banda o en máquina.",
      "Más difícil: fondos lastrados con cinturón o con pausa abajo."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "overhead_press",
@@ -2109,7 +2145,9 @@
      "Más fácil: press con mancuernas sentado y respaldo, con agarre neutro.",
      "Más difícil: press militar con pausa en la frente o push press técnico."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 1
   },
   {
    "id": "shoulder_press_db",
@@ -2214,7 +2252,9 @@
      "Más fácil: press de hombro en máquina guiada.",
      "Más difícil: press de pie con mancuernas o a un brazo para trabajar el tronco."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 1
   },
   {
    "id": "lateral_raise",
@@ -2318,7 +2358,9 @@
      "Más fácil: elevación lateral con banda elástica o en polea con poco peso.",
      "Más difícil: elevación lateral con pausa arriba o en polea baja a un brazo."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 1
   },
   {
    "id": "face_pull",
@@ -2422,7 +2464,9 @@
      "Más fácil: face pull con banda elástica atada a la altura de la cara.",
      "Más difícil: face pull con pausa de dos segundos atrás o sentado en el suelo."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 1
   },
   {
    "id": "rear_delt_fly",
@@ -2526,7 +2570,9 @@
      "Más fácil: pájaros con el pecho apoyado en un banco inclinado.",
      "Más difícil: pájaros en polea cruzada o con pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 1
   },
   {
    "id": "pull_up",
@@ -2636,7 +2682,9 @@
      "Más fácil: dominada asistida con banda o con máquina de contrapeso.",
      "Más difícil: dominada lastrada o con pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 1
   },
   {
    "id": "lat_pulldown",
@@ -2746,7 +2794,9 @@
      "Más fácil: jalón con agarre neutro y peso ligero.",
      "Más difícil: jalón a un brazo o con pausa de dos segundos abajo."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 1
   },
   {
    "id": "barbell_row",
@@ -2860,7 +2910,9 @@
      "Más fácil: remo con mancuerna con apoyo en banco.",
      "Más difícil: remo Pendlay desde el suelo o con pausa arriba."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 1
   },
   {
    "id": "db_row",
@@ -2970,7 +3022,9 @@
      "Más fácil: remo en máquina con apoyo en el pecho.",
      "Más difícil: remo con mancuerna con pausa arriba o remo Kroc con más peso."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 1
   },
   {
    "id": "seated_cable_row",
@@ -3079,7 +3133,9 @@
      "Más fácil: remo con banda elástica sentado en el suelo con las piernas estiradas.",
      "Más difícil: remo en polea a un brazo o con pausa de dos segundos atrás."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 1
   },
   {
    "id": "shrug",
@@ -3178,7 +3234,9 @@
      "Más fácil: encogimientos con mancuernas ligeras y pausa de dos segundos.",
      "Más difícil: encogimientos con barra pesada o en máquina con pausa larga arriba."
     ]
-   }
+   },
+   "pattern": "trapecio",
+   "rank": 1
   },
   {
    "id": "biceps_curl_bar",
@@ -3278,7 +3336,9 @@
      "Más fácil: curl con mancuernas alternado sentado.",
      "Más difícil: curl con barra con tempo de cuatro segundos de bajada."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 1
   },
   {
    "id": "hammer_curl",
@@ -3377,7 +3437,9 @@
      "Más fácil: curl martillo con cuerda en polea baja.",
      "Más difícil: curl martillo con pausa a mitad del recorrido o sentado en banco inclinado."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 1
   },
   {
    "id": "triceps_pushdown",
@@ -3476,7 +3538,9 @@
      "Más fácil: extensión de tríceps con banda elástica.",
      "Más difícil: extensión en polea a un brazo o con pausa abajo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 1
   },
   {
    "id": "skull_crusher",
@@ -3576,7 +3640,9 @@
      "Más fácil: press francés con mancuernas y agarre neutro.",
      "Más difícil: press francés con pausa abajo o en banco declinado."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 1
   },
   {
    "id": "plank",
@@ -3681,7 +3747,9 @@
      "Más fácil: plancha con las rodillas apoyadas o con las manos en un banco.",
      "Más difícil: plancha levantando un brazo o una pierna de forma alterna."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 1
   },
   {
    "id": "crunch",
@@ -3780,7 +3848,9 @@
      "Más fácil: crunch con recorrido corto y brazos estirados hacia las rodillas.",
      "Más difícil: crunch con disco sobre el pecho o en polea."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 1
   },
   {
    "id": "hanging_leg_raise",
@@ -3885,7 +3955,9 @@
      "Más fácil: elevación de rodillas en silla romana o tumbado en el suelo.",
      "Más difícil: elevación de piernas rectas hasta tocar la barra."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "back_extension",
@@ -3994,7 +4066,9 @@
      "Más fácil: superman en el suelo o puente de glúteos.",
      "Más difícil: hiperextensión con disco en el pecho o a una pierna."
     ]
-   }
+   },
+   "pattern": "lumbar",
+   "rank": 1
   },
   {
    "id": "hip_adduction",
@@ -4093,7 +4167,9 @@
      "Más fácil: aductores con banda elástica o apretando un balón entre las rodillas.",
      "Más difícil: plancha de Copenhague en un banco."
     ]
-   }
+   },
+   "pattern": "aductor",
+   "rank": 1
   },
   {
    "id": "kettlebell_swing",
@@ -4203,7 +4279,9 @@
      "Más fácil: peso muerto con kettlebell entre los pies.",
      "Más difícil: swing a una mano o con una kettlebell más pesada."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 2
   },
   {
    "id": "farmer_walk",
@@ -4314,7 +4392,9 @@
      "Más fácil: paseo con kettlebells ligeras en distancia corta.",
      "Más difícil: paseo a una mano o con pesas más pesadas en distancias largas."
     ]
-   }
+   },
+   "pattern": "trapecio",
+   "rank": 2
   },
   {
    "id": "deadlift_romanian_db",
@@ -4429,7 +4509,9 @@
      "Más fácil: bisagra sin peso con las manos en la cadera.",
      "Más difícil: rumano a una pierna con mancuerna en la mano contraria."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 1
   },
   {
    "id": "walking_lunge",
@@ -4546,7 +4628,9 @@
      "Más fácil: zancadas caminando sin peso y con pasos cortos.",
      "Más difícil: zancadas caminando con mancuernas más pesadas o barra en la espalda."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "calf_raise_seated",
@@ -4645,7 +4729,9 @@
      "Más fácil: elevación sentado con una mancuerna sobre las rodillas.",
      "Más difícil: elevación sentado con pausa de tres segundos abajo."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 1
   },
   {
    "id": "bench_press_incline",
@@ -4756,7 +4842,9 @@
      "Más fácil: press inclinado en máquina guiada.",
      "Más difícil: press inclinado con pausa sobre el pecho."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "preacher_curl",
@@ -4861,7 +4949,9 @@
      "Más fácil: curl predicador en máquina con poco peso.",
      "Más difícil: curl predicador a un brazo con mancuerna y bajada de cuatro segundos."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "overhead_triceps_extension",
@@ -4966,7 +5056,9 @@
      "Más fácil: extensión sobre la cabeza con banda elástica.",
      "Más difícil: extensión con cuerda en polea alta a un brazo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 1
   },
   {
    "id": "cable_crunch",
@@ -5070,7 +5162,9 @@
      "Más fácil: crunch en el suelo sin peso.",
      "Más difícil: crunch en polea con pausa abajo o más peso."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 1
   },
   {
    "id": "arnold_press",
@@ -5180,7 +5274,9 @@
      "Más fácil: press de hombros sentado con agarre neutro.",
      "Más difícil: press Arnold de pie o con pausa arriba."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "good_morning",
@@ -5291,7 +5387,9 @@
      "Más fácil: bisagra con un palo o con barra vacía.",
      "Más difícil: buenos días con pausa abajo o con rodillas más rectas."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 2
   },
   {
    "id": "pullover_db",
@@ -5401,7 +5499,9 @@
      "Más fácil: pullover con cuerda en polea alta de pie.",
      "Más difícil: pullover con pausa en el estiramiento."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 3
   },
   {
    "id": "step_up",
@@ -5518,7 +5618,9 @@
      "Más fácil: subida a un escalón de 20 a 30 cm sin peso y con apoyo de una mano.",
      "Más difícil: subida a cajón alto con mancuernas o con pausa arriba."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 1
   },
   {
    "id": "glute_bridge",
@@ -5627,7 +5729,9 @@
      "Más fácil: puente con recorrido corto y pausa arriba.",
      "Más difícil: puente a una pierna o con barra sobre la cadera."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 1
   },
   {
    "id": "inverted_row",
@@ -5742,7 +5846,9 @@
      "Más fácil: remo invertido con el cuerpo más vertical o con rodillas dobladas.",
      "Más difícil: remo invertido con los pies elevados o con pausa arriba."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "upright_row",
@@ -5853,7 +5959,9 @@
      "Más fácil: remo al mentón en polea baja con cuerda.",
      "Más difícil: remo al mentón con mancuernas y pausa arriba."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 2
   },
   {
    "id": "triceps_kickback",
@@ -5958,7 +6066,9 @@
      "Más fácil: patada de tríceps en polea baja con agarre neutro.",
      "Más difícil: patada con pausa de dos segundos en la extensión completa."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "chin_up",
@@ -6073,7 +6183,9 @@
      "Más fácil: dominada supina asistida con banda o máquina de contrapeso.",
      "Más difícil: dominada supina lastrada o con pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 1
   },
   {
    "id": "bench_dip",
@@ -6184,7 +6296,9 @@
      "Más fácil: fondos en banco con las rodillas dobladas y los pies cerca.",
      "Más difícil: fondos en banco con los pies elevados en otro banco."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "bench_press_close_grip",
@@ -6295,7 +6409,9 @@
      "Más fácil: press cerrado en máquina o flexiones con manos juntas en un banco.",
      "Más difícil: press cerrado con pausa de dos segundos sobre el pecho."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "front_raise",
@@ -6404,7 +6520,9 @@
      "Más fácil: elevación frontal con un disco sujeto con ambas manos.",
      "Más difícil: elevación frontal en polea baja con pausa arriba."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 2
   },
   {
    "id": "ab_wheel_rollout",
@@ -6514,7 +6632,9 @@
      "Más fácil: rueda abdominal de rodillas contra una pared que limite el recorrido.",
      "Más difícil: rueda abdominal desde los pies con piernas estiradas."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "hack_squat",
@@ -6603,7 +6723,9 @@
      "Más fácil: prensa de piernas con los pies a media altura.",
      "Más difícil: hack con pausa de dos segundos abajo o con tempo de cuatro segundos en la bajada."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 1
   },
   {
    "id": "pendulum_squat",
@@ -6687,7 +6809,9 @@
      "Más fácil: sentadilla hack con rango parcial.",
      "Más difícil: péndulo con pausa abajo o con una repetición y media (bajar, subir a la mitad, volver a bajar y subir)."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "smith_squat",
@@ -6778,7 +6902,9 @@
      "Más fácil: sentadilla al cajón con peso corporal.",
      "Más difícil: sentadilla trasera con barra libre o Smith con pausa abajo."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "leg_press_single",
@@ -6862,7 +6988,9 @@
      "Más fácil: prensa a dos piernas con poco peso.",
      "Más difícil: prensa a una pierna con pausa de dos segundos abajo o sentadilla búlgara."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 3
   },
   {
    "id": "leg_press_high_feet",
@@ -6952,7 +7080,9 @@
      "Más fácil: puente de glúteo en el suelo.",
      "Más difícil: hip thrust con barra o prensa pies altos a una pierna."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 3
   },
   {
    "id": "leg_press_horizontal",
@@ -7036,7 +7166,9 @@
      "Más fácil: rango parcial con poco peso.",
      "Más difícil: prensa inclinada de 45 grados o prensa horizontal a una pierna."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "v_squat",
@@ -7120,7 +7252,9 @@
      "Más fácil: prensa horizontal sentado.",
      "Más difícil: sentadilla en V con pausa o con tempo lento en la bajada."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "belt_squat",
@@ -7204,7 +7338,9 @@
      "Más fácil: sentadilla goblet ligera.",
      "Más difícil: belt squat con pausa o caminando con la carga (marcha con cinturón)."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "leg_extension_single",
@@ -7283,7 +7419,9 @@
      "Más fácil: contracción isométrica de cuádriceps tumbado.",
      "Más difícil: extensión a una pierna con bajada de cuatro segundos."
     ]
-   }
+   },
+   "pattern": "ext_cuadriceps",
+   "rank": 2
   },
   {
    "id": "leg_curl_seated",
@@ -7367,7 +7505,9 @@
      "Más fácil: curl femoral con banda.",
      "Más difícil: curl sentado con bajada de cuatro segundos o curl nórdico."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 1
   },
   {
    "id": "leg_curl_lying",
@@ -7451,7 +7591,9 @@
      "Más fácil: curl con deslizadores apoyando la espalda.",
      "Más difícil: curl tumbado a una pierna o curl nórdico."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 1
   },
   {
    "id": "leg_curl_standing",
@@ -7530,7 +7672,9 @@
      "Más fácil: curl femoral con banda de pie.",
      "Más difícil: curl de pie con pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 2
   },
   {
    "id": "nordic_curl",
@@ -7614,7 +7758,9 @@
      "Más fácil: nórdico asistido con banda o con rango parcial.",
      "Más difícil: nórdico completo subiendo sin ayuda de las manos."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 2
   },
   {
    "id": "hip_abduction",
@@ -7694,7 +7840,9 @@
      "Más fácil: almeja con banda tumbado de lado.",
      "Más difícil: abductores con pausa de dos segundos abierto o abducción en polea de pie."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "hip_adduction_cable",
@@ -7774,7 +7922,9 @@
      "Más fácil: aducción tumbado de lado sin peso.",
      "Más difícil: plancha Copenhague."
     ]
-   }
+   },
+   "pattern": "aductor",
+   "rank": 2
   },
   {
    "id": "glute_kickback_machine",
@@ -7858,7 +8008,9 @@
      "Más fácil: patada de burro en el suelo.",
      "Más difícil: patada en polea con pausa arriba."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "glute_kickback_cable",
@@ -7942,7 +8094,9 @@
      "Más fácil: patada de burro sin peso.",
      "Más difícil: patada en polea con pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "hip_thrust_machine",
@@ -8026,7 +8180,9 @@
      "Más fácil: puente de glúteo con los hombros en el suelo y sin carga.",
      "Más difícil: hip thrust con barra o máquina a una pierna."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 1
   },
   {
    "id": "hip_thrust_smith",
@@ -8111,7 +8267,9 @@
      "Más fácil: hip thrust en máquina.",
      "Más difícil: hip thrust con barra libre o con pausa de tres segundos arriba."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "glute_bridge_single",
@@ -8136,7 +8294,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -8195,7 +8353,9 @@
      "Más fácil: puente de glúteo a dos piernas.",
      "Más difícil: hip thrust a una pierna con la espalda en un banco."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "cable_pull_through",
@@ -8284,7 +8444,9 @@
      "Más fácil: bisagra de cadera con una pica en la espalda.",
      "Más difícil: peso muerto rumano con mancuernas o swing con kettlebell."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 2
   },
   {
    "id": "reverse_hyper",
@@ -8373,7 +8535,9 @@
      "Más fácil: hiperextensión inversa en banco sin carga.",
      "Más difícil: añadir peso al péndulo con pausa arriba."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 3
   },
   {
    "id": "back_extension_45",
@@ -8462,7 +8626,9 @@
      "Más fácil: extensión a 45 grados con rango corto y brazos cruzados.",
      "Más difícil: extensión con disco al pecho o a una sola pierna."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "sumo_deadlift",
@@ -8558,7 +8724,9 @@
      "Más fácil: sentadilla sumo con mancuerna.",
      "Más difícil: sumo con pausa justo debajo de las rodillas."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 2
   },
   {
    "id": "trap_bar_deadlift",
@@ -8653,7 +8821,9 @@
      "Más fácil: peso muerto con barra hexagonal desde asas altas.",
      "Más difícil: barra hexagonal con déficit o con pausa."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "stiff_leg_deadlift",
@@ -8742,7 +8912,9 @@
      "Más fácil: peso muerto rumano con mancuernas y rango corto.",
      "Más difícil: piernas rígidas desde un disco (déficit) con tempo lento."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 2
   },
   {
    "id": "single_leg_rdl_db",
@@ -8827,7 +8999,9 @@
      "Más fácil: rumano a una pierna apoyando la mano libre en la pared.",
      "Más difícil: con kettlebell pesada o con pausa de dos segundos abajo."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 3
   },
   {
    "id": "sumo_squat_db",
@@ -8917,7 +9091,9 @@
      "Más fácil: sentadilla sumo sin peso.",
      "Más difícil: sentadilla sumo con los pies sobre dos bancos y mancuerna pesada."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "reverse_lunge",
@@ -8942,7 +9118,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 10,
@@ -9001,7 +9177,9 @@
      "Más fácil: zancada atrás sin peso agarrándote a un apoyo.",
      "Más difícil: zancada atrás desde un escalón (déficit)."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 1
   },
   {
    "id": "lateral_lunge",
@@ -9091,7 +9269,9 @@
      "Más fácil: zancada lateral sin peso con rango corto.",
      "Más difícil: sentadilla cosaca."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "curtsy_lunge",
@@ -9180,7 +9360,9 @@
      "Más fácil: zancada cruzada sin peso con apoyo en la pared.",
      "Más difícil: zancada cruzada con mancuerna en goblet y pausa abajo."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "box_squat",
@@ -9266,7 +9448,9 @@
      "Más fácil: sentarse y levantarse de un banco sin peso.",
      "Más difícil: sentadilla al cajón bajo con pausa de tres segundos."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "pause_squat",
@@ -9352,7 +9536,9 @@
      "Más fácil: sentadilla goblet con pausa.",
      "Más difícil: sentadilla con pausa de cinco segundos o con dos pausas por repetición."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "zercher_squat",
@@ -9443,7 +9629,9 @@
      "Más fácil: sentadilla goblet con mancuerna pegada al pecho.",
      "Más difícil: Zercher con pausa abajo o arrancando desde soportes bajos."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 3
   },
   {
    "id": "bodyweight_squat",
@@ -9468,7 +9656,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -9527,7 +9715,9 @@
      "Más fácil: sentarse y levantarse de una silla.",
      "Más difícil: sentadilla con salto o sentadilla goblet."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 1
   },
   {
    "id": "jump_squat",
@@ -9617,7 +9807,9 @@
      "Más fácil: sentadilla rápida subiendo a puntillas sin saltar.",
      "Más difícil: salto con mancuernas ligeras o salto al cajón."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 3
   },
   {
    "id": "pistol_squat",
@@ -9701,7 +9893,9 @@
      "Más fácil: pistol a un banco o agarrado a un poste.",
      "Más difícil: pistol con una mancuerna en goblet."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 3
   },
   {
    "id": "wall_sit",
@@ -9726,7 +9920,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 30,
@@ -9785,7 +9979,9 @@
      "Más fácil: sentadilla en pared con las rodillas a 45 grados.",
      "Más difícil: sentadilla en pared a una pierna o con un disco sobre los muslos."
     ]
-   }
+   },
+   "pattern": "ext_cuadriceps",
+   "rank": 3
   },
   {
    "id": "sissy_squat",
@@ -9864,7 +10060,9 @@
      "Más fácil: sissy con rango parcial y apoyo firme.",
      "Más difícil: sissy con un disco contra el pecho."
     ]
-   }
+   },
+   "pattern": "ext_cuadriceps",
+   "rank": 2
   },
   {
    "id": "calf_raise_leg_press",
@@ -9944,7 +10142,9 @@
      "Más fácil: elevación de talones sin peso en un escalón.",
      "Más difícil: gemelos en prensa a una pierna."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 2
   },
   {
    "id": "calf_raise_machine",
@@ -10023,7 +10223,9 @@
      "Más fácil: elevación de talones sin peso.",
      "Más difícil: gemelos de pie a una pierna en la máquina."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 2
   },
   {
    "id": "calf_raise_smith",
@@ -10102,7 +10304,9 @@
      "Más fácil: gemelos de pie sin peso.",
      "Más difícil: gemelos en Smith a una pierna."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 2
   },
   {
    "id": "calf_raise_single_db",
@@ -10181,7 +10385,9 @@
      "Más fácil: elevación de talón a una pierna sin peso.",
      "Más difícil: bajada excéntrica de gemelo con mancuerna pesada."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 2
   },
   {
    "id": "tibialis_raise",
@@ -10201,7 +10407,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -10260,7 +10466,9 @@
      "Más fácil: elevar las puntas sentado en una silla.",
      "Más difícil: tibial con banda o con una pesa sobre los pies."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 3
   },
   {
    "id": "chest_press_machine",
@@ -10349,7 +10557,9 @@
      "Más fácil: flexiones inclinadas.",
      "Más difícil: press de banca con mancuernas."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 1
   },
   {
    "id": "incline_chest_press_machine",
@@ -10438,7 +10648,9 @@
      "Más fácil: flexiones con manos elevadas en un banco.",
      "Más difícil: press inclinado con mancuernas."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "decline_chest_press_machine",
@@ -10522,7 +10734,9 @@
      "Más fácil: press de pecho en máquina plano con poco peso.",
      "Más difícil: fondos en paralelas inclinados."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "pec_deck",
@@ -10606,7 +10820,9 @@
      "Más fácil: aperturas con banda elástica anclada detrás.",
      "Más difícil: cruce de poleas de pie con pausa al juntar."
     ]
-   }
+   },
+   "pattern": "aperturas",
+   "rank": 1
   },
   {
    "id": "smith_bench_press",
@@ -10697,7 +10913,9 @@
      "Más fácil: press de pecho en máquina.",
      "Más difícil: press de banca con barra libre."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "smith_incline_press",
@@ -10787,7 +11005,9 @@
      "Más fácil: press inclinado en máquina.",
      "Más difícil: press inclinado con barra libre o mancuernas."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "decline_bench_press",
@@ -10872,7 +11092,9 @@
      "Más fácil: press declinado en máquina.",
      "Más difícil: press declinado con pausa en el pecho."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "decline_press_db",
@@ -10957,7 +11179,9 @@
      "Más fácil: press plano con mancuernas.",
      "Más difícil: press declinado con mancuernas a un brazo."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "chest_fly_db",
@@ -11042,7 +11266,9 @@
      "Más fácil: aperturas de pie con una banda elástica pasada por la espalda.",
      "Más difícil: aperturas con pausa abajo."
     ]
-   }
+   },
+   "pattern": "aperturas",
+   "rank": 1
   },
   {
    "id": "incline_fly_db",
@@ -11127,7 +11353,9 @@
      "Más fácil: cruce de poleas de abajo arriba.",
      "Más difícil: aperturas inclinadas con pausa en el estiramiento."
     ]
-   }
+   },
+   "pattern": "aperturas",
+   "rank": 2
   },
   {
    "id": "cable_crossover_low",
@@ -11211,7 +11439,9 @@
      "Más fácil: aperturas con banda de abajo arriba.",
      "Más difícil: cruce bajo a un brazo."
     ]
-   }
+   },
+   "pattern": "aperturas",
+   "rank": 2
   },
   {
    "id": "cable_crossover_high",
@@ -11295,7 +11525,9 @@
      "Más fácil: aperturas con banda de arriba abajo.",
      "Más difícil: cruce alto a un brazo con pausa."
     ]
-   }
+   },
+   "pattern": "aperturas",
+   "rank": 2
   },
   {
    "id": "cable_press_single",
@@ -11384,7 +11616,9 @@
      "Más fácil: press con banda a un brazo.",
      "Más difícil: press a un brazo en postura de rodillas."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "squeeze_press_db",
@@ -11469,7 +11703,9 @@
      "Más fácil: squeeze press en el suelo, que limita el recorrido.",
      "Más difícil: squeeze press inclinado con pausa."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "incline_push_up",
@@ -11494,7 +11730,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -11553,7 +11789,9 @@
      "Más fácil: flexión contra la pared.",
      "Más difícil: flexión en el suelo."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "decline_push_up",
@@ -11643,7 +11881,9 @@
      "Más fácil: flexión en el suelo.",
      "Más difícil: flexión declinada con chaleco lastrado."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "knee_push_up",
@@ -11668,7 +11908,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -11728,7 +11968,9 @@
      "Más fácil: flexión de pie con las manos en la pared y los pies cerca de ella.",
      "Más difícil: flexión inclinada con manos en un banco bajo."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "diamond_push_up",
@@ -11814,7 +12056,9 @@
      "Más fácil: diamante de rodillas.",
      "Más difícil: diamante con pies elevados."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "dips_chest",
@@ -11903,7 +12147,9 @@
      "Más fácil: fondos asistidos en máquina.",
      "Más difícil: fondos con lastre."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "assisted_dip",
@@ -11987,7 +12233,9 @@
      "Más fácil: fondos en banco con rodillas dobladas.",
      "Más difícil: fondos en paralelas sin ayuda."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "assisted_pull_up",
@@ -12072,7 +12320,9 @@
      "Más fácil: jalón al pecho en polea con agarre igual.",
      "Más difícil: dominadas negativas de cinco segundos o dominadas completas."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 1
   },
   {
    "id": "lat_pulldown_close",
@@ -12156,7 +12406,9 @@
      "Más fácil: jalón con banda elástica anclada arriba.",
      "Más difícil: dominadas con agarre neutro en barra paralela."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "lat_pulldown_wide",
@@ -12245,7 +12497,9 @@
      "Más fácil: jalón con agarre neutro.",
      "Más difícil: dominadas agarre ancho."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "lat_pulldown_underhand",
@@ -12330,7 +12584,9 @@
      "Más fácil: jalón supino con menos peso y pausa abajo.",
      "Más difícil: dominadas supinas."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "lat_pulldown_single",
@@ -12414,7 +12670,9 @@
      "Más fácil: jalón a un brazo con banda.",
      "Más difícil: dominada a un brazo asistida."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "straight_arm_pulldown",
@@ -12498,7 +12756,9 @@
      "Más fácil: pullover con banda.",
      "Más difícil: pullover en polea con pausa abajo."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 3
   },
   {
    "id": "machine_row",
@@ -12587,7 +12847,9 @@
      "Más fácil: remo sentado con banda elástica en los pies.",
      "Más difícil: remo en máquina a un brazo con pausa atrás."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 1
   },
   {
    "id": "hammer_row_high",
@@ -12676,7 +12938,9 @@
      "Más fácil: separación de banda.",
      "Más difícil: remo alto a un brazo."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "t_bar_row",
@@ -12770,7 +13034,9 @@
      "Más fácil: remo en máquina con pecho apoyado.",
      "Más difícil: remo en T con pausa en el pecho."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "chest_supported_row_db",
@@ -12860,7 +13126,9 @@
      "Más fácil: remo con banda sentado.",
      "Más difícil: remo foca con barra."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "pendlay_row",
@@ -12949,7 +13217,9 @@
      "Más fácil: remo con barra inclinado a 45 grados.",
      "Más difícil: Pendlay con pausa en el pecho."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "seal_row",
@@ -13039,7 +13309,9 @@
      "Más fácil: remo con mancuernas en banco inclinado.",
      "Más difícil: remo foca con pausa arriba."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "cable_row_single",
@@ -13123,7 +13395,9 @@
      "Más fácil: remo a un brazo con banda anclada a una puerta.",
      "Más difícil: remo a un brazo en polea con pausa de dos segundos y bajada de cuatro."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "cable_row_wide",
@@ -13212,7 +13486,9 @@
      "Más fácil: separación de banda a la altura del pecho.",
      "Más difícil: remo ancho con pausa de tres segundos con la barra en el pecho."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "pull_over_machine",
@@ -13296,7 +13572,9 @@
      "Más fácil: pullover en polea con brazos rectos.",
      "Más difícil: pullover en máquina con pausa en el estiramiento."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 3
   },
   {
    "id": "rack_pull",
@@ -13391,7 +13669,9 @@
      "Más fácil: peso muerto rumano con mancuernas.",
      "Más difícil: rack pull desde debajo de la rodilla con pausa en el bloqueo."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 2
   },
   {
    "id": "shrug_db",
@@ -13411,7 +13691,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 10,
@@ -13470,7 +13750,9 @@
      "Más fácil: encogimientos sin peso con pausa.",
      "Más difícil: encogimientos con mancuernas pesadas y pausa de tres segundos arriba."
     ]
-   }
+   },
+   "pattern": "trapecio",
+   "rank": 1
   },
   {
    "id": "shrug_machine",
@@ -13549,7 +13831,9 @@
      "Más fácil: encogimientos con mancuernas ligeras.",
      "Más difícil: encogimientos en máquina con pausa y bajada lenta de cuatro segundos."
     ]
-   }
+   },
+   "pattern": "trapecio",
+   "rank": 2
   },
   {
    "id": "superman",
@@ -13574,7 +13858,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -13633,7 +13917,9 @@
      "Más fácil: superman alterno (brazo y pierna contrarios).",
      "Más difícil: superman con pausa de cinco segundos o con pesas ligeras en las manos."
     ]
-   }
+   },
+   "pattern": "lumbar",
+   "rank": 2
   },
   {
    "id": "bird_dog",
@@ -13663,7 +13949,7 @@
      "pct": 20
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -13722,7 +14008,9 @@
      "Más fácil: elevar solo una pierna o solo un brazo.",
      "Más difícil: bird dog tocando codo y rodilla bajo el cuerpo entre repeticiones."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "dead_hang",
@@ -13801,7 +14089,9 @@
      "Más fácil: colgarse con los pies apoyados en un banco.",
      "Más difícil: colgarse con un solo brazo o con lastre."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "scapular_pull_up",
@@ -13885,7 +14175,9 @@
      "Más fácil: retracción escapular en máquina de jalón.",
      "Más difícil: retracción escapular con pausa de tres segundos o con lastre."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "shoulder_press_machine",
@@ -13969,7 +14261,9 @@
      "Más fácil: press con banda sentado.",
      "Más difícil: press de hombros con mancuernas sentado."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 1
   },
   {
    "id": "smith_shoulder_press",
@@ -14054,7 +14348,9 @@
      "Más fácil: press de hombros en máquina.",
      "Más difícil: press militar de pie con barra libre."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "seated_db_press",
@@ -14139,7 +14435,9 @@
      "Más fácil: press en máquina sentado con respaldo vertical.",
      "Más difícil: press Arnold sentado con giro de palmas."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "push_press",
@@ -14230,7 +14528,9 @@
      "Más fácil: press militar estricto con mancuernas.",
      "Más difícil: push jerk recibiendo la barra con flexión de rodillas."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 3
   },
   {
    "id": "landmine_press",
@@ -14319,7 +14619,9 @@
      "Más fácil: press landmine a dos manos.",
      "Más difícil: press landmine de rodillas o con giro."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "lateral_raise_cable",
@@ -14398,7 +14700,9 @@
      "Más fácil: elevación lateral con banda pisada bajo el pie.",
      "Más difícil: elevación en polea con pausa de dos segundos y bajada de cuatro."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 1
   },
   {
    "id": "lateral_raise_machine",
@@ -14477,7 +14781,9 @@
      "Más fácil: elevaciones laterales con mancuernas de 2 kilos sentado.",
      "Más difícil: elevación lateral en máquina con repeticiones parciales al final de la serie."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 1
   },
   {
    "id": "rear_delt_machine",
@@ -14561,7 +14867,9 @@
      "Más fácil: separación de banda elástica con brazos rectos.",
      "Más difícil: pájaros con mancuernas tumbado boca abajo en banco inclinado."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 1
   },
   {
    "id": "rear_delt_cable",
@@ -14645,7 +14953,9 @@
      "Más fácil: pájaros en polea a un brazo con poco peso.",
      "Más difícil: pájaros en poleas cruzadas con pausa de dos segundos en cruz."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 2
   },
   {
    "id": "front_raise_cable",
@@ -14724,7 +15034,9 @@
      "Más fácil: elevación frontal con banda pisada bajo los pies.",
      "Más difícil: elevación frontal en polea a un brazo con pausa arriba."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 2
   },
   {
    "id": "front_raise_plate",
@@ -14803,7 +15115,9 @@
      "Más fácil: elevación frontal con disco de 2,5 kilos sentado.",
      "Más difícil: elevación con disco haciendo el giro de volante arriba."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 3
   },
   {
    "id": "upright_row_cable",
@@ -14887,7 +15201,9 @@
      "Más fácil: elevación lateral en polea a un brazo.",
      "Más difícil: remo al mentón con barra Z y agarre ancho."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 2
   },
   {
    "id": "cuban_press",
@@ -14971,7 +15287,9 @@
      "Más fácil: rotación externa en polea con el codo pegado.",
      "Más difícil: press cubano con pausa de dos segundos en el cactus."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 3
   },
   {
    "id": "external_rotation_cable",
@@ -15050,7 +15368,9 @@
      "Más fácil: rotación externa con banda ligera anclada a una puerta.",
      "Más difícil: rotación externa en polea con el brazo elevado a 90 grados."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "band_pull_apart",
@@ -15060,7 +15380,7 @@
    "type": "aislado",
    "logType": "reps",
    "equipment": [
-    "peso_corporal"
+    "banda"
    ],
    "difficulty": 2,
    "muscles": [
@@ -15075,7 +15395,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -15134,7 +15454,9 @@
      "Más fácil: banda más ligera y agarre más ancho.",
      "Más difícil: separación con pausa de tres segundos o en diagonal alternando brazo arriba y abajo."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 2
   },
   {
    "id": "pike_push_up",
@@ -15219,7 +15541,9 @@
      "Más fácil: pike con las rodillas apoyadas en el suelo.",
      "Más difícil: pike con los pies elevados en un banco."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "handstand_push_up",
@@ -15305,7 +15629,9 @@
      "Más fácil: flexión pike con los pies elevados en un cajón alto.",
      "Más difícil: flexión en pino con déficit sobre paralelas bajas."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 3
   },
   {
    "id": "biceps_curl_db",
@@ -15325,7 +15651,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 10,
@@ -15385,7 +15711,9 @@
      "Más fácil: curl con banda de pie.",
      "Más difícil: curl inclinado con mancuernas o curl con bajada de cinco segundos."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 1
   },
   {
    "id": "incline_curl_db",
@@ -15466,7 +15794,9 @@
      "Más fácil: curl alterno sentado en banco vertical.",
      "Más difícil: curl inclinado con pausa de dos segundos abajo."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "concentration_curl",
@@ -15545,7 +15875,9 @@
      "Más fácil: curl concentrado con banda pisada bajo el pie.",
      "Más difícil: curl concentrado con bajada de cinco segundos."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "ez_bar_curl",
@@ -15624,7 +15956,9 @@
      "Más fácil: curl con barra Z en banco Scott.",
      "Más difícil: curl con barra Z con bajada de cuatro segundos."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "cable_curl",
@@ -15703,7 +16037,9 @@
      "Más fácil: curl en polea a un brazo con estribo.",
      "Más difícil: curl en polea con 21 repeticiones parciales."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 1
   },
   {
    "id": "bayesian_curl",
@@ -15782,7 +16118,9 @@
      "Más fácil: curl en polea de frente a un brazo.",
      "Más difícil: curl bayesiano con pausa en estiramiento."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "machine_curl",
@@ -15861,7 +16199,9 @@
      "Más fácil: curl en máquina con la mitad del peso y bajada lenta.",
      "Más difícil: curl en máquina a un brazo con repeticiones parciales al final."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "spider_curl",
@@ -15941,7 +16281,9 @@
      "Más fácil: curl araña con mancuernas ligeras alternando brazos.",
      "Más difícil: curl araña con barra Z y pausa arriba."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "reverse_curl",
@@ -16021,7 +16363,9 @@
      "Más fácil: curl invertido con mancuernas ligeras.",
      "Más difícil: curl invertido en banco Scott."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "cable_hammer_curl",
@@ -16100,7 +16444,9 @@
      "Más fácil: curl martillo con mancuernas ligeras sentado.",
      "Más difícil: curl martillo con cuerda y pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "zottman_curl",
@@ -16179,7 +16525,9 @@
      "Más fácil: curl martillo con mancuernas.",
      "Más difícil: curl Zottman con bajada de seis segundos."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "wrist_curl",
@@ -16258,7 +16606,9 @@
      "Más fácil: flexión de muñeca con banda elástica.",
      "Más difícil: curl de muñeca con barra detrás de la espalda."
     ]
-   }
+   },
+   "pattern": "antebrazo",
+   "rank": 1
   },
   {
    "id": "triceps_pushdown_rope",
@@ -16337,7 +16687,9 @@
      "Más fácil: extensión con banda elástica anclada arriba.",
      "Más difícil: extensión con cuerda con pausa de dos segundos abajo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "triceps_pushdown_single",
@@ -16416,7 +16768,9 @@
      "Más fácil: patada de tríceps con banda.",
      "Más difícil: extensión a un brazo con agarre supino y pausa abajo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "overhead_cable_extension",
@@ -16496,7 +16850,9 @@
      "Más fácil: extensión de tríceps con cuerda hacia abajo.",
      "Más difícil: extensión sobre la cabeza a un brazo con estribo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "triceps_extension_machine",
@@ -16575,7 +16931,9 @@
      "Más fácil: extensión de tríceps con cuerda.",
      "Más difícil: extensión en máquina a un brazo con pausa."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "dip_machine",
@@ -16659,7 +17017,9 @@
      "Más fácil: fondos en banco con los pies en el suelo.",
      "Más difícil: fondos en paralelas con peso corporal."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "jm_press",
@@ -16744,7 +17104,9 @@
      "Más fácil: press de banca cerrado.",
      "Más difícil: press JM con pausa abajo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 3
   },
   {
    "id": "skull_crusher_db",
@@ -16824,7 +17186,9 @@
      "Más fácil: extensión de tríceps con cuerda en polea.",
      "Más difícil: press francés con mancuernas en banco declinado."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "side_plank",
@@ -16908,7 +17272,9 @@
      "Más fácil: plancha lateral con las rodillas apoyadas.",
      "Más difícil: plancha lateral con elevación de la pierna de arriba."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 1
   },
   {
    "id": "dead_bug",
@@ -16928,7 +17294,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -16987,7 +17353,9 @@
      "Más fácil: dead bug solo moviendo las piernas con talones al suelo.",
      "Más difícil: dead bug con mancuerna ligera en las manos."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 1
   },
   {
    "id": "hollow_hold",
@@ -17066,7 +17434,9 @@
      "Más fácil: hollow con rodillas dobladas y brazos junto al cuerpo.",
      "Más difícil: hollow rocks, balanceándote en la posición."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "russian_twist",
@@ -17145,7 +17515,9 @@
      "Más fácil: giro ruso con los pies apoyados y sin peso.",
      "Más difícil: giro ruso con pies elevados y disco."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "bicycle_crunch",
@@ -17165,7 +17537,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -17224,7 +17596,9 @@
      "Más fácil: crunch con giro alterno y pies en el suelo.",
      "Más difícil: crunch bicicleta con pausa de dos segundos en cada lado."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "reverse_crunch",
@@ -17244,7 +17618,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -17303,7 +17677,9 @@
      "Más fácil: elevación de pelvis con pies en el suelo.",
      "Más difícil: crunch inverso en banco declinado."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "leg_raise_lying",
@@ -17323,7 +17699,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -17382,7 +17758,9 @@
      "Más fácil: elevación de piernas con rodillas dobladas.",
      "Más difícil: elevación de piernas colgado en barra."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "knee_raise_captain",
@@ -17461,7 +17839,9 @@
      "Más fácil: elevación de rodillas sentado en un banco.",
      "Más difícil: elevación de piernas estiradas en silla romana."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "ab_crunch_machine",
@@ -17540,7 +17920,9 @@
      "Más fácil: crunch en el suelo con los pies apoyados.",
      "Más difícil: crunch en polea alta de rodillas."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "pallof_press",
@@ -17619,7 +18001,9 @@
      "Más fácil: press Pallof con banda elástica.",
      "Más difícil: press Pallof de rodillas en una pierna."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "cable_woodchop",
@@ -17703,7 +18087,9 @@
      "Más fácil: leñador con banda elástica.",
      "Más difícil: leñador en polea con pausa en el centro."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "mountain_climber",
@@ -17733,7 +18119,7 @@
      "pct": 20
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 30,
@@ -17792,7 +18178,9 @@
      "Más fácil: escaladores con manos en banco.",
      "Más difícil: escaladores cruzados hacia el codo contrario."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "v_up",
@@ -17871,7 +18259,9 @@
      "Más fácil: V-up con rodillas dobladas.",
      "Más difícil: V-up con pausa arriba."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "suitcase_carry",
@@ -17955,7 +18345,9 @@
      "Más fácil: paseo del granjero con un peso en cada mano.",
      "Más difícil: paseo de maleta con el peso en rack, a la altura del hombro."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "burpee",
@@ -18046,7 +18438,9 @@
      "Más fácil: burpee sin salto ni flexión, caminando los pies atrás.",
      "Más difícil: burpee con salto de rodillas al pecho."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 3
   },
   {
    "id": "thruster_db",
@@ -18136,7 +18530,9 @@
      "Más fácil: sentadilla goblet seguida de press por separado.",
      "Más difícil: thruster con barra."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "clean_and_press_kb",
@@ -18226,7 +18622,9 @@
      "Más fácil: press de hombro con kettlebell desde el rack.",
      "Más difícil: cargada y press con dos kettlebells."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "goblet_lunge_kb",
@@ -18310,7 +18708,9 @@
      "Más fácil: zancada atrás sin peso.",
      "Más difícil: zancada goblet con déficit."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "turkish_get_up",
@@ -18399,7 +18799,9 @@
      "Más fácil: levantamiento turco hasta sentarse con un zapato en la mano.",
      "Más difícil: levantamiento turco completo con kettlebell pesada."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 3
   },
   {
    "id": "sled_push",
@@ -18489,7 +18891,9 @@
      "Más fácil: empuje de trineo vacío caminando.",
      "Más difícil: empuje de trineo cargado en sprints de 10 metros."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 3
   },
   {
    "id": "treadmill_walk",
@@ -18580,7 +18984,9 @@
      "Más fácil: caminata a velocidad baja y sin inclinación.",
      "Más difícil: caminata en pendiente al 12 % a paso vivo."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 1
   },
   {
    "id": "treadmill_run",
@@ -18671,7 +19077,9 @@
      "Más fácil: alternar un minuto de trote con dos de caminata.",
      "Más difícil: intervalos de 30 segundos rápidos y 60 suaves."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "stationary_bike",
@@ -18756,7 +19164,9 @@
      "Más fácil: pedaleo suave 20 minutos.",
      "Más difícil: intervalos de 30 segundos con resistencia alta."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 1
   },
   {
    "id": "elliptical",
@@ -18841,7 +19251,9 @@
      "Más fácil: elíptica a resistencia baja 15 minutos.",
      "Más difícil: intervalos con resistencia alta."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 1
   },
   {
    "id": "rowing_machine",
@@ -18931,7 +19343,9 @@
      "Más fácil: remo suave a ritmo bajo 10 minutos.",
      "Más difícil: intervalos de 250 metros rápidos."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 1
   },
   {
    "id": "stair_climber",
@@ -19021,7 +19435,9 @@
      "Más fácil: escaladora a baja velocidad 10 minutos.",
      "Más difícil: escaladora saltando un escalón."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "jump_rope",
@@ -19107,7 +19523,9 @@
      "Más fácil: saltos suaves sin cuerda simulando el giro de muñecas.",
      "Más difícil: dobles saltos, la cuerda pasa dos veces por salto."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 1
   },
   {
    "id": "jumping_jacks",
@@ -19192,7 +19610,9 @@
      "Más fácil: jumping jacks sin salto.",
      "Más difícil: jumping jacks con sentadilla."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "assault_bike",
@@ -19277,7 +19697,9 @@
      "Más fácil: 20 minutos a ritmo conversacional.",
      "Más difícil: 10 intervalos de 20 segundos a tope con 40 de pedaleo suave."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "pec_deck_rear_grip",
@@ -19366,7 +19788,9 @@
      "Más fácil: aperturas con banda elástica sentada.",
      "Más difícil: contractora con pausa de dos segundos en el centro."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "chest_press_unilateral_machine",
@@ -19455,7 +19879,9 @@
      "Más fácil: press en máquina con ambos brazos.",
      "Más difícil: press unilateral en polea de pie."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "cable_press_standing",
@@ -19544,7 +19970,9 @@
      "Más fácil: press con banda anclada detrás de ti.",
      "Más difícil: press de pie a un brazo en polea."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "cable_fly_single",
@@ -19633,7 +20061,9 @@
      "Más fácil: apertura con banda a un brazo.",
      "Más difícil: apertura a un brazo con pausa de dos segundos en el estiramiento."
     ]
-   }
+   },
+   "pattern": "aperturas",
+   "rank": 2
   },
   {
    "id": "floor_press_db",
@@ -19722,7 +20152,9 @@
      "Más fácil: press en el suelo a un brazo con mancuerna ligera.",
      "Más difícil: press en el suelo con pausa de tres segundos abajo."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "floor_press_barbell",
@@ -19811,7 +20243,9 @@
      "Más fácil: press en el suelo con mancuernas.",
      "Más difícil: press en el suelo con barra y pausa larga."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "wide_grip_bench",
@@ -19901,7 +20335,9 @@
      "Más fácil: press de banca con agarre medio.",
      "Más difícil: press de banca agarre ancho con pausa abajo."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "incline_pushup",
@@ -19932,7 +20368,7 @@
      "pct": 20
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -19991,7 +20427,9 @@
      "Más fácil: flexión de pie apoyando las manos en la pared.",
      "Más difícil: flexión en el suelo apoyando las rodillas o completa."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "decline_pushup",
@@ -20081,7 +20519,9 @@
      "Más fácil: flexión normal en el suelo.",
      "Más difícil: flexión declinada con pausa abajo o con chaleco lastrado."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "wide_pushup",
@@ -20170,7 +20610,9 @@
      "Más fácil: flexión abierta con las rodillas apoyadas en una esterilla.",
      "Más difícil: flexión arquero, cargando un brazo cada vez."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "archer_pushup",
@@ -20259,7 +20701,9 @@
      "Más fácil: flexión arquero inclinada sobre un banco.",
      "Más difícil: flexión a un brazo con pies separados."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 3
   },
   {
    "id": "band_chest_press",
@@ -20289,7 +20733,7 @@
      "pct": 20
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -20348,7 +20792,9 @@
      "Más fácil: banda ligera con agarre largo.",
      "Más difícil: banda gruesa o press a un brazo."
     ]
-   }
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   },
   {
    "id": "band_fly",
@@ -20378,7 +20824,7 @@
      "pct": 20
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -20437,7 +20883,9 @@
      "Más fácil: banda ligera y menos distancia al anclaje.",
      "Más difícil: aperturas con banda a un brazo con pausa."
     ]
-   }
+   },
+   "pattern": "aperturas",
+   "rank": 2
   },
   {
    "id": "lat_pulldown_neutral",
@@ -20526,7 +20974,9 @@
      "Más fácil: jalón con banda neutra.",
      "Más difícil: dominadas con agarre neutro."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "seated_row_machine_wide",
@@ -20615,7 +21065,9 @@
      "Más fácil: remo abierto con banda anclada en una puerta.",
      "Más difícil: remo abierto a un brazo con pausa de dos segundos atrás."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "low_row_machine",
@@ -20704,7 +21156,9 @@
      "Más fácil: remo sentado con banda elástica alrededor de los pies.",
      "Más difícil: remo bajo a un brazo con bajada de cuatro segundos."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "tbar_row_chest",
@@ -20793,7 +21247,9 @@
      "Más fácil: remo sentado en máquina con apoyo de pecho.",
      "Más difícil: remo en T con apoyo y pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "assisted_pullup_machine",
@@ -20803,7 +21259,7 @@
    "type": "compuesto",
    "logType": "reps",
    "equipment": [
-    "barra_fija"
+    "maquina"
    ],
    "difficulty": 2,
    "muscles": [
@@ -20882,7 +21338,9 @@
      "Más fácil: jalón al pecho con agarre igual al de la máquina.",
      "Más difícil: dominadas negativas de cinco segundos en barra."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "face_pull_rope",
@@ -20971,7 +21429,9 @@
      "Más fácil: face pull con banda elástica anclada a una puerta.",
      "Más difícil: face pull con pausa de dos segundos en la posición de doble bíceps."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 2
   },
   {
    "id": "cable_pullover_rope",
@@ -21060,7 +21520,9 @@
      "Más fácil: pullover con banda anclada en lo alto de una puerta.",
      "Más difícil: pullover en polea con pausa de dos segundos junto a los muslos."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 3
   },
   {
    "id": "renegade_row",
@@ -21150,7 +21612,9 @@
      "Más fácil: remo renegado con rodillas apoyadas.",
      "Más difícil: remo renegado con flexión entre repeticiones."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 3
   },
   {
    "id": "kroc_row",
@@ -21240,7 +21704,9 @@
      "Más fácil: remo con mancuerna estricto apoyado en banco.",
      "Más difícil: kroc row con series de 25 repeticiones."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "pendlay_row_v2",
@@ -21330,7 +21796,9 @@
      "Más fácil: remo con barra inclinado y agarre supino sin parar en el suelo.",
      "Más difícil: Pendlay supino con pausa arriba."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 3
   },
   {
    "id": "meadows_row",
@@ -21420,7 +21888,9 @@
      "Más fácil: remo con mancuerna a un brazo.",
      "Más difícil: remo Meadows con pausa arriba."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "wide_pullup",
@@ -21509,7 +21979,9 @@
      "Más fácil: dominadas abiertas con banda.",
      "Más difícil: dominadas abiertas lastradas."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "neutral_pullup",
@@ -21598,7 +22070,9 @@
      "Más fácil: dominadas neutras con banda o en máquina asistida.",
      "Más difícil: dominadas neutras lastradas."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "negative_pullup",
@@ -21687,7 +22161,9 @@
      "Más fácil: dominada asistida en máquina.",
      "Más difícil: negativas de diez segundos."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "scapular_pullup",
@@ -21776,7 +22252,9 @@
      "Más fácil: activación escapular con los pies en el suelo.",
      "Más difícil: dominada escapular con pausa de cinco segundos."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "australian_row_feet_up",
@@ -21865,7 +22343,9 @@
      "Más fácil: remo invertido con los talones en el suelo y las rodillas dobladas.",
      "Más difícil: remo invertido con pies elevados y chaleco lastrado."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "band_row",
@@ -21895,7 +22375,7 @@
      "pct": 20
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -21954,7 +22434,9 @@
      "Más fácil: remo con la banda más fina y sentado en una silla.",
      "Más difícil: remo con banda a un brazo con pausa atrás."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "band_pulldown",
@@ -21984,7 +22466,7 @@
      "pct": 20
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -22043,7 +22525,9 @@
      "Más fácil: jalón con banda ligera sentado en una silla.",
      "Más difícil: jalón con banda gruesa a un brazo."
     ]
-   }
+   },
+   "pattern": "tiron_v",
+   "rank": 2
   },
   {
    "id": "kb_row",
@@ -22132,7 +22616,9 @@
      "Más fácil: remo con kettlebell ligera apoyando rodilla y mano.",
      "Más difícil: remo con kettlebell en postura de paso sin apoyo."
     ]
-   }
+   },
+   "pattern": "tiron_h",
+   "rank": 2
   },
   {
    "id": "shoulder_press_machine_neutral",
@@ -22216,7 +22702,9 @@
      "Más fácil: press de hombros sentado con mancuernas ligeras.",
      "Más difícil: press neutro en máquina a un brazo."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "cable_rear_fly",
@@ -22300,7 +22788,9 @@
      "Más fácil: pájaro inclinado con mancuernas de 2 kilos.",
      "Más difícil: pájaro en poleas bajas con la frente apoyada y pausa en T."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 2
   },
   {
    "id": "cable_internal_rotation",
@@ -22384,7 +22874,9 @@
      "Más fácil: rotación interna con banda ligera atada a un pomo.",
      "Más difícil: rotación interna en polea con el brazo abierto a 90 grados."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "single_arm_db_press",
@@ -22468,7 +22960,9 @@
      "Más fácil: press de hombros sentado a un brazo con respaldo.",
      "Más difícil: press a un brazo arrodillado en una pierna."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "lean_away_lateral",
@@ -22552,7 +23046,9 @@
      "Más fácil: elevación lateral normal sentado.",
      "Más difícil: elevación inclinada con pausa arriba."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 2
   },
   {
    "id": "rear_delt_fly_db",
@@ -22577,7 +23073,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 10,
@@ -22636,7 +23132,9 @@
      "Más fácil: pájaros sentado con el pecho sobre los muslos.",
      "Más difícil: pájaros tumbado en banco inclinado con pausa."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 2
   },
   {
    "id": "y_raise_incline",
@@ -22721,7 +23219,9 @@
      "Más fácil: elevación en Y sin peso.",
      "Más difícil: elevación en Y con pausa de tres segundos."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 3
   },
   {
    "id": "behind_neck_press",
@@ -22805,7 +23305,9 @@
      "Más fácil: press militar frontal.",
      "Más difícil: press tras nuca con pausa."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 3
   },
   {
    "id": "pike_pushup",
@@ -22889,7 +23391,9 @@
      "Más fácil: pica sobre un banco, con las manos elevadas.",
      "Más difícil: pica con los pies en un cajón de 60 cm."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "wall_walk",
@@ -22974,7 +23478,9 @@
      "Más fácil: subir los pies a la pared solo hasta 45 grados.",
      "Más difícil: caminata en pared con un toque de hombro arriba."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 3
   },
   {
    "id": "band_lateral_raise",
@@ -22999,7 +23505,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -23058,7 +23564,9 @@
      "Más fácil: banda fina y pisada con un solo pie.",
      "Más difícil: banda cruzada con pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 2
   },
   {
    "id": "band_external_rotation",
@@ -23083,7 +23591,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -23142,7 +23650,9 @@
      "Más fácil: rotación externa tumbado de lado sin peso.",
      "Más difícil: rotación externa con banda y brazo elevado a 90 grados."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "kb_press",
@@ -23226,7 +23736,9 @@
      "Más fácil: press con kettlebell arrodillado en una pierna.",
      "Más difícil: press con kettlebell boca abajo (bottom up)."
     ]
-   }
+   },
+   "pattern": "empuje_v",
+   "rank": 2
   },
   {
    "id": "kb_halo",
@@ -23310,7 +23822,9 @@
      "Más fácil: halo con disco de 2,5 kilos.",
      "Más difícil: halo arrodillado con pausa detrás de la cabeza."
     ]
-   }
+   },
+   "pattern": "lateral",
+   "rank": 3
   },
   {
    "id": "curl_machine",
@@ -23389,7 +23903,9 @@
      "Más fácil: curl en máquina con un brazo y poco peso.",
      "Más difícil: curl en máquina con bajadas de cinco segundos."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "cable_curl_bar",
@@ -23468,7 +23984,9 @@
      "Más fácil: curl en polea con barra a la anchura de los hombros.",
      "Más difícil: curl en polea con barra ancha y pausa arriba."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "cable_curl_rope",
@@ -23547,7 +24065,9 @@
      "Más fácil: curl martillo recto con cuerda.",
      "Más difícil: curl cruzado con cuerda y pausa arriba en cada lado."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "cable_curl_single",
@@ -23626,7 +24146,9 @@
      "Más fácil: curl con banda a un brazo.",
      "Más difícil: curl a un brazo en polea con pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "cross_body_hammer",
@@ -23705,7 +24227,9 @@
      "Más fácil: curl martillo recto sentado.",
      "Más difícil: curl martillo cruzado con bajada de cuatro segundos."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "spider_curl_db",
@@ -23784,7 +24308,9 @@
      "Más fácil: curl araña con los dos brazos y poco peso.",
      "Más difícil: curl araña a un brazo con pausa de tres segundos."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 2
   },
   {
    "id": "drag_curl",
@@ -23863,7 +24389,9 @@
      "Más fácil: curl arrastrado con barra Z ligera.",
      "Más difícil: curl arrastrado con pausa arriba."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 3
   },
   {
    "id": "band_curl",
@@ -23883,7 +24411,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -23942,7 +24470,9 @@
      "Más fácil: banda ligera con los pies juntos.",
      "Más difícil: banda gruesa con pausa arriba."
     ]
-   }
+   },
+   "pattern": "biceps",
+   "rank": 1
   },
   {
    "id": "pushdown_vbar",
@@ -24021,7 +24551,9 @@
      "Más fácil: extensión con banda anclada en lo alto de una puerta.",
      "Más difícil: extensión con barra en V y series descendentes."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "pushdown_single",
@@ -24100,7 +24632,9 @@
      "Más fácil: extensión a un brazo con banda.",
      "Más difícil: extensión cruzada a un brazo con pausa abajo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "reverse_grip_pushdown",
@@ -24179,7 +24713,9 @@
      "Más fácil: jalón supino a un brazo con estribo.",
      "Más difícil: jalón supino con barra recta y pausa abajo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "tate_press",
@@ -24258,7 +24794,9 @@
      "Más fácil: press Tate con una sola mancuerna.",
      "Más difícil: press Tate con pausa sobre el pecho."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 3
   },
   {
    "id": "skull_crusher_ez",
@@ -24337,7 +24875,9 @@
      "Más fácil: press francés con mancuernas ligeras.",
      "Más difícil: rompecráneos con barra Z en banco declinado."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 2
   },
   {
    "id": "band_pushdown",
@@ -24357,7 +24897,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -24416,7 +24956,9 @@
      "Más fácil: banda fina con agarre largo.",
      "Más difícil: banda gruesa con pausa abajo."
     ]
-   }
+   },
+   "pattern": "triceps",
+   "rank": 1
   },
   {
    "id": "wrist_curl_db",
@@ -24495,7 +25037,9 @@
      "Más fácil: curl de muñeca sin rodar los dedos.",
      "Más difícil: curl de muñeca con rodado y pausa arriba."
     ]
-   }
+   },
+   "pattern": "antebrazo",
+   "rank": 2
   },
   {
    "id": "reverse_wrist_curl",
@@ -24574,7 +25118,9 @@
      "Más fácil: extensión de muñeca con banda.",
      "Más difícil: extensión de muñeca con bajada de cinco segundos."
     ]
-   }
+   },
+   "pattern": "antebrazo",
+   "rank": 2
   },
   {
    "id": "wrist_roller",
@@ -24653,7 +25199,9 @@
      "Más fácil: rodillo con disco de 2,5 kilos y brazos bajos.",
      "Más difícil: rodillo con más peso y brazos a la altura de los hombros."
     ]
-   }
+   },
+   "pattern": "antebrazo",
+   "rank": 2
   },
   {
    "id": "plate_pinch",
@@ -24732,7 +25280,9 @@
      "Más fácil: pinza con un solo disco.",
      "Más difícil: pinza con discos más anchos caminando."
     ]
-   }
+   },
+   "pattern": "antebrazo",
+   "rank": 2
   },
   {
    "id": "leg_press_narrow",
@@ -24816,7 +25366,9 @@
      "Más fácil: prensa con pies a la anchura de la cadera.",
      "Más difícil: prensa estrecha a una pierna."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "smith_split_squat",
@@ -24900,7 +25452,9 @@
      "Más fácil: zancada estática sin peso.",
      "Más difícil: sentadilla búlgara en multipower."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "vsquat_machine",
@@ -24984,7 +25538,9 @@
      "Más fácil: sentadilla en máquina V con poco peso.",
      "Más difícil: sentadilla en V con pausa abajo."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "goblet_squat_heels",
@@ -25009,7 +25565,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 10,
@@ -25068,7 +25624,9 @@
      "Más fácil: sentadilla goblet sin cuña a un banco.",
      "Más difícil: sentadilla goblet con talones elevados y pausa abajo."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "reverse_lunge_db",
@@ -25152,7 +25710,9 @@
      "Más fácil: zancada atrás inclinada sin pesas, con una mano en una pared.",
      "Más difícil: zancada atrás inclinada con una mancuerna contralateral y pie delantero elevado."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "lateral_lunge_db",
@@ -25236,7 +25796,9 @@
      "Más fácil: zancada lateral sin peso.",
      "Más difícil: zancada lateral con mancuerna al pecho y pausa."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "step_up_high",
@@ -25261,7 +25823,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 10,
@@ -25320,7 +25882,9 @@
      "Más fácil: subida a un escalón bajo sin peso.",
      "Más difícil: subida alta con barra."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "front_squat_v2",
@@ -25404,7 +25968,9 @@
      "Más fácil: sentadilla goblet con kettlebell.",
      "Más difícil: sentadilla frontal cruzada con pausa abajo."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "barbell_lunge",
@@ -25488,7 +26054,9 @@
      "Más fácil: zancada estática con mancuernas.",
      "Más difícil: zancada estática con barra y pausa de dos segundos abajo."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "cossack_squat",
@@ -25572,7 +26140,9 @@
      "Más fácil: sentadilla cosaca agarrado a un poste.",
      "Más difícil: sentadilla cosaca con kettlebell."
     ]
-   }
+   },
+   "pattern": "unilateral",
+   "rank": 2
   },
   {
    "id": "band_squat",
@@ -25597,7 +26167,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -25656,7 +26226,9 @@
      "Más fácil: sentadilla sin banda.",
      "Más difícil: sentadilla con banda gruesa y pausa."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "kb_goblet_squat",
@@ -25681,7 +26253,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 10,
@@ -25740,7 +26312,9 @@
      "Más fácil: sentadilla goblet a un banco.",
      "Más difícil: sentadilla goblet con pausa de tres segundos."
     ]
-   }
+   },
+   "pattern": "sentadilla",
+   "rank": 2
   },
   {
    "id": "standing_leg_curl",
@@ -25824,7 +26398,9 @@
      "Más fácil: curl femoral de pie con tobillera lastrada.",
      "Más difícil: subir con las dos piernas y bajar solo con una."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 2
   },
   {
    "id": "ghr_machine",
@@ -25908,7 +26484,9 @@
      "Más fácil: GHR con banda elástica atada al frente que ayuda a subir.",
      "Más difícil: GHR sujetando un disco contra el pecho."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 3
   },
   {
    "id": "slider_leg_curl",
@@ -25992,7 +26570,9 @@
      "Más fácil: solo la fase de estirar con ambas piernas.",
      "Más difícil: curl con deslizadores a una pierna."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 2
   },
   {
    "id": "ball_leg_curl",
@@ -26076,7 +26656,9 @@
      "Más fácil: puente isométrico con los talones sobre la fitball, sin rodar.",
      "Más difícil: curl en fitball a una pierna."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 2
   },
   {
    "id": "band_leg_curl",
@@ -26101,7 +26683,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -26160,7 +26742,9 @@
      "Más fácil: curl con banda de pie a una pierna.",
      "Más difícil: curl con banda gruesa y pausa de dos segundos arriba."
     ]
-   }
+   },
+   "pattern": "curl_femoral",
+   "rank": 2
   },
   {
    "id": "kb_rdl",
@@ -26244,7 +26828,9 @@
      "Más fácil: bisagra con un palo apoyado en la espalda, sin peso.",
      "Más difícil: peso muerto rumano a una pierna con kettlebell."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 2
   },
   {
    "id": "hip_abduction_machine_lean",
@@ -26328,7 +26914,9 @@
      "Más fácil: abducción erguida con poco peso.",
      "Más difícil: abducción inclinada con pausa de tres segundos."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 3
   },
   {
    "id": "cable_hip_abduction",
@@ -26412,7 +27000,9 @@
      "Más fácil: abducción con banda en los tobillos de pie.",
      "Más difícil: abducción en polea con pausa de dos segundos fuera."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "db_hip_thrust",
@@ -26496,7 +27086,9 @@
      "Más fácil: puente de glúteo con mancuerna en el suelo.",
      "Más difícil: hip thrust con mancuerna a una pierna."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "single_leg_hip_thrust",
@@ -26580,7 +27172,9 @@
      "Más fácil: puente de glúteo a una pierna en el suelo.",
      "Más difícil: hip thrust a una pierna con mancuerna."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "b_stance_hip_thrust",
@@ -26664,7 +27258,9 @@
      "Más fácil: puente de glúteo en postura B en el suelo.",
      "Más difícil: hip thrust a una pierna con barra."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "frog_pump",
@@ -26689,7 +27285,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -26748,7 +27344,9 @@
      "Más fácil: puente de rana con poco recorrido.",
      "Más difícil: puente de rana con mancuerna."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "fire_hydrant",
@@ -26773,7 +27371,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -26832,7 +27430,9 @@
      "Más fácil: hidrante con menor altura.",
      "Más difícil: hidrante con banda y pierna estirada arriba."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 3
   },
   {
    "id": "donkey_kick",
@@ -26857,7 +27457,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -26916,7 +27516,9 @@
      "Más fácil: patada de burro sin elevar del todo.",
      "Más difícil: patada de burro con banda o tobillera."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 3
   },
   {
    "id": "clamshell",
@@ -26941,7 +27543,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -27000,7 +27602,9 @@
      "Más fácil: almeja con poco recorrido.",
      "Más difícil: almeja con banda y pies elevados."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 3
   },
   {
    "id": "band_lateral_walk",
@@ -27025,7 +27629,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 30,
@@ -27084,7 +27688,9 @@
      "Más fácil: banda ligera sobre las rodillas y postura alta.",
      "Más difícil: banda en los pies en media sentadilla profunda."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "band_glute_bridge",
@@ -27109,7 +27715,7 @@
      "pct": 40
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -27168,7 +27774,9 @@
      "Más fácil: puente de glúteo sin banda.",
      "Más difícil: puente con banda y pausa de cinco segundos."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 2
   },
   {
    "id": "kb_swing_v2",
@@ -27253,7 +27861,9 @@
      "Más fácil: swing ruso a dos manos hasta la altura del pecho.",
      "Más difícil: swing a una mano cambiando de mano en el punto alto."
     ]
-   }
+   },
+   "pattern": "bisagra",
+   "rank": 2
   },
   {
    "id": "copenhagen_plank",
@@ -27332,7 +27942,9 @@
      "Más fácil: Copenhague corta con la rodilla en el banco.",
      "Más difícil: Copenhague larga con elevaciones de la pierna de abajo."
     ]
-   }
+   },
+   "pattern": "aductor",
+   "rank": 2
   },
   {
    "id": "side_lying_adduction",
@@ -27352,7 +27964,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -27411,7 +28023,9 @@
      "Más fácil: aducción isométrica apretando un cojín entre las rodillas.",
      "Más difícil: aducción con tobillera lastrada."
     ]
-   }
+   },
+   "pattern": "aductor",
+   "rank": 2
   },
   {
    "id": "donkey_calf_raise",
@@ -27490,7 +28104,9 @@
      "Más fácil: elevación de talones de pie sin peso.",
      "Más difícil: tipo burro con pausa de tres segundos abajo."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 2
   },
   {
    "id": "calf_raise_bodyweight",
@@ -27510,7 +28126,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 12,
@@ -27569,7 +28185,9 @@
      "Más fácil: elevación de talones en el suelo plano.",
      "Más difícil: elevación de talones a una pierna en escalón."
     ]
-   }
+   },
+   "pattern": "gemelo",
+   "rank": 1
   },
   {
    "id": "rotary_torso_machine",
@@ -27648,7 +28266,9 @@
      "Más fácil: rotación con poco peso y rango corto.",
      "Más difícil: rotación con pausa al final del giro."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "cable_woodchop_high",
@@ -27727,7 +28347,9 @@
      "Más fácil: leñador arrodillado con poco peso.",
      "Más difícil: leñador explosivo con balón medicinal."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "cable_woodchop_low",
@@ -27806,7 +28428,9 @@
      "Más fácil: leñador bajo con banda ligera.",
      "Más difícil: leñador bajo con pausa arriba."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "hanging_knee_raise",
@@ -27885,7 +28509,9 @@
      "Más fácil: elevación de rodillas en silla romana.",
      "Más difícil: elevación de piernas estiradas colgado."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 1
   },
   {
    "id": "toes_to_bar",
@@ -27964,7 +28590,9 @@
      "Más fácil: rodillas a los codos colgado.",
      "Más difícil: pies a la barra estrictos con pausa arriba."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "l_sit",
@@ -28044,7 +28672,9 @@
      "Más fácil: tuck sit con las rodillas al pecho.",
      "Más difícil: L-sit en el suelo durante 30 segundos."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "plank_shoulder_tap",
@@ -28124,7 +28754,9 @@
      "Más fácil: toques de hombro con las rodillas apoyadas.",
      "Más difícil: toques de hombro con los pies juntos."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "stability_ball_crunch",
@@ -28203,7 +28835,9 @@
      "Más fácil: crunch en el suelo.",
      "Más difícil: crunch en fitball con disco."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "ball_pike",
@@ -28283,7 +28917,9 @@
      "Más fácil: encogimiento de rodillas sobre fitball.",
      "Más difícil: pica en fitball a una pierna."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "band_pallof",
@@ -28362,7 +28998,9 @@
      "Más fácil: Pallof arrodillado con banda ligera.",
      "Más difícil: Pallof con elevación de brazos sobre la cabeza."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 2
   },
   {
    "id": "back_extension_machine",
@@ -28446,7 +29084,9 @@
      "Más fácil: extensión con poco peso y rango corto.",
      "Más difícil: extensión con pausa de dos segundos atrás."
     ]
-   }
+   },
+   "pattern": "lumbar",
+   "rank": 2
   },
   {
    "id": "hyperextension_45",
@@ -28530,7 +29170,9 @@
      "Más fácil: hiperextensión con rango corto.",
      "Más difícil: hiperextensión con disco."
     ]
-   }
+   },
+   "pattern": "lumbar",
+   "rank": 2
   },
   {
    "id": "reverse_hyper_floor",
@@ -28614,7 +29256,9 @@
      "Más fácil: hiperextensión inversa con rodillas dobladas.",
      "Más difícil: hiperextensión inversa con tobilleras."
     ]
-   }
+   },
+   "pattern": "gluteo",
+   "rank": 3
   },
   {
    "id": "cable_shrug",
@@ -28693,7 +29337,9 @@
      "Más fácil: encogimientos en polea con estribos y poco peso.",
      "Más difícil: encogimientos en polea con pausa de tres segundos."
     ]
-   }
+   },
+   "pattern": "trapecio",
+   "rank": 2
   },
   {
    "id": "trap_bar_shrug",
@@ -28772,7 +29418,9 @@
      "Más fácil: encogimientos con mancuernas a los lados.",
      "Más difícil: encogimientos con barra hexagonal y pausa de tres segundos."
     ]
-   }
+   },
+   "pattern": "trapecio",
+   "rank": 2
   },
   {
    "id": "power_clean",
@@ -28868,7 +29516,9 @@
      "Más fácil: cargada colgante desde medio muslo con barra vacía.",
      "Más difícil: cargada completa con recepción en sentadilla profunda."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "hang_clean",
@@ -28963,7 +29613,9 @@
      "Más fácil: cargada colgante desde medio muslo con pica.",
      "Más difícil: cargada colgante desde debajo de las rodillas."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "thruster",
@@ -29058,7 +29710,9 @@
      "Más fácil: thruster con barra vacía.",
      "Más difícil: thruster con barra desde una cargada."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "db_snatch",
@@ -29153,7 +29807,9 @@
      "Más fácil: arrancada con mancuerna desde colgante.",
      "Más difícil: arrancada alternando brazos."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "man_maker",
@@ -29248,7 +29904,9 @@
      "Más fácil: man maker sin flexión ni press.",
      "Más difícil: man maker con thruster en lugar de press."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 3
   },
   {
    "id": "bear_crawl",
@@ -29337,7 +29995,9 @@
      "Más fácil: mantener la posición de oso sin gatear.",
      "Más difícil: gateo de oso hacia atrás o lateral."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "kb_clean",
@@ -29427,7 +30087,9 @@
      "Más fácil: cargada colgante con kettlebell ligera.",
      "Más difícil: cargada doble con dos kettlebells."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "kb_snatch",
@@ -29517,7 +30179,9 @@
      "Más fácil: arrancada desde colgante.",
      "Más difícil: arrancada con cambio de mano."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "kb_goblet_carry",
@@ -29606,7 +30270,9 @@
      "Más fácil: paseo goblet con poco peso.",
      "Más difícil: paseo goblet con kettlebell pesada."
     ]
-   }
+   },
+   "pattern": "core",
+   "rank": 3
   },
   {
    "id": "battle_ropes",
@@ -29695,7 +30361,9 @@
      "Más fácil: ondas alternas cortas de 15 segundos.",
      "Más difícil: ondas dobles con saltos."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 3
   },
   {
    "id": "sled_pull",
@@ -29784,7 +30452,9 @@
      "Más fácil: trineo ligero caminando hacia atrás.",
      "Más difícil: trineo cargado con arnés en sprint."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 3
   },
   {
    "id": "med_ball_slam",
@@ -29873,7 +30543,9 @@
      "Más fácil: lanzamiento con balón de 4 kilos.",
      "Más difícil: lanzamiento lateral rotacional."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "wall_ball",
@@ -29963,7 +30635,9 @@
      "Más fácil: wall ball con balón de 4 kilos.",
      "Más difícil: wall ball a una diana más alta."
     ]
-   }
+   },
+   "pattern": "potencia",
+   "rank": 2
   },
   {
    "id": "treadmill_incline_walk",
@@ -30049,7 +30723,9 @@
      "Más fácil: cinta al 5 % de inclinación.",
      "Más difícil: cinta al 15 % con intervalos de velocidad."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "recumbent_bike",
@@ -30129,7 +30805,9 @@
      "Más fácil: pedaleo suave de 15 minutos.",
      "Más difícil: bloques de un minuto con resistencia alta y dos minutos suaves."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "spin_bike",
@@ -30214,7 +30892,9 @@
      "Más fácil: pedaleo suave sentado.",
      "Más difícil: intervalos con subidas de pie."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "ski_erg",
@@ -30299,7 +30979,9 @@
      "Más fácil: SkiErg suave de 5 minutos.",
      "Más difícil: intervalos de 30 segundos intensos."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "high_knees",
@@ -30385,7 +31067,9 @@
      "Más fácil: marcha con rodillas altas sin saltar.",
      "Más difícil: rodillas altas en sprint de 15 segundos."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "shadow_boxing",
@@ -30470,7 +31154,9 @@
      "Más fácil: asaltos de un minuto a ritmo suave.",
      "Más difícil: asaltos de tres minutos con desplazamientos rápidos."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "outdoor_walk",
@@ -30555,7 +31241,9 @@
      "Más fácil: paseos de 15 minutos en llano.",
      "Más difícil: caminata rápida con cuestas o marcha nórdica."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 1
   },
   {
    "id": "outdoor_run",
@@ -30641,7 +31329,9 @@
      "Más fácil: correr un minuto y caminar dos.",
      "Más difícil: intervalos de series rápidas."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 2
   },
   {
    "id": "swimming",
@@ -30726,7 +31416,9 @@
      "Más fácil: largos de patada con tabla.",
      "Más difícil: series de 100 metros de crol a ritmo alto."
     ]
-   }
+   },
+   "pattern": "cardio",
+   "rank": 3
   },
   {
    "id": "band_terminal_knee_ext",
@@ -30805,7 +31497,9 @@
      "Más fácil: isometría de cuádriceps con una toalla bajo la rodilla.",
      "Más difícil: extensión terminal a una pierna sobre un cojín inestable."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "band_ankle_dorsiflexion",
@@ -30884,7 +31578,9 @@
      "Más fácil: dorsiflexión sin banda.",
      "Más difícil: elevación de puntas de pie contra la pared."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "band_ankle_eversion",
@@ -30963,7 +31659,9 @@
      "Más fácil: eversión sin banda.",
      "Más difícil: eversión con banda gruesa y pausa."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "band_wrist_extension",
@@ -31042,7 +31740,9 @@
      "Más fácil: extensión sin resistencia.",
      "Más difícil: extensión con banda más gruesa."
     ]
-   }
+   },
+   "pattern": "antebrazo",
+   "rank": 3
   },
   {
    "id": "band_shoulder_w",
@@ -31121,7 +31821,9 @@
      "Más fácil: W sin banda frente a un espejo.",
      "Más difícil: W con banda más gruesa y pausa de tres segundos."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 3
   },
   {
    "id": "quad_set",
@@ -31200,7 +31902,9 @@
      "Más fácil: contracción de tres segundos.",
      "Más difícil: elevación de pierna recta."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "straight_leg_raise",
@@ -31279,7 +31983,9 @@
      "Más fácil: contracción de cuádriceps con toalla bajo la rodilla.",
      "Más difícil: elevación de pierna recta con tobillera de un kilo."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "heel_slide",
@@ -31358,7 +32064,9 @@
      "Más fácil: deslizamiento de talón con rango corto.",
      "Más difícil: deslizamiento de talón sentado con ayuda de una toalla."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "chin_tuck",
@@ -31437,7 +32145,9 @@
      "Más fácil: retracción tumbado boca arriba.",
      "Más difícil: retracción con la cabeza despegada del suelo."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "cat_cow",
@@ -31457,7 +32167,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 30,
@@ -31516,7 +32226,9 @@
      "Más fácil: gato-camello sentado.",
      "Más difícil: gato-camello con pausa en cada postura."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "pelvic_tilt",
@@ -31536,7 +32248,7 @@
      "pct": 100
     }
    ],
-   "level": "intermedio",
+   "level": "principiante",
    "defaults": {
     "sets": 3,
     "reps": 30,
@@ -31595,7 +32307,9 @@
      "Más fácil: báscula con poco recorrido.",
      "Más difícil: báscula con elevación de una pierna."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "wall_slide",
@@ -31674,7 +32388,9 @@
      "Más fácil: deslizamiento con rango corto.",
      "Más difícil: deslizamiento con banda en las muñecas."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "prone_y_t",
@@ -31753,7 +32469,9 @@
      "Más fácil: solo la T con los codos doblados.",
      "Más difícil: Y-T en banco inclinado con discos de medio kilo."
     ]
-   }
+   },
+   "pattern": "deltoide_post",
+   "rank": 3
   },
   {
    "id": "single_leg_balance",
@@ -31832,7 +32550,9 @@
      "Más fácil: equilibrio con la punta del otro pie apoyada.",
      "Más difícil: equilibrio sobre un cojín con los ojos cerrados."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "spanish_squat",
@@ -31911,7 +32631,9 @@
      "Más fácil: sentadilla española con poca flexión.",
      "Más difícil: sentadilla española con mancuerna al pecho."
     ]
-   }
+   },
+   "pattern": "ext_cuadriceps",
+   "rank": 2
   },
   {
    "id": "eccentric_calf_drop",
@@ -31990,7 +32712,9 @@
      "Más fácil: bajada excéntrica en el suelo plano.",
      "Más difícil: bajada excéntrica con mochila lastrada."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
   },
   {
    "id": "wrist_rotation_db",
@@ -32069,7 +32793,9 @@
      "Más fácil: giros con una mancuerna sujeta por el centro.",
      "Más difícil: giros con martillo agarrado por el extremo."
     ]
-   }
+   },
+   "pattern": "antebrazo",
+   "rank": 3
   },
   {
    "id": "side_lying_ext_rotation",
@@ -32148,7 +32874,950 @@
      "Más fácil: rotación tumbado de lado solo con el peso del brazo.",
      "Más difícil: rotación con mancuerna y pausa de tres segundos arriba."
     ]
-   }
+   },
+   "pattern": "rehab",
+   "rank": 2
+  },
+  {
+   "id": "band_hammer_curl",
+   "nameEs": "Curl martillo con banda",
+   "nameEn": "Band hammer curl",
+   "slug": "curl martillo con banda band hammer curl",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "biceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Curl martillo con banda: pisas el centro de la banda y subes las manos con agarre neutro, las palmas mirándose, para trabajar el braquial y el braquiorradial además del bíceps.",
+    "purpose": "Dar grosor al brazo y fuerza de agarre en casa, con un gesto amable para muñecas y codos.",
+    "steps": [
+     "Pisa el centro de la banda con los pies a la anchura de la cadera.",
+     "Agarra los extremos con las palmas mirándose y los pulgares hacia delante.",
+     "Pega los codos a los costados y saca el pecho.",
+     "Sube las manos hacia los hombros sin girar las muñecas.",
+     "Aprieta un segundo arriba con la banda en su punto más tenso.",
+     "Baja en tres tiempos hasta estirar los brazos del todo."
+    ],
+    "benefits": [
+     "Brazo más grueso por el braquial",
+     "Agarre más fuerte",
+     "Muñecas en posición neutra y cómoda"
+    ],
+    "mistakes": [
+     {
+      "title": "Codos que se adelantan",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Si los codos viajan al frente, el hombro roba el trabajo al brazo.",
+      "callout": "Codos pegados a la cintura todo el recorrido."
+     },
+     {
+      "title": "Girar las palmas al subir",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "Al rotar la mano se convierte en un curl normal y pierdes el braquial.",
+      "callout": "Pulgares hacia arriba de principio a fin."
+     },
+     {
+      "title": "Impulso con la espalda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Balancear el tronco mete la zona lumbar y quita tensión al brazo.",
+      "callout": "Glúteos apretados y tronco inmóvil."
+     }
+    ],
+    "breathing": "Suelta el aire mientras subes las manos con agarre neutro y tómalo de nuevo durante la bajada lenta.",
+    "suits": "Principiantes que entrenan en casa o de viaje y quieren brazos más fuertes sin mancuernas.",
+    "adjust": "Pisa la banda más cerca de los extremos o abre más los pies para subir la resistencia; agarra más arriba de la banda si la quieres más suave.",
+    "cautions": {
+     "codo": "Carga media en el codo: si notas molestia en la parte externa, acorta el recorrido arriba y usa una banda más fina durante unas semanas."
+    },
+    "variants": [
+     "Más fácil: un brazo cada vez con una banda ligera y pausa abajo.",
+     "Más difícil: curl martillo alterno con tres segundos de bajada y banda gruesa."
+    ],
+    "frames": []
+   },
+   "pattern": "biceps",
+   "rank": 2
+  },
+  {
+   "id": "band_reverse_curl",
+   "nameEs": "Curl inverso con banda",
+   "nameEn": "Band reverse curl",
+   "slug": "curl inverso con banda band reverse curl",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "biceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Curl inverso con banda: con las palmas hacia abajo subes la banda doblando los codos, un agarre prono que pone el foco en el braquiorradial y los extensores del antebrazo.",
+    "purpose": "Fortalecer el antebrazo y la parte externa del brazo para mejorar el agarre y equilibrar el codo.",
+    "steps": [
+     "Pisa la banda con los dos pies y agárrala con las palmas mirando hacia atrás.",
+     "Deja los brazos estirados delante de los muslos y los codos junto al cuerpo.",
+     "Mantén las muñecas rectas, alineadas con el antebrazo.",
+     "Dobla los codos subiendo los nudillos hacia los hombros.",
+     "Para cuando los antebrazos queden casi verticales.",
+     "Baja despacio sin dejar caer las muñecas."
+    ],
+    "benefits": [
+     "Antebrazos más fuertes",
+     "Mejor agarre para remos y dominadas",
+     "Equilibra los músculos del codo"
+    ],
+    "mistakes": [
+     {
+      "title": "Muñecas dobladas hacia abajo",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "Con la muñeca caída la carga se va a los tendones del dorso de la mano.",
+      "callout": "Nudillos alineados con el antebrazo."
+     },
+     {
+      "title": "Codos que se separan",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Abrir los codos cambia el ángulo y reduce el trabajo del antebrazo.",
+      "callout": "Codos quietos a los costados."
+     },
+     {
+      "title": "Banda demasiado dura",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "El agarre prono es más débil; con mucha tensión acabas tirando con la espalda.",
+      "callout": "Usa una banda más ligera que en el curl normal."
+     }
+    ],
+    "breathing": "Exhala al subir los nudillos y vuelve a inspirar con calma mientras la banda regresa abajo.",
+    "suits": "Quien busca un agarre más fuerte o tiene antebrazos rezagados respecto al bíceps.",
+    "adjust": "Un agarre un poco más ancho que la cadera facilita mantener la muñeca recta; acercar los pies al centro de la banda baja la tensión.",
+    "cautions": {
+     "codo": "Carga media en el codo: con epicondilitis empieza con muy poca tensión y detente si aparece dolor en la cara externa.",
+     "muneca": "Carga media en la muñeca: si duele el dorso, reduce el recorrido y mantén el puño cerrado sin flexionar la mano."
+    },
+    "variants": [
+     "Más fácil: curl inverso a un brazo con la banda pisada por un solo pie.",
+     "Más difícil: curl inverso con pausa de dos segundos a mitad de recorrido."
+    ],
+    "frames": []
+   },
+   "pattern": "biceps",
+   "rank": 2
+  },
+  {
+   "id": "band_concentration_curl",
+   "nameEs": "Curl concentrado con banda",
+   "nameEn": "Band concentration curl",
+   "slug": "curl concentrado con banda band concentration curl",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "biceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Curl concentrado con banda: sentado, con el codo apoyado en el interior del muslo y la banda bajo el pie, subes la mano hacia el hombro aislando el bíceps sin ninguna ayuda del cuerpo.",
+    "purpose": "Aislar el bíceps de un brazo cada vez y sentir bien la contracción, ideal para mejorar la conexión mente-músculo.",
+    "steps": [
+     "Siéntate en el borde de un banco o una silla con los pies bien separados.",
+     "Pisa un extremo de la banda con el pie del lado que vas a trabajar.",
+     "Apoya la parte de atrás del brazo contra el interior del muslo.",
+     "Empieza con el brazo estirado y la palma hacia arriba.",
+     "Sube la mano hacia el hombro sin mover el brazo del muslo.",
+     "Aprieta arriba y baja en tres tiempos hasta estirar del todo."
+    ],
+    "benefits": [
+     "Bíceps aislado al máximo",
+     "Cada brazo trabaja por igual",
+     "Se hace sentado en casa"
+    ],
+    "mistakes": [
+     {
+      "title": "Levantar el codo del muslo",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Al despegarlo, el hombro ayuda y el bíceps deja de trabajar solo.",
+      "callout": "Brazo pegado al muslo como si estuviera atornillado."
+     },
+     {
+      "title": "Encoger el hombro",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Subir el hombro hacia la oreja mete el trapecio en el movimiento.",
+      "callout": "Hombro bajo y relajado."
+     },
+     {
+      "title": "Recorrido a medias",
+      "highlight": [
+       "brazos"
+      ],
+      "why": "Sin estirar abajo pierdes la parte más útil del ejercicio.",
+      "callout": "Brazo casi recto en cada repetición."
+     }
+    ],
+    "breathing": "Expulsa el aire mientras la mano sube hacia el hombro y respira hondo cuando el brazo vuelve a estirarse.",
+    "suits": "Todos los niveles; muy útil para corregir diferencias de fuerza entre un brazo y otro.",
+    "adjust": "Cuanto más corta agarres la banda, más tensión; enrollarla una vuelta en la mano es una forma rápida de endurecer la serie.",
+    "cautions": {
+     "codo": "Carga media en el codo: no bloquees la articulación abajo de golpe y deja que la banda regrese controlada."
+    },
+    "variants": [
+     "Más fácil: banda fina y recorrido completo sin pausa, contando cada repetición.",
+     "Más difícil: curl concentrado con banda gruesa y tres segundos de contracción arriba."
+    ],
+    "frames": []
+   },
+   "pattern": "biceps",
+   "rank": 2
+  },
+  {
+   "id": "band_overhead_triceps_ext",
+   "nameEs": "Extensión de tríceps sobre la cabeza con banda",
+   "nameEn": "Band overhead triceps extension",
+   "slug": "extension de triceps sobre la cabeza con banda band overhead triceps extension",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "triceps",
+     "role": "primary",
+     "pct": 90
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 10
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Extensión de tríceps por encima de la cabeza con banda: la banda va del pie de atrás a las manos detrás de la nuca y estiras los codos hacia el techo, trabajando la porción larga del tríceps en estiramiento.",
+    "purpose": "Desarrollar el tríceps, en especial la porción larga, sin pesas y con poca carga para el codo.",
+    "steps": [
+     "Colócate en posición de zancada corta y pisa la banda con el pie de atrás.",
+     "Lleva la banda por detrás de la espalda y agarra los extremos con las dos manos sobre la nuca.",
+     "Apunta los codos al techo con los brazos junto a las orejas.",
+     "Estira los codos hasta que los brazos queden rectos sobre la cabeza.",
+     "Mantén un segundo arriba sin arquear la espalda.",
+     "Dobla los codos despacio y vuelve detrás de la nuca."
+    ],
+    "benefits": [
+     "Tríceps trabajado en estiramiento",
+     "Sin pesas ni anclajes",
+     "Mejora la extensión del codo para los empujes"
+    ],
+    "mistakes": [
+     {
+      "title": "Codos que se abren",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Con los codos separados el hombro compensa y el tríceps pierde tensión.",
+      "callout": "Codos apuntando al techo y cerca de la cabeza."
+     },
+     {
+      "title": "Arquear la zona lumbar",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Al empujar arriba es fácil sacar las costillas y cargar la espalda baja.",
+      "callout": "Costillas abajo y abdomen firme."
+     },
+     {
+      "title": "Bajar sin control",
+      "highlight": [
+       "cabeza"
+      ],
+      "why": "Si la banda tira de golpe, las manos pueden golpear la nuca.",
+      "callout": "Baja contando tres tiempos."
+     }
+    ],
+    "breathing": "Saca el aire al estirar los brazos hacia el techo e inspira mientras los codos se doblan detrás de la cabeza.",
+    "suits": "Principiantes en casa y quien quiere tríceps sin la presión de una mancuerna pesada sobre el codo.",
+    "adjust": "Retrasar más el pie de apoyo tensa la banda; si notas el hombro justo, haz el ejercicio de rodillas con la banda bajo las rodillas.",
+    "cautions": {
+     "codo": "Carga media en el codo: si duele la punta del codo, reduce el recorrido abajo y prueba la versión a un brazo con banda fina.",
+     "hombro": "Carga media en el hombro: con poca movilidad para subir los brazos, cambia a la extensión de tríceps con banda hacia abajo."
+    },
+    "variants": [
+     "Más fácil: extensión a un brazo con la otra mano sujetando el codo.",
+     "Más difícil: banda doble y pausa de dos segundos con los codos totalmente estirados."
+    ],
+    "frames": []
+   },
+   "pattern": "triceps",
+   "rank": 2
+  },
+  {
+   "id": "band_triceps_kickback",
+   "nameEs": "Patada de tríceps con banda",
+   "nameEn": "Band triceps kickback",
+   "slug": "patada de triceps con banda band triceps kickback",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "triceps",
+     "role": "primary",
+     "pct": 100
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Patada de tríceps con banda: con el tronco inclinado hacia delante y los brazos pegados al cuerpo, estiras los codos llevando las manos hacia atrás, donde la banda ofrece su máxima tensión.",
+    "purpose": "Aislar el tríceps con la contracción más fuerte justo al final del movimiento, sin necesidad de banco.",
+    "steps": [
+     "Pisa el centro de la banda con los pies a la anchura de la cadera.",
+     "Flexiona un poco las rodillas e inclina el tronco unos 45 grados con la espalda recta.",
+     "Pega los brazos a las costillas con los codos doblados a 90 grados.",
+     "Estira los codos llevando las manos hacia atrás y arriba.",
+     "Aprieta el tríceps un segundo con los brazos rectos.",
+     "Vuelve despacio a 90 grados sin mover el brazo."
+    ],
+    "benefits": [
+     "Tríceps aislado",
+     "Contracción máxima al final",
+     "No necesita banco ni anclaje"
+    ],
+    "mistakes": [
+     {
+      "title": "Brazo que cae",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Si el brazo baja, el movimiento pasa al hombro y el tríceps descansa.",
+      "callout": "Brazo paralelo al suelo y quieto."
+     },
+     {
+      "title": "Espalda redonda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Inclinarse con la espalda curvada carga la zona lumbar durante toda la serie.",
+      "callout": "Pecho fuera y cadera atrás."
+     },
+     {
+      "title": "Balancear las manos",
+      "highlight": [
+       "codos"
+      ],
+      "why": "El impulso convierte el ejercicio en un latigazo para el codo.",
+      "callout": "Movimiento lento y controlado."
+     }
+    ],
+    "breathing": "Echa el aire mientras empujas las manos hacia atrás y vuelve a llenar los pulmones al regresar al ángulo recto.",
+    "suits": "Principiantes y quien entrena en casa y busca un ejercicio de tríceps fácil de aprender.",
+    "adjust": "Con la banda pisada más cerca de las manos aumenta la tensión; apoyar una mano en la rodilla y trabajar un brazo descarga la espalda.",
+    "cautions": {
+     "codo": "Carga media en el codo: evita estirar de golpe; termina el recorrido sin bloquear la articulación con fuerza.",
+     "lumbar": "Carga media en la zona lumbar por la inclinación: con molestias, apoya una mano en un mueble y trabaja un solo brazo."
+    },
+    "variants": [
+     "Más fácil: patada a un brazo con la otra mano apoyada en una silla.",
+     "Más difícil: patada con banda gruesa y dos segundos de pausa arriba."
+    ],
+    "frames": []
+   },
+   "pattern": "triceps",
+   "rank": 2
+  },
+  {
+   "id": "band_overhead_press",
+   "nameEs": "Press de hombros con banda",
+   "nameEn": "Band overhead press",
+   "slug": "press de hombros con banda band overhead press",
+   "type": "compuesto",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 70
+    },
+    {
+     "muscle": "triceps",
+     "role": "secondary",
+     "pct": 20
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 10
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Press de hombros con banda: de pie sobre la banda, empujas las manos desde la altura de los hombros hasta estirar los brazos sobre la cabeza, con una resistencia que crece a medida que subes.",
+    "purpose": "Fortalecer hombros y tríceps con un empuje vertical en casa, sin barra ni mancuernas.",
+    "steps": [
+     "Pisa el centro de la banda con los pies a la anchura de los hombros.",
+     "Lleva las manos a la altura de los hombros con las palmas al frente.",
+     "Aprieta glúteos y abdomen para que el tronco no se arquee.",
+     "Empuja las manos hacia arriba hasta estirar los brazos.",
+     "Termina con los brazos junto a las orejas y las muñecas sobre los hombros.",
+     "Baja despacio hasta la altura de la barbilla."
+    ],
+    "benefits": [
+     "Hombros más fuertes en casa",
+     "Tensión máxima arriba, donde el hombro es más fuerte",
+     "Trabaja la estabilidad del tronco"
+    ],
+    "mistakes": [
+     {
+      "title": "Arquear la espalda",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Echar la cadera adelante convierte el press en un empuje inclinado que carga la espalda baja.",
+      "callout": "Glúteos apretados y costillas abajo."
+     },
+     {
+      "title": "Codos muy abiertos",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Con los codos a los lados el hombro queda en una posición más frágil.",
+      "callout": "Codos un poco por delante del cuerpo."
+     },
+     {
+      "title": "Muñecas dobladas atrás",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "La banda tira hacia abajo y dobla la muñeca si no la sostienes.",
+      "callout": "Nudillos hacia el techo."
+     }
+    ],
+    "breathing": "Toma aire con las manos a la altura de los hombros, bloquea el abdomen y suéltalo cuando los brazos quedan estirados arriba.",
+    "suits": "Principiantes y quien entrena en casa con una banda de resistencia media o fuerte.",
+    "adjust": "Pisar la banda con un solo pie la hace más suave; si te falta tensión, usa dos bandas o agárralas más cortas desde el principio.",
+    "cautions": {
+     "hombro": "Carga media en el hombro: si duele por encima de la cabeza, sube solo hasta la altura de la frente o haz el press a un brazo con las palmas mirándose."
+    },
+    "variants": [
+     "Más fácil: press sentado en una silla con banda ligera.",
+     "Más difícil: press a un brazo con banda gruesa y pausa con el codo estirado."
+    ],
+    "frames": []
+   },
+   "pattern": "empuje_v",
+   "rank": 2
+  },
+  {
+   "id": "band_front_raise",
+   "nameEs": "Elevación frontal con banda",
+   "nameEn": "Band front raise",
+   "slug": "elevacion frontal con banda band front raise",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 100
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Elevación frontal con banda: con los brazos casi rectos subes las manos al frente hasta la altura de los hombros, trabajando sobre todo el deltoides anterior con una tensión que crece al final del recorrido.",
+    "purpose": "Fortalecer la parte delantera del hombro para mejorar los empujes y la postura con los brazos al frente.",
+    "steps": [
+     "Pisa el centro de la banda con los pies a la anchura de la cadera.",
+     "Agarra los extremos con las palmas mirando hacia los muslos.",
+     "Mantén los codos ligeramente flexionados durante todo el ejercicio.",
+     "Sube los brazos al frente hasta la altura de los hombros.",
+     "Haz una pausa breve con los brazos paralelos al suelo.",
+     "Baja despacio hasta tocar casi los muslos."
+    ],
+    "benefits": [
+     "Deltoides anterior más fuerte",
+     "Fácil de aprender",
+     "Buen complemento de los empujes"
+    ],
+    "mistakes": [
+     {
+      "title": "Subir por encima de los hombros",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Pasar de la altura del hombro añade poco trabajo y comprime la articulación.",
+      "callout": "Para cuando las manos lleguen a la altura de los hombros."
+     },
+     {
+      "title": "Balanceo del tronco",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Echarse atrás para subir la banda carga la espalda baja.",
+      "callout": "Tronco quieto y rodillas suaves."
+     },
+     {
+      "title": "Encoger los hombros",
+      "highlight": [
+       "trapecio"
+      ],
+      "why": "Subir los hombros hacia las orejas hace que trabaje el trapecio en lugar del deltoides.",
+      "callout": "Hombros lejos de las orejas."
+     }
+    ],
+    "breathing": "Deja salir el aire mientras los brazos suben al frente y respira con calma en la bajada controlada.",
+    "suits": "Principiantes y quien quiere completar el trabajo de hombro en casa con poco material.",
+    "adjust": "Subir un brazo cada vez permite usar más tensión; con la palma hacia dentro el gesto es más amable para un hombro sensible.",
+    "cautions": {
+     "hombro": "Carga media en el hombro: con molestias al subir, quédate por debajo de la altura del hombro y usa agarre neutro."
+    },
+    "variants": [
+     "Más fácil: elevación frontal alterna con banda fina y medio recorrido.",
+     "Más difícil: elevación frontal con banda doble y bajada de cuatro segundos."
+    ],
+    "frames": []
+   },
+   "pattern": "lateral",
+   "rank": 2
+  },
+  {
+   "id": "band_face_pull",
+   "nameEs": "Face pull con banda",
+   "nameEn": "Band face pull",
+   "slug": "face pull con banda band face pull",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 1,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "trapecio",
+     "role": "primary",
+     "pct": 30
+    },
+    {
+     "muscle": "dorsales",
+     "role": "secondary",
+     "pct": 10
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Face pull con banda: con la banda anclada a la altura del pecho o de la cara, tiras de los extremos hacia la frente abriendo los codos, un ejercicio clave para el deltoides posterior y la salud del hombro.",
+    "purpose": "Equilibrar tanto empuje con trabajo de la parte trasera del hombro y la zona alta de la espalda.",
+    "steps": [
+     "Ancla la banda a un poste o a la puerta a la altura del pecho o de la cara.",
+     "Agarra los dos extremos con las palmas hacia abajo y da un paso atrás hasta tensarla.",
+     "Estira los brazos al frente con el pecho alto.",
+     "Tira de las manos hacia la cara separándolas a los lados.",
+     "Termina con los codos altos y las manos junto a las orejas, apretando las escápulas.",
+     "Vuelve despacio estirando los brazos."
+    ],
+    "benefits": [
+     "Hombro trasero más fuerte",
+     "Mejor postura de la espalda alta",
+     "Protege el hombro frente a tanto press"
+    ],
+    "mistakes": [
+     {
+      "title": "Codos bajos",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Si los codos caen, se convierte en un remo y el deltoides posterior apenas trabaja.",
+      "callout": "Codos a la altura de los hombros al final."
+     },
+     {
+      "title": "Tirar con la espalda baja",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Echarse atrás para ayudar quita el trabajo de los hombros.",
+      "callout": "Tronco vertical y abdomen firme."
+     },
+     {
+      "title": "Cuello hacia delante",
+      "highlight": [
+       "cuello"
+      ],
+      "why": "Sacar la cabeza al encuentro de la banda tensa el cuello.",
+      "callout": "Barbilla recogida y mirada al frente."
+     }
+    ],
+    "breathing": "Expulsa el aire al llevar la banda hacia la cara y vuelve a inspirar mientras los brazos regresan al frente.",
+    "suits": "Todos los niveles y, en especial, quien pasa muchas horas sentado o hace mucho press de pecho.",
+    "adjust": "Un anclaje más alto acentúa la rotación externa del hombro; acércate al anclaje para una tensión más suave en las primeras series.",
+    "cautions": {
+     "hombro": "Sin carga relevante para el hombro: aun así, si notas pinchazo al abrir los codos, reduce la apertura y tira solo hasta la barbilla."
+    },
+    "variants": [
+     "Más fácil: face pull sentado en el suelo con banda fina anclada baja.",
+     "Más difícil: face pull con pausa de dos segundos y rotación de las manos hacia atrás."
+    ],
+    "frames": []
+   },
+   "pattern": "deltoide_post",
+   "rank": 2
+  },
+  {
+   "id": "band_upright_row",
+   "nameEs": "Remo al mentón con banda",
+   "nameEn": "Band upright row",
+   "slug": "remo al menton con banda band upright row",
+   "type": "compuesto",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "trapecio",
+     "role": "primary",
+     "pct": 40
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Remo al mentón con banda: de pie sobre la banda, subes las manos juntas pegadas al cuerpo hasta la altura del pecho, llevando los codos altos y a los lados para trabajar el deltoides lateral y el trapecio.",
+    "purpose": "Dar anchura a los hombros y fuerza al trapecio en casa con un solo material.",
+    "steps": [
+     "Pisa el centro de la banda con los pies juntos.",
+     "Agarra los extremos con las manos juntas delante de la cadera y las palmas hacia ti.",
+     "Mantén la banda cerca del cuerpo durante todo el ejercicio.",
+     "Sube las manos hacia el pecho guiando el movimiento con los codos.",
+     "Para cuando los codos lleguen a la altura de los hombros.",
+     "Baja despacio hasta estirar los brazos."
+    ],
+    "benefits": [
+     "Hombros más anchos",
+     "Trapecio más fuerte",
+     "Fácil de cargar con dos bandas"
+    ],
+    "mistakes": [
+     {
+      "title": "Subir las manos demasiado",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Llevar las manos por encima de la barbilla estrecha el espacio del hombro.",
+      "callout": "Manos a la altura del pecho, no más."
+     },
+     {
+      "title": "Agarre demasiado estrecho",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "Con las manos muy juntas las muñecas se doblan y el hombro gira de más.",
+      "callout": "Separa las manos un palmo si lo notas forzado."
+     },
+     {
+      "title": "Impulso con las piernas",
+      "highlight": [
+       "rodillas"
+      ],
+      "why": "Rebotar con las rodillas sube la banda sin trabajo de hombro.",
+      "callout": "Piernas firmes y movimiento solo de brazos."
+     }
+    ],
+    "breathing": "Saca el aire al subir los codos hacia los lados y vuelve a inspirar cuando las manos bajan hacia la cadera.",
+    "suits": "Principiantes sin molestias de hombro que quieren ganar anchura con poco material.",
+    "adjust": "Separar las manos a la anchura de los hombros reduce el giro del hombro; para más tensión, pisa la banda con los pies más abiertos.",
+    "cautions": {
+     "hombro": "Carga alta en el hombro: con dolor o pinzamiento, sube solo hasta el ombligo con agarre ancho o cambia a elevaciones laterales.",
+     "cuello": "Carga media en el cuello por el trapecio: si se tensa la nuca, baja la resistencia y mantén la barbilla recogida."
+    },
+    "variants": [
+     "Más fácil: remo al mentón con banda ligera y agarre a la anchura de los hombros.",
+     "Más difícil: remo al mentón con dos bandas y bajada lenta de cuatro segundos."
+    ],
+    "frames": []
+   },
+   "pattern": "lateral",
+   "rank": 2
+  },
+  {
+   "id": "band_reverse_fly",
+   "nameEs": "Pájaros con banda",
+   "nameEn": "Band bent-over reverse fly",
+   "slug": "pajaros con banda band bent over reverse fly",
+   "type": "aislado",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "hombros",
+     "role": "primary",
+     "pct": 70
+    },
+    {
+     "muscle": "trapecio",
+     "role": "secondary",
+     "pct": 30
+    }
+   ],
+   "level": "principiante",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Pájaros con banda: con el tronco inclinado y la banda bajo los pies, abres los brazos a los lados como alas hasta la altura de la espalda, trabajando el deltoides posterior y los músculos entre las escápulas.",
+    "purpose": "Fortalecer la parte trasera del hombro y mejorar la postura de la espalda alta sin máquinas.",
+    "steps": [
+     "Pisa la banda con los pies a la anchura de la cadera y cruza los extremos.",
+     "Flexiona las rodillas e inclina el tronco casi paralelo al suelo con la espalda recta.",
+     "Deja los brazos colgando bajo el pecho con los codos un poco doblados.",
+     "Abre los brazos a los lados hasta la altura de la espalda.",
+     "Junta las escápulas un segundo arriba.",
+     "Baja despacio hasta volver bajo el pecho."
+    ],
+    "benefits": [
+     "Deltoides posterior más fuerte",
+     "Espalda alta más estable",
+     "Equilibra el trabajo de pecho"
+    ],
+    "mistakes": [
+     {
+      "title": "Tronco que sube",
+      "highlight": [
+       "espalda"
+      ],
+      "why": "Al incorporarse, el ejercicio se vuelve una elevación lateral.",
+      "callout": "Pecho mirando al suelo toda la serie."
+     },
+     {
+      "title": "Tirar con los brazos rectos rígidos",
+      "highlight": [
+       "codos"
+      ],
+      "why": "Bloquear el codo traslada la tensión a la articulación.",
+      "callout": "Codos suaves y fijos."
+     },
+     {
+      "title": "Encoger los hombros",
+      "highlight": [
+       "trapecio"
+      ],
+      "why": "Subir los hombros hacia las orejas cambia el músculo que trabaja.",
+      "callout": "Hombros lejos de las orejas."
+     }
+    ],
+    "breathing": "Exhala al abrir los brazos hacia los lados y toma aire mientras vuelven a juntarse bajo el pecho.",
+    "suits": "Todos los niveles que entrenan en casa y quieren compensar horas de pantalla o mucho press.",
+    "adjust": "Cruzar la banda en X aumenta la tensión y la mantiene en las manos; con la espalda sensible, haz el ejercicio sentado con el pecho sobre los muslos.",
+    "cautions": {
+     "lumbar": "Carga media en la zona lumbar por la inclinación: con molestias, siéntate y apoya el pecho en los muslos para hacerlo."
+    },
+    "variants": [
+     "Más fácil: pájaros sentado con banda fina y medio recorrido.",
+     "Más difícil: pájaros con banda gruesa y pausa de dos segundos arriba."
+    ],
+    "frames": []
+   },
+   "pattern": "deltoide_post",
+   "rank": 2
+  },
+  {
+   "id": "band_pushup",
+   "nameEs": "Flexiones con banda",
+   "nameEn": "Banded push-up",
+   "slug": "flexiones con banda banded push up",
+   "type": "compuesto",
+   "logType": "reps",
+   "equipment": [
+    "banda"
+   ],
+   "difficulty": 2,
+   "muscles": [
+    {
+     "muscle": "pecho",
+     "role": "primary",
+     "pct": 60
+    },
+    {
+     "muscle": "triceps",
+     "role": "primary",
+     "pct": 25
+    },
+    {
+     "muscle": "hombros",
+     "role": "secondary",
+     "pct": 15
+    }
+   ],
+   "level": "intermedio",
+   "defaults": {
+    "sets": 3,
+    "reps": 12,
+    "restSec": 60
+   },
+   "content": {
+    "description": "Flexiones con banda: la banda pasa por la parte alta de la espalda y sus extremos quedan bajo las manos, de modo que la resistencia aumenta al empujar y la flexión se vuelve más exigente para pecho y tríceps.",
+    "purpose": "Seguir progresando en el empuje horizontal en casa cuando las flexiones normales se quedan cortas.",
+    "steps": [
+     "Pasa la banda por la espalda a la altura de las escápulas.",
+     "Sujeta cada extremo bajo la palma de la mano en el suelo.",
+     "Colócate en plancha alta con las manos bajo los hombros.",
+     "Baja el pecho hasta cerca del suelo con los codos a unos 45 grados.",
+     "Empuja el suelo hasta estirar los brazos contra la banda.",
+     "Mantén el cuerpo en línea recta de la cabeza a los talones en todo momento."
+    ],
+    "benefits": [
+     "Más carga que una flexión normal",
+     "Pecho y tríceps en casa",
+     "Progresión sencilla cambiando de banda"
+    ],
+    "mistakes": [
+     {
+      "title": "Cadera que se hunde",
+      "highlight": [
+       "lumbar"
+      ],
+      "why": "Con la tensión extra es fácil dejar caer la cadera y cargar la espalda baja.",
+      "callout": "Glúteos y abdomen apretados."
+     },
+     {
+      "title": "Banda que se escapa",
+      "highlight": [
+       "munecas"
+      ],
+      "why": "Si la banda resbala bajo la mano puede golpearte al empujar.",
+      "callout": "Envuélvela una vuelta en la mano."
+     },
+     {
+      "title": "Codos abiertos en cruz",
+      "highlight": [
+       "hombros"
+      ],
+      "why": "Los codos a 90 grados del cuerpo cargan el hombro de más.",
+      "callout": "Codos a unos 45 grados del tronco."
+     }
+    ],
+    "breathing": "Inspira mientras bajas el pecho hacia el suelo y suelta el aire con fuerza al empujar contra la banda.",
+    "suits": "Quien ya hace más de 15 flexiones seguidas con buena técnica y entrena en casa.",
+    "adjust": "Agarrar la banda más cerca del cuerpo aumenta la tensión; hacerlas con las rodillas apoyadas reduce la carga sin perder el estímulo de la banda.",
+    "cautions": {
+     "muneca": "Carga alta en la muñeca: con dolor, apóyate sobre los puños o unas asas para mantenerla recta.",
+     "hombro": "Carga media en el hombro: si molesta abajo, no bajes tanto y acerca los codos al cuerpo."
+    },
+    "variants": [
+     "Más fácil: flexiones con banda y las rodillas en el suelo.",
+     "Más difícil: flexiones con banda y los pies elevados sobre un cajón."
+    ],
+    "frames": []
+   },
+   "pattern": "empuje_h",
+   "rank": 2
   }
  ],
  "templates": [

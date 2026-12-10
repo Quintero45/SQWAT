@@ -30,6 +30,7 @@ class ProfileRepository {
         goal: Value(draft.goal),
         level: Value(draft.level),
         daysPerWeek: Value(draft.daysPerWeek),
+        equipmentProfile: Value(draft.equipment),
         units: Value(draft.units),
         bodyweightKg: Value(draft.bodyweightKg),
         gender: Value(draft.gender),
@@ -59,6 +60,10 @@ class ProfileRepository {
       ),
     );
   });
+
+  /// Perfil (Fase 7C): equipo disponible. El generador de planes lo usa.
+  Future<void> setEquipment(String profile) =>
+      _db.profileDao.updateProfile(UserProfileTableCompanion(equipmentProfile: Value(profile)));
 
   Future<void> setTutorialDone() =>
       _db.profileDao.updateProfile(const UserProfileTableCompanion(tutorialDone: Value(true)));

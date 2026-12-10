@@ -8,18 +8,18 @@ import 'package:sqwat/core/utils/normalize.dart';
 import 'package:sqwat/features/injuries/domain/injury_rules.dart';
 import 'package:sqwat/features/library/data/exercise_repository.dart';
 
-/// Fase 7A: catálogo de 364 ejercicios coherente y con ficha completa.
+/// Fase 7A: catálogo de 375 ejercicios coherente y con ficha completa.
 void main() {
   final raw =
       jsonDecode(File('assets/seed/seed_v1.json').readAsStringSync()) as Map<String, dynamic>;
   final ex = (raw['exercises'] as List<dynamic>).cast<Map<String, dynamic>>();
 
-  test('364 ejercicios, seedVersion 6, ids/slugs/nombres ES únicos', () {
-    expect(raw['seedVersion'], 6);
-    expect(ex, hasLength(364));
-    expect(ex.map((e) => e['id']).toSet(), hasLength(364));
-    expect(ex.map((e) => e['slug']).toSet(), hasLength(364));
-    expect(ex.map((e) => normalizeForSearch(e['nameEs'] as String)).toSet(), hasLength(364));
+  test('375 ejercicios, seedVersion 7, ids/slugs/nombres ES únicos', () {
+    expect(raw['seedVersion'], 7);
+    expect(ex, hasLength(375));
+    expect(ex.map((e) => e['id']).toSet(), hasLength(375));
+    expect(ex.map((e) => e['slug']).toSet(), hasLength(375));
+    expect(ex.map((e) => normalizeForSearch(e['nameEs'] as String)).toSet(), hasLength(375));
   });
 
   test('músculos, equipo y tipo de registro válidos', () {
@@ -76,6 +76,7 @@ void main() {
       isCustom: false,
       isFavorite: false,
       contentVersion: 1,
+      rank: 3,
     );
     final all = [
       ex('a', ['barra', 'banco']),

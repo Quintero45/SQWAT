@@ -10,6 +10,7 @@ import '../../generated_migrations/schema_v4.dart' as v4;
 import '../../generated_migrations/schema_v5.dart' as v5;
 import '../../generated_migrations/schema_v6.dart' as v6;
 import '../../generated_migrations/schema_v7.dart' as v7;
+import '../../generated_migrations/schema_v8.dart' as v8;
 import '../../helpers/test_db.dart';
 
 /// Aprenderás: los esquemas de cada versión se guardan en `drift_schemas/`
@@ -297,4 +298,52 @@ void main() {
     expect((await db.select(db.setLogs).get()).single.reps, 12);
     await db.close();
   });
+
+  test('v8 → v9: el esquema migrado coincide con el esquema nuevo', () async {
+    final connection = await verifier.startAt(8);
+    final db = AppDatabase(connection);
+    await verifier.migrateAndValidate(db, 9);
+    await db.close();
+  });
+
+  test(
+    'v8 → v9: conserva perfil, plan inscrito y ejercicios; añade patrón, nivel y equipo',
+    () async {
+      final schema = await verifier.schemaAt(8);
+      final old = v8.DatabaseAtV8(schema.newConnection());
+      await old.customStatement(
+        'INSERT INTO exercises (id, name_es, name_en, slug, type, is_favorite) '
+        "VALUES ('back_squat', 'Sentadilla', 'Back squat', 'sentadilla', 'compuesto', 1)",
+      );
+      await old.customStatement(
+        'INSERT INTO user_profile (id, name, goal, level, days_per_week, units, tutorial_done, '
+        'onboarding_done, created_at, updated_at) '
+        "VALUES (1, 'Miller', 'fuerza', 'avanzado', 4, 'kg', 1, 1, 0, 0)",
+      );
+      await old.customStatement(
+        'INSERT INTO plans (id, name, weeks, days_per_week, progression_json, is_seed, position) '
+        "VALUES ('upper_lower_4', 'Torso / Pierna', 8, 4, '{}', 1, 0)",
+      );
+      await old.customStatement(
+        'INSERT INTO plan_enrollments (id, plan_id, start_date, current_week, active) '
+        "VALUES ('e1', 'upper_lower_4', 0, 3, 1)",
+      );
+      await old.close();
+
+      final db = AppDatabase(schema.newConnection());
+      final ex = (await db.exercisesDao.byId('back_squat'))!;
+      expect((ex.isFavorite, ex.pattern, ex.rank, ex.level), (true, null, 3, null));
+      final p = await db.select(db.userProfileTable).getSingle();
+      expect(
+        (p.name, p.level, p.daysPerWeek, p.equipmentProfile),
+        ('Miller', 'avanzado', 4, 'gym'),
+      );
+      final plan = await db.select(db.plans).getSingle();
+      expect(plan.name, 'Torso / Pierna');
+      expect(await db.select(db.planParams).get(), isEmpty); // plan antiguo: sin params
+      final en = await db.select(db.planEnrollments).getSingle();
+      expect((en.planId, en.currentWeek, en.active), ('upper_lower_4', 3, true));
+      await db.close();
+    },
+  );
 }

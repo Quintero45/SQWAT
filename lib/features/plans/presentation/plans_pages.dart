@@ -16,7 +16,9 @@ import '../../injuries/presentation/injury_widgets.dart';
 import '../../workout/data/workout_repository.dart';
 import '../../workout/domain/progression.dart';
 import '../data/plan_repository.dart';
+import '../domain/plan_builder.dart';
 import '../domain/plan_models.dart';
+import 'plan_labels.dart';
 
 String _deloadWeeks(AppLocalizations l, List<int> weeks) => weeks.length <= 1
     ? weeks.join()
@@ -54,18 +56,27 @@ class PlansPage extends ConsumerStatefulWidget {
 class _PlansPageState extends ConsumerState<PlansPage> {
   bool _forMe = false;
 
+  /// Fase 7C: filtro por equipo (null = todos).
+  String? _equip;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final marks = ref.watch(injuriesProvider).value ?? const [];
     final all = ref.watch(plansProvider).value ?? const [];
     final fits = {for (final p in all) p.plan.id: planFitOf(ref, p.plan.id)};
-    final plans = _forMe && marks.isNotEmpty
+    final byInjury = _forMe && marks.isNotEmpty
         ? [
             for (final p in all)
               if (p.active || (fits[p.plan.id]?.fits ?? true)) p,
           ]
         : all;
+    final plans = _equip == null
+        ? byInjury
+        : [
+            for (final p in byInjury)
+              if (p.active || (p.request?.equipment ?? EquipmentProfiles.gym) == _equip) p,
+          ];
     String? fitTag(PlanInjuryFit? f) => f == null
         ? null
         : f.swaps.isNotEmpty
@@ -80,6 +91,36 @@ class _PlansPageState extends ConsumerState<PlansPage> {
           children: [
             SqPageHeader(kicker: l.plansKicker, title: l.plansTitle),
             const SizedBox(height: 16),
+            SqEntryTile(
+              key: const Key('plans-build'),
+              icon: SqIcons.rayo,
+              title: l.planBuildCta,
+              hint: l.planBuildHint,
+              onTap: () => context.push(Routes.buildPlan),
+            ),
+            const SizedBox(height: 12),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                spacing: 8,
+                children: [
+                  SqChip(
+                    key: const Key('plans-equip-all'),
+                    label: l.planFilterAll,
+                    selected: _equip == null,
+                    onTap: () => setState(() => _equip = null),
+                  ),
+                  for (final e in EquipmentProfiles.all)
+                    SqChip(
+                      key: Key('plans-equip-$e'),
+                      label: equipmentLabel(l, e),
+                      selected: _equip == e,
+                      onTap: () => setState(() => _equip = _equip == e ? null : e),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
             if (marks.isNotEmpty) ...[
               Row(
                 children: [
@@ -169,7 +210,7 @@ class _PlanCard extends StatelessWidget {
                     ] else
                       const SizedBox(height: 30),
                     Text(
-                      item.plan.name.toUpperCase(),
+                      planDisplayName(l, item.plan).toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.sqType.displayM.copyWith(color: fg, fontSize: 28),
@@ -179,7 +220,13 @@ class _PlanCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            l.planMeta(item.plan.daysPerWeek, fmtKg(item.progression.incrementKg)),
+                            [
+                              if (item.request case final r?) planParamsLine(l, r),
+                              l.planMeta(
+                                item.plan.daysPerWeek,
+                                fmtKg(item.progression.incrementKg),
+                              ),
+                            ].join('\n'),
                             style: context.sqType.bodyM.copyWith(
                               color: active ? fg : c.textSecondary,
                             ),
@@ -207,6 +254,11 @@ class _PlanCard extends StatelessWidget {
   }
 }
 
+/// Fase 7C: los planes del catálogo se nombran con el ARB (idioma actual);
+/// los propios y los antiguos usan el nombre guardado.
+String planDisplayName(AppLocalizations l, Plan p) =>
+    (p.isSeed ? planCatalogName(l, p.id) : null) ?? p.name;
+
 /// Divide "Full body 3 días" en ("FULL BODY", "3 DÍAS") como el título de F11-02.
 (String, String?) splitPlanName(String name) {
   final m = RegExp(r'^(.*?)\s+(\d+\s+\S+)$').firstMatch(name);
@@ -225,7 +277,7 @@ class PlanDetailPage extends ConsumerWidget {
     final c = context.sq;
     final d = ref.watch(planDetailProvider(planId)).value;
     if (d == null) return const Scaffold();
-    final (top, bottom) = splitPlanName(d.plan.name);
+    final (top, bottom) = splitPlanName(planDisplayName(l, d.plan));
     final deload = [
       for (final w in d.weeks)
         if (w.isDeload) w.idx,
@@ -242,7 +294,7 @@ class PlanDetailPage extends ConsumerWidget {
           context: context,
           builder: (ctx) => AlertDialog(
             title: Text(l.planSwitchTitle),
-            content: Text(l.planSwitchBody(other.name)),
+            content: Text(l.planSwitchBody(planDisplayName(l, other))),
             actions: [
               TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
               TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.planSwitchOk)),
@@ -666,7 +718,7 @@ class ActivePlanPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            v.plan.name.toUpperCase(),
+                            planDisplayName(l, v.plan).toUpperCase(),
                             style: context.sqType.kicker.copyWith(color: c.accent),
                           ),
                           const SizedBox(height: 10),

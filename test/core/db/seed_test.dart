@@ -16,9 +16,9 @@ void main() {
   setUp(() => db = newTestDatabase());
   tearDown(() => db.close());
 
-  test('carga 364 ejercicios, 3 fichas completas y 3 plantillas', () async {
+  test('carga 375 ejercicios, 3 fichas completas y 3 plantillas', () async {
     expect(await SeedLoader(db, () async => json).run(), isTrue);
-    expect(await db.exercisesDao.countActive(), 364);
+    expect(await db.exercisesDao.countActive(), 375);
     for (final id in ['squat_back', 'bench_press', 'deadlift']) {
       final c = await db.exercisesDao.contentFor(id);
       expect(c, isNotNull, reason: id);
@@ -34,21 +34,21 @@ void main() {
     await loader.run();
     await db.exercisesDao.toggleFavorite('deadlift', value: true);
     expect(await loader.run(), isFalse); // misma versión: no hace nada
-    expect(await db.exercisesDao.countActive(), 364);
+    expect(await db.exercisesDao.countActive(), 375);
 
     // Nueva versión del seed: se re-aplica, el favorito se conserva.
-    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 7;
+    final v2 = (jsonDecode(json) as Map<String, dynamic>)..['seedVersion'] = 8;
     expect(await SeedLoader(db, () async => jsonEncode(v2)).run(), isTrue);
     expect((await db.exercisesDao.byId('deadlift'))!.isFavorite, isTrue);
-    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '7');
+    expect(await db.profileDao.getMeta(SeedLoader.metaKey), '8');
   });
 
   test(
-    'los 364 ejercicios tienen ficha completa (pasos, errores con por qué, 4 fotogramas)',
+    'los 375 ejercicios tienen ficha completa (pasos, errores con por qué, 4 fotogramas)',
     () async {
       await SeedLoader(db, () async => json).run();
       final all = await db.select(db.exercises).get();
-      expect(all, hasLength(364));
+      expect(all, hasLength(375));
       for (final e in all) {
         final muscles = await db.exercisesDao.musclesFor(e.id);
         expect(muscles.where((m) => m.role == 'primary'), isNotEmpty, reason: e.id);
@@ -94,7 +94,7 @@ void main() {
       'ab_wheel_rollout',
     ];
     final raw = jsonDecode(json) as Map<String, dynamic>;
-    expect(raw['seedVersion'], 6);
+    expect(raw['seedVersion'], 7);
     // Usuario con seed v2 (40 ejercicios y un favorito): al actualizar recibe los 20 nuevos.
     final v2 = Map<String, dynamic>.of(raw)
       ..['seedVersion'] = 2
@@ -103,7 +103,7 @@ void main() {
     expect(await db.exercisesDao.countActive(), 40);
     await db.exercisesDao.toggleFavorite('squat_back', value: true);
     expect(await SeedLoader(db, () async => json).run(), isTrue);
-    expect(await db.exercisesDao.countActive(), 364);
+    expect(await db.exercisesDao.countActive(), 375);
     expect((await db.exercisesDao.byId('squat_back'))!.isFavorite, isTrue);
     for (final id in f3) {
       expect(await db.exercisesDao.contentFor(id), isNotNull, reason: id);
@@ -135,7 +135,7 @@ void main() {
     );
     expect(await SeedLoader(db, () async => json).run(), isTrue);
     final rows = await db.select(db.exercises).get();
-    expect(rows.where((e) => !e.isCustom), hasLength(364));
+    expect(rows.where((e) => !e.isCustom), hasLength(375));
     final mine = rows.firstWhere((e) => e.id == 'mine_1');
     expect(mine.nameEs, 'Mi hack');
     expect(mine.isCustom, isTrue);
