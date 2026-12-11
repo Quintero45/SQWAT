@@ -4121,4 +4121,276 @@ class AppLocalizationsEs extends AppLocalizations {
   String stWeekShortPrefix(int n) {
     return 'S$n';
   }
+
+  @override
+  String get planCat_upper_lower_4 => 'Torso/Pierna 4 días';
+
+  @override
+  String get planCat_fullbody_3 => 'Full body 3 días';
+
+  @override
+  String get planCat_cat_inicio_2 => 'Primeros pasos 2 días';
+
+  @override
+  String get planCat_cat_fuerza_3 => 'Fuerza base 3 días';
+
+  @override
+  String get planCat_cat_fuerza_4 => 'Fuerza 4 días';
+
+  @override
+  String get planCat_cat_hipertrofia_5 => 'Hipertrofia 5 días';
+
+  @override
+  String get planCat_ppl_6 => 'PPL 6 días';
+
+  @override
+  String get planCat_cat_grasa_3 => 'Quema y fuerza 3 días';
+
+  @override
+  String get planCat_cat_mancuernas_3 => 'Mancuernas 3 días';
+
+  @override
+  String get planCat_cat_mancuernas_4 => 'Mancuernas+ 4 días';
+
+  @override
+  String get planCat_cat_casa_3 => 'En casa 3 días';
+
+  @override
+  String get planCat_cat_casa_4 => 'En casa+ 4 días';
+
+  @override
+  String planMineName(int days) {
+    return 'Mi plan $days días';
+  }
+
+  @override
+  String get planDay_full_a => 'Full body A';
+
+  @override
+  String get planDay_full_b => 'Full body B';
+
+  @override
+  String get planDay_full_c => 'Full body C';
+
+  @override
+  String get planDay_upper_a => 'Torso A';
+
+  @override
+  String get planDay_upper_b => 'Torso B';
+
+  @override
+  String get planDay_lower_a => 'Pierna A';
+
+  @override
+  String get planDay_lower_b => 'Pierna B';
+
+  @override
+  String get planDay_push => 'Empuje A';
+
+  @override
+  String get planDay_pull => 'Tirón A';
+
+  @override
+  String get planDay_legs => 'Pierna A';
+
+  @override
+  String get planDay_push_2 => 'Empuje B';
+
+  @override
+  String get planDay_pull_2 => 'Tirón B';
+
+  @override
+  String get planDay_legs_2 => 'Pierna B';
+
+  @override
+  String get equipGym => 'Gimnasio';
+
+  @override
+  String get equipGymSub => 'Máquinas, barras, poleas: todo';
+
+  @override
+  String get equipDumbbells => 'Mancuernas';
+
+  @override
+  String get equipDumbbellsSub => 'Mancuernas, banco y kettlebell';
+
+  @override
+  String get equipHome => 'En casa';
+
+  @override
+  String get equipHomeSub => 'Peso corporal, bandas y barra';
+
+  @override
+  String get equipTitle => '¿DÓNDE|ENTRENAS?';
+
+  @override
+  String get equipBody => 'Tu plan solo usará lo que tienes. Lo cambias en Perfil.';
+
+  @override
+  String get equipRow => 'Equipo';
+
+  @override
+  String get equipSheetTitle => 'TU EQUIPO';
+
+  @override
+  String get planBuildCta => 'ARMAR MI PLAN';
+
+  @override
+  String get planBuildHint => 'Según tu objetivo, nivel, equipo y molestias';
+
+  @override
+  String get planBuildKicker => 'Hecho a tu medida';
+
+  @override
+  String get planBuildTitle => 'TU PLAN';
+
+  @override
+  String get planBuildGoal => 'Objetivo';
+
+  @override
+  String get planBuildLevel => 'Nivel';
+
+  @override
+  String get planBuildDays => 'Días';
+
+  @override
+  String planBuildDaysValue(int days) {
+    return '$days días/sem';
+  }
+
+  @override
+  String get planBuildEquipment => 'Equipo';
+
+  @override
+  String planBuildCaring(Object zones) {
+    return 'Cuidando: $zones';
+  }
+
+  @override
+  String get planBuildStart => 'EMPEZAR PLAN';
+
+  @override
+  String get planBuildSwapTitle => 'CAMBIAR EJERCICIO';
+
+  @override
+  String get planBuildSwapHint => 'Mismo movimiento, mismas reglas.';
+
+  @override
+  String get planBuildNoAlternatives => 'No hay alternativas con tu equipo y tus molestias.';
+
+  @override
+  String get planBuildSwapTooltip => 'Cambiar ejercicio';
+
+  @override
+  String get planBuildWarnTitle => 'AJUSTAMOS TU PLAN';
+
+  @override
+  String planWarnLevel(Object pattern) {
+    return 'Faltaban opciones de tu nivel para $pattern: usamos alguna del siguiente.';
+  }
+
+  @override
+  String planWarnSwap(Object pattern) {
+    return 'Sin ejercicios de $pattern con tu equipo: lo cubrimos con uno parecido.';
+  }
+
+  @override
+  String planWarnDrop(Object pattern) {
+    return 'Ningún ejercicio de $pattern encaja: lo quitamos.';
+  }
+
+  @override
+  String planSets(int sets, int reps) {
+    return '$sets × $reps';
+  }
+
+  @override
+  String planSetsTime(int sets, int secs) {
+    return '$sets × $secs s';
+  }
+
+  @override
+  String planSetsMinutes(int min) {
+    return '$min min';
+  }
+
+  @override
+  String planParamsLine(Object goal, Object level, Object equipment) {
+    return '$goal · $level · $equipment';
+  }
+
+  @override
+  String get planFilterAll => 'Todos';
+
+  @override
+  String get pattern_sentadilla => 'sentadilla';
+
+  @override
+  String get pattern_bisagra => 'bisagra de cadera';
+
+  @override
+  String get pattern_unilateral => 'pierna a una';
+
+  @override
+  String get pattern_ext_cuadriceps => 'cuádriceps';
+
+  @override
+  String get pattern_curl_femoral => 'femoral';
+
+  @override
+  String get pattern_gluteo => 'glúteo';
+
+  @override
+  String get pattern_aductor => 'aductores';
+
+  @override
+  String get pattern_gemelo => 'gemelo';
+
+  @override
+  String get pattern_empuje_h => 'empuje horizontal';
+
+  @override
+  String get pattern_aperturas => 'aperturas';
+
+  @override
+  String get pattern_empuje_v => 'empuje vertical';
+
+  @override
+  String get pattern_lateral => 'hombro lateral';
+
+  @override
+  String get pattern_deltoide_post => 'hombro posterior';
+
+  @override
+  String get pattern_tiron_h => 'remo';
+
+  @override
+  String get pattern_tiron_v => 'tirón vertical';
+
+  @override
+  String get pattern_trapecio => 'trapecio';
+
+  @override
+  String get pattern_biceps => 'bíceps';
+
+  @override
+  String get pattern_antebrazo => 'antebrazo';
+
+  @override
+  String get pattern_triceps => 'tríceps';
+
+  @override
+  String get pattern_core => 'core';
+
+  @override
+  String get pattern_lumbar => 'lumbar';
+
+  @override
+  String get pattern_cardio => 'cardio';
+
+  @override
+  String get pattern_potencia => 'potencia';
+
+  @override
+  String get pattern_rehab => 'movilidad';
 }

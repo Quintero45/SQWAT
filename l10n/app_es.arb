@@ -2340,5 +2340,157 @@
     "placeholders": {
       "n": { "type": "int" }
     }
-  }
+  },
+  "planCat_upper_lower_4": "Torso/Pierna 4 días",
+  "planCat_fullbody_3": "Full body 3 días",
+  "planCat_cat_inicio_2": "Primeros pasos 2 días",
+  "planCat_cat_fuerza_3": "Fuerza base 3 días",
+  "planCat_cat_fuerza_4": "Fuerza 4 días",
+  "planCat_cat_hipertrofia_5": "Hipertrofia 5 días",
+  "planCat_ppl_6": "PPL 6 días",
+  "planCat_cat_grasa_3": "Quema y fuerza 3 días",
+  "planCat_cat_mancuernas_3": "Mancuernas 3 días",
+  "planCat_cat_mancuernas_4": "Mancuernas+ 4 días",
+  "planCat_cat_casa_3": "En casa 3 días",
+  "planCat_cat_casa_4": "En casa+ 4 días",
+  "planMineName": "Mi plan {days} días",
+  "@planMineName": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planDay_full_a": "Full body A",
+  "planDay_full_b": "Full body B",
+  "planDay_full_c": "Full body C",
+  "planDay_upper_a": "Torso A",
+  "planDay_upper_b": "Torso B",
+  "planDay_lower_a": "Pierna A",
+  "planDay_lower_b": "Pierna B",
+  "planDay_push": "Empuje A",
+  "planDay_pull": "Tirón A",
+  "planDay_legs": "Pierna A",
+  "planDay_push_2": "Empuje B",
+  "planDay_pull_2": "Tirón B",
+  "planDay_legs_2": "Pierna B",
+  "equipGym": "Gimnasio",
+  "equipGymSub": "Máquinas, barras, poleas: todo",
+  "equipDumbbells": "Mancuernas",
+  "equipDumbbellsSub": "Mancuernas, banco y kettlebell",
+  "equipHome": "En casa",
+  "equipHomeSub": "Peso corporal, bandas y barra",
+  "equipTitle": "¿DÓNDE|ENTRENAS?",
+  "equipBody": "Tu plan solo usará lo que tienes. Lo cambias en Perfil.",
+  "equipRow": "Equipo",
+  "equipSheetTitle": "TU EQUIPO",
+  "planBuildCta": "ARMAR MI PLAN",
+  "planBuildHint": "Según tu objetivo, nivel, equipo y molestias",
+  "planBuildKicker": "Hecho a tu medida",
+  "planBuildTitle": "TU PLAN",
+  "planBuildGoal": "Objetivo",
+  "planBuildLevel": "Nivel",
+  "planBuildDays": "Días",
+  "planBuildDaysValue": "{days} días/sem",
+  "@planBuildDaysValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planBuildEquipment": "Equipo",
+  "planBuildCaring": "Cuidando: {zones}",
+  "@planBuildCaring": {
+    "placeholders": {
+      "zones": {}
+    }
+  },
+  "planBuildStart": "EMPEZAR PLAN",
+  "planBuildSwapTitle": "CAMBIAR EJERCICIO",
+  "planBuildSwapHint": "Mismo movimiento, mismas reglas.",
+  "planBuildNoAlternatives": "No hay alternativas con tu equipo y tus molestias.",
+  "planBuildSwapTooltip": "Cambiar ejercicio",
+  "planBuildWarnTitle": "AJUSTAMOS TU PLAN",
+  "planWarnLevel": "Faltaban opciones de tu nivel para {pattern}: usamos alguna del siguiente.",
+  "@planWarnLevel": {
+    "placeholders": {
+      "pattern": {}
+    }
+  },
+  "planWarnSwap": "Sin ejercicios de {pattern} con tu equipo: lo cubrimos con uno parecido.",
+  "@planWarnSwap": {
+    "placeholders": {
+      "pattern": {}
+    }
+  },
+  "planWarnDrop": "Ningún ejercicio de {pattern} encaja: lo quitamos.",
+  "@planWarnDrop": {
+    "placeholders": {
+      "pattern": {}
+    }
+  },
+  "planSets": "{sets} × {reps}",
+  "@planSets": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "planSetsTime": "{sets} × {secs} s",
+  "@planSetsTime": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "secs": {
+        "type": "int"
+      }
+    }
+  },
+  "planSetsMinutes": "{min} min",
+  "@planSetsMinutes": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "planParamsLine": "{goal} · {level} · {equipment}",
+  "@planParamsLine": {
+    "placeholders": {
+      "goal": {},
+      "level": {},
+      "equipment": {}
+    }
+  },
+  "planFilterAll": "Todos",
+  "pattern_sentadilla": "sentadilla",
+  "pattern_bisagra": "bisagra de cadera",
+  "pattern_unilateral": "pierna a una",
+  "pattern_ext_cuadriceps": "cuádriceps",
+  "pattern_curl_femoral": "femoral",
+  "pattern_gluteo": "glúteo",
+  "pattern_aductor": "aductores",
+  "pattern_gemelo": "gemelo",
+  "pattern_empuje_h": "empuje horizontal",
+  "pattern_aperturas": "aperturas",
+  "pattern_empuje_v": "empuje vertical",
+  "pattern_lateral": "hombro lateral",
+  "pattern_deltoide_post": "hombro posterior",
+  "pattern_tiron_h": "remo",
+  "pattern_tiron_v": "tirón vertical",
+  "pattern_trapecio": "trapecio",
+  "pattern_biceps": "bíceps",
+  "pattern_antebrazo": "antebrazo",
+  "pattern_triceps": "tríceps",
+  "pattern_core": "core",
+  "pattern_lumbar": "lumbar",
+  "pattern_cardio": "cardio",
+  "pattern_potencia": "potencia",
+  "pattern_rehab": "movilidad"
 }

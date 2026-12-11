@@ -87,7 +87,10 @@ const _muscleZone = {
 /// usa si el ejercicio no está en la tabla.
 ZoneLoad loadOn(String exerciseId, String zone, {Iterable<String> primaryMuscles = const []}) {
   final z = baseZone(zone);
-  final known = exerciseZoneLoad[exerciseId] ?? exerciseZoneLoad7a[exerciseId];
+  final known =
+      exerciseZoneLoad[exerciseId] ??
+      exerciseZoneLoad7a[exerciseId] ??
+      exerciseZoneLoad7c[exerciseId];
   if (known != null) return known[z] ?? ZoneLoad.none;
   return primaryMuscles.any((m) => _muscleZone[m] == z) ? ZoneLoad.mid : ZoneLoad.none;
 }
@@ -237,6 +240,21 @@ double bmiBarPos(double v) {
   final t = ((v - edges[b]) / (edges[b + 1] - edges[b])).clamp(0.0, 1.0);
   return (b + t) / 4;
 }
+
+/// Fase 7C: zonas de carga de los 11 ejercicios nuevos con banda.
+const Map<String, Map<String, ZoneLoad>> exerciseZoneLoad7c = {
+  'band_hammer_curl': {'codo': _md},
+  'band_reverse_curl': {'codo': _md, 'muneca': _md},
+  'band_concentration_curl': {'codo': _md},
+  'band_overhead_triceps_ext': {'codo': _md, 'hombro': _md},
+  'band_triceps_kickback': {'codo': _md, 'lumbar': _md},
+  'band_overhead_press': {'hombro': _md},
+  'band_front_raise': {'hombro': _md},
+  'band_face_pull': {},
+  'band_upright_row': {'hombro': _hi, 'cuello': _md},
+  'band_reverse_fly': {'lumbar': _md},
+  'band_pushup': {'muneca': _hi, 'hombro': _md},
+};
 
 /// Fase 7A: zonas de carga de los 304 ejercicios nuevos (generado desde la propuesta).
 const Map<String, Map<String, ZoneLoad>> exerciseZoneLoad7a = {

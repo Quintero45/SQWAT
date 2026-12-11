@@ -17,8 +17,7 @@ Locale resolveAppLocale(Locale? deviceLocale, Iterable<Locale> supportedLocales)
   return const Locale('es');
 }
 
-Locale _activeLocale() =>
-    resolveAppLocale(deviceLocale(), AppLocalizations.supportedLocales);
+Locale _activeLocale() => resolveAppLocale(deviceLocale(), AppLocalizations.supportedLocales);
 
 /// Devuelve [AppLocalizations] para el idioma actual del sistema (fuera del
 /// árbol de widgets: notificaciones, widgets de inicio, etc.).

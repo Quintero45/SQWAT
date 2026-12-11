@@ -84,6 +84,17 @@ class PlanEnrollments extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// plan_params (v9, Fase 7C): con qué se generó cada plan (`PlanRequest.toJson`).
+/// Tabla aparte para no alterar `plans` (que nace en v5). Sin fila = plan antiguo
+/// de lista fija; con fila, el nombre del plan se traduce en la UI.
+class PlanParams extends Table {
+  TextColumn get planId => text().references(Plans, #id, onDelete: KeyAction.cascade)();
+  TextColumn get paramsJson => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {planId};
+}
+
 /// gym_mode_settings (1 fila): defaults de docs/03 y F13-05.
 @DataClassName('GymModeSettings')
 class GymModeSettingsTable extends Table {

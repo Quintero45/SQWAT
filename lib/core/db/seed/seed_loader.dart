@@ -4,7 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../app_database.dart';
 
-/// Carga la biblioteca (364 ejercicios, seedVersion 6) y plantillas desde `assets/seed/seed_v1.json`.
+/// Carga la biblioteca (375 ejercicios, seedVersion 7) y plantillas desde `assets/seed/seed_v1.json`.
 ///
 /// Aprenderás:
 /// - **Idempotente**: puedes llamarlo 100 veces y el resultado es el mismo
@@ -101,6 +101,9 @@ class SeedLoader {
         equipmentJson: Value(strings(e['equipment'])),
         difficulty: Value(e['difficulty'] as int),
         contentVersion: Value(version),
+        pattern: Value(e['pattern'] as String?),
+        rank: Value(e['rank'] as int? ?? 3),
+        level: Value(e['level'] as String?),
       ),
       [
         for (final m in muscles)

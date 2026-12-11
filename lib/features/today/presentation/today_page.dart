@@ -8,6 +8,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../help/presentation/help_sheet.dart';
 import '../../onboarding/data/profile_repository.dart';
+import '../../plans/data/plan_repository.dart';
 import '../../recovery/data/recovery_repository.dart';
 import '../../recovery/domain/recovery.dart';
 import '../../recovery/presentation/sleep_sheet.dart';
@@ -141,6 +142,16 @@ class TodayPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 16),
+              if (ref.watch(activePlanProvider) case AsyncData(value: null)) ...[
+                SqEntryTile(
+                  key: const Key('today-build-plan'),
+                  icon: SqIcons.rayo,
+                  title: l.planBuildCta,
+                  hint: l.planBuildHint,
+                  onTap: () => context.push(Routes.buildPlan),
+                ),
+                const SizedBox(height: 16),
+              ],
               SqEntryTile(
                 key: const Key('today-tools'),
                 icon: SqIcons.temporizador,

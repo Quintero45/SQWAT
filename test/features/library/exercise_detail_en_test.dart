@@ -15,6 +15,7 @@ Exercise _exercise() => const Exercise(
   logType: 'peso_reps',
   equipmentJson: ['barra'],
   difficulty: 3,
+  rank: 3,
   isCustom: false,
   isFavorite: false,
   contentVersion: 7,

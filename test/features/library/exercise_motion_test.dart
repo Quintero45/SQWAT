@@ -27,7 +27,7 @@ void main() {
       for (final e in seed['exercises'] as List<dynamic>)
         (e as Map<String, dynamic>)['id'] as String,
     ];
-    expect(ids, hasLength(364));
+    expect(ids, hasLength(375));
     final sinImagen = <String>[];
     for (final id in ids) {
       final frames = ExerciseIllustrations.framesFor(id);

@@ -5,8 +5,7 @@ part of 'exercises_dao.dart';
 // ignore_for_file: type=lint
 mixin _$ExercisesDaoMixin on DatabaseAccessor<AppDatabase> {
   $ExercisesTable get exercises => attachedDatabase.exercises;
-  $ExerciseContentsTable get exerciseContents =>
-      attachedDatabase.exerciseContents;
+  $ExerciseContentsTable get exerciseContents => attachedDatabase.exerciseContents;
   $ExerciseMusclesTable get exerciseMuscles => attachedDatabase.exerciseMuscles;
   ExercisesDaoManager get managers => ExercisesDaoManager(this);
 }
@@ -17,13 +16,7 @@ class ExercisesDaoManager {
   $$ExercisesTableTableManager get exercises =>
       $$ExercisesTableTableManager(_db.attachedDatabase, _db.exercises);
   $$ExerciseContentsTableTableManager get exerciseContents =>
-      $$ExerciseContentsTableTableManager(
-        _db.attachedDatabase,
-        _db.exerciseContents,
-      );
+      $$ExerciseContentsTableTableManager(_db.attachedDatabase, _db.exerciseContents);
   $$ExerciseMusclesTableTableManager get exerciseMuscles =>
-      $$ExerciseMusclesTableTableManager(
-        _db.attachedDatabase,
-        _db.exerciseMuscles,
-      );
+      $$ExerciseMusclesTableTableManager(_db.attachedDatabase, _db.exerciseMuscles);
 }

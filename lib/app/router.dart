@@ -11,6 +11,7 @@ import '../features/injuries/presentation/injury_pages.dart';
 import '../features/library/presentation/exercise_detail_page.dart';
 import '../features/notifications/presentation/notifications_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
+import '../features/plans/presentation/build_plan_page.dart';
 import '../features/plans/presentation/plans_pages.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/progress/presentation/progress_detail_pages.dart';
@@ -86,6 +87,7 @@ abstract final class Routes {
   ).toString().replaceAll(RegExp(r'\?$'), '');
   static const plans = '/entrenos/planes';
   static const activePlan = '/entrenos/planes/activo';
+  static const buildPlan = '/entrenos/planes/armar';
   static String plan(String id) => '/entrenos/planes/$id';
 
   // Entreno en curso y su resumen (pantalla completa, fuera de las pestañas).
@@ -251,6 +253,11 @@ GoRouter buildRouter({
                     routes: [
                       // 'activo' va ANTES que ':id'.
                       GoRoute(path: 'activo', builder: (_, _) => const ActivePlanPage()),
+                      GoRoute(
+                        path: 'armar',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, _) => const BuildPlanPage(),
+                      ),
                       GoRoute(
                         path: ':id',
                         parentNavigatorKey: rootNavigatorKey,

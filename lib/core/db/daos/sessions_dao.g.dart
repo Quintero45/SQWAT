@@ -21,8 +21,7 @@ class SessionsDaoManager {
   SessionsDaoManager(this._db);
   $$RoutinesTableTableManager get routines =>
       $$RoutinesTableTableManager(_db.attachedDatabase, _db.routines);
-  $$PlansTableTableManager get plans =>
-      $$PlansTableTableManager(_db.attachedDatabase, _db.plans);
+  $$PlansTableTableManager get plans => $$PlansTableTableManager(_db.attachedDatabase, _db.plans);
   $$PlanWeeksTableTableManager get planWeeks =>
       $$PlanWeeksTableTableManager(_db.attachedDatabase, _db.planWeeks);
   $$PlanSessionsTableTableManager get planSessions =>
@@ -36,8 +35,5 @@ class SessionsDaoManager {
   $$SetLogsTableTableManager get setLogs =>
       $$SetLogsTableTableManager(_db.attachedDatabase, _db.setLogs);
   $$PersonalRecordsTableTableManager get personalRecords =>
-      $$PersonalRecordsTableTableManager(
-        _db.attachedDatabase,
-        _db.personalRecords,
-      );
+      $$PersonalRecordsTableTableManager(_db.attachedDatabase, _db.personalRecords);
 }

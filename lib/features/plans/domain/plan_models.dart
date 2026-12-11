@@ -71,24 +71,3 @@ class PlanItem {
 
   static String listToJson(List<PlanItem> items) => jsonEncode([for (final i in items) i.toMap()]);
 }
-
-/// Definición en código de un plan seed.
-class SeedPlan {
-  const SeedPlan({
-    required this.id,
-    required this.name,
-    required this.days,
-    this.weeks = 8,
-    this.deloadWeeks = const {4, 8},
-    this.tag,
-  });
-
-  final String id;
-  final String name;
-
-  /// weekday (1 = lunes) → (nombre de sesión, ejercicios).
-  final Map<int, (String, List<PlanItem>)> days;
-  final int weeks;
-  final Set<int> deloadWeeks;
-  final String? tag;
-}

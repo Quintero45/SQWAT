@@ -41,6 +41,9 @@ class FakeProfileRepository implements ProfileRepository {
   Future<void> setTutorialDone() async {}
 
   @override
+  Future<void> setEquipment(String profile) async {}
+
+  @override
   Stream<AppSettings> watchSettings() => const Stream.empty();
 
   @override
@@ -66,6 +69,7 @@ Widget _app({required bool done}) => ProviderScope(
             isCustom: false,
             isFavorite: false,
             contentVersion: 1,
+            rank: 3,
           ),
         ),
       ),

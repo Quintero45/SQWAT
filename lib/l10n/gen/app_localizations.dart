@@ -7406,6 +7406,510 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'S{n}'**
   String stWeekShortPrefix(int n);
+
+  /// No description provided for @planCat_upper_lower_4.
+  ///
+  /// In es, this message translates to:
+  /// **'Torso/Pierna 4 días'**
+  String get planCat_upper_lower_4;
+
+  /// No description provided for @planCat_fullbody_3.
+  ///
+  /// In es, this message translates to:
+  /// **'Full body 3 días'**
+  String get planCat_fullbody_3;
+
+  /// No description provided for @planCat_cat_inicio_2.
+  ///
+  /// In es, this message translates to:
+  /// **'Primeros pasos 2 días'**
+  String get planCat_cat_inicio_2;
+
+  /// No description provided for @planCat_cat_fuerza_3.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuerza base 3 días'**
+  String get planCat_cat_fuerza_3;
+
+  /// No description provided for @planCat_cat_fuerza_4.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuerza 4 días'**
+  String get planCat_cat_fuerza_4;
+
+  /// No description provided for @planCat_cat_hipertrofia_5.
+  ///
+  /// In es, this message translates to:
+  /// **'Hipertrofia 5 días'**
+  String get planCat_cat_hipertrofia_5;
+
+  /// No description provided for @planCat_ppl_6.
+  ///
+  /// In es, this message translates to:
+  /// **'PPL 6 días'**
+  String get planCat_ppl_6;
+
+  /// No description provided for @planCat_cat_grasa_3.
+  ///
+  /// In es, this message translates to:
+  /// **'Quema y fuerza 3 días'**
+  String get planCat_cat_grasa_3;
+
+  /// No description provided for @planCat_cat_mancuernas_3.
+  ///
+  /// In es, this message translates to:
+  /// **'Mancuernas 3 días'**
+  String get planCat_cat_mancuernas_3;
+
+  /// No description provided for @planCat_cat_mancuernas_4.
+  ///
+  /// In es, this message translates to:
+  /// **'Mancuernas+ 4 días'**
+  String get planCat_cat_mancuernas_4;
+
+  /// No description provided for @planCat_cat_casa_3.
+  ///
+  /// In es, this message translates to:
+  /// **'En casa 3 días'**
+  String get planCat_cat_casa_3;
+
+  /// No description provided for @planCat_cat_casa_4.
+  ///
+  /// In es, this message translates to:
+  /// **'En casa+ 4 días'**
+  String get planCat_cat_casa_4;
+
+  /// No description provided for @planMineName.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi plan {days} días'**
+  String planMineName(int days);
+
+  /// No description provided for @planDay_full_a.
+  ///
+  /// In es, this message translates to:
+  /// **'Full body A'**
+  String get planDay_full_a;
+
+  /// No description provided for @planDay_full_b.
+  ///
+  /// In es, this message translates to:
+  /// **'Full body B'**
+  String get planDay_full_b;
+
+  /// No description provided for @planDay_full_c.
+  ///
+  /// In es, this message translates to:
+  /// **'Full body C'**
+  String get planDay_full_c;
+
+  /// No description provided for @planDay_upper_a.
+  ///
+  /// In es, this message translates to:
+  /// **'Torso A'**
+  String get planDay_upper_a;
+
+  /// No description provided for @planDay_upper_b.
+  ///
+  /// In es, this message translates to:
+  /// **'Torso B'**
+  String get planDay_upper_b;
+
+  /// No description provided for @planDay_lower_a.
+  ///
+  /// In es, this message translates to:
+  /// **'Pierna A'**
+  String get planDay_lower_a;
+
+  /// No description provided for @planDay_lower_b.
+  ///
+  /// In es, this message translates to:
+  /// **'Pierna B'**
+  String get planDay_lower_b;
+
+  /// No description provided for @planDay_push.
+  ///
+  /// In es, this message translates to:
+  /// **'Empuje A'**
+  String get planDay_push;
+
+  /// No description provided for @planDay_pull.
+  ///
+  /// In es, this message translates to:
+  /// **'Tirón A'**
+  String get planDay_pull;
+
+  /// No description provided for @planDay_legs.
+  ///
+  /// In es, this message translates to:
+  /// **'Pierna A'**
+  String get planDay_legs;
+
+  /// No description provided for @planDay_push_2.
+  ///
+  /// In es, this message translates to:
+  /// **'Empuje B'**
+  String get planDay_push_2;
+
+  /// No description provided for @planDay_pull_2.
+  ///
+  /// In es, this message translates to:
+  /// **'Tirón B'**
+  String get planDay_pull_2;
+
+  /// No description provided for @planDay_legs_2.
+  ///
+  /// In es, this message translates to:
+  /// **'Pierna B'**
+  String get planDay_legs_2;
+
+  /// No description provided for @equipGym.
+  ///
+  /// In es, this message translates to:
+  /// **'Gimnasio'**
+  String get equipGym;
+
+  /// No description provided for @equipGymSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Máquinas, barras, poleas: todo'**
+  String get equipGymSub;
+
+  /// No description provided for @equipDumbbells.
+  ///
+  /// In es, this message translates to:
+  /// **'Mancuernas'**
+  String get equipDumbbells;
+
+  /// No description provided for @equipDumbbellsSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Mancuernas, banco y kettlebell'**
+  String get equipDumbbellsSub;
+
+  /// No description provided for @equipHome.
+  ///
+  /// In es, this message translates to:
+  /// **'En casa'**
+  String get equipHome;
+
+  /// No description provided for @equipHomeSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso corporal, bandas y barra'**
+  String get equipHomeSub;
+
+  /// No description provided for @equipTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿DÓNDE|ENTRENAS?'**
+  String get equipTitle;
+
+  /// No description provided for @equipBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu plan solo usará lo que tienes. Lo cambias en Perfil.'**
+  String get equipBody;
+
+  /// No description provided for @equipRow.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo'**
+  String get equipRow;
+
+  /// No description provided for @equipSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'TU EQUIPO'**
+  String get equipSheetTitle;
+
+  /// No description provided for @planBuildCta.
+  ///
+  /// In es, this message translates to:
+  /// **'ARMAR MI PLAN'**
+  String get planBuildCta;
+
+  /// No description provided for @planBuildHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Según tu objetivo, nivel, equipo y molestias'**
+  String get planBuildHint;
+
+  /// No description provided for @planBuildKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Hecho a tu medida'**
+  String get planBuildKicker;
+
+  /// No description provided for @planBuildTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'TU PLAN'**
+  String get planBuildTitle;
+
+  /// No description provided for @planBuildGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo'**
+  String get planBuildGoal;
+
+  /// No description provided for @planBuildLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel'**
+  String get planBuildLevel;
+
+  /// No description provided for @planBuildDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Días'**
+  String get planBuildDays;
+
+  /// No description provided for @planBuildDaysValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} días/sem'**
+  String planBuildDaysValue(int days);
+
+  /// No description provided for @planBuildEquipment.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo'**
+  String get planBuildEquipment;
+
+  /// No description provided for @planBuildCaring.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidando: {zones}'**
+  String planBuildCaring(Object zones);
+
+  /// No description provided for @planBuildStart.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR PLAN'**
+  String get planBuildStart;
+
+  /// No description provided for @planBuildSwapTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'CAMBIAR EJERCICIO'**
+  String get planBuildSwapTitle;
+
+  /// No description provided for @planBuildSwapHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Mismo movimiento, mismas reglas.'**
+  String get planBuildSwapHint;
+
+  /// No description provided for @planBuildNoAlternatives.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay alternativas con tu equipo y tus molestias.'**
+  String get planBuildNoAlternatives;
+
+  /// No description provided for @planBuildSwapTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar ejercicio'**
+  String get planBuildSwapTooltip;
+
+  /// No description provided for @planBuildWarnTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'AJUSTAMOS TU PLAN'**
+  String get planBuildWarnTitle;
+
+  /// No description provided for @planWarnLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltaban opciones de tu nivel para {pattern}: usamos alguna del siguiente.'**
+  String planWarnLevel(Object pattern);
+
+  /// No description provided for @planWarnSwap.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin ejercicios de {pattern} con tu equipo: lo cubrimos con uno parecido.'**
+  String planWarnSwap(Object pattern);
+
+  /// No description provided for @planWarnDrop.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún ejercicio de {pattern} encaja: lo quitamos.'**
+  String planWarnDrop(Object pattern);
+
+  /// No description provided for @planSets.
+  ///
+  /// In es, this message translates to:
+  /// **'{sets} × {reps}'**
+  String planSets(int sets, int reps);
+
+  /// No description provided for @planSetsTime.
+  ///
+  /// In es, this message translates to:
+  /// **'{sets} × {secs} s'**
+  String planSetsTime(int sets, int secs);
+
+  /// No description provided for @planSetsMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{min} min'**
+  String planSetsMinutes(int min);
+
+  /// No description provided for @planParamsLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{goal} · {level} · {equipment}'**
+  String planParamsLine(Object goal, Object level, Object equipment);
+
+  /// No description provided for @planFilterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get planFilterAll;
+
+  /// No description provided for @pattern_sentadilla.
+  ///
+  /// In es, this message translates to:
+  /// **'sentadilla'**
+  String get pattern_sentadilla;
+
+  /// No description provided for @pattern_bisagra.
+  ///
+  /// In es, this message translates to:
+  /// **'bisagra de cadera'**
+  String get pattern_bisagra;
+
+  /// No description provided for @pattern_unilateral.
+  ///
+  /// In es, this message translates to:
+  /// **'pierna a una'**
+  String get pattern_unilateral;
+
+  /// No description provided for @pattern_ext_cuadriceps.
+  ///
+  /// In es, this message translates to:
+  /// **'cuádriceps'**
+  String get pattern_ext_cuadriceps;
+
+  /// No description provided for @pattern_curl_femoral.
+  ///
+  /// In es, this message translates to:
+  /// **'femoral'**
+  String get pattern_curl_femoral;
+
+  /// No description provided for @pattern_gluteo.
+  ///
+  /// In es, this message translates to:
+  /// **'glúteo'**
+  String get pattern_gluteo;
+
+  /// No description provided for @pattern_aductor.
+  ///
+  /// In es, this message translates to:
+  /// **'aductores'**
+  String get pattern_aductor;
+
+  /// No description provided for @pattern_gemelo.
+  ///
+  /// In es, this message translates to:
+  /// **'gemelo'**
+  String get pattern_gemelo;
+
+  /// No description provided for @pattern_empuje_h.
+  ///
+  /// In es, this message translates to:
+  /// **'empuje horizontal'**
+  String get pattern_empuje_h;
+
+  /// No description provided for @pattern_aperturas.
+  ///
+  /// In es, this message translates to:
+  /// **'aperturas'**
+  String get pattern_aperturas;
+
+  /// No description provided for @pattern_empuje_v.
+  ///
+  /// In es, this message translates to:
+  /// **'empuje vertical'**
+  String get pattern_empuje_v;
+
+  /// No description provided for @pattern_lateral.
+  ///
+  /// In es, this message translates to:
+  /// **'hombro lateral'**
+  String get pattern_lateral;
+
+  /// No description provided for @pattern_deltoide_post.
+  ///
+  /// In es, this message translates to:
+  /// **'hombro posterior'**
+  String get pattern_deltoide_post;
+
+  /// No description provided for @pattern_tiron_h.
+  ///
+  /// In es, this message translates to:
+  /// **'remo'**
+  String get pattern_tiron_h;
+
+  /// No description provided for @pattern_tiron_v.
+  ///
+  /// In es, this message translates to:
+  /// **'tirón vertical'**
+  String get pattern_tiron_v;
+
+  /// No description provided for @pattern_trapecio.
+  ///
+  /// In es, this message translates to:
+  /// **'trapecio'**
+  String get pattern_trapecio;
+
+  /// No description provided for @pattern_biceps.
+  ///
+  /// In es, this message translates to:
+  /// **'bíceps'**
+  String get pattern_biceps;
+
+  /// No description provided for @pattern_antebrazo.
+  ///
+  /// In es, this message translates to:
+  /// **'antebrazo'**
+  String get pattern_antebrazo;
+
+  /// No description provided for @pattern_triceps.
+  ///
+  /// In es, this message translates to:
+  /// **'tríceps'**
+  String get pattern_triceps;
+
+  /// No description provided for @pattern_core.
+  ///
+  /// In es, this message translates to:
+  /// **'core'**
+  String get pattern_core;
+
+  /// No description provided for @pattern_lumbar.
+  ///
+  /// In es, this message translates to:
+  /// **'lumbar'**
+  String get pattern_lumbar;
+
+  /// No description provided for @pattern_cardio.
+  ///
+  /// In es, this message translates to:
+  /// **'cardio'**
+  String get pattern_cardio;
+
+  /// No description provided for @pattern_potencia.
+  ///
+  /// In es, this message translates to:
+  /// **'potencia'**
+  String get pattern_potencia;
+
+  /// No description provided for @pattern_rehab.
+  ///
+  /// In es, this message translates to:
+  /// **'movilidad'**
+  String get pattern_rehab;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
