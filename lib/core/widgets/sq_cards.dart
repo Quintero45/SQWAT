@@ -184,24 +184,33 @@ class SqStatCard extends StatelessWidget {
               if (info != null) ...[const SizedBox(width: 6), info!],
             ],
           ),
-          const Spacer(),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                if (numeric != null)
-                  SqCountUp(value: numeric!, text: value, style: valueStyle)
-                else
-                  Text(value, style: valueStyle),
-                const SizedBox(width: 4),
-                Text(
-                  unit,
-                  style: context.sqType.label.copyWith(fontSize: 16, letterSpacing: 0, color: mu),
+          // Expanded: si no cabe (valor grande + tendencia) el número se encoge, no desborda.
+          Expanded(
+            child: Align(
+              alignment: Alignment.bottomLeft,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    if (numeric != null)
+                      SqCountUp(value: numeric!, text: value, style: valueStyle)
+                    else
+                      Text(value, style: valueStyle),
+                    const SizedBox(width: 4),
+                    Text(
+                      unit,
+                      style: context.sqType.label.copyWith(
+                        fontSize: 16,
+                        letterSpacing: 0,
+                        color: mu,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
           if (trend != null) ...[

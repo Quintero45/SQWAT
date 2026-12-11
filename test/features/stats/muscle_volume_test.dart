@@ -54,7 +54,7 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    await settle(t, rounds: 2);
+    await settle(t);
     expect(find.byKey(const Key('today-muscles')), findsOneWidget);
     expect(find.textContaining('bajo esta semana'), findsOneWidget);
     await t.tap(find.byKey(const Key('today-muscles')));
