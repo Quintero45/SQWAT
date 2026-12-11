@@ -13,7 +13,7 @@ void main() {
     c.read(routerProvider).go(Routes.today);
     await settle(t);
     final dot = find.byKey(const Key('help-kilos'));
-    await t.ensureVisible(dot);
+    await t.scrollUntilVisible(dot, 300, scrollable: find.byType(Scrollable).first);
     await t.tap(dot);
     await settle(t);
     expect(find.byKey(const Key('help-sheet')), findsOneWidget);

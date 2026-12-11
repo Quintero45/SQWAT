@@ -17,6 +17,7 @@ import '../../injuries/presentation/profile_widgets.dart';
 import '../../notifications/data/notif_repository.dart';
 import '../../notifications/domain/notif_plan.dart';
 import '../../onboarding/data/profile_repository.dart';
+import '../../plans/data/plan_repository.dart' show equipmentCountsProvider;
 import '../../plans/presentation/equipment_picker.dart';
 import '../../plans/presentation/plan_labels.dart';
 import '../../routines/data/routine_repository.dart';
@@ -116,7 +117,12 @@ class ProfilePage extends ConsumerWidget {
         label: l.equipRow,
         value: equipmentLabel(l, p?.equipmentProfile ?? 'gym'),
         onTap: () async {
-          final v = await showEquipmentSheet(context, p?.equipmentProfile ?? 'gym');
+          final v = await showEquipmentSheet(
+            context,
+            p?.equipmentProfile ?? 'gym',
+            counts: ref.read(equipmentCountsProvider).value ?? const {},
+            note: false,
+          );
           if (v != null) await ref.read(profileRepositoryProvider).setEquipment(v);
         },
       ),

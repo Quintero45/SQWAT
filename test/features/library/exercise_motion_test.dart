@@ -6,9 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqwat/app/theme/sqwat_theme.dart';
 import 'package:sqwat/features/library/data/exercise_illustrations.g.dart';
 import 'package:sqwat/features/library/presentation/exercise_motion.dart';
+import 'package:sqwat/l10n/gen/app_localizations.dart';
 
 Widget _host(Widget child, {bool reduce = false}) => MaterialApp(
   theme: SqwatTheme.dark,
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  locale: const Locale('es'),
   home: Builder(
     builder: (context) => MediaQuery(
       data: MediaQuery.of(context).copyWith(disableAnimations: reduce),

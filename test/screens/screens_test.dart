@@ -1018,4 +1018,95 @@ void main() {
       );
     });
   });
+
+  // Fase 8 · «Tu plan» y su flujo (F23) a 390×844, como el Figma.
+  group('F23 tu plan', () {
+    Future<String?> prof(AppDatabase db, {String equipment = 'mancuernas'}) async {
+      await db.profileDao.updateProfile(
+        UserProfileTableCompanion(
+          goal: const Value('musculo'),
+          level: const Value('intermedio'),
+          daysPerWeek: const Value(4),
+          equipmentProfile: Value(equipment),
+        ),
+      );
+      await InjuryRepository(db).save(const InjuryMark(zone: 'rodilla_d', chronic: false));
+      return null;
+    }
+
+    Future<void> openDay(WidgetTester t, int i) async {
+      await t.ensureVisible(find.byKey(Key('build-day-$i')));
+      await t.tap(find.byKey(Key('build-day-$i')));
+      await settle(t, rounds: 4);
+    }
+
+    testWidgets('F23-03 tu plan', skip: skip, (t) async {
+      await shot(t, 'F23-03', Routes.buildPlan, before: prof);
+    });
+    testWidgets('F23-04 hoja equipo', skip: skip, (t) async {
+      await shot(
+        t,
+        'F23-04',
+        Routes.buildPlan,
+        before: prof,
+        act: (t) async {
+          await t.tap(find.byKey(const Key('build-equipment')));
+          await settle(t);
+        },
+      );
+    });
+    testWidgets('F23-05 hoja días', skip: skip, (t) async {
+      await shot(
+        t,
+        'F23-05',
+        Routes.buildPlan,
+        before: prof,
+        act: (t) async {
+          await t.tap(find.byKey(const Key('build-days')));
+          await settle(t);
+        },
+      );
+    });
+    testWidgets('F23-06 detalle del día', skip: skip, (t) async {
+      await shot(t, 'F23-06', Routes.buildPlan, before: prof, act: (t) => openDay(t, 1));
+    });
+    testWidgets('F23-07 alternativas', skip: skip, (t) async {
+      await shot(
+        t,
+        'F23-07',
+        Routes.buildPlan,
+        before: prof,
+        act: (t) async {
+          await openDay(t, 1);
+          await t.tap(find.byKey(const Key('build-swap-1-2')));
+          await settle(t);
+        },
+      );
+    });
+    testWidgets('F23-10 pocos ejercicios', skip: skip, (t) async {
+      await shot(t, 'F23-10', Routes.buildPlan, before: (db) => prof(db, equipment: 'casa'));
+    });
+    testWidgets('F23-01 equipo onboarding', skip: skip, (t) async {
+      await shot(
+        t,
+        'F23-01',
+        null,
+        onboarded: false,
+        act: (t) async {
+          await t.tap(textCi('EMPEZAR'));
+          await settle(t);
+          for (final cta in ['SIGUIENTE', 'SIGUIENTE', 'LISTO, A ENTRENAR']) {
+            await t.tap(textCi(cta));
+            await settle(t);
+          }
+        },
+      );
+    });
+    testWidgets('F23-02 hoy sin plan', skip: skip, (t) async {
+      await shot(t, 'F23-02', Routes.today, before: prof);
+    });
+    testWidgets('F23-11 perfil', skip: skip, (t) async {
+      await shot(t, 'F23-11', Routes.profile, before: prof);
+    });
+  });
 }

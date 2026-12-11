@@ -38,8 +38,19 @@ void main() {
 
     expect(textCi('TU PLAN'), findsOneWidget);
     expect(textCi('En casa'), findsOneWidget); // chip de equipo desde el perfil
-    expect(textCi('4 días/sem'), findsOneWidget);
+    expect(textCi('4 por semana'), findsOneWidget);
+    expect(textCi('Tu semana · Torso / Pierna'), findsOneWidget);
     expect(find.byKey(const Key('build-caring')), findsOneWidget);
+    expect(
+      find.byKey(const Key('build-day-3'), skipOffstage: false),
+      findsOneWidget,
+    ); // 4 filas de día (Figma F23-03)
+
+    // Cada día abre su detalle (F23-06).
+    await t.drag(find.byType(ListView).first, const Offset(0, -300)); // sube sobre el botón fijo
+    await settle(t);
+    await t.tap(find.byKey(const Key('build-day-0')));
+    await settle(t, rounds: 4);
     expect(find.byKey(const Key('build-entry-0-0')), findsOneWidget);
 
     // ⇄ en el primer ejercicio: hoja con alternativas del mismo movimiento.
@@ -47,7 +58,7 @@ void main() {
         .widget<Text>(
           find
               .descendant(of: find.byKey(const Key('build-entry-0-0')), matching: find.byType(Text))
-              .first,
+              .at(1),
         )
         .data;
     await t.tap(find.byKey(const Key('build-swap-0-0')));
@@ -60,15 +71,19 @@ void main() {
     expect(alt, findsWidgets);
     await t.tap(alt.first);
     await settle(t);
+    await t.tap(find.byKey(const Key('build-alt-confirm')));
+    await settle(t, rounds: 4);
     final after = t
         .widget<Text>(
           find
               .descendant(of: find.byKey(const Key('build-entry-0-0')), matching: find.byType(Text))
-              .first,
+              .at(1),
         )
         .data;
     expect(after, isNot(before));
 
+    await t.tap(find.byKey(const Key('build-day-done')));
+    await settle(t, rounds: 4);
     await t.tap(find.byKey(const Key('build-start')));
     await settle(t, rounds: 8);
     expect(textCi('SEMANA 1/8'), findsOneWidget);
@@ -104,8 +119,10 @@ void main() {
     await settle(t, rounds: 6);
     await t.tap(find.byKey(const Key('build-equipment')));
     await settle(t);
-    expect(textCi('TU EQUIPO'), findsOneWidget);
+    expect(textCi('¿Dónde entrenas?'), findsOneWidget);
     await t.tap(find.byKey(const Key('equip-gym')));
+    await settle(t);
+    await t.tap(find.byKey(const Key('equip-done')));
     await settle(t, rounds: 4);
     expect(textCi('Gimnasio'), findsOneWidget);
     final eq = await t.runAsync(() async => (await db.profileDao.getProfile()).equipmentProfile);
@@ -142,6 +159,8 @@ void main() {
     await t.tap(find.byKey(const Key('row-equipment')));
     await settle(t);
     await t.tap(find.byKey(const Key('equip-mancuernas')));
+    await settle(t);
+    await t.tap(find.byKey(const Key('equip-done')));
     await settle(t, rounds: 4);
     final eq = await t.runAsync(() async => (await db.profileDao.getProfile()).equipmentProfile);
     expect(eq, 'mancuernas');

@@ -14,13 +14,15 @@ import '../../injuries/presentation/injury_widgets.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../data/plan_repository.dart';
 import '../domain/plan_builder.dart';
+import 'build_plan_day_page.dart';
 import 'equipment_picker.dart';
 import 'plan_labels.dart';
+import 'plan_widgets.dart';
 import 'plans_pages.dart' show planDisplayName;
 
-/// F11-10 (Fase 7C) · «Tu plan»: el generador arma el plan con tu objetivo,
-/// nivel, días, equipo y molestias. Cada ejercicio se puede cambiar (⇄) por
-/// otro del mismo movimiento antes de empezar.
+/// F11-10 / F23-03 (Fase 7C) · «Tu plan»: el generador arma el plan con tu objetivo, nivel,
+/// días, equipo y molestias. Los 4 chips se cambian en hojas; cada día abre su detalle
+/// (F23-06) donde cada ejercicio se puede cambiar (⇄) por otro del mismo patrón.
 class BuildPlanPage extends ConsumerStatefulWidget {
   const BuildPlanPage({super.key});
 
@@ -31,6 +33,9 @@ class BuildPlanPage extends ConsumerStatefulWidget {
 class _BuildPlanPageState extends ConsumerState<BuildPlanPage> {
   PlanRequest? _req;
   GeneratedPlan? _plan;
+
+  /// El detalle del día escucha este valor para ver los cambios al instante.
+  ValueNotifier<GeneratedPlan>? _live;
   bool _busy = false;
 
   /// Petición inicial desde el perfil (días 2–6) y tus molestias.
@@ -47,64 +52,162 @@ class _BuildPlanPageState extends ConsumerState<BuildPlanPage> {
     );
   }
 
-  void _apply(PlanBuilder b, PlanRequest r) => setState(() {
+  void _setPlan(GeneratedPlan plan) {
+    setState(() => _plan = plan);
+    if (_live == null) {
+      _live = ValueNotifier(plan);
+    } else {
+      _live!.value = plan;
+    }
+  }
+
+  void _apply(PlanBuilder b, PlanRequest r) {
     _req = r;
-    _plan = b.build(r);
-  });
+    _setPlan(b.build(r));
+  }
 
-  Future<T?> _pick<T>(String title, List<(T, String, String?)> options, T current) =>
-      showSqSheet<T>(
-        context,
-        title: title,
-        child: Builder(
-          builder: (ctx) => Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 10,
-            children: [
-              for (final (v, t, sub) in options)
-                SqOptionCard(
-                  key: Key('build-opt-$v'),
-                  title: t,
-                  subtitle: sub,
-                  selected: v == current,
-                  onTap: () => Navigator.pop(ctx, v),
-                ),
-            ],
-          ),
-        ),
-      );
+  @override
+  void dispose() {
+    _live?.dispose();
+    super.dispose();
+  }
 
-  Future<void> _swap(PlanBuilder b, int day, int index) async {
+  /// Hoja de opciones simples (objetivo, nivel): al tocar una se elige y se cierra.
+  Future<T?> _pick<T>({
+    required String what,
+    required String title,
+    required List<(T, String)> options,
+    required T current,
+  }) {
     final l = AppLocalizations.of(context);
-    final plan = _plan!;
-    final entry = plan.days[day].entries[index];
-    final alts = b.alternatives(plan, day, entry);
-    final names = ref.read(exerciseNamesProvider).value ?? const {};
-    final picked = await showSqSheet<String>(
+    return showPlanSheet<T>(
       context,
-      title: l.planBuildSwapTitle,
-      child: Builder(
-        builder: (ctx) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 10,
-          children: [
-            Text(
-              alts.isEmpty ? l.planBuildNoAlternatives : l.planBuildSwapHint,
-              style: ctx.sqType.bodyM.copyWith(color: ctx.sq.textSecondary),
+      kicker: l.planSheetKicker(what),
+      title: title,
+      body: (ctx) => Column(
+        spacing: 10,
+        children: [
+          for (final (v, t) in options)
+            SqOptionCard(
+              key: Key('build-opt-$v'),
+              title: t,
+              selected: v == current,
+              onTap: () => Navigator.pop(ctx, v),
             ),
-            for (final id in alts)
-              SqOptionCard(
-                key: Key('build-alt-$id'),
-                title: names[id] ?? id,
-                selected: false,
-                onTap: () => Navigator.pop(ctx, id),
+        ],
+      ),
+    );
+  }
+
+  /// F23-05 · ¿Cuántos días?: chips 2–6 y la lista de divisiones; LISTO confirma.
+  Future<int?> _pickDays(int current) {
+    final l = AppLocalizations.of(context);
+    var picked = current;
+    return showPlanSheet<int>(
+      context,
+      kicker: l.planSheetKicker(l.planSheetDaysKicker),
+      title: l.planSheetDaysTitle,
+      body: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) {
+          final c = ctx.sq;
+          return Column(
+            spacing: 16,
+            children: [
+              Row(
+                spacing: 8,
+                children: [
+                  for (var d = 2; d <= 6; d++)
+                    Expanded(
+                      child: SqPressable(
+                        key: Key('build-days-$d'),
+                        onTap: () => setState(() => picked = d),
+                        child: Container(
+                          height: 56,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: picked == d ? c.accent : c.bgRaised,
+                            borderRadius: BorderRadius.circular(999),
+                            border: picked == d ? null : Border.all(color: c.borderSubtle),
+                          ),
+                          child: Text(
+                            '$d',
+                            style: ctx.sqType.bodyM.copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14,
+                              color: picked == d ? c.textOnAccent : c.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
-          ],
+              Column(
+                spacing: 6,
+                children: [
+                  for (var d = 2; d <= 6; d++)
+                    Container(
+                      height: 48,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: c.bgRaised,
+                        borderRadius: BorderRadius.circular(12),
+                        border: picked == d ? Border.all(width: 2) : null,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            l.planDaysCount(d),
+                            style: ctx.sqType.bodyM.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: picked == d ? c.accent : c.textPrimary,
+                            ),
+                          ),
+                          Flexible(
+                            child: Text(
+                              planSplitLabel(l, d),
+                              overflow: TextOverflow.ellipsis,
+                              style: ctx.sqType.bodyM.copyWith(
+                                fontSize: 13,
+                                color: c.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          );
+        },
+      ),
+      footer: Builder(
+        builder: (ctx) => SqButton(
+          key: const Key('build-sheet-done'),
+          label: l.planSheetDone,
+          onPressed: () => Navigator.pop(ctx, picked),
         ),
       ),
     );
-    if (picked != null && mounted) setState(() => _plan = b.swap(_plan!, day, index, picked));
+  }
+
+  void _swapAndApply(PlanBuilder b, int day, int index, String id) =>
+      _setPlan(b.swap(_plan!, day, index, id));
+
+  Future<void> _openDay(PlanBuilder b, int day) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => BuildPlanDayPage(
+          plan: _live!,
+          builder: b,
+          dayIndex: day,
+          onSwap: (d, i, id) => _swapAndApply(b, d, i, id),
+        ),
+      ),
+    );
   }
 
   Future<void> _start() async {
@@ -147,12 +250,13 @@ class _BuildPlanPageState extends ConsumerState<BuildPlanPage> {
     ref
       ..watch(profileProvider)
       ..watch(injuriesProvider);
-    final names = ref.watch(exerciseNamesProvider).value ?? const {};
+    final counts = ref.watch(equipmentCountsProvider).value ?? const <String, int>{};
     if (builder != null && _req == null) {
       final r = _initial();
       if (r != null) {
         _req = r;
         _plan = builder.build(r);
+        _live = ValueNotifier(_plan!);
       }
     }
     final req = _req;
@@ -160,144 +264,170 @@ class _BuildPlanPageState extends ConsumerState<BuildPlanPage> {
     if (builder == null || req == null || plan == null) return const Scaffold();
 
     final warnings = plan.warnings.map((w) => planWarningText(l, w)).toSet().toList();
-    final zones = {for (final m in req.injuries) l.zoneLower(m.zone)}.join(', ');
+    final zonesLong = {
+      for (final m in req.injuries) l.zoneName(m.zone, long: true).toLowerCase(),
+    }.join(', ');
+    final zonesBase = {for (final m in req.injuries) l.zoneLower(m.zone)}.join(', ');
+    final nextEquip = switch (req.equipment) {
+      EquipmentProfiles.casa => EquipmentProfiles.mancuernas,
+      EquipmentProfiles.mancuernas => EquipmentProfiles.gym,
+      _ => null,
+    };
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(SqSpace.screen, 8, SqSpace.screen, 16),
+                padding: const EdgeInsets.fromLTRB(SqSpace.screen, 8, SqSpace.screen, 24),
                 children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: SqIconButton(
-                      icon: SqIcons.atras,
-                      size: 44,
-                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                      onPressed: () => context.pop(),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  SqPageHeader(kicker: l.planBuildKicker, title: l.planBuildTitle),
+                  PlanTopBar(hint: l.planBuildChipHint, onBack: () => context.pop()),
                   const SizedBox(height: 14),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                  PlanHeader(kicker: l.planBuildKickerWeeks(8), title: l.planBuildTitle),
+                  const SizedBox(height: 14),
+                  Row(
+                    spacing: 10,
                     children: [
-                      SqChip(
-                        key: const Key('build-goal'),
-                        label: goalLabel(l, req.goal),
-                        selected: true,
-                        onTap: () async {
-                          final v = await _pick(l.planBuildGoal, [
-                            for (final g in const ['fuerza', 'musculo', 'constancia', 'grasa'])
-                              (g, goalLabel(l, g), null),
-                          ], req.goal);
-                          if (v != null) _apply(builder, req.copyWith(goal: v));
-                        },
+                      Expanded(
+                        child: PlanChipTile(
+                          key: const Key('build-goal'),
+                          label: l.planBuildGoal,
+                          value: goalLabel(l, req.goal),
+                          onTap: () async {
+                            final v = await _pick<String>(
+                              what: l.planBuildGoal,
+                              title: l.planSheetGoalTitle,
+                              options: [
+                                for (final g in const ['fuerza', 'musculo', 'constancia', 'grasa'])
+                                  (g, goalLabel(l, g)),
+                              ],
+                              current: req.goal,
+                            );
+                            if (v != null) _apply(builder, req.copyWith(goal: v));
+                          },
+                        ),
                       ),
-                      SqChip(
-                        key: const Key('build-level'),
-                        label: levelLabel(l, req.level),
-                        selected: true,
-                        onTap: () async {
-                          final v = await _pick(l.planBuildLevel, [
-                            for (final lv in const ['principiante', 'intermedio', 'avanzado'])
-                              (lv, levelLabel(l, lv), null),
-                          ], req.level);
-                          if (v != null) _apply(builder, req.copyWith(level: v));
-                        },
-                      ),
-                      SqChip(
-                        key: const Key('build-days'),
-                        label: l.planBuildDaysValue(req.days),
-                        selected: true,
-                        onTap: () async {
-                          final v = await _pick(l.planBuildDays, [
-                            for (var d = 2; d <= 6; d++) (d, l.planBuildDaysValue(d), null),
-                          ], req.days);
-                          if (v != null) _apply(builder, req.copyWith(daysPerWeek: v));
-                        },
-                      ),
-                      SqChip(
-                        key: const Key('build-equipment'),
-                        label: equipmentLabel(l, req.equipment),
-                        selected: true,
-                        onTap: () async {
-                          final v = await showEquipmentSheet(context, req.equipment);
-                          if (v == null) return;
-                          _apply(builder, req.copyWith(equipment: v));
-                          await ref.read(profileRepositoryProvider).setEquipment(v);
-                        },
+                      Expanded(
+                        child: PlanChipTile(
+                          key: const Key('build-level'),
+                          label: l.planBuildLevel,
+                          value: levelLabel(l, req.level),
+                          onTap: () async {
+                            final v = await _pick<String>(
+                              what: l.planBuildLevel,
+                              title: l.planSheetLevelTitle,
+                              options: [
+                                for (final lv in const ['principiante', 'intermedio', 'avanzado'])
+                                  (lv, levelLabel(l, lv)),
+                              ],
+                              current: req.level,
+                            );
+                            if (v != null) _apply(builder, req.copyWith(level: v));
+                          },
+                        ),
                       ),
                     ],
                   ),
-                  if (zones.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: SqTag(
-                        l.planBuildCaring(zones),
-                        key: const Key('build-caring'),
-                        kind: SqTagKind.moss,
+                  const SizedBox(height: 10),
+                  Row(
+                    spacing: 10,
+                    children: [
+                      Expanded(
+                        child: PlanChipTile(
+                          key: const Key('build-days'),
+                          label: l.planBuildDays,
+                          value: l.planBuildDaysPerWeek(req.days),
+                          onTap: () async {
+                            final v = await _pickDays(req.days);
+                            if (v != null) _apply(builder, req.copyWith(daysPerWeek: v));
+                          },
+                        ),
                       ),
+                      Expanded(
+                        child: PlanChipTile(
+                          key: const Key('build-equipment'),
+                          label: l.planBuildEquipment,
+                          value: equipmentLabel(l, req.equipment),
+                          onTap: () async {
+                            final v = await showEquipmentSheet(
+                              context,
+                              req.equipment,
+                              counts: counts,
+                            );
+                            if (v == null) return;
+                            _apply(builder, req.copyWith(equipment: v));
+                            await ref.read(profileRepositoryProvider).setEquipment(v);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (zonesLong.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    PlanInjuryCard(
+                      key: const Key('build-caring'),
+                      title: l.planBuildCaring(zonesLong),
+                      subtitle: l.planBuildCaringSub(zonesBase),
+                      onTap: () => context.push(Routes.injuries),
                     ),
                   ],
                   if (warnings.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    SqCard(
+                    const SizedBox(height: 14),
+                    _WarningCard(
                       key: const Key('build-warnings'),
-                      borderColor: c.borderSubtle,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 6,
-                        children: [
-                          Row(
-                            spacing: 8,
-                            children: [
-                              SqIcon(SqIcons.info, color: c.accent, size: 18),
-                              Text(l.planBuildWarnTitle, style: context.sqType.caps),
-                            ],
-                          ),
-                          for (final w in warnings)
-                            Text(w, style: context.sqType.bodyM.copyWith(color: c.textSecondary)),
-                        ],
+                      title: l.planBuildWarnCardTitle(
+                        equipmentLabel(l, req.equipment).toLowerCase(),
                       ),
+                      body: l.planBuildWarnCardBody,
+                      bullets: warnings,
+                      actionLabel: nextEquip == null
+                          ? null
+                          : l.planBuildUseEquip(equipmentLabel(l, nextEquip).toUpperCase()),
+                      onAction: nextEquip == null
+                          ? null
+                          : () async {
+                              _apply(builder, req.copyWith(equipment: nextEquip));
+                              await ref.read(profileRepositoryProvider).setEquipment(nextEquip);
+                            },
                     ),
                   ],
-                  for (final (di, d) in plan.days.indexed) ...[
-                    const SizedBox(height: 18),
-                    SqSectionLabel('${l.weekdayShort(d.weekday)} · ${planDayLabel(l, d.key)}'),
-                    const SizedBox(height: 8),
-                    SqCard(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                      child: Column(
-                        children: [
-                          for (final (ei, e) in d.entries.indexed)
-                            _EntryRow(
-                              key: Key('build-entry-$di-$ei'),
-                              name: names[e.exerciseId] ?? e.exerciseId,
-                              sets: planSetsLabel(
-                                l,
-                                e,
-                                timed: builder.meta(e.exerciseId)?.timed ?? false,
-                              ),
-                              swapKey: Key('build-swap-$di-$ei'),
-                              onSwap: () => _swap(builder, di, ei),
-                            ),
-                        ],
+                  const SizedBox(height: 14),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        l.planBuildWeekHeader(planSplitLabel(l, req.days)).toUpperCase(),
+                        style: context.sqType.caps.copyWith(color: c.textSecondary),
                       ),
+                      Text(
+                        l.planBuildProgress(l.localeName == 'es' ? '2,5' : '2.5'),
+                        style: context.sqType.bodyM.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: c.accent,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  for (final (di, d) in plan.days.indexed) ...[
+                    if (di > 0) const SizedBox(height: 8),
+                    PlanWeekDayRow(
+                      key: Key('build-day-$di'),
+                      letter: l.weekdayShort(d.weekday),
+                      title: planDayLabel(l, d.key),
+                      meta: _dayMeta(l, builder, plan, d),
+                      onTap: () => _openDay(builder, di),
                     ),
                   ],
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(SqSpace.screen, 0, SqSpace.screen, 16),
+              padding: const EdgeInsets.fromLTRB(SqSpace.screen, 0, SqSpace.screen, 24),
               child: SqButton(
                 key: const Key('build-start'),
-                label: l.planBuildStart,
+                label: warnings.isNotEmpty ? l.planBuildStartAsIs : l.planBuildStart,
                 loading: _busy,
                 onPressed: _busy ? null : _start,
               ),
@@ -307,53 +437,104 @@ class _BuildPlanPageState extends ConsumerState<BuildPlanPage> {
       ),
     );
   }
+
+  String _dayMeta(AppLocalizations l, PlanBuilder b, GeneratedPlan plan, GeneratedDay d) {
+    final base = l.planDayMeta(d.entries.length, d.estimatedMinutes);
+    final zones = planDayCareZones(b, plan, d);
+    return zones.isEmpty ? base : '$base · ${l.planDayCare(l.zoneLower(zones.first))}';
+  }
 }
 
-class _EntryRow extends StatelessWidget {
-  const _EntryRow({
-    required this.name,
-    required this.sets,
-    required this.swapKey,
-    required this.onSwap,
+/// Aviso de equipo insuficiente (Figma F23-10): título, explicación, puntos ember y acción.
+class _WarningCard extends StatelessWidget {
+  const _WarningCard({
+    required this.title,
+    required this.body,
+    required this.bullets,
     super.key,
+    this.actionLabel,
+    this.onAction,
   });
 
-  final String name;
-  final String sets;
-  final Key swapKey;
-  final VoidCallback onSwap;
+  final String title;
+  final String body;
+  final List<String> bullets;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
     final c = context.sq;
-    final l = AppLocalizations.of(context);
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: c.bgElevated,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: c.borderStrong),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10,
+        children: [
+          Row(
+            spacing: 10,
             children: [
-              Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.sqType.bodyM.copyWith(fontWeight: FontWeight.w700),
-              ),
-              Text(
-                sets,
-                style: context.sqType.bodyM.copyWith(color: c.textSecondary, fontSize: 13),
+              SqIcon(SqIcons.info, color: c.accent, size: 20),
+              Expanded(
+                child: Text(
+                  title,
+                  style: context.sqType.bodyM.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: c.textPrimary,
+                  ),
+                ),
               ),
             ],
           ),
-        ),
-        SqIconButton(
-          key: swapKey,
-          icon: SqIcons.intercambiar,
-          size: 44,
-          tooltip: l.planBuildSwapTooltip,
-          onPressed: onSwap,
-        ),
-      ],
+          Text(
+            body,
+            style: context.sqType.bodyM.copyWith(
+              fontSize: 13,
+              height: 19 / 13,
+              color: c.textSecondary,
+            ),
+          ),
+          for (final b in bullets)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 8,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(color: c.ember, shape: BoxShape.circle),
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    b,
+                    style: context.sqType.bodyM.copyWith(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textPrimary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          if (actionLabel != null)
+            SqButton(
+              key: const Key('build-use-equip'),
+              label: actionLabel!,
+              variant: SqButtonVariant.secondary,
+              size: SqButtonSize.m,
+              onPressed: onAction,
+            ),
+        ],
+      ),
     );
   }
 }

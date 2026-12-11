@@ -7,8 +7,12 @@ import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../help/presentation/help_sheet.dart';
+import '../../injuries/data/injury_repository.dart';
+import '../../injuries/presentation/injury_widgets.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../../plans/data/plan_repository.dart';
+import '../../plans/presentation/plan_labels.dart';
+import '../../plans/presentation/plan_widgets.dart';
 import '../../recovery/data/recovery_repository.dart';
 import '../../recovery/domain/recovery.dart';
 import '../../recovery/presentation/sleep_sheet.dart';
@@ -47,6 +51,10 @@ class TodayPage extends ConsumerWidget {
         summaries.where((s) => s.routine.id == today?.routineId).firstOrNull ??
         (today == null && summaries.isNotEmpty ? summaries.first : null);
     final date = fmtTodayDate(now);
+    final noActivePlan = switch (ref.watch(activePlanProvider)) {
+      AsyncData(value: null) => true,
+      _ => false,
+    };
 
     if (isRest && active == null) return _RestDay(date: date);
 
@@ -83,6 +91,11 @@ class TodayPage extends ConsumerWidget {
                 style: context.sqType.displayXl.copyWith(fontSize: 52, height: 0.95),
               ),
               const SizedBox(height: 14),
+              // F23-02: sin plan y sin rutina para hoy, «Armemos tu plan» va primero.
+              if (planned == null && noActivePlan) ...[
+                const _BuildPlanCard(key: Key('today-build-plan')),
+                const SizedBox(height: 20),
+              ],
               SqPressable(
                 onTap: () => context.push(Routes.streak),
                 child: SqStreakCard(
@@ -142,14 +155,8 @@ class TodayPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              if (ref.watch(activePlanProvider) case AsyncData(value: null)) ...[
-                SqEntryTile(
-                  key: const Key('today-build-plan'),
-                  icon: SqIcons.rayo,
-                  title: l.planBuildCta,
-                  hint: l.planBuildHint,
-                  onTap: () => context.push(Routes.buildPlan),
-                ),
+              if (planned != null && noActivePlan) ...[
+                const _BuildPlanCard(key: Key('today-build-plan')),
                 const SizedBox(height: 16),
               ],
               SqEntryTile(
@@ -353,3 +360,33 @@ const _months = [
 
 /// "MARTES 27 OCT" (sin depender de datos de locale).
 String fmtTodayDate(DateTime d) => '${_days[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
+
+/// F23-02 · «Armemos tu plan»: resumen de tu perfil (objetivo, nivel, días, equipo, molestias).
+class _BuildPlanCard extends ConsumerWidget {
+  const _BuildPlanCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final p = ref.watch(profileProvider).value;
+    final marks = ref.watch(injuriesProvider).value ?? const [];
+    return PlanTodayCard(
+      tag: l.planTodayTag,
+      title: l.planTodayTitle,
+      body: l.planTodayBody,
+      chips: [
+        if (p != null) ...[
+          goalLabel(l, p.goal),
+          levelLabel(l, p.level),
+          l.planDaysCount(p.daysPerWeek),
+          equipmentLabel(l, p.equipmentProfile),
+        ],
+      ],
+      emberChip: marks.isEmpty
+          ? null
+          : l.planTodayCaring(l.zoneName(marks.first.zone).toLowerCase()),
+      ctaLabel: l.planBuildCta,
+      onTap: () => context.push(Routes.buildPlan),
+    );
+  }
+}

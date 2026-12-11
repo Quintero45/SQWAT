@@ -2301,8 +2301,12 @@
   "stWeekSessionsOf": "{done} DE {goal} ENTRENOS ESTA SEMANA",
   "@stWeekSessionsOf": {
     "placeholders": {
-      "done": { "type": "int" },
-      "goal": { "type": "int" }
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
     }
   },
   "stPhraseConstancia": "LA|CONSTANCIA|GANA",
@@ -2332,13 +2336,17 @@
   "stBeforeKg": "ANTES {kg} KG",
   "@stBeforeKg": {
     "placeholders": {
-      "kg": { "type": "String" }
+      "kg": {
+        "type": "String"
+      }
     }
   },
   "stWeekShortPrefix": "S{n}",
   "@stWeekShortPrefix": {
     "placeholders": {
-      "n": { "type": "int" }
+      "n": {
+        "type": "int"
+      }
     }
   },
   "planCat_upper_lower_4": "Torso/Pierna 4 días",
@@ -2375,13 +2383,13 @@
   "planDay_pull_2": "Tirón B",
   "planDay_legs_2": "Pierna B",
   "equipGym": "Gimnasio",
-  "equipGymSub": "Máquinas, barras, poleas: todo",
+  "equipGymSub": "Máquinas, poleas, barras y más",
   "equipDumbbells": "Mancuernas",
-  "equipDumbbellsSub": "Mancuernas, banco y kettlebell",
+  "equipDumbbellsSub": "Mancuernas, banco, banda y tu peso",
   "equipHome": "En casa",
-  "equipHomeSub": "Peso corporal, bandas y barra",
+  "equipHomeSub": "Tu peso, banda elástica y barra fija",
   "equipTitle": "¿DÓNDE|ENTRENAS?",
-  "equipBody": "Tu plan solo usará lo que tienes. Lo cambias en Perfil.",
+  "equipBody": "Armamos tu plan solo con lo que tienes a mano. Lo puedes cambiar luego en Perfil.",
   "equipRow": "Equipo",
   "equipSheetTitle": "TU EQUIPO",
   "planBuildCta": "ARMAR MI PLAN",
@@ -2494,5 +2502,192 @@
   "pattern_potencia": "potencia",
   "pattern_rehab": "movilidad",
   "motionResumeLabel": "Reanudar animación",
-  "motionPauseLabel": "Pausar animación"
+  "motionPauseLabel": "Pausar animación",
+  "planBuildKickerWeeks": "Armado para ti · {weeks} semanas",
+  "@planBuildKickerWeeks": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "planBuildChipHint": "Puedes cambiar cualquier chip",
+  "planBuildDaysPerWeek": "{days} por semana",
+  "@planBuildDaysPerWeek": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planSheetKicker": "Cambiar · {what}",
+  "@planSheetKicker": {
+    "placeholders": {
+      "what": {}
+    }
+  },
+  "planSheetGoalTitle": "¿Qué buscas?",
+  "planSheetLevelTitle": "¿Qué nivel tienes?",
+  "planSheetDaysTitle": "¿Cuántos días?",
+  "planSheetDaysKicker": "Días por semana",
+  "planSheetEquipKicker": "Equipo",
+  "planSheetDone": "LISTO",
+  "planSheetEquipNote": "Al cambiar el equipo se vuelve a armar la vista previa. Tus registros no se tocan.",
+  "planSplit_2": "Cuerpo completo A/B",
+  "planSplit_3": "Cuerpo completo A/B/C",
+  "planSplit_4": "Torso / Pierna",
+  "planSplit_5": "Torso / Pierna + 1",
+  "planSplit_6": "Empuje / Tirón / Pierna ×2",
+  "planBuildWeekHeader": "Tu semana · {split}",
+  "@planBuildWeekHeader": {
+    "placeholders": {
+      "split": {}
+    }
+  },
+  "planBuildProgress": "+{kg} kg/sem",
+  "@planBuildProgress": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "planDayMeta": "{count, plural, =1{1 ejercicio} other{{count} ejercicios}} · ~{min} min",
+  "@planDayMeta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "planDayCare": "cuida {zone}",
+  "@planDayCare": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planDayKicker": "Tu plan · {day} · semana 1",
+  "@planDayKicker": {
+    "placeholders": {
+      "day": {}
+    }
+  },
+  "planDayMin": "~{min} min",
+  "@planDayMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "planDayCaringChip": "Cuidando {zone}",
+  "@planDayCaringChip": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planDayHelp": "Toca el botón para cambiar por otro del mismo patrón",
+  "planRole_main": "Principal",
+  "planRole_accessory": "Accesorio",
+  "planRole_isolation": "Aislado",
+  "planRole_cardio": "Cardio",
+  "planRowRest": "{sets} · {rest} s",
+  "@planRowRest": {
+    "placeholders": {
+      "sets": {},
+      "rest": {
+        "type": "int"
+      }
+    }
+  },
+  "planRowCare": "cuida tu {zone}",
+  "@planRowCare": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planAltTitle": "{count, plural, =1{1 alternativa} other{{count} alternativas}}",
+  "@planAltTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planAltBody": "Mismo patrón ({pattern}) y músculo, con tu equipo.",
+  "@planAltBody": {
+    "placeholders": {
+      "pattern": {}
+    }
+  },
+  "planAltBodyCaring": "Mismo patrón ({pattern}) y músculo, con tu equipo y cuidando tu {zone}.",
+  "@planAltBodyCaring": {
+    "placeholders": {
+      "pattern": {},
+      "zone": {}
+    }
+  },
+  "planAltTagSame": "Mismo patrón",
+  "planAltTagIdeal": "Ideal · sin carga en {zone}",
+  "@planAltTagIdeal": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planAltTagCare": "Con cuidado · carga media en {zone}",
+  "@planAltTagCare": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planAltConfirm": "CAMBIAR EJERCICIO",
+  "planBuildCaringSub": "Sin ejercicios de carga alta en {zone}",
+  "@planBuildCaringSub": {
+    "placeholders": {
+      "zone": {}
+    }
+  },
+  "planBuildWarnCardTitle": "Con {equipment}, tu plan sale ajustado",
+  "@planBuildWarnCardTitle": {
+    "placeholders": {
+      "equipment": {}
+    }
+  },
+  "planBuildWarnCardBody": "Algunos huecos no tienen ejercicios que encajen con tu equipo y tus molestias. Los cubrimos con uno parecido o los quitamos.",
+  "planBuildUseEquip": "USAR {equipment}",
+  "@planBuildUseEquip": {
+    "placeholders": {
+      "equipment": {}
+    }
+  },
+  "planBuildStartAsIs": "EMPEZAR ASÍ",
+  "planBuildDone": "LISTO",
+  "planEquipCount": "{sub} · {count} ejercicios",
+  "@planEquipCount": {
+    "placeholders": {
+      "sub": {},
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "equipInjuryNote": "Si algo te molesta, lo marcas en el siguiente paso y lo evitamos al armar el plan.",
+  "planDaysCount": "{days} días",
+  "@planDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planTodayTag": "Sin plan activo",
+  "planTodayTitle": "Armemos|tu plan",
+  "planTodayBody": "Con tu objetivo, nivel, días, equipo y lesiones. Dos toques y listo.",
+  "planTodayCaring": "Cuidando {zone}",
+  "@planTodayCaring": {
+    "placeholders": {
+      "zone": {}
+    }
+  }
 }

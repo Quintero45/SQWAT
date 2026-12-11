@@ -4205,25 +4205,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipGym => 'Gym';
 
   @override
-  String get equipGymSub => 'Machines, barbells, cables: everything';
+  String get equipGymSub => 'Machines, cables, barbells and more';
 
   @override
   String get equipDumbbells => 'Dumbbells';
 
   @override
-  String get equipDumbbellsSub => 'Dumbbells, bench and kettlebell';
+  String get equipDumbbellsSub => 'Dumbbells, bench, band and your bodyweight';
 
   @override
   String get equipHome => 'At home';
 
   @override
-  String get equipHomeSub => 'Bodyweight, bands and a pull-up bar';
+  String get equipHomeSub => 'Your bodyweight, resistance band and pull-up bar';
 
   @override
   String get equipTitle => 'WHERE DO|YOU TRAIN?';
 
   @override
-  String get equipBody => 'Your plan will only use what you have. You can change it in Profile.';
+  String get equipBody =>
+      'We build your plan only with what you have at hand. You can change it later in Profile.';
 
   @override
   String get equipRow => 'Equipment';
@@ -4398,4 +4399,216 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get motionPauseLabel => 'Pause animation';
+
+  @override
+  String planBuildKickerWeeks(int weeks) {
+    return 'Built for you · $weeks weeks';
+  }
+
+  @override
+  String get planBuildChipHint => 'You can change any chip';
+
+  @override
+  String planBuildDaysPerWeek(int days) {
+    return '$days per week';
+  }
+
+  @override
+  String planSheetKicker(Object what) {
+    return 'Change · $what';
+  }
+
+  @override
+  String get planSheetGoalTitle => 'What are you after?';
+
+  @override
+  String get planSheetLevelTitle => 'What is your level?';
+
+  @override
+  String get planSheetDaysTitle => 'How many days?';
+
+  @override
+  String get planSheetDaysKicker => 'Days per week';
+
+  @override
+  String get planSheetEquipKicker => 'Equipment';
+
+  @override
+  String get planSheetDone => 'DONE';
+
+  @override
+  String get planSheetEquipNote =>
+      'Changing the equipment rebuilds the preview. Your logs are not touched.';
+
+  @override
+  String get planSplit_2 => 'Full body A/B';
+
+  @override
+  String get planSplit_3 => 'Full body A/B/C';
+
+  @override
+  String get planSplit_4 => 'Upper / Lower';
+
+  @override
+  String get planSplit_5 => 'Upper / Lower + 1';
+
+  @override
+  String get planSplit_6 => 'Push / Pull / Legs ×2';
+
+  @override
+  String planBuildWeekHeader(Object split) {
+    return 'Your week · $split';
+  }
+
+  @override
+  String planBuildProgress(Object kg) {
+    return '+$kg kg/wk';
+  }
+
+  @override
+  String planDayMeta(int count, int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises',
+      one: '1 exercise',
+    );
+    return '$_temp0 · ~$min min';
+  }
+
+  @override
+  String planDayCare(Object zone) {
+    return 'watch your $zone';
+  }
+
+  @override
+  String planDayKicker(Object day) {
+    return 'Your plan · $day · week 1';
+  }
+
+  @override
+  String planDayMin(int min) {
+    return '~$min min';
+  }
+
+  @override
+  String planDayCaringChip(Object zone) {
+    return 'Protecting $zone';
+  }
+
+  @override
+  String get planDayHelp => 'Tap the button to swap for another one of the same pattern';
+
+  @override
+  String get planRole_main => 'Main';
+
+  @override
+  String get planRole_accessory => 'Accessory';
+
+  @override
+  String get planRole_isolation => 'Isolation';
+
+  @override
+  String get planRole_cardio => 'Cardio';
+
+  @override
+  String planRowRest(Object sets, int rest) {
+    return '$sets · $rest s';
+  }
+
+  @override
+  String planRowCare(Object zone) {
+    return 'watch your $zone';
+  }
+
+  @override
+  String planAltTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alternatives',
+      one: '1 alternative',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planAltBody(Object pattern) {
+    return 'Same pattern ($pattern) and muscle, with your equipment.';
+  }
+
+  @override
+  String planAltBodyCaring(Object pattern, Object zone) {
+    return 'Same pattern ($pattern) and muscle, with your equipment and protecting your $zone.';
+  }
+
+  @override
+  String get planAltTagSame => 'Same pattern';
+
+  @override
+  String planAltTagIdeal(Object zone) {
+    return 'Ideal · no load on $zone';
+  }
+
+  @override
+  String planAltTagCare(Object zone) {
+    return 'Careful · medium load on $zone';
+  }
+
+  @override
+  String get planAltConfirm => 'SWAP EXERCISE';
+
+  @override
+  String planBuildCaringSub(Object zone) {
+    return 'No high-load exercises for $zone';
+  }
+
+  @override
+  String planBuildWarnCardTitle(Object equipment) {
+    return 'With $equipment, your plan comes out tight';
+  }
+
+  @override
+  String get planBuildWarnCardBody =>
+      'Some slots have no exercise that fits your equipment and your discomforts. We cover them with a similar one or drop them.';
+
+  @override
+  String planBuildUseEquip(Object equipment) {
+    return 'USE $equipment';
+  }
+
+  @override
+  String get planBuildStartAsIs => 'START LIKE THIS';
+
+  @override
+  String get planBuildDone => 'DONE';
+
+  @override
+  String planEquipCount(Object sub, int count) {
+    return '$sub · $count exercises';
+  }
+
+  @override
+  String get equipInjuryNote =>
+      'If something bothers you, mark it in the next step and we avoid it when building the plan.';
+
+  @override
+  String planDaysCount(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get planTodayTag => 'No active plan';
+
+  @override
+  String get planTodayTitle => 'Let\'s build|your plan';
+
+  @override
+  String get planTodayBody =>
+      'With your goal, level, days, equipment and injuries. Two taps and done.';
+
+  @override
+  String planTodayCaring(Object zone) {
+    return 'Protecting $zone';
+  }
 }

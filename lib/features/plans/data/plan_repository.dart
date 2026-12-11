@@ -629,6 +629,12 @@ final planBuilderProvider = FutureProvider<PlanBuilder>(
   (ref) async => PlanBuilder(await loadExerciseMetas(ref.watch(databaseProvider))),
 );
 
+/// Cuántos ejercicios cubre cada perfil de equipo (para «· N ejercicios»).
+final equipmentCountsProvider = FutureProvider<Map<String, int>>((ref) async {
+  final b = await ref.watch(planBuilderProvider.future);
+  return {for (final p in EquipmentProfiles.all) p: b.countFor(p)};
+});
+
 final planExercisesProvider = FutureProvider.autoDispose<Map<String, Set<String>>>(
   (ref) => ref.watch(planRepositoryProvider).exerciseIdsByPlan(),
 );

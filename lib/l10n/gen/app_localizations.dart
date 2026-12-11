@@ -7572,7 +7572,7 @@ abstract class AppLocalizations {
   /// No description provided for @equipGymSub.
   ///
   /// In es, this message translates to:
-  /// **'Máquinas, barras, poleas: todo'**
+  /// **'Máquinas, poleas, barras y más'**
   String get equipGymSub;
 
   /// No description provided for @equipDumbbells.
@@ -7584,7 +7584,7 @@ abstract class AppLocalizations {
   /// No description provided for @equipDumbbellsSub.
   ///
   /// In es, this message translates to:
-  /// **'Mancuernas, banco y kettlebell'**
+  /// **'Mancuernas, banco, banda y tu peso'**
   String get equipDumbbellsSub;
 
   /// No description provided for @equipHome.
@@ -7596,7 +7596,7 @@ abstract class AppLocalizations {
   /// No description provided for @equipHomeSub.
   ///
   /// In es, this message translates to:
-  /// **'Peso corporal, bandas y barra'**
+  /// **'Tu peso, banda elástica y barra fija'**
   String get equipHomeSub;
 
   /// No description provided for @equipTitle.
@@ -7608,7 +7608,7 @@ abstract class AppLocalizations {
   /// No description provided for @equipBody.
   ///
   /// In es, this message translates to:
-  /// **'Tu plan solo usará lo que tienes. Lo cambias en Perfil.'**
+  /// **'Armamos tu plan solo con lo que tienes a mano. Lo puedes cambiar luego en Perfil.'**
   String get equipBody;
 
   /// No description provided for @equipRow.
@@ -7922,6 +7922,306 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pausar animación'**
   String get motionPauseLabel;
+
+  /// No description provided for @planBuildKickerWeeks.
+  ///
+  /// In es, this message translates to:
+  /// **'Armado para ti · {weeks} semanas'**
+  String planBuildKickerWeeks(int weeks);
+
+  /// No description provided for @planBuildChipHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes cambiar cualquier chip'**
+  String get planBuildChipHint;
+
+  /// No description provided for @planBuildDaysPerWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} por semana'**
+  String planBuildDaysPerWeek(int days);
+
+  /// No description provided for @planSheetKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar · {what}'**
+  String planSheetKicker(Object what);
+
+  /// No description provided for @planSheetGoalTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué buscas?'**
+  String get planSheetGoalTitle;
+
+  /// No description provided for @planSheetLevelTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué nivel tienes?'**
+  String get planSheetLevelTitle;
+
+  /// No description provided for @planSheetDaysTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuántos días?'**
+  String get planSheetDaysTitle;
+
+  /// No description provided for @planSheetDaysKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Días por semana'**
+  String get planSheetDaysKicker;
+
+  /// No description provided for @planSheetEquipKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo'**
+  String get planSheetEquipKicker;
+
+  /// No description provided for @planSheetDone.
+  ///
+  /// In es, this message translates to:
+  /// **'LISTO'**
+  String get planSheetDone;
+
+  /// No description provided for @planSheetEquipNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Al cambiar el equipo se vuelve a armar la vista previa. Tus registros no se tocan.'**
+  String get planSheetEquipNote;
+
+  /// No description provided for @planSplit_2.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuerpo completo A/B'**
+  String get planSplit_2;
+
+  /// No description provided for @planSplit_3.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuerpo completo A/B/C'**
+  String get planSplit_3;
+
+  /// No description provided for @planSplit_4.
+  ///
+  /// In es, this message translates to:
+  /// **'Torso / Pierna'**
+  String get planSplit_4;
+
+  /// No description provided for @planSplit_5.
+  ///
+  /// In es, this message translates to:
+  /// **'Torso / Pierna + 1'**
+  String get planSplit_5;
+
+  /// No description provided for @planSplit_6.
+  ///
+  /// In es, this message translates to:
+  /// **'Empuje / Tirón / Pierna ×2'**
+  String get planSplit_6;
+
+  /// No description provided for @planBuildWeekHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu semana · {split}'**
+  String planBuildWeekHeader(Object split);
+
+  /// No description provided for @planBuildProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'+{kg} kg/sem'**
+  String planBuildProgress(Object kg);
+
+  /// No description provided for @planDayMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 ejercicio} other{{count} ejercicios}} · ~{min} min'**
+  String planDayMeta(int count, int min);
+
+  /// No description provided for @planDayCare.
+  ///
+  /// In es, this message translates to:
+  /// **'cuida {zone}'**
+  String planDayCare(Object zone);
+
+  /// No description provided for @planDayKicker.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu plan · {day} · semana 1'**
+  String planDayKicker(Object day);
+
+  /// No description provided for @planDayMin.
+  ///
+  /// In es, this message translates to:
+  /// **'~{min} min'**
+  String planDayMin(int min);
+
+  /// No description provided for @planDayCaringChip.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidando {zone}'**
+  String planDayCaringChip(Object zone);
+
+  /// No description provided for @planDayHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca el botón para cambiar por otro del mismo patrón'**
+  String get planDayHelp;
+
+  /// No description provided for @planRole_main.
+  ///
+  /// In es, this message translates to:
+  /// **'Principal'**
+  String get planRole_main;
+
+  /// No description provided for @planRole_accessory.
+  ///
+  /// In es, this message translates to:
+  /// **'Accesorio'**
+  String get planRole_accessory;
+
+  /// No description provided for @planRole_isolation.
+  ///
+  /// In es, this message translates to:
+  /// **'Aislado'**
+  String get planRole_isolation;
+
+  /// No description provided for @planRole_cardio.
+  ///
+  /// In es, this message translates to:
+  /// **'Cardio'**
+  String get planRole_cardio;
+
+  /// No description provided for @planRowRest.
+  ///
+  /// In es, this message translates to:
+  /// **'{sets} · {rest} s'**
+  String planRowRest(Object sets, int rest);
+
+  /// No description provided for @planRowCare.
+  ///
+  /// In es, this message translates to:
+  /// **'cuida tu {zone}'**
+  String planRowCare(Object zone);
+
+  /// No description provided for @planAltTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 alternativa} other{{count} alternativas}}'**
+  String planAltTitle(int count);
+
+  /// No description provided for @planAltBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Mismo patrón ({pattern}) y músculo, con tu equipo.'**
+  String planAltBody(Object pattern);
+
+  /// No description provided for @planAltBodyCaring.
+  ///
+  /// In es, this message translates to:
+  /// **'Mismo patrón ({pattern}) y músculo, con tu equipo y cuidando tu {zone}.'**
+  String planAltBodyCaring(Object pattern, Object zone);
+
+  /// No description provided for @planAltTagSame.
+  ///
+  /// In es, this message translates to:
+  /// **'Mismo patrón'**
+  String get planAltTagSame;
+
+  /// No description provided for @planAltTagIdeal.
+  ///
+  /// In es, this message translates to:
+  /// **'Ideal · sin carga en {zone}'**
+  String planAltTagIdeal(Object zone);
+
+  /// No description provided for @planAltTagCare.
+  ///
+  /// In es, this message translates to:
+  /// **'Con cuidado · carga media en {zone}'**
+  String planAltTagCare(Object zone);
+
+  /// No description provided for @planAltConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'CAMBIAR EJERCICIO'**
+  String get planAltConfirm;
+
+  /// No description provided for @planBuildCaringSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin ejercicios de carga alta en {zone}'**
+  String planBuildCaringSub(Object zone);
+
+  /// No description provided for @planBuildWarnCardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Con {equipment}, tu plan sale ajustado'**
+  String planBuildWarnCardTitle(Object equipment);
+
+  /// No description provided for @planBuildWarnCardBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Algunos huecos no tienen ejercicios que encajen con tu equipo y tus molestias. Los cubrimos con uno parecido o los quitamos.'**
+  String get planBuildWarnCardBody;
+
+  /// No description provided for @planBuildUseEquip.
+  ///
+  /// In es, this message translates to:
+  /// **'USAR {equipment}'**
+  String planBuildUseEquip(Object equipment);
+
+  /// No description provided for @planBuildStartAsIs.
+  ///
+  /// In es, this message translates to:
+  /// **'EMPEZAR ASÍ'**
+  String get planBuildStartAsIs;
+
+  /// No description provided for @planBuildDone.
+  ///
+  /// In es, this message translates to:
+  /// **'LISTO'**
+  String get planBuildDone;
+
+  /// No description provided for @planEquipCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{sub} · {count} ejercicios'**
+  String planEquipCount(Object sub, int count);
+
+  /// No description provided for @equipInjuryNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Si algo te molesta, lo marcas en el siguiente paso y lo evitamos al armar el plan.'**
+  String get equipInjuryNote;
+
+  /// No description provided for @planDaysCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} días'**
+  String planDaysCount(int days);
+
+  /// No description provided for @planTodayTag.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin plan activo'**
+  String get planTodayTag;
+
+  /// No description provided for @planTodayTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Armemos|tu plan'**
+  String get planTodayTitle;
+
+  /// No description provided for @planTodayBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Con tu objetivo, nivel, días, equipo y lesiones. Dos toques y listo.'**
+  String get planTodayBody;
+
+  /// No description provided for @planTodayCaring.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidando {zone}'**
+  String planTodayCaring(Object zone);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

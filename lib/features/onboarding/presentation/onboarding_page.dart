@@ -8,6 +8,7 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../help/presentation/tutorial.dart';
 import '../../injuries/presentation/injury_widgets.dart';
 import '../../injuries/presentation/profile_widgets.dart';
+import '../../plans/data/plan_repository.dart' show equipmentCountsProvider;
 import '../../plans/presentation/equipment_picker.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_draft.dart';
@@ -111,10 +112,34 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         step: 1,
         onSkip: _saving ? null : _finish,
         header: _Header(kicker: l.stepOf(2, 4), title: l.equipTitle, body: l.equipBody),
-        body: EquipmentOptions(
-          key: const Key('onb-equipment'),
-          selected: draft.equipment,
-          onSelect: (p) => update((d) => d.copyWith(equipment: p)),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 16,
+          children: [
+            EquipmentOptions(
+              key: const Key('onb-equipment'),
+              selected: draft.equipment,
+              counts: ref.watch(equipmentCountsProvider).value ?? const {},
+              onSelect: (p) => update((d) => d.copyWith(equipment: p)),
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [
+                SqIcon(SqIcons.info, color: context.sq.textMuted, size: 18),
+                Expanded(
+                  child: Text(
+                    l.equipInjuryNote,
+                    style: context.sqType.bodyM.copyWith(
+                      fontSize: 12,
+                      height: 16 / 12,
+                      color: context.sq.textMuted,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
         cta: SqButton(label: l.next, onPressed: _next),
       ),

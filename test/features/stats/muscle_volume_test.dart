@@ -49,6 +49,12 @@ void main() {
     await t.runAsync(() => seedMuscleWeek(db));
     final c = await pumpSqwat(t, db, location: Routes.today, now: DateTime(2026, 10, 29, 10));
     await settle(t, rounds: 4);
+    await t.scrollUntilVisible(
+      find.byKey(const Key('today-muscles')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await settle(t, rounds: 2);
     expect(find.byKey(const Key('today-muscles')), findsOneWidget);
     expect(find.textContaining('bajo esta semana'), findsOneWidget);
     await t.tap(find.byKey(const Key('today-muscles')));

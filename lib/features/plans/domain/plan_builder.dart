@@ -329,6 +329,16 @@ class GeneratedDay {
 
   GeneratedDay copyWith(List<PlanEntry> entries) =>
       GeneratedDay(key: key, weekday: weekday, entries: entries);
+
+  /// Duración estimada en minutos (redondeada a 5): trabajo ~50 s por serie + descanso +
+  /// 75 s de cambio entre ejercicios; el cardio dura lo que dice (segundos).
+  int get estimatedMinutes {
+    var sec = 0;
+    for (final e in entries) {
+      sec += e.slot.role == SlotRole.cardio ? e.reps : e.sets * (50 + e.restSec) + 75;
+    }
+    return ((sec / 60 / 5).round() * 5).clamp(5, 180);
+  }
 }
 
 /// Aviso para el usuario (equipo o lesiones que limitan el plan).
@@ -424,6 +434,10 @@ class PlanBuilder {
   final Map<String, ExerciseMeta> _byId;
 
   ExerciseMeta? meta(String id) => _byId[id];
+
+  /// Cuántos ejercicios de la biblioteca se pueden hacer con el perfil [profile].
+  int countFor(String profile) =>
+      _lib.where((e) => EquipmentProfiles.allows(profile, e.equipment)).length;
 
   /// Candidatos de [pattern] con su puntuación (mayor primero). [stage] relaja
   /// las reglas: 0 = estricto · 1 = un nivel más · 2 = acepta carga media en

@@ -110,3 +110,12 @@ String planSetsLabel(AppLocalizations l, PlanEntry e, {required bool timed}) {
 /// Resumen "Ganar músculo · Intermedio · En casa" de los params de un plan.
 String planParamsLine(AppLocalizations l, PlanRequest r) =>
     l.planParamsLine(goalLabel(l, r.goal), levelLabel(l, r.level), equipmentLabel(l, r.equipment));
+
+/// «Torso / Pierna» para 4 días, «Cuerpo completo A/B» para 2… (Figma F23-05).
+String planSplitLabel(AppLocalizations l, int days) => switch (days.clamp(2, 6)) {
+  2 => l.planSplit_2,
+  3 => l.planSplit_3,
+  4 => l.planSplit_4,
+  5 => l.planSplit_5,
+  _ => l.planSplit_6,
+};
