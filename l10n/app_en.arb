@@ -1302,5 +1302,7 @@
   "pattern_lumbar": "lower back",
   "pattern_cardio": "cardio",
   "pattern_potencia": "power",
-  "pattern_rehab": "mobility"
+  "pattern_rehab": "mobility",
+  "motionResumeLabel": "Resume animation",
+  "motionPauseLabel": "Pause animation"
 }

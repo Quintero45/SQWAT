@@ -4392,4 +4392,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pattern_rehab => 'mobility';
+
+  @override
+  String get motionResumeLabel => 'Resume animation';
+
+  @override
+  String get motionPauseLabel => 'Pause animation';
 }

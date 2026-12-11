@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/brand/sqwat_mark.dart';
+import '../../../l10n/gen/app_localizations.dart';
 import '../data/exercise_illustrations.g.dart';
 
 /// Ilustraciones 3D de la Fase 7B: `assets/exercises/illus/<id>_<n>.webp`
@@ -123,6 +124,7 @@ class ExerciseMotionState extends State<ExerciseMotion> with SingleTickerProvide
   Widget build(BuildContext context) {
     final c = context.sq;
     final f = frames;
+    final l = AppLocalizations.of(context);
     final single = f.length == 1;
     Widget frame(String a) => Image.asset(
       a,
@@ -155,7 +157,7 @@ class ExerciseMotionState extends State<ExerciseMotion> with SingleTickerProvide
           );
     return Semantics(
       button: f.length > 1,
-      label: paused ? 'Reanudar animación' : 'Pausar animación',
+      label: paused ? l.motionResumeLabel : l.motionPauseLabel,
       child: GestureDetector(
         key: const Key('motion-toggle'),
         onTap: f.length > 1 && !_reduce ? toggle : null,

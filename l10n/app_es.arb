@@ -2492,5 +2492,7 @@
   "pattern_lumbar": "lumbar",
   "pattern_cardio": "cardio",
   "pattern_potencia": "potencia",
-  "pattern_rehab": "movilidad"
+  "pattern_rehab": "movilidad",
+  "motionResumeLabel": "Reanudar animación",
+  "motionPauseLabel": "Pausar animación"
 }

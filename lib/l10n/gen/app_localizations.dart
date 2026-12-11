@@ -7910,6 +7910,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'movilidad'**
   String get pattern_rehab;
+
+  /// No description provided for @motionResumeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Reanudar animación'**
+  String get motionResumeLabel;
+
+  /// No description provided for @motionPauseLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausar animación'**
+  String get motionPauseLabel;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
