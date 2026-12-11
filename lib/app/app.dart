@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/l10n/locale_resolver.dart';
 import '../features/notifications/data/notif_repository.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/splash/splash_overlay.dart';
@@ -43,8 +44,8 @@ class SqwatApp extends ConsumerWidget {
       theme: tp.theme(Brightness.light),
       darkTheme: tp.theme(Brightness.dark),
       themeMode: tp.followSystem ? ThemeMode.system : (tp.light ? ThemeMode.light : ThemeMode.dark),
-      locale: const Locale('es'),
       supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: resolveAppLocale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

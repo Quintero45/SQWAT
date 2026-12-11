@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/l10n/labels.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../library/data/exercise_repository.dart';
@@ -99,7 +100,7 @@ class _PickerState extends ConsumerState<_Picker> {
             const SizedBox(height: SqSpace.m),
             if (_picked.isNotEmpty)
               Text(
-                _picked.map((e) => e.nameEs).join(' · '),
+                _picked.map((e) => localizedName(e.nameEs, e.nameEn)).join(' · '),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.sqType.label.copyWith(color: c.accent),

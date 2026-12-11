@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqwat/core/brand/sqwat_mark.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../stats/data/stats_repository.dart';
@@ -69,12 +70,15 @@ class AchievementsPage extends ConsumerWidget {
     final c = context.sq;
     showSqSheet<void>(
       context,
-      title: a.title,
+      title: l.achTitle(a.id, fallback: a.title),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: SqSpace.m,
         children: [
-          Text(a.description, style: context.sqType.bodyL.copyWith(color: c.textSecondary)),
+          Text(
+            l.achDesc(a.id, fallback: a.description),
+            style: context.sqType.bodyL.copyWith(color: c.textSecondary),
+          ),
           Text(
             a.unlocked && a.unlockedAt != null
                 ? l.unlockedOn('${a.unlockedAt!.day}/${a.unlockedAt!.month}/${a.unlockedAt!.year}')
@@ -92,25 +96,12 @@ class _Featured extends StatelessWidget {
   final Achievement a;
   final bool last;
 
-  static const _mo = [
-    'ENE',
-    'FEB',
-    'MAR',
-    'ABR',
-    'MAY',
-    'JUN',
-    'JUL',
-    'AGO',
-    'SEP',
-    'OCT',
-    'NOV',
-    'DIC',
-  ];
-
   @override
   Widget build(BuildContext context) {
     final c = context.sq;
     final l = AppLocalizations.of(context);
+    final title = l.achTitle(a.id, fallback: a.title);
+    final desc = l.achDesc(a.id, fallback: a.description);
     final ink = c.textOnAccent;
     final fg = last ? ink : c.textPrimary;
     final at = a.unlockedAt;
@@ -119,7 +110,7 @@ class _Featured extends StatelessWidget {
     // al borde derecho, SIEMPRE detrás del texto.
     return Semantics(
       container: true,
-      label: '${last ? l.lastAchievement : l.nextAchievement}. ${a.title}. ${a.description}',
+      label: '${last ? l.lastAchievement : l.nextAchievement}. $title. $desc',
       child: ExcludeSemantics(
         child: Container(
           key: const Key('ach-featured'),
@@ -163,7 +154,7 @@ class _Featured extends StatelessWidget {
                           ),
                           if (last && at != null)
                             Text(
-                              '${at.day.toString().padLeft(2, '0')} ${_mo[at.month - 1]}',
+                              '${at.day.toString().padLeft(2, '0')} ${l.monthShort(at.month).toUpperCase()}',
                               style: context.sqType.bodyM.copyWith(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
@@ -177,7 +168,7 @@ class _Featured extends StatelessWidget {
                         child: Align(
                           alignment: Alignment.topLeft,
                           child: FitTitle(
-                            a.title.toUpperCase(),
+                            title.toUpperCase(),
                             style: context.sqType.displayXl.copyWith(
                               fontSize: 40,
                               height: 0.92,
@@ -188,7 +179,7 @@ class _Featured extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        a.description,
+                        desc,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.sqType.bodyM.copyWith(
@@ -276,9 +267,11 @@ class _Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.sq;
+    final l = AppLocalizations.of(context);
+    final title = l.achTitle(a.id, fallback: a.title);
     final on = a.unlocked;
     return Semantics(
-      label: '${a.title}. ${on ? '' : AppLocalizations.of(context).locked}',
+      label: '$title. ${on ? '' : l.locked}',
       button: true,
       child: SqPressable(
         onTap: onTap,
@@ -304,7 +297,7 @@ class _Badge extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Text(
-                  a.title,
+                  title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,

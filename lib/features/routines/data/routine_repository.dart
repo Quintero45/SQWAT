@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/db/daos/routines_dao.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../domain/routine_draft.dart';
 
 class RoutineRepository {
@@ -78,7 +79,7 @@ class RoutineRepository {
           DraftItem(
             key: it.item.id,
             exerciseId: it.exercise.id,
-            exerciseName: it.exercise.nameEs,
+            exerciseName: localizedName(it.exercise.nameEs, it.exercise.nameEn),
             sets: it.item.sets,
             reps: it.item.reps,
             restSec: it.item.restSec,

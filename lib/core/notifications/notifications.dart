@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 import 'dart:isolate';
-import 'dart:ui' show Color, IsolateNameServer, Locale;
+import 'dart:ui' show Color, IsolateNameServer;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../l10n/gen/app_localizations.dart';
+import '../l10n/locale_resolver.dart';
 
 /// Acciones que llegan desde la notificación del descanso (F17-04/05).
 enum RestAction { sub15, add15, skip, open }
@@ -126,8 +127,8 @@ const _restId = 7;
 const _doneId = 8;
 // v2: el canal v1 era de importancia baja y ColorOS lo mandaba a "Silenciadas";
 // la importancia de un canal no se puede cambiar después de creado.
-/// Textos de las notificaciones (fuera del árbol de widgets: locale fijo español).
-final AppLocalizations _l = lookupAppLocalizations(const Locale('es'));
+/// Textos de las notificaciones (fuera del árbol de widgets: sigue el idioma del sistema).
+AppLocalizations get _l => currentAppLocalizations();
 
 const _channelRest = 'sqwat_rest_v2';
 const _channelDone = 'sqwat_rest_done';

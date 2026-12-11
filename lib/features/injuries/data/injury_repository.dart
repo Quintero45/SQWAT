@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../domain/injury_rules.dart';
 
 /// Lesiones o molestias (tabla `injuries`, v7). Datos SOLO locales.
@@ -42,7 +43,7 @@ class InjuryRepository {
   });
 
   Future<Map<String, String>> names() async => {
-    for (final e in await _db.select(_db.exercises).get()) e.id: e.nameEs,
+    for (final e in await _db.select(_db.exercises).get()) e.id: localizedName(e.nameEs, e.nameEn),
   };
 
   /// id → músculos principales ordenados por %: base de las alternativas.

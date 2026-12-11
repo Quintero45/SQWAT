@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../app/theme/sqwat_theme.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../workout/presentation/start_workout.dart';
@@ -112,7 +113,9 @@ class RoutineDetailPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            it.exercise.nameEs.toUpperCase(),
+                            AppLocalizations.of(
+                              context,
+                            ).exName(it.exercise.nameEs, it.exercise.nameEn).toUpperCase(),
                             style: context.sqType.title.copyWith(fontSize: 18),
                           ),
                           Text(

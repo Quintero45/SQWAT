@@ -256,7 +256,8 @@ class ShareArt extends StatelessWidget {
     final medal = p.hexBg; // Volt: medallón Ink; Ink: medallón Volt.
     final medalFg = p.bg;
     final d = a.unlockedAt;
-    final title = a.title.toUpperCase();
+    final title = l.achTitle(a.id, fallback: a.title).toUpperCase();
+    final desc = l.achDesc(a.id, fallback: a.description);
     final size = FitTitleSize.fit(title, _disp(168, fg), 900, 2, 96);
     final lines = FitTitleSize.lines(title, _disp(size, fg), 900);
     return [
@@ -332,7 +333,7 @@ class ShareArt extends StatelessWidget {
       ),
       for (final (i, line) in lines.indexed)
         _at(line, _disp(size, fg), x: 72, baseline: 920.4 + dy + i * size * 0.92, maxWidth: 936),
-      _at(a.description, _body(39, fg), x: 72, baseline: 1230 + dy, maxWidth: 936),
+      _at(desc, _body(39, fg), x: 72, baseline: 1230 + dy, maxWidth: 936),
       _at(
         l.shareAchievementMotto,
         _body(33, fg, w: FontWeight.w800, spacing: 3),

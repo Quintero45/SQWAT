@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../../../core/utils/normalize.dart';
 
 /// Un error típico de técnica, ya decodificado del JSON de la ficha.
@@ -32,38 +33,73 @@ class ExerciseDetail {
   /// null = ejercicio sin ficha completa → se muestra la plantilla genérica (F05-18).
   final ExerciseContent? content;
 
+  /// Versión inglesa de la ficha (seed v7). null si el idioma no es inglés o la ficha no la trae.
+  /// Cada campo cae al español si falta.
+  Map<String, dynamic>? get _en {
+    final raw = content?.contentEnJson;
+    if (raw == null || !isEnglishLocale) return null;
+    return jsonDecode(raw) as Map<String, dynamic>;
+  }
+
+  List<String>? _enList(String key) {
+    final v = _en?[key];
+    return v == null ? null : (v as List<dynamic>).cast<String>();
+  }
+
+  String get description => (_en?['description'] as String?) ?? content?.descriptionEs ?? '';
+
+  String get purpose => (_en?['purpose'] as String?) ?? content?.purposeEs ?? '';
+
+  List<String> get steps => _enList('steps') ?? content?.stepsJson ?? const [];
+
+  List<String> get benefits => _enList('benefits') ?? content?.benefitsJson ?? const [];
+
+  String? get breathing => (_en?['breathing'] as String?) ?? content?.breathingEs;
+
   List<ExerciseMistake> get mistakes {
     final raw = content?.mistakesJson;
     if (raw == null) return const [];
-    return [
-      for (final m in (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>())
-        (
-          title: m['title'] as String,
-          callout: m['callout'] as String,
-          why: m['why'] as String? ?? '',
-          highlight: (m['highlight'] as List<dynamic>).cast<String>(),
-        ),
-    ];
+    final es = (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>();
+    final en = (_en?['mistakes'] as List<dynamic>?)?.cast<Map<String, dynamic>>();
+    final result = <ExerciseMistake>[];
+    for (var i = 0; i < es.length; i++) {
+      final m = en != null && i < en.length ? en[i] : es[i];
+      result.add((
+        title: m['title'] as String,
+        callout: m['callout'] as String,
+        why: m['why'] as String? ?? '',
+        highlight: (m['highlight'] as List<dynamic>).cast<String>(),
+      ));
+    }
+    return result;
   }
 
   List<DemoFrame> get frames {
     final raw = content?.demoFramesJson;
     if (raw == null) return const [];
+    final captions = _enList('frames');
     return [
-      for (final f in (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>())
-        (index: f['index'] as int, caption: f['caption'] as String, asset: f['asset'] as String),
+      for (final (i, f) in (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>().indexed)
+        (
+          index: f['index'] as int,
+          caption: captions != null && i < captions.length ? captions[i] : f['caption'] as String,
+          asset: f['asset'] as String,
+        ),
     ];
   }
 
   ExerciseExtras get extras {
     final raw = content?.extrasJson;
+    final en = _en;
     if (raw == null) return (suits: null, adjust: null, cautions: const [], variants: const []);
-    final m = jsonDecode(raw) as Map<String, dynamic>;
-    List<String> list(String k) => ((m[k] as List<dynamic>?) ?? const []).cast<String>();
-    final c = (m['cautions'] as Map<String, dynamic>?) ?? const {};
+    final es = jsonDecode(raw) as Map<String, dynamic>;
+    // Cada clave: la inglesa si existe, si no la española.
+    Object? pick(String k) => en?[k] ?? es[k];
+    List<String> list(String k) => ((pick(k) as List<dynamic>?) ?? const []).cast<String>();
+    final c = (pick('cautions') as Map<String, dynamic>?) ?? const {};
     return (
-      suits: m['suits'] as String?,
-      adjust: m['adjust'] as String?,
+      suits: pick('suits') as String?,
+      adjust: pick('adjust') as String?,
       cautions: [for (final e in c.entries) (zone: e.key, text: e.value as String)],
       variants: list('variants'),
     );
@@ -135,7 +171,16 @@ class ExerciseRepository {
   final AppDatabase _db;
   final Uuid _uuid;
 
-  Stream<List<Exercise>> watchAll() => _db.exercisesDao.watchAll();
+  /// En español la BD ordena por nombre en español; en inglés se reordena por nombre en inglés.
+  Stream<List<Exercise>> watchAll() => _db.exercisesDao.watchAll().map((list) {
+    if (!isEnglishLocale) return list;
+    return [...list]..sort(
+      (a, b) => localizedName(
+        a.nameEs,
+        a.nameEn,
+      ).toLowerCase().compareTo(localizedName(b.nameEs, b.nameEn).toLowerCase()),
+    );
+  });
 
   Future<List<Exercise>> search(String query) =>
       _db.exercisesDao.searchBySlug(normalizeForSearch(query));

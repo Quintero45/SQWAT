@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../../onboarding/data/profile_repository.dart';
 import '../data/routine_repository.dart';
 import '../domain/routine_draft.dart';
@@ -41,7 +42,7 @@ class RoutineBuilderController extends Notifier<RoutineDraft> {
         DraftItem(
           key: _uuid.v4(),
           exerciseId: e.id,
-          exerciseName: e.nameEs,
+          exerciseName: localizedName(e.nameEs, e.nameEn),
           sets: settings.defaultSets,
           reps: settings.defaultReps,
           restSec: settings.defaultRestSec,

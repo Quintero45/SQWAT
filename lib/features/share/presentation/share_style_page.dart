@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
+import '../../../core/l10n/labels.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../../../core/widgets/sq_body.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
@@ -74,8 +76,11 @@ class StylePickerController extends Notifier<StylePickerState> {
       weekKg: st.weekVolumeKg,
       weekSessions: st.trainedThisWeek.length,
       streak: st.streakResult,
-      achievementTitle: (id) =>
-          achievementCatalog.where((d) => d.id == id).firstOrNull?.title ?? id,
+      achievementTitle: (id) {
+        final l = currentAppLocalizations();
+        final fb = achievementCatalog.where((d) => d.id == id).firstOrNull?.title ?? id;
+        return l.achTitle(id, fallback: fb);
+      },
     );
     final last = await _repo.lastStyle();
     await SqBodyAssets.preload(rootBundle);

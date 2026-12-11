@@ -3,14 +3,13 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
-import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../../../core/notifications/notifications.dart';
 import '../../../core/utils/clock.dart';
-import '../../../l10n/gen/app_localizations.dart';
 import '../../routines/data/routine_repository.dart';
 import '../../stats/data/stats_repository.dart';
 import '../domain/notif_plan.dart';
@@ -113,7 +112,7 @@ Future<List<SqScheduled>> rescheduleNotifications(
   int streak,
   DateTime now,
 ) async {
-  final l = lookupAppLocalizations(const Locale('es'));
+  final l = currentAppLocalizations();
   final today = DateTime(now.year, now.month, now.day);
   final trained =
       await (db.select(db.sessions)

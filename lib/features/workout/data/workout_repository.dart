@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../../recovery/data/recovery_repository.dart';
 import '../domain/pr_detector.dart';
 import '../domain/progression.dart';
@@ -165,7 +166,7 @@ class WorkoutRepository {
         out.add(
           PlannedExercise(
             exerciseId: it.exercise.id,
-            name: it.exercise.nameEs,
+            name: localizedName(it.exercise.nameEs, it.exercise.nameEn),
             sets: sets(it.item.sets),
             reps: it.item.reps,
             restSec: it.item.restSec,
@@ -244,8 +245,10 @@ class WorkoutRepository {
     }
   }
 
-  Future<String> exerciseName(String id) async =>
-      (await (_db.select(_db.exercises)..where((e) => e.id.equals(id))).getSingle()).nameEs;
+  Future<String> exerciseName(String id) async {
+    final e = await (_db.select(_db.exercises)..where((e) => e.id.equals(id))).getSingle();
+    return localizedName(e.nameEs, e.nameEn);
+  }
 
   /// Series de la ÚLTIMA sesión (terminada o no, distinta de la actual) con ese ejercicio.
   Future<List<PrevSet>> previousSets(String exerciseId, {String? excludeSession}) async {

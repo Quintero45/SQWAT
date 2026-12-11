@@ -194,7 +194,9 @@ class ExerciseTile extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      exercise.nameEs.toUpperCase(),
+                      AppLocalizations.of(
+                        context,
+                      ).exName(exercise.nameEs, exercise.nameEn).toUpperCase(),
                       style: context.sqType.title.copyWith(fontSize: 18),
                     ),
                     if (subtitle.isNotEmpty)

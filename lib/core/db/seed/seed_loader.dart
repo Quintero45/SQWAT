@@ -123,6 +123,8 @@ class SeedLoader {
               demoFramesJson: Value(jsonEncode(content['frames'] ?? const [])),
               breathingEs: Value(content['breathing'] as String?),
               extrasJson: Value(extras.isEmpty ? null : jsonEncode(extras)),
+              // Fase 9 (seed v7): ficha en inglés, misma forma que la española.
+              contentEnJson: Value(e['contentEn'] == null ? null : jsonEncode(e['contentEn'])),
             ),
     );
   }

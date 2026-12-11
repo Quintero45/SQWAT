@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 
 // ignore_for_file: type=lint
@@ -90,7 +91,7 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('es')];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('es')];
 
   /// No description provided for @appTitle.
   ///
@@ -6715,6 +6716,696 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Variantes y progresiones'**
   String get sheetVariants;
+
+  /// No description provided for @monthsLong.
+  ///
+  /// In es, this message translates to:
+  /// **'Enero,Febrero,Marzo,Abril,Mayo,Junio,Julio,Agosto,Septiembre,Octubre,Noviembre,Diciembre'**
+  String get monthsLong;
+
+  /// No description provided for @achTitle_streak7.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA 7'**
+  String get achTitle_streak7;
+
+  /// No description provided for @achDesc_streak7.
+  ///
+  /// In es, this message translates to:
+  /// **'7 días sin soltarla.'**
+  String get achDesc_streak7;
+
+  /// No description provided for @achTitle_firstpr.
+  ///
+  /// In es, this message translates to:
+  /// **'PRIMER PR'**
+  String get achTitle_firstpr;
+
+  /// No description provided for @achDesc_firstpr.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu primera marca personal.'**
+  String get achDesc_firstpr;
+
+  /// No description provided for @achTitle_vol10.
+  ///
+  /// In es, this message translates to:
+  /// **'10 T'**
+  String get achTitle_vol10;
+
+  /// No description provided for @achDesc_vol10.
+  ///
+  /// In es, this message translates to:
+  /// **'10 toneladas levantadas en total.'**
+  String get achDesc_vol10;
+
+  /// No description provided for @achTitle_early.
+  ///
+  /// In es, this message translates to:
+  /// **'MADRUGADOR'**
+  String get achTitle_early;
+
+  /// No description provided for @achDesc_early.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenaste antes de las 7:00.'**
+  String get achDesc_early;
+
+  /// No description provided for @achTitle_streak30.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA 30'**
+  String get achTitle_streak30;
+
+  /// No description provided for @achDesc_streak30.
+  ///
+  /// In es, this message translates to:
+  /// **'30 días sin soltarla. Bestia.'**
+  String get achDesc_streak30;
+
+  /// No description provided for @achTitle_club150.
+  ///
+  /// In es, this message translates to:
+  /// **'CLUB 150'**
+  String get achTitle_club150;
+
+  /// No description provided for @achDesc_club150.
+  ///
+  /// In es, this message translates to:
+  /// **'Un básico con 150 kg o más.'**
+  String get achDesc_club150;
+
+  /// No description provided for @achTitle_s100.
+  ///
+  /// In es, this message translates to:
+  /// **'100 SESIONES'**
+  String get achTitle_s100;
+
+  /// No description provided for @achDesc_s100.
+  ///
+  /// In es, this message translates to:
+  /// **'100 entrenos terminados.'**
+  String get achDesc_s100;
+
+  /// No description provided for @achTitle_double.
+  ///
+  /// In es, this message translates to:
+  /// **'DOBLE DÍA'**
+  String get achTitle_double;
+
+  /// No description provided for @achDesc_double.
+  ///
+  /// In es, this message translates to:
+  /// **'Dos entrenos el mismo día.'**
+  String get achDesc_double;
+
+  /// No description provided for @achTitle_constant.
+  ///
+  /// In es, this message translates to:
+  /// **'CONSTANTE'**
+  String get achTitle_constant;
+
+  /// No description provided for @achDesc_constant.
+  ///
+  /// In es, this message translates to:
+  /// **'4 semanas seguidas con 3 entrenos o más.'**
+  String get achDesc_constant;
+
+  /// No description provided for @achTitle_club100.
+  ///
+  /// In es, this message translates to:
+  /// **'CLUB 100'**
+  String get achTitle_club100;
+
+  /// No description provided for @achDesc_club100.
+  ///
+  /// In es, this message translates to:
+  /// **'Un básico con 100 kg o más.'**
+  String get achDesc_club100;
+
+  /// No description provided for @achTitle_first.
+  ///
+  /// In es, this message translates to:
+  /// **'PRIMERA SESIÓN'**
+  String get achTitle_first;
+
+  /// No description provided for @achDesc_first.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminaste tu primer entreno.'**
+  String get achDesc_first;
+
+  /// No description provided for @achTitle_s10.
+  ///
+  /// In es, this message translates to:
+  /// **'10 SESIONES'**
+  String get achTitle_s10;
+
+  /// No description provided for @achDesc_s10.
+  ///
+  /// In es, this message translates to:
+  /// **'10 entrenos terminados.'**
+  String get achDesc_s10;
+
+  /// No description provided for @achTitle_s50.
+  ///
+  /// In es, this message translates to:
+  /// **'50 SESIONES'**
+  String get achTitle_s50;
+
+  /// No description provided for @achDesc_s50.
+  ///
+  /// In es, this message translates to:
+  /// **'50 entrenos terminados.'**
+  String get achDesc_s50;
+
+  /// No description provided for @achTitle_streak100.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA 100'**
+  String get achTitle_streak100;
+
+  /// No description provided for @achDesc_streak100.
+  ///
+  /// In es, this message translates to:
+  /// **'100 días de racha. Leyenda.'**
+  String get achDesc_streak100;
+
+  /// No description provided for @achTitle_s25.
+  ///
+  /// In es, this message translates to:
+  /// **'25 SESIONES'**
+  String get achTitle_s25;
+
+  /// No description provided for @achDesc_s25.
+  ///
+  /// In es, this message translates to:
+  /// **'25 entrenos terminados.'**
+  String get achDesc_s25;
+
+  /// No description provided for @achTitle_s250.
+  ///
+  /// In es, this message translates to:
+  /// **'250 SESIONES'**
+  String get achTitle_s250;
+
+  /// No description provided for @achDesc_s250.
+  ///
+  /// In es, this message translates to:
+  /// **'250 entrenos terminados.'**
+  String get achDesc_s250;
+
+  /// No description provided for @achTitle_streak14.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA 14'**
+  String get achTitle_streak14;
+
+  /// No description provided for @achDesc_streak14.
+  ///
+  /// In es, this message translates to:
+  /// **'Dos semanas sin fallar.'**
+  String get achDesc_streak14;
+
+  /// No description provided for @achTitle_streak60.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA 60'**
+  String get achTitle_streak60;
+
+  /// No description provided for @achDesc_streak60.
+  ///
+  /// In es, this message translates to:
+  /// **'60 días de racha.'**
+  String get achDesc_streak60;
+
+  /// No description provided for @achTitle_vol50.
+  ///
+  /// In es, this message translates to:
+  /// **'50 T'**
+  String get achTitle_vol50;
+
+  /// No description provided for @achDesc_vol50.
+  ///
+  /// In es, this message translates to:
+  /// **'50 toneladas levantadas en total.'**
+  String get achDesc_vol50;
+
+  /// No description provided for @achTitle_vol100.
+  ///
+  /// In es, this message translates to:
+  /// **'100 T'**
+  String get achTitle_vol100;
+
+  /// No description provided for @achDesc_vol100.
+  ///
+  /// In es, this message translates to:
+  /// **'100 toneladas levantadas en total.'**
+  String get achDesc_vol100;
+
+  /// No description provided for @achTitle_vol500.
+  ///
+  /// In es, this message translates to:
+  /// **'500 T'**
+  String get achTitle_vol500;
+
+  /// No description provided for @achDesc_vol500.
+  ///
+  /// In es, this message translates to:
+  /// **'500 toneladas levantadas en total.'**
+  String get achDesc_vol500;
+
+  /// No description provided for @achTitle_vol1000.
+  ///
+  /// In es, this message translates to:
+  /// **'1000 T'**
+  String get achTitle_vol1000;
+
+  /// No description provided for @achDesc_vol1000.
+  ///
+  /// In es, this message translates to:
+  /// **'Mil toneladas. Una montaña.'**
+  String get achDesc_vol1000;
+
+  /// No description provided for @achTitle_pr10.
+  ///
+  /// In es, this message translates to:
+  /// **'10 RÉCORDS'**
+  String get achTitle_pr10;
+
+  /// No description provided for @achDesc_pr10.
+  ///
+  /// In es, this message translates to:
+  /// **'10 marcas personales.'**
+  String get achDesc_pr10;
+
+  /// No description provided for @achTitle_pr25.
+  ///
+  /// In es, this message translates to:
+  /// **'25 RÉCORDS'**
+  String get achTitle_pr25;
+
+  /// No description provided for @achDesc_pr25.
+  ///
+  /// In es, this message translates to:
+  /// **'25 marcas personales.'**
+  String get achDesc_pr25;
+
+  /// No description provided for @achTitle_pr50.
+  ///
+  /// In es, this message translates to:
+  /// **'50 RÉCORDS'**
+  String get achTitle_pr50;
+
+  /// No description provided for @achDesc_pr50.
+  ///
+  /// In es, this message translates to:
+  /// **'50 marcas personales.'**
+  String get achDesc_pr50;
+
+  /// No description provided for @achTitle_club60.
+  ///
+  /// In es, this message translates to:
+  /// **'CLUB 60'**
+  String get achTitle_club60;
+
+  /// No description provided for @achDesc_club60.
+  ///
+  /// In es, this message translates to:
+  /// **'Un básico con 60 kg o más.'**
+  String get achDesc_club60;
+
+  /// No description provided for @achTitle_club200.
+  ///
+  /// In es, this message translates to:
+  /// **'CLUB 200'**
+  String get achTitle_club200;
+
+  /// No description provided for @achDesc_club200.
+  ///
+  /// In es, this message translates to:
+  /// **'Un básico con 200 kg o más.'**
+  String get achDesc_club200;
+
+  /// No description provided for @achTitle_night.
+  ///
+  /// In es, this message translates to:
+  /// **'NOCTÁMBULO'**
+  String get achTitle_night;
+
+  /// No description provided for @achDesc_night.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenaste después de las 22:00.'**
+  String get achDesc_night;
+
+  /// No description provided for @achTitle_weekend.
+  ///
+  /// In es, this message translates to:
+  /// **'FINDE ACTIVO'**
+  String get achTitle_weekend;
+
+  /// No description provided for @achDesc_weekend.
+  ///
+  /// In es, this message translates to:
+  /// **'Sábado y domingo entrenando.'**
+  String get achDesc_weekend;
+
+  /// No description provided for @achTitle_bigday.
+  ///
+  /// In es, this message translates to:
+  /// **'DÍA GRANDE'**
+  String get achTitle_bigday;
+
+  /// No description provided for @achDesc_bigday.
+  ///
+  /// In es, this message translates to:
+  /// **'10 toneladas en una sola sesión.'**
+  String get achDesc_bigday;
+
+  /// No description provided for @achTitle_longsession.
+  ///
+  /// In es, this message translates to:
+  /// **'MARATÓN'**
+  String get achTitle_longsession;
+
+  /// No description provided for @achDesc_longsession.
+  ///
+  /// In es, this message translates to:
+  /// **'30 series en una sola sesión.'**
+  String get achDesc_longsession;
+
+  /// No description provided for @achTitle_sets1000.
+  ///
+  /// In es, this message translates to:
+  /// **'1000 SERIES'**
+  String get achTitle_sets1000;
+
+  /// No description provided for @achDesc_sets1000.
+  ///
+  /// In es, this message translates to:
+  /// **'Mil series registradas.'**
+  String get achDesc_sets1000;
+
+  /// No description provided for @achTitle_constant12.
+  ///
+  /// In es, this message translates to:
+  /// **'IMPARABLE'**
+  String get achTitle_constant12;
+
+  /// No description provided for @achDesc_constant12.
+  ///
+  /// In es, this message translates to:
+  /// **'12 semanas seguidas con 3 entrenos o más.'**
+  String get achDesc_constant12;
+
+  /// No description provided for @achTitle_variety.
+  ///
+  /// In es, this message translates to:
+  /// **'VARIADO'**
+  String get achTitle_variety;
+
+  /// No description provided for @achDesc_variety.
+  ///
+  /// In es, this message translates to:
+  /// **'20 ejercicios distintos.'**
+  String get achDesc_variety;
+
+  /// No description provided for @achTitle_comeback.
+  ///
+  /// In es, this message translates to:
+  /// **'DE VUELTA'**
+  String get achTitle_comeback;
+
+  /// No description provided for @achDesc_comeback.
+  ///
+  /// In es, this message translates to:
+  /// **'Volviste tras 2 semanas parado.'**
+  String get achDesc_comeback;
+
+  /// No description provided for @achTitle_freeze.
+  ///
+  /// In es, this message translates to:
+  /// **'SALVADO'**
+  String get achTitle_freeze;
+
+  /// No description provided for @achDesc_freeze.
+  ///
+  /// In es, this message translates to:
+  /// **'El comodín te salvó la racha.'**
+  String get achDesc_freeze;
+
+  /// No description provided for @achTitle_weight.
+  ///
+  /// In es, this message translates to:
+  /// **'EN LA BÁSCULA'**
+  String get achTitle_weight;
+
+  /// No description provided for @achDesc_weight.
+  ///
+  /// In es, this message translates to:
+  /// **'Primer registro de peso.'**
+  String get achDesc_weight;
+
+  /// No description provided for @achTitle_measure.
+  ///
+  /// In es, this message translates to:
+  /// **'A MEDIDA'**
+  String get achTitle_measure;
+
+  /// No description provided for @achDesc_measure.
+  ///
+  /// In es, this message translates to:
+  /// **'Primera medida corporal.'**
+  String get achDesc_measure;
+
+  /// No description provided for @achTitle_photo.
+  ///
+  /// In es, this message translates to:
+  /// **'ANTES Y DESPUÉS'**
+  String get achTitle_photo;
+
+  /// No description provided for @achDesc_photo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu primera foto de progreso.'**
+  String get achDesc_photo;
+
+  /// No description provided for @achTitle_veteran.
+  ///
+  /// In es, this message translates to:
+  /// **'VETERANO'**
+  String get achTitle_veteran;
+
+  /// No description provided for @achDesc_veteran.
+  ///
+  /// In es, this message translates to:
+  /// **'Un año entrenando con SQWAT.'**
+  String get achDesc_veteran;
+
+  /// No description provided for @planName_fullbody_3.
+  ///
+  /// In es, this message translates to:
+  /// **'Full body 3 días'**
+  String get planName_fullbody_3;
+
+  /// No description provided for @planName_upper_lower_4.
+  ///
+  /// In es, this message translates to:
+  /// **'Upper/Lower 4 días'**
+  String get planName_upper_lower_4;
+
+  /// No description provided for @planName_ppl_6.
+  ///
+  /// In es, this message translates to:
+  /// **'PPL 6 días'**
+  String get planName_ppl_6;
+
+  /// No description provided for @stPhraseBajaHondo.
+  ///
+  /// In es, this message translates to:
+  /// **'BAJA|HONDO. SUBE|FUERTE.'**
+  String get stPhraseBajaHondo;
+
+  /// No description provided for @stPhraseNoSeNegocia.
+  ///
+  /// In es, this message translates to:
+  /// **'HOY NO|SE|NEGOCIA'**
+  String get stPhraseNoSeNegocia;
+
+  /// No description provided for @stPhraseNoSeNegociaLine.
+  ///
+  /// In es, this message translates to:
+  /// **'HOY NO SE NEGOCIA.'**
+  String get stPhraseNoSeNegociaLine;
+
+  /// No description provided for @stPhraseSinExcusas.
+  ///
+  /// In es, this message translates to:
+  /// **'SIN|EXCUSAS'**
+  String get stPhraseSinExcusas;
+
+  /// No description provided for @stWeekSessionsOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{done} DE {goal} ENTRENOS ESTA SEMANA'**
+  String stWeekSessionsOf(int done, int goal);
+
+  /// No description provided for @stPhraseConstancia.
+  ///
+  /// In es, this message translates to:
+  /// **'LA|CONSTANCIA|GANA'**
+  String get stPhraseConstancia;
+
+  /// No description provided for @stPhraseConstanciaLine.
+  ///
+  /// In es, this message translates to:
+  /// **'LA CONSTANCIA GANA'**
+  String get stPhraseConstanciaLine;
+
+  /// No description provided for @stWeeksWord.
+  ///
+  /// In es, this message translates to:
+  /// **'SEMANAS'**
+  String get stWeeksWord;
+
+  /// No description provided for @stOfStreakWord.
+  ///
+  /// In es, this message translates to:
+  /// **'DE RACHA'**
+  String get stOfStreakWord;
+
+  /// No description provided for @stPhraseUnaSerie.
+  ///
+  /// In es, this message translates to:
+  /// **'UNA|SERIE|MÁS'**
+  String get stPhraseUnaSerie;
+
+  /// No description provided for @stPhrasePrQueda.
+  ///
+  /// In es, this message translates to:
+  /// **'EL DOLOR|PASA, EL PR|QUEDA'**
+  String get stPhrasePrQueda;
+
+  /// No description provided for @stPhrasePrQuedaLine.
+  ///
+  /// In es, this message translates to:
+  /// **'EL DOLOR PASA, EL PR QUEDA'**
+  String get stPhrasePrQuedaLine;
+
+  /// No description provided for @stPhrasePierna.
+  ///
+  /// In es, this message translates to:
+  /// **'PIERNA|CADA|SEMANA'**
+  String get stPhrasePierna;
+
+  /// No description provided for @stTodayIs.
+  ///
+  /// In es, this message translates to:
+  /// **'HOY ES'**
+  String get stTodayIs;
+
+  /// No description provided for @stDayOf.
+  ///
+  /// In es, this message translates to:
+  /// **'DÍA DE'**
+  String get stDayOf;
+
+  /// No description provided for @stDayLeg.
+  ///
+  /// In es, this message translates to:
+  /// **'PIERNA'**
+  String get stDayLeg;
+
+  /// No description provided for @stDayLegSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Las escaleras de mañana son tu problema.'**
+  String get stDayLegSub;
+
+  /// No description provided for @stDayChest.
+  ///
+  /// In es, this message translates to:
+  /// **'PECHO'**
+  String get stDayChest;
+
+  /// No description provided for @stDayChestSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Empuja hoy, presume después.'**
+  String get stDayChestSub;
+
+  /// No description provided for @stDayBack.
+  ///
+  /// In es, this message translates to:
+  /// **'ESPALDA'**
+  String get stDayBack;
+
+  /// No description provided for @stDayBackSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que no ves, también se entrena.'**
+  String get stDayBackSub;
+
+  /// No description provided for @stDayShoulder.
+  ///
+  /// In es, this message translates to:
+  /// **'HOMBRO'**
+  String get stDayShoulder;
+
+  /// No description provided for @stDayShoulderSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Hombros anchos, cabeza alta.'**
+  String get stDayShoulderSub;
+
+  /// No description provided for @stDayArm.
+  ///
+  /// In es, this message translates to:
+  /// **'BRAZO'**
+  String get stDayArm;
+
+  /// No description provided for @stDayArmSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Mangas cortas, series largas.'**
+  String get stDayArmSub;
+
+  /// No description provided for @stConsistencySeal.
+  ///
+  /// In es, this message translates to:
+  /// **'SELLO DE CONSTANCIA'**
+  String get stConsistencySeal;
+
+  /// No description provided for @stStreakWord.
+  ///
+  /// In es, this message translates to:
+  /// **'RACHA'**
+  String get stStreakWord;
+
+  /// No description provided for @stWeeksNoMiss1.
+  ///
+  /// In es, this message translates to:
+  /// **'SEMANAS SIN'**
+  String get stWeeksNoMiss1;
+
+  /// No description provided for @stWeeksNoMiss2.
+  ///
+  /// In es, this message translates to:
+  /// **'FALLAR'**
+  String get stWeeksNoMiss2;
+
+  /// No description provided for @stBeforeKg.
+  ///
+  /// In es, this message translates to:
+  /// **'ANTES {kg} KG'**
+  String stBeforeKg(String kg);
+
+  /// No description provided for @stWeekShortPrefix.
+  ///
+  /// In es, this message translates to:
+  /// **'S{n}'**
+  String stWeekShortPrefix(int n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -6726,7 +7417,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['es'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -6735,6 +7426,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
   }

@@ -3769,4 +3769,356 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sheetVariants => 'Variantes y progresiones';
+
+  @override
+  String get monthsLong =>
+      'Enero,Febrero,Marzo,Abril,Mayo,Junio,Julio,Agosto,Septiembre,Octubre,Noviembre,Diciembre';
+
+  @override
+  String get achTitle_streak7 => 'RACHA 7';
+
+  @override
+  String get achDesc_streak7 => '7 días sin soltarla.';
+
+  @override
+  String get achTitle_firstpr => 'PRIMER PR';
+
+  @override
+  String get achDesc_firstpr => 'Tu primera marca personal.';
+
+  @override
+  String get achTitle_vol10 => '10 T';
+
+  @override
+  String get achDesc_vol10 => '10 toneladas levantadas en total.';
+
+  @override
+  String get achTitle_early => 'MADRUGADOR';
+
+  @override
+  String get achDesc_early => 'Entrenaste antes de las 7:00.';
+
+  @override
+  String get achTitle_streak30 => 'RACHA 30';
+
+  @override
+  String get achDesc_streak30 => '30 días sin soltarla. Bestia.';
+
+  @override
+  String get achTitle_club150 => 'CLUB 150';
+
+  @override
+  String get achDesc_club150 => 'Un básico con 150 kg o más.';
+
+  @override
+  String get achTitle_s100 => '100 SESIONES';
+
+  @override
+  String get achDesc_s100 => '100 entrenos terminados.';
+
+  @override
+  String get achTitle_double => 'DOBLE DÍA';
+
+  @override
+  String get achDesc_double => 'Dos entrenos el mismo día.';
+
+  @override
+  String get achTitle_constant => 'CONSTANTE';
+
+  @override
+  String get achDesc_constant => '4 semanas seguidas con 3 entrenos o más.';
+
+  @override
+  String get achTitle_club100 => 'CLUB 100';
+
+  @override
+  String get achDesc_club100 => 'Un básico con 100 kg o más.';
+
+  @override
+  String get achTitle_first => 'PRIMERA SESIÓN';
+
+  @override
+  String get achDesc_first => 'Terminaste tu primer entreno.';
+
+  @override
+  String get achTitle_s10 => '10 SESIONES';
+
+  @override
+  String get achDesc_s10 => '10 entrenos terminados.';
+
+  @override
+  String get achTitle_s50 => '50 SESIONES';
+
+  @override
+  String get achDesc_s50 => '50 entrenos terminados.';
+
+  @override
+  String get achTitle_streak100 => 'RACHA 100';
+
+  @override
+  String get achDesc_streak100 => '100 días de racha. Leyenda.';
+
+  @override
+  String get achTitle_s25 => '25 SESIONES';
+
+  @override
+  String get achDesc_s25 => '25 entrenos terminados.';
+
+  @override
+  String get achTitle_s250 => '250 SESIONES';
+
+  @override
+  String get achDesc_s250 => '250 entrenos terminados.';
+
+  @override
+  String get achTitle_streak14 => 'RACHA 14';
+
+  @override
+  String get achDesc_streak14 => 'Dos semanas sin fallar.';
+
+  @override
+  String get achTitle_streak60 => 'RACHA 60';
+
+  @override
+  String get achDesc_streak60 => '60 días de racha.';
+
+  @override
+  String get achTitle_vol50 => '50 T';
+
+  @override
+  String get achDesc_vol50 => '50 toneladas levantadas en total.';
+
+  @override
+  String get achTitle_vol100 => '100 T';
+
+  @override
+  String get achDesc_vol100 => '100 toneladas levantadas en total.';
+
+  @override
+  String get achTitle_vol500 => '500 T';
+
+  @override
+  String get achDesc_vol500 => '500 toneladas levantadas en total.';
+
+  @override
+  String get achTitle_vol1000 => '1000 T';
+
+  @override
+  String get achDesc_vol1000 => 'Mil toneladas. Una montaña.';
+
+  @override
+  String get achTitle_pr10 => '10 RÉCORDS';
+
+  @override
+  String get achDesc_pr10 => '10 marcas personales.';
+
+  @override
+  String get achTitle_pr25 => '25 RÉCORDS';
+
+  @override
+  String get achDesc_pr25 => '25 marcas personales.';
+
+  @override
+  String get achTitle_pr50 => '50 RÉCORDS';
+
+  @override
+  String get achDesc_pr50 => '50 marcas personales.';
+
+  @override
+  String get achTitle_club60 => 'CLUB 60';
+
+  @override
+  String get achDesc_club60 => 'Un básico con 60 kg o más.';
+
+  @override
+  String get achTitle_club200 => 'CLUB 200';
+
+  @override
+  String get achDesc_club200 => 'Un básico con 200 kg o más.';
+
+  @override
+  String get achTitle_night => 'NOCTÁMBULO';
+
+  @override
+  String get achDesc_night => 'Entrenaste después de las 22:00.';
+
+  @override
+  String get achTitle_weekend => 'FINDE ACTIVO';
+
+  @override
+  String get achDesc_weekend => 'Sábado y domingo entrenando.';
+
+  @override
+  String get achTitle_bigday => 'DÍA GRANDE';
+
+  @override
+  String get achDesc_bigday => '10 toneladas en una sola sesión.';
+
+  @override
+  String get achTitle_longsession => 'MARATÓN';
+
+  @override
+  String get achDesc_longsession => '30 series en una sola sesión.';
+
+  @override
+  String get achTitle_sets1000 => '1000 SERIES';
+
+  @override
+  String get achDesc_sets1000 => 'Mil series registradas.';
+
+  @override
+  String get achTitle_constant12 => 'IMPARABLE';
+
+  @override
+  String get achDesc_constant12 => '12 semanas seguidas con 3 entrenos o más.';
+
+  @override
+  String get achTitle_variety => 'VARIADO';
+
+  @override
+  String get achDesc_variety => '20 ejercicios distintos.';
+
+  @override
+  String get achTitle_comeback => 'DE VUELTA';
+
+  @override
+  String get achDesc_comeback => 'Volviste tras 2 semanas parado.';
+
+  @override
+  String get achTitle_freeze => 'SALVADO';
+
+  @override
+  String get achDesc_freeze => 'El comodín te salvó la racha.';
+
+  @override
+  String get achTitle_weight => 'EN LA BÁSCULA';
+
+  @override
+  String get achDesc_weight => 'Primer registro de peso.';
+
+  @override
+  String get achTitle_measure => 'A MEDIDA';
+
+  @override
+  String get achDesc_measure => 'Primera medida corporal.';
+
+  @override
+  String get achTitle_photo => 'ANTES Y DESPUÉS';
+
+  @override
+  String get achDesc_photo => 'Tu primera foto de progreso.';
+
+  @override
+  String get achTitle_veteran => 'VETERANO';
+
+  @override
+  String get achDesc_veteran => 'Un año entrenando con SQWAT.';
+
+  @override
+  String get planName_fullbody_3 => 'Full body 3 días';
+
+  @override
+  String get planName_upper_lower_4 => 'Upper/Lower 4 días';
+
+  @override
+  String get planName_ppl_6 => 'PPL 6 días';
+
+  @override
+  String get stPhraseBajaHondo => 'BAJA|HONDO. SUBE|FUERTE.';
+
+  @override
+  String get stPhraseNoSeNegocia => 'HOY NO|SE|NEGOCIA';
+
+  @override
+  String get stPhraseNoSeNegociaLine => 'HOY NO SE NEGOCIA.';
+
+  @override
+  String get stPhraseSinExcusas => 'SIN|EXCUSAS';
+
+  @override
+  String stWeekSessionsOf(int done, int goal) {
+    return '$done DE $goal ENTRENOS ESTA SEMANA';
+  }
+
+  @override
+  String get stPhraseConstancia => 'LA|CONSTANCIA|GANA';
+
+  @override
+  String get stPhraseConstanciaLine => 'LA CONSTANCIA GANA';
+
+  @override
+  String get stWeeksWord => 'SEMANAS';
+
+  @override
+  String get stOfStreakWord => 'DE RACHA';
+
+  @override
+  String get stPhraseUnaSerie => 'UNA|SERIE|MÁS';
+
+  @override
+  String get stPhrasePrQueda => 'EL DOLOR|PASA, EL PR|QUEDA';
+
+  @override
+  String get stPhrasePrQuedaLine => 'EL DOLOR PASA, EL PR QUEDA';
+
+  @override
+  String get stPhrasePierna => 'PIERNA|CADA|SEMANA';
+
+  @override
+  String get stTodayIs => 'HOY ES';
+
+  @override
+  String get stDayOf => 'DÍA DE';
+
+  @override
+  String get stDayLeg => 'PIERNA';
+
+  @override
+  String get stDayLegSub => 'Las escaleras de mañana son tu problema.';
+
+  @override
+  String get stDayChest => 'PECHO';
+
+  @override
+  String get stDayChestSub => 'Empuja hoy, presume después.';
+
+  @override
+  String get stDayBack => 'ESPALDA';
+
+  @override
+  String get stDayBackSub => 'Lo que no ves, también se entrena.';
+
+  @override
+  String get stDayShoulder => 'HOMBRO';
+
+  @override
+  String get stDayShoulderSub => 'Hombros anchos, cabeza alta.';
+
+  @override
+  String get stDayArm => 'BRAZO';
+
+  @override
+  String get stDayArmSub => 'Mangas cortas, series largas.';
+
+  @override
+  String get stConsistencySeal => 'SELLO DE CONSTANCIA';
+
+  @override
+  String get stStreakWord => 'RACHA';
+
+  @override
+  String get stWeeksNoMiss1 => 'SEMANAS SIN';
+
+  @override
+  String get stWeeksNoMiss2 => 'FALLAR';
+
+  @override
+  String stBeforeKg(String kg) {
+    return 'ANTES $kg KG';
+  }
+
+  @override
+  String stWeekShortPrefix(int n) {
+    return 'S$n';
+  }
 }

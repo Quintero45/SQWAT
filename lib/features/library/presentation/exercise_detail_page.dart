@@ -58,7 +58,7 @@ class ExerciseDetailPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _TitleSplit(d.exercise.nameEs),
+                      _TitleSplit(l.exName(d.exercise.nameEs, d.exercise.nameEn)),
                       const SizedBox(height: SqSpace.s),
                       Wrap(
                         spacing: SqSpace.s,
@@ -90,7 +90,10 @@ class ExerciseDetailPage extends ConsumerWidget {
                   onPressed: () => showSqSheet<void>(
                     context,
                     title: l.addToRoutine,
-                    child: _AddToRoutineSheet(exerciseId: exerciseId, name: d.exercise.nameEs),
+                    child: _AddToRoutineSheet(
+                      exerciseId: exerciseId,
+                      name: l.exName(d.exercise.nameEs, d.exercise.nameEn),
+                    ),
                   ),
                 ),
               ),
@@ -207,8 +210,8 @@ class _SummaryTab extends StatelessWidget {
         if (content == null)
           const _GenericEmpty()
         else ...[
-          _Section(l.whatIsIt, Text(content.descriptionEs, style: body)),
-          _Section(l.whatFor, Text(content.purposeEs, style: body)),
+          _Section(l.whatIsIt, Text(d.description, style: body)),
+          _Section(l.whatFor, Text(d.purpose, style: body)),
           if (d.extras.suits case final t? when t.isNotEmpty)
             _Section(l.sheetSuits, Text(t, style: body)),
           if (d.isTimed) _Section(l.timedTitle, Text(l.timedNote, style: body)),
@@ -216,7 +219,7 @@ class _SummaryTab extends StatelessWidget {
             l.benefits,
             Column(
               children: [
-                for (final b in content.benefitsJson)
+                for (final b in d.benefits)
                   Padding(
                     padding: const EdgeInsets.only(bottom: SqSpace.s),
                     child: Row(
@@ -292,7 +295,7 @@ class _TechniqueTab extends StatelessWidget {
           l.howTo,
           Column(
             children: [
-              for (final (i, s) in content.stepsJson.indexed)
+              for (final (i, s) in d.steps.indexed)
                 Padding(
                   padding: const EdgeInsets.only(bottom: SqSpace.m),
                   child: Row(
@@ -353,7 +356,7 @@ class _TechniqueTab extends StatelessWidget {
               ],
             ),
           ),
-        if (content.breathingEs case final b? when b.isNotEmpty)
+        if (d.breathing case final b? when b.isNotEmpty)
           _Section(l.breathing, Text(b, style: context.sqType.bodyM)),
         if (d.extras.adjust case final a? when a.isNotEmpty)
           _Section(l.sheetAdjust, Text(a, style: context.sqType.bodyM)),

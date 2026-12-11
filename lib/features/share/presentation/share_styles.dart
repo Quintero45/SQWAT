@@ -109,12 +109,12 @@ class StyleArt extends StatelessWidget {
     ShareStyle.pngWeek => _pngWeek(),
     ShareStyle.f22Reloj => _reloj(bone: false),
     ShareStyle.f22RelojBone => _reloj(bone: true),
-    ShareStyle.f22FraseBajaHondo => _phrase(['BAJA', 'HONDO. SUBE', 'FUERTE.'], 130, 67, bone),
-    ShareStyle.f22FraseNoSeNegocia => _phrase(['HOY NO', 'SE', 'NEGOCIA'], 150, 96, _v),
+    ShareStyle.f22FraseBajaHondo => _phrase(l.stPhraseBajaHondo.split('|'), 130, 67, bone),
+    ShareStyle.f22FraseNoSeNegocia => _phrase(l.stPhraseNoSeNegocia.split('|'), 150, 96, _v),
     ShareStyle.f22FraseSinExcusas => [
-      ..._phrase(['SIN', 'EXCUSAS'], 200, 97, bone),
+      ..._phrase(l.stPhraseSinExcusas.split('|'), 200, 97, bone),
       _t(
-        '${data.weekSessions} DE ${data.weekGoal} ENTRENOS ESTA SEMANA',
+        l.stWeekSessionsOf(data.weekSessions, data.weekGoal),
         24,
         330,
         12,
@@ -125,17 +125,17 @@ class StyleArt extends StatelessWidget {
       ),
     ],
     ShareStyle.f22FraseConstancia => [
-      ..._phrase(['LA', 'CONSTANCIA', 'GANA'], 120, 68, _v),
+      ..._phrase(l.stPhraseConstancia.split('|'), 120, 68, _v),
       _t('${data.streakWeeks}', 24, 330, 70, bone, disp: true, maxW: 72),
-      _t('SEMANAS', 100, 312, 12, bone, w: FontWeight.w800, ls: 2),
-      _t('DE RACHA', 100, 330, 12, bone, w: FontWeight.w800, ls: 2),
+      _t(l.stWeeksWord, 100, 312, 12, bone, w: FontWeight.w800, ls: 2),
+      _t(l.stOfStreakWord, 100, 330, 12, bone, w: FontWeight.w800, ls: 2),
     ],
     ShareStyle.f22FraseUnaSerie => [
-      ..._phrase(['UNA', 'SERIE', 'MÁS'], 120, 90, bone),
+      ..._phrase(l.stPhraseUnaSerie.split('|'), 120, 90, bone),
       _t(
         showWeight
-            ? '${w.sets} SERIES · $_kilos ${l.shareVolume.toUpperCase()}'
-            : '${w.sets} SERIES · ${w.minutes} MIN',
+            ? '${w.sets} ${l.shareSetsLabel} · $_kilos ${l.shareVolume.toUpperCase()}'
+            : '${w.sets} ${l.shareSetsLabel} · ${w.minutes} MIN',
         24,
         320,
         12,
@@ -146,7 +146,7 @@ class StyleArt extends StatelessWidget {
       ),
     ],
     ShareStyle.f22FrasePrQueda => [
-      ..._phrase(['EL DOLOR', 'PASA, EL PR', 'QUEDA'], 110, 70, bone),
+      ..._phrase(l.stPhrasePrQueda.split('|'), 110, 70, bone),
       ..._bestLift(),
     ],
     ShareStyle.f22FraseDropLow => _phrase(['DROP LOW.', 'STAND', 'TALL.'], 140, 80, _v),
@@ -167,20 +167,20 @@ class StyleArt extends StatelessWidget {
       ..._wLogo(306, 414),
     ],
     ShareStyle.f22FraseNoDaysOff => _phrase(['NO DAYS', 'OFF'], 190, 104, _v),
-    ShareStyle.f22FrasePierna => _phrase(['PIERNA', 'CADA', 'SEMANA'], 130, 84, bone),
-    ShareStyle.f22DiaPierna => _dayOf('PIERNA', 'Las escaleras de mañana son tu problema.', const {
+    ShareStyle.f22FrasePierna => _phrase(l.stPhrasePierna.split('|'), 130, 84, bone),
+    ShareStyle.f22DiaPierna => _dayOf(l.stDayLeg, l.stDayLegSub, const {
       'cuadriceps', 'gemelo', 'gluteo', 'isquio', //
     }),
-    ShareStyle.f22DiaPecho => _dayOf('PECHO', 'Empuja hoy, presume después.', const {
+    ShareStyle.f22DiaPecho => _dayOf(l.stDayChest, l.stDayChestSub, const {
       'deltoide', 'pectoral', 'triceps', //
     }),
-    ShareStyle.f22DiaEspalda => _dayOf('ESPALDA', 'Lo que no ves, también se entrena.', const {
+    ShareStyle.f22DiaEspalda => _dayOf(l.stDayBack, l.stDayBackSub, const {
       'biceps', 'dorsales', 'lumbar', 'trapecio', //
     }),
-    ShareStyle.f22DiaHombro => _dayOf('HOMBRO', 'Hombros anchos, cabeza alta.', const {
+    ShareStyle.f22DiaHombro => _dayOf(l.stDayShoulder, l.stDayShoulderSub, const {
       'deltoide', 'trapecio', //
     }),
-    ShareStyle.f22DiaBrazo => _dayOf('BRAZO', 'Mangas cortas, series largas.', const {
+    ShareStyle.f22DiaBrazo => _dayOf(l.stDayArm, l.stDayArmSub, const {
       'antebrazo', 'biceps', 'triceps', //
     }),
     ShareStyle.f22MunecoMetricas => _muneco(),
@@ -287,8 +287,8 @@ class StyleArt extends StatelessWidget {
       );
 
   List<Widget> _dayOf(String muscle, String sub, Set<String> ids) => [
-    _t('HOY ES', 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
-    _t('DÍA DE', 24, 170, 64, bone, disp: true),
+    _t(l.stTodayIs, 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
+    _t(l.stDayOf, 24, 170, 64, bone, disp: true),
     _t(muscle, 24, 250, 84, _v, disp: true, maxW: 320),
     _rect(24, 268, 110, 6, 3, _v),
     _t(sub, 24, 304, 15, bone, w: FontWeight.w700, maxW: 312),
@@ -332,22 +332,20 @@ class StyleArt extends StatelessWidget {
       top: 84,
       child: CustomPaint(size: const Size(232, 232), painter: _Dashed(bone, w: 1, dash: 3, gap: 5)),
     ),
-    _t('SELLO DE CONSTANCIA', 180, 130, 11, bone, w: FontWeight.w800, ls: 2, mid: true),
+    _t(l.stConsistencySeal, 180, 130, 11, bone, w: FontWeight.w800, ls: 2, mid: true),
     _t('${data.totalSessions}', 180, 226, 96, _v, disp: true, mid: true, maxW: 200),
     _t(l.stSessions.toUpperCase(), 180, 262, 16, bone, w: FontWeight.w800, ls: 3, mid: true),
     _t('★ ★ ★', 180, 296, 14, _v, w: FontWeight.w800, mid: true),
     ..._wLogo(184, 414),
   ];
 
-  static const _letters = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-
   List<Widget> _racha() {
     final g = data.twoWeeks.length == 14 ? data.twoWeeks : List.filled(14, false);
     return [
-      _t('RACHA', 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
+      _t(l.stStreakWord, 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
       _t('${data.streakWeeks}', 24, 170, 110, _v, disp: true, maxW: 110),
-      _t('SEMANAS SIN', 140, 140, 16, bone, w: FontWeight.w800, ls: 1.5),
-      _t('FALLAR', 140, 162, 16, bone, w: FontWeight.w800, ls: 1.5),
+      _t(l.stWeeksNoMiss1, 140, 140, 16, bone, w: FontWeight.w800, ls: 1.5),
+      _t(l.stWeeksNoMiss2, 140, 162, 16, bone, w: FontWeight.w800, ls: 1.5),
       for (var i = 0; i < 14; i++) ...[
         Positioned(
           key: Key('racha-$i'),
@@ -364,7 +362,7 @@ class StyleArt extends StatelessWidget {
           ),
         ),
         _t(
-          _letters[i % 7],
+          l.weekdayShort((i % 7) + 1),
           42 + 46.0 * (i % 7),
           233 + 46.0 * (i ~/ 7),
           12,
@@ -373,7 +371,7 @@ class StyleArt extends StatelessWidget {
           mid: true,
         ),
       ],
-      _t('LA CONSTANCIA GANA', 24, 350, 22, bone, disp: true),
+      _t(l.stPhraseConstanciaLine, 24, 350, 22, bone, disp: true),
       ..._wLogo(306, 414),
     ];
   }
@@ -385,12 +383,12 @@ class StyleArt extends StatelessWidget {
     final reps = p?.reps ?? 0;
     final before = p?.prevKg;
     return [
-      _t('NUEVO PR', 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
+      _t(l.stNewPr.toUpperCase(), 24, 80, 14, _v, w: FontWeight.w800, ls: 3),
       _t(showWeight ? _kgNum(kg) : '$reps', 24, 230, 150, _v, disp: true, maxW: 230),
       _t(showWeight ? 'KG' : 'REPS', 260, 230, 48, bone, disp: true, maxW: 90),
       _rect(24, 250, 90, 6, 3, _v),
       _t(
-        showWeight && before != null ? '$name · ANTES ${_kgNum(before)} KG' : name,
+        showWeight && before != null ? '$name · ${l.stBeforeKg(_kgNum(before))}' : name,
         24,
         290,
         13,
@@ -399,7 +397,7 @@ class StyleArt extends StatelessWidget {
         ls: 1.5,
         maxW: 312, //
       ),
-      _t('EL DOLOR PASA, EL PR QUEDA', 24, 340, 22, bone, disp: true),
+      _t(l.stPhrasePrQuedaLine, 24, 340, 22, bone, disp: true),
       ..._wLogo(306, 414),
     ];
   }
@@ -408,14 +406,14 @@ class StyleArt extends StatelessWidget {
     final d = data.dailyKg.length == 7 ? data.dailyKg : List.filled(7, 0.0);
     final top = d.fold<double>(0, math.max);
     return [
-      _t('MI SEMANA', 24, 80, 30, bone, disp: true),
-      _t('S${data.weekNo}', 336, 80, 14, _v, w: FontWeight.w800, ls: 2, end: true),
+      _t(l.stMyWeek.toUpperCase(), 24, 80, 30, bone, disp: true),
+      _t(l.stWeekShortPrefix(data.weekNo), 336, 80, 14, _v, w: FontWeight.w800, ls: 2, end: true),
       for (var i = 0; i < 7; i++) ...[
         if (d[i] > 0 && top > 0)
           _rect(34 + 44.0 * i, 300 - 150.4 * d[i] / top, 30, 150.4 * d[i] / top, 6, _v)
         else
           _rect(34 + 44.0 * i, 294, 30, 6, 3, null, border: bone, bw: 1.5),
-        _t(_letters[i], 49 + 44.0 * i, 322, 12, bone, w: FontWeight.w800, mid: true),
+        _t(l.weekdayShort(i + 1), 49 + 44.0 * i, 322, 12, bone, w: FontWeight.w800, mid: true),
       ],
       _t(_weekStat.$1, 24, 384, 44, _v, disp: true, maxW: 170),
       _t(_weekStat.$2, 24, 404, 9, bone, w: FontWeight.w800, ls: 1.5, maxW: 170),
@@ -450,7 +448,7 @@ class StyleArt extends StatelessWidget {
     _t(_mainStat.$1, 180, 180, 96, bone, disp: true, mid: true, maxW: 320),
     _t(_mainStat.$2, 180, 210, 12, _v, w: FontWeight.w800, ls: 3, mid: true),
     _rect(150, 228, 60, 6, 3, _v),
-    _t('HOY NO SE NEGOCIA.', 180, 290, 22, bone, disp: true, mid: true),
+    _t(l.stPhraseNoSeNegociaLine, 180, 290, 22, bone, disp: true, mid: true),
     ..._wLogo(168, 370, c: _v, text: false),
   ];
 
@@ -463,7 +461,7 @@ class StyleArt extends StatelessWidget {
       '${w.minutes >= 60 ? '' : ' MIN'}';
   String get _dateShort => '${_two(w.date.day)}·${_two(w.date.month)}·${_two(w.date.year % 100)}';
   String get _dateLong =>
-      '${_wd[w.date.weekday - 1]} ${w.date.day} ${_mo[w.date.month - 1]} · ${w.minutes} MIN';
+      '${l.weekdayLong(w.date.weekday).substring(0, 3).toUpperCase()} ${w.date.day} ${l.monthShort(w.date.month).toUpperCase()} · ${w.minutes} MIN';
   String get _title => w.title.toUpperCase();
 
   /// Dato principal del entreno: kilos (o series si "Mostrar peso" está apagado).
@@ -526,7 +524,7 @@ class StyleArt extends StatelessWidget {
       _t(showWeight ? _kilos : '${w.sets}', 220, 330, 40, volt, disp: true, maxW: 116),
       _t(_mainStat.$2, 220, 350, 9, t2, w: FontWeight.w800, ls: 1),
       _t(
-        '$_title · ${w.date.day} ${_mo[w.date.month - 1]}',
+        '$_title · ${w.date.day} ${l.monthShort(w.date.month).toUpperCase()}',
         24,
         430,
         11,
@@ -698,7 +696,7 @@ class StyleArt extends StatelessWidget {
             h > 0 ? volt : s3,
           );
         }(),
-        _t('LMXJVSD'[i], 34 + i * 44.0 + 15, 342, 12, t2, w: FontWeight.w800, mid: true),
+        _t(l.weekdayShort(i + 1), 34 + i * 44.0 + 15, 342, 12, t2, w: FontWeight.w800, mid: true),
       ],
       _t(_weekStat.$1, 24, 400, 44, volt, disp: true, maxW: 170),
       _t(_weekStat.$2, 24, 422, 9, bone, w: FontWeight.w800, ls: 1.5),
@@ -722,7 +720,7 @@ class StyleArt extends StatelessWidget {
     return [
       _logo(24, 48, lab, 26),
       _t(
-        '${_moLong[first.month - 1]} ${first.year}',
+        '${l.monthLong(first.month).toUpperCase()} ${first.year}',
         336,
         48,
         11,
@@ -751,7 +749,7 @@ class StyleArt extends StatelessWidget {
         ls: 1.5,
       ),
       for (var k = 0; k < 7; k++)
-        _t('LMXJVSD'[k], 42 + k * 46.0, 180, 11, tc, w: FontWeight.w800, mid: true),
+        _t(l.weekdayShort(k + 1), 42 + k * 46.0, 180, 11, tc, w: FontWeight.w800, mid: true),
       for (var d = 0; d < days; d++)
         () {
           final c = (d + offset) % 7;
@@ -1178,13 +1176,6 @@ String thousands(double v) {
   }
   return b.toString();
 }
-
-const _wd = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
-const _mo = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-const _moLong = [
-  'ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', //
-  'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE',
-];
 
 /// Músculo → punto aproximado sobre la silueta (coordenadas de [BodyGeometry]).
 const _muscleSpots = <String, List<Offset>>{

@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/l10n/locale_resolver.dart';
 import '../../../core/utils/clock.dart';
 import '../../stats/domain/stats.dart';
 import '../../workout/domain/progression.dart';
@@ -151,7 +152,7 @@ class PlanRepository {
 
   Future<Map<String, String>> _names(Iterable<String> ids) async {
     final rows = await (_db.select(_db.exercises)..where((e) => e.id.isIn(ids.toSet()))).get();
-    return {for (final e in rows) e.id: e.nameEs};
+    return {for (final e in rows) e.id: localizedName(e.nameEs, e.nameEn)};
   }
 
   Future<List<PlanDayRow>> _rows(List<PlanSession> sessions) async {

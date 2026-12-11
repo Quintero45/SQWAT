@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/db/db_providers.dart';
+import '../../../core/l10n/locale_resolver.dart';
 
 /// Un ejercicio de una rutina del usuario (para "USAR EN MI RUTINA").
 class RoutineExerciseRef {
@@ -93,11 +94,10 @@ class ToolsRepository {
   Future<void> saveBar(double kg) =>
       _db.profileDao.updateSettings(SettingsTableCompanion(barKg: Value(kg)));
 
-  Future<String> exerciseName(String id) async =>
-      (await (_db.select(
-        _db.exercises,
-      )..where((e) => e.id.equals(id))).getSingleOrNull())?.nameEs ??
-      id;
+  Future<String> exerciseName(String id) async {
+    final e = await (_db.select(_db.exercises)..where((e) => e.id.equals(id))).getSingleOrNull();
+    return e == null ? id : localizedName(e.nameEs, e.nameEn);
+  }
 }
 
 final toolsRepositoryProvider = Provider<ToolsRepository>(

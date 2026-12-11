@@ -64,7 +64,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -194,6 +194,10 @@ class AppDatabase extends _$AppDatabase {
         // Fase 7D: ficha ampliada (a quién conviene, ajustes, precauciones,
         // variantes). Solo se AÑADE; la rellena el seed v5.
         await m.addColumn(exerciseContents, exerciseContents.extrasJson);
+      }
+      if (from < 9 && to >= 9) {
+        // Fichas en inglés: solo se AÑADE la columna; la rellena el seed v7.
+        await m.addColumn(exerciseContents, exerciseContents.contentEnJson);
       }
     },
     // SQLite trae las claves foráneas APAGADAS por defecto; las encendemos.

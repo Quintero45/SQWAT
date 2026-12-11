@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
 import '../../../core/db/app_database.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../data/routine_repository.dart';
 
@@ -15,7 +16,9 @@ Future<void> useTemplate(BuildContext context, WidgetRef ref, Template t) async 
   final ids = await ref.read(routineRepositoryProvider).createFromTemplate(t.id);
   messenger
     ..clearSnackBars()
-    ..showSnackBar(SnackBar(content: Text(l.templateAdded(t.nameEs, ids.length))));
+    ..showSnackBar(
+      SnackBar(content: Text(l.templateAdded(l.exName(t.nameEs, t.nameEn), ids.length))),
+    );
 }
 
 /// Plantillas F03-05.
@@ -49,7 +52,10 @@ class TemplatesView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(t.nameEs.toUpperCase(), style: context.sqType.title.copyWith(color: fg)),
+                  Text(
+                    AppLocalizations.of(context).exName(t.nameEs, t.nameEn).toUpperCase(),
+                    style: context.sqType.title.copyWith(color: fg),
+                  ),
                   const SizedBox(height: SqSpace.xs),
                   Text(
                     '${l.daysPerWeekN(t.daysPerWeek)} · ${routines.join(' · ')}',
@@ -85,7 +91,10 @@ class TemplateQuickChips extends ConsumerWidget {
       children: [
         const SizedBox(width: SqSpace.m),
         for (final t in templates)
-          ActionChip(label: Text(t.nameEs), onPressed: () => useTemplate(context, ref, t)),
+          ActionChip(
+            label: Text(AppLocalizations.of(context).exName(t.nameEs, t.nameEn)),
+            onPressed: () => useTemplate(context, ref, t),
+          ),
       ],
     );
   }

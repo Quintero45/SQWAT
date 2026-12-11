@@ -60,6 +60,11 @@ class ExerciseContents extends Table {
   /// (zona → texto) y `variants`. null = ficha sin ampliar.
   TextColumn get extrasJson => text().nullable()();
 
+  /// Ficha en inglés (v9, seed v7): JSON con las mismas claves que la ficha en español
+  /// (description, purpose, steps, benefits, mistakes, breathing, frames, suits, adjust,
+  /// cautions, variants). null = sin traducir → se muestra el español.
+  TextColumn get contentEnJson => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {exerciseId};
 }

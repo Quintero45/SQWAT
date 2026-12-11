@@ -5,12 +5,12 @@ import 'dart:io' show Platform;
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
 
 import '../../core/db/app_database.dart';
 import '../../core/db/db_providers.dart';
+import '../../core/l10n/locale_resolver.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../onboarding/data/profile_repository.dart';
 import '../routines/data/routine_repository.dart';
@@ -133,7 +133,7 @@ Future<void> _push(Ref ref) async {
     final target = ref.read(profileProvider).value?.daysPerWeek ?? 4;
     final p = WidgetPayload.build(
       now: DateTime.now(),
-      l: lookupAppLocalizations(const Locale('es')),
+      l: currentAppLocalizations(),
       streak: stats.streak,
       streakAhead: stats.streakAhead,
       trained: stats.trainedThisWeek,

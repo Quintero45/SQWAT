@@ -169,7 +169,7 @@ class _PlanCard extends StatelessWidget {
                     ] else
                       const SizedBox(height: 30),
                     Text(
-                      item.plan.name.toUpperCase(),
+                      l.seedPlanName(item.plan.id, item.plan.name).toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.sqType.displayM.copyWith(color: fg, fontSize: 28),
@@ -225,7 +225,7 @@ class PlanDetailPage extends ConsumerWidget {
     final c = context.sq;
     final d = ref.watch(planDetailProvider(planId)).value;
     if (d == null) return const Scaffold();
-    final (top, bottom) = splitPlanName(d.plan.name);
+    final (top, bottom) = splitPlanName(l.seedPlanName(d.plan.id, d.plan.name));
     final deload = [
       for (final w in d.weeks)
         if (w.isDeload) w.idx,
@@ -242,7 +242,7 @@ class PlanDetailPage extends ConsumerWidget {
           context: context,
           builder: (ctx) => AlertDialog(
             title: Text(l.planSwitchTitle),
-            content: Text(l.planSwitchBody(other.name)),
+            content: Text(l.planSwitchBody(l.seedPlanName(other.id, other.name))),
             actions: [
               TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
               TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.planSwitchOk)),
@@ -666,7 +666,7 @@ class ActivePlanPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            v.plan.name.toUpperCase(),
+                            l.seedPlanName(v.plan.id, v.plan.name).toUpperCase(),
                             style: context.sqType.kicker.copyWith(color: c.accent),
                           ),
                           const SizedBox(height: 10),

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 
 import '../../../app/theme/sqwat_theme.dart';
+import '../../../core/l10n/labels.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../workout/presentation/workout_widgets.dart';
@@ -105,7 +106,7 @@ class _UnlockCard extends StatelessWidget {
                           const SizedBox(height: 18),
                           FittedBox(
                             child: Text(
-                              d.title,
+                              l.achTitle(d.id, fallback: d.title),
                               style: context.sqType.displayXl.copyWith(
                                 fontSize: 64,
                                 height: 1,
@@ -115,7 +116,7 @@ class _UnlockCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            d.description,
+                            l.achDesc(d.id, fallback: d.description),
                             textAlign: TextAlign.center,
                             style: context.sqType.bodyL.copyWith(
                               color: ink,
